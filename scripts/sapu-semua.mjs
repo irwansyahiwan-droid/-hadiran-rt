@@ -292,7 +292,7 @@ const LANTAI = {
   huruf:            [/populasi daun teks\s*:\s*(\d+)/, 5880],
   /* 16 -> 20 layar (12 Sep 2026): sheet TUJUAN `data-ringkas` masuk populasi
      — syarat kedua penanda itu. Lantai ~95%. */
-  potong:           [/A\. 390px[^:]*:\s*\d+ temuan \/ (\d+) layar/, 19],
+  potong:           [/A\. 390px[^:]*:\s*\d+ temuan \/ (\d+) layar/, 23],
   /* Garis dasar 5 Okt 2026: 18.143 kata di 60 layar (tab + overlay + sheet &
      form, identik di dua jalan). Ikut DATA — Riwayat Aktivitas sendiri ~2.100
      kata per peran. Lantai ~95%. */

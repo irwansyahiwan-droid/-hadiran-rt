@@ -1266,11 +1266,20 @@ export default function KasHadiranPage() {
                     ia di kaki sheet, dan kepala bendahara = kepala warga. */}
                 <div className="w-8 shrink-0" aria-hidden="true" />
               </div>
+              {/* Selama memuat = kerangka, BUKAN "Hadir 0 · Belum lunas 0": nol dari
+                  daftar kosong terbaca sbg fakta. Tag `invisible` di dalamnya
+                  membuat kerangka setinggi & selebar aslinya. */}
               <div className="flex flex-wrap gap-2 mt-3">
-                <Tag tone="success">Hadir {hadirTampil.length}</Tag>
-                {titipTampil.length > 0 && <Tag tone="info">Titip {titipTampil.length}</Tag>}
-                <Tag tone="danger">Belum lunas {tidakTampil.filter((x) => !x.lunas).length}</Tag>
-                <Tag tone="neutral">Lunas {tidakTampil.filter((x) => x.lunas).length}</Tag>
+                {detailLoading ? ['Hadir 00', 'Belum lunas 0', 'Lunas 0'].map((contoh) => (
+                  <span key={contoh} aria-hidden="true" className="skeleton inline-flex rounded-full"><Tag className="invisible">{contoh}</Tag></span>
+                )) : (
+                  <>
+                    <Tag tone="success">Hadir {hadirTampil.length}</Tag>
+                    {titipTampil.length > 0 && <Tag tone="info">Titip {titipTampil.length}</Tag>}
+                    <Tag tone="danger">Belum lunas {tidakTampil.filter((x) => !x.lunas).length}</Tag>
+                    <Tag tone="neutral">Lunas {tidakTampil.filter((x) => x.lunas).length}</Tag>
+                  </>
+                )}
               </div>
             </div>
 

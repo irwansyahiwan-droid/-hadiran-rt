@@ -361,6 +361,7 @@ select.field {
   -webkit-appearance: none;
           appearance: none;
   padding-right: 2.75rem;
+  text-overflow: ellipsis; /* opsi panjang ("… anggota hadiran)") dulu terpotong di tengah huruf */
   background-image: var(--ikon-chevron);
   background-repeat: no-repeat;
   background-size: 1rem 1rem;

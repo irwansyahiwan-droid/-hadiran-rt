@@ -109,7 +109,12 @@ const PUNGUT = () => {
        dibetulkan alatnya. */
     if (cs.position === 'absolute' && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(cs.clip)) return;
     if (cs.textOverflow !== 'ellipsis' && cs.overflow !== 'hidden') return;
-    if (el.clientWidth <= 0 || cs.visibility === 'hidden') return;
+    if (cs.visibility === 'hidden') return;
+    /* Kolom NOL piksel = potongan TERPARAH, bukan alasan melewati. Sampai 25 Des
+       2026 `clientWidth <= 0` dilewati begitu saja — maksudnya menyaring `inline`
+       (clientWidth-nya selalu 0) & yang tak dirender, tapi ikut menelan tanggal
+       baris talangan LUNAS yang kolomnya tergencet habis (hilang di semua lebar). */
+    if (el.clientWidth <= 0 && (cs.display === 'inline' || !el.getClientRects().length)) return;
     const rg = document.createRange();
     rg.selectNodeContents(el);
     const kurang = rg.getBoundingClientRect().width - el.clientWidth;
@@ -279,6 +284,29 @@ async function bukaDetail(page, bag, hasil, awalan) {
   }
 }
 
+/* LIPATAN Talangan (25 Des 2026) — rincian per warga cuma lahir sesudah barisnya
+   diketuk, jadi tak pernah masuk populasi: tanggalnya terbaca "31 …" @360 dan
+   HILANG di baris lunas. Dua jenis baris, tombolnya berbeda (Bayar/Batalkan). */
+async function bukaLipatanTalangan(page, bag, hasil) {
+  await gotoTab(page, 'Talangan');
+  for (const [pola, saring, nama] of [[/belum lunas/, 'Belum Lunas', 'belum'], [/talangan · lunas/, 'Lunas', 'lunas']]) {
+    const baris = page.locator('main button[aria-expanded="false"]').filter({ hasText: pola }).first();
+    if (!(await baris.count())) {
+      await page.getByRole('button', { name: saring, exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(700);
+    }
+    await baris.click({ timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(600);
+    if (!(await page.locator('main .reveal').count())) {
+      console.log(`  PROBE CACAT [${bag}]: lipatan talangan ${nama} tak terbuka`);
+      process.exitCode = 2; continue;
+    }
+    await pungutLayar(page, bag, `b-lipatan-${nama}`, hasil);
+    await page.locator('main button[aria-expanded="true"]').first().click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(400);
+  }
+}
+
 async function jelajahWarga(page, bag, hasil) {
   await loginWarga(page);
   if (!(await page.locator('nav button').count())) {
@@ -304,6 +332,7 @@ async function jelajahBendahara(page, bag, hasil, { dalam = true } = {}) {
   for (const tab of tabs) { await gotoTab(page, tab); await pungutLayar(page, bag, `b-${tab}`, hasil); }
   if (!dalam) return;
   await bukaDetail(page, bag, hasil, 'b');
+  await bukaLipatanTalangan(page, bag, hasil);
 
   for (const [tab, aria, nama] of [
     ['Hadiran', 'Setor ke Kas RT', 'b-sheet-setor'],

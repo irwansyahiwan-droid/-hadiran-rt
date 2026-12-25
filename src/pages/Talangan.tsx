@@ -490,17 +490,28 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                     judul lama terpotong jadi "Tarikan …" — kata yang MENGULANG
                     ubin, sementara nomornya sendiri hilang. Tanggal ("28 Agu")
                     muat, dan ia satu-satunya fakta baris ini yang belum
-                    dinyatakan di tempat lain. */}
-                <div className="flex-1 min-w-0">
-                  <p className="text-body font-semibold text-ink dark:text-gray-100 truncate">
+                    dinyatakan di tempat lain.
+
+                    Nominal DI BAWAH tanggal untuk bendahara (25 Des 2026), karena
+                    ternyata tanggalnya TIDAK muat: @360 "31 Okt" jadi "31 …" (4
+                    dari 5 baris), dan di baris lunas — yang membawa LUNAS +
+                    Batalkan — kolomnya 0px, tanggal hilang di SEMUA lebar & baris
+                    meluber di ≤360px. Baris belum lunas cukup bertumpuk <380px;
+                    warga tak punya tombol, jadi tetap sebaris. */}
+                <div className={`flex-1 min-w-0 flex flex-wrap gap-x-2 ${
+                  !isBendahara ? 'items-center justify-between'
+                    : t.status_lunas ? 'flex-col'
+                    : 'items-center justify-between max-[379px]:flex-col max-[379px]:flex-nowrap max-[379px]:items-start'
+                }`}>
+                  <p className="text-body font-semibold text-ink dark:text-gray-100 whitespace-nowrap">
                     {t.tarikan?.tanggal ? formatTanggalShort(t.tarikan.tanggal) : '—'}
                   </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-caption font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">{maskRp(formatRupiahPlain(t.nominal), hidden, 4)}</span>
-                  {t.status_lunas && (
-                    <Tag tone="success">LUNAS</Tag>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="text-caption font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">{maskRp(formatRupiahPlain(t.nominal), hidden, 4)}</span>
+                    {t.status_lunas && (
+                      <Tag tone="success">LUNAS</Tag>
+                    )}
+                  </div>
                 </div>
                 {isBendahara && !t.status_lunas && (
                   <button
