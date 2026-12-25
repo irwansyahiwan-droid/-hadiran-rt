@@ -462,7 +462,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                             ("Ahmad / Iqbal (Tarikan #20)"); tanpa itu frasa terikat pindah
                             utuh ke baris sendiri. */}
                         {v.detail && (
-                          <p id={`riw-${row.id}-ket`} className="text-caption text-gray-500 dark:text-gray-400 mt-0.5 break-words">{ikatFrasa(v.detail)}</p>
+                          <p id={`riw-${row.id}-ket`} className="text-caption angka-prosa text-gray-500 dark:text-gray-400 mt-0.5 break-words">{ikatFrasa(v.detail)}</p>
                         )}
                         <p id={`riw-${row.id}-meta`} className="text-micro text-ink-faint dark:text-gray-400 mt-1">
                           {v.actor} · {formatWaktuRelatif(row.created_at)}

@@ -459,11 +459,14 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 <Ledger judul="Kas RT" saldoAwal={r.rtSaldoAwal} masuk={r.rtMasuk} keluar={r.rtKeluar} saldo={r.rtSaldoAkhir} />
               </div>
 
-              <div className="flex items-center gap-2 text-micro text-gray-500 dark:text-gray-400">
-                <span className="px-2 py-1 rounded-lg inset-soft">{r.tarikanSelesai} tarikan</span>
-                <span className="px-2 py-1 rounded-lg inset-soft">{r.talanganLunas} talangan lunas</span>
-                <span className="px-2 py-1 rounded-lg inset-soft">{r.jumlahTransaksi} transaksi</span>
-              </div>
+              {/* SATU baris meta, bukan tiga pil (25 Des 2026). Tiga pil berbagi
+                  lebar 302px @360 sehingga tiap isinya patah dua baris ("9 /
+                  tarikan", "114 talangan / lunas") — dan pil abu di atas dua
+                  tombol terbaca seperti tombol ketiga. */}
+              <MetaPisah
+                className="text-caption angka-prosa text-ink-sub dark:text-gray-400"
+                bagian={[`${r.tarikanSelesai} tarikan`, `${r.talanganLunas} talangan lunas`, `${r.jumlahTransaksi} transaksi`]}
+              />
 
               <div className="flex gap-2">
                 <button

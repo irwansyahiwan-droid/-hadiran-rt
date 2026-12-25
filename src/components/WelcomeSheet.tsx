@@ -82,7 +82,7 @@ export default function WelcomeSheet() {
               </span>
               <div className="min-w-0">
                 <p className="text-body font-semibold text-ink dark:text-gray-100 leading-tight">{title}</p>
-                <p className="text-caption text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
+                <p className="text-caption angka-prosa text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
               </div>
             </div>
           ))}

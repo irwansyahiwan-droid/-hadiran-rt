@@ -545,7 +545,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
               onClick={() => { haptic(); setSemua((x) => !x); }}
               aria-expanded={semua}
               aria-controls="talangan-lunas"
-              className="press mt-1 -mx-3 min-h-[44px] px-3 rounded-xl text-caption font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="press mt-1 -mb-3 -mx-3 min-h-[44px] px-3 rounded-xl text-caption font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               {semua ? 'Ringkas' : `Lihat semua (${lunas.length})`}
             </button>

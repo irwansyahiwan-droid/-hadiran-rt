@@ -251,6 +251,12 @@ body {
    2026", "53/69 hadir", "16 belum bayar", "65% terkumpul", header tanggal.
    JANGAN dipakai di kolom nominal atau daftar bernomor yang bertumpuk — di
    sana perataan digitlah yang justru jadi gunanya. */
+/* `.text-pretty` ikut (25 Des 2026): kelas itu hanya dipasang di KALIMAT, dan
+   memasang `.angka-prosa` satu per satu di sana terus terlewat — Tentang,
+   Backup & dialog mencetak "baik - baik" & "non - Sohibul". Satu aturan di sini
+   menutup kalimat yang belum ditulis juga. `:not(.tabular-nums)` = yang sengaja
+   meminta kolom tetap menang. */
+.text-pretty:not(.tabular-nums),
 .angka-prosa {
   font-variant-numeric: normal;
   font-feature-settings: normal;
