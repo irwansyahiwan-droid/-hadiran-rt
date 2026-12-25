@@ -602,7 +602,11 @@ export default function KasHadiranPage() {
 
   return (
     <>
-      <div className="space-y-8 pb-2 overflow-x-hidden">
+      {/* TANPA `overflow-x-hidden` (25 Des 2026): ia memotong bayangan 32
+          kartu di halaman ini tepat di tepi kartu — satu-satunya tab yang kartunya
+          terbaca datar bertepi tajam. Dipasang dulu untuk menahan luapan baris Alur
+          Kas, yang sudah ditangani di kartunya sendiri. */}
+      <div className="space-y-8 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP:
             judul + toolbar (ikon 44px + Ekspor ±130px) muat di 358px; tumpukan
             dua baris dulu menambah ±56px chrome di atas hero. */}

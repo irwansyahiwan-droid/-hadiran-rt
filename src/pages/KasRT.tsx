@@ -754,6 +754,12 @@ export default function KasRTPage() {
         </CrossFade>
         )}
 
+        {/* DUA KELOMPOK (25 Des 2026), bukan lima kartu berjarak sama 32px: "posisi"
+            (target + insight) lalu "analisis" (tren, masuk/keluar, rekap). Di dalam
+            kelompok 12px, antar kelompok 32px. `mt-4` lama di grafik & rekap tak
+            pernah berlaku — `space-y-8` induknya menang — sehingga Tren → Masuk vs
+            Keluar 12px tapi tetangganya 32px. */}
+        <div className="space-y-3 empty:hidden">
         {/* Target & progres Kas RT — syaratnya CERMIN hero: gagal tanpa cache =
             tak dirender; masih memuat = kerangka (saldo `null`), bukan "0%". */}
         {!(error && list.length === 0) && <TargetKasRT saldo={loading ? null : saldo} saldoPada={saldoPada} />}
@@ -781,6 +787,9 @@ export default function KasRTPage() {
         {!loading && (masukBulanIni > 0 || masukBulanLalu > 0) && (
           <SmartInsight label="Kas masuk bulan ini" current={masukBulanIni} previous={masukBulanLalu} />
         )}
+        </div>
+
+        <div className="space-y-3 empty:hidden">
 
         {/* Selama muat, dua blok di bawah (grafik & rekap) dulu bertinggi NOL lalu
             tiba-tiba ada — mendorong seluruh isi halaman 661px sekaligus (CLS
@@ -800,7 +809,7 @@ export default function KasRTPage() {
             lebar, pelipatan & tinggi baris lahir dari mesin yang sama dgn isinya,
             jadi ikut lebar layar, font, dan setelan jarak teks. */}
         {loading && (
-          <div className="grid grid-cols-1 gap-3 mt-4 sm:grid-cols-2" aria-hidden="true">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-hidden="true">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <p className={`${TEKS_KERANGKA} text-body font-bold mb-2`}><TeksKerangka teks="Tren Saldo" bar="h-4 w-24" /></p>
               {/* 84px = tinggi default AreaTrend */}
@@ -839,7 +848,7 @@ export default function KasRTPage() {
 
         {/* Grafik tren saldo & masuk/keluar per bulan (periode 3/6/12) */}
         {!loading && list.length > 1 && (
-          <div className="grid grid-cols-1 gap-3 mt-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-2">Tren Saldo</h2>
               <AreaTrend points={saldoSeries} />
@@ -913,7 +922,7 @@ export default function KasRTPage() {
             bisa BERTAMBAH. Terukur @390px 274px lawan 440px isinya sebelum ini
             (3 baris tetap per sisi, label 2 baris tak terwakili). */}
         {loading && (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 mt-4" aria-hidden="true">
+          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5" aria-hidden="true">
             <p className={`${TEKS_KERANGKA} text-body font-bold mb-3`}><TeksKerangka teks="Rekap per Kategori" bar="h-4 w-36" /></p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[REKAP_KERANGKA.masuk, REKAP_KERANGKA.keluar].map((opsi, k) => (
@@ -938,7 +947,7 @@ export default function KasRTPage() {
 
         {/* Rekap per kategori — untuk pertanggungjawaban */}
         {!loading && list.length > 0 && (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 mt-4">
+          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
             <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-3">Rekap per Kategori</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Penerimaan */}
@@ -990,13 +999,16 @@ export default function KasRTPage() {
           </div>
         )}
 
+        </div>
+
         {/* Mutasi list — terbaru di atas (cross-fade skeleton → konten).
             Judul seksi ikut gerbang gagal-total yang sama dgn hero & target
             (29 Sep 2026): tanpa itu "Mutasi Kas Besar RT" jadi satu-satunya
             judul seksi di app yang berdiri di atas "Gagal memuat data", seolah
             yang gagal cuma daftarnya — padahal seluruh halaman kosong. */}
+        <div>
         {!(error && list.length === 0) && (
-          <SectionTitle className="mt-6" count={list.length}>Mutasi Kas Besar RT</SectionTitle>
+          <SectionTitle count={list.length}>Mutasi Kas Besar RT</SectionTitle>
         )}
 
         <CrossFade loading={loading} skeleton={(
@@ -1010,7 +1022,7 @@ export default function KasRTPage() {
              kolom & chip PUTIH berbingkai, bukan slab abu di atas kanvas —
              dan tinggi lahir dari kotak baris tipografi yang sama, bukan px. */
           <div aria-hidden="true">
-            <div className="space-y-2 mb-3">
+            <div className="space-y-3 mb-3">
               <div className="relative">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 {/* `<input disabled>` asli, bukan div: kolom cari app 16px (anti-zoom
@@ -1060,7 +1072,7 @@ export default function KasRTPage() {
         ) : (
           <>
           {/* Cari + filter tipe + sort mutasi */}
-          <div className="space-y-2 mb-3">
+          <div className="space-y-3 mb-3">
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
@@ -1225,6 +1237,7 @@ export default function KasRTPage() {
           </>
         )}
         </CrossFade>
+        </div>
       </div>
 
       {/* `saldoSekarang` = `null`, BUKAN 0, saat pemuatan gagal: `saldo`

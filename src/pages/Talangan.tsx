@@ -456,16 +456,18 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                 <p className="text-caption angka-prosa text-ink-faint dark:text-gray-400 font-medium mt-0.5">{g.entries.length} talangan · lunas</p>
               )}
             </div>
-            {/* `mt-0.5`: sumbu tengah chevron 16px = sumbu baris pertama nama
-                (leading-snug 15px ≈ 20,6px), sama seperti tombol WA di luar. */}
-            <ChevronDown className={`w-4 h-4 mt-0.5 shrink-0 text-gray-400 transition-transform duration-ketuk ${isExpanded ? 'rotate-180' : ''}`} />
+            {/* TENGAH baris (25 Des 2026), bersama tombol WA di luar. Dulu keduanya
+                menempel ke baris nama; sejak nominal pindah ke baris kedua, chevron
+                menggantung sendirian di kanan-atas nominal — tangga kecil yang
+                berulang di tiap baris. */}
+            <ChevronDown className={`w-4 h-4 self-center shrink-0 text-gray-400 transition-transform duration-ketuk ${isExpanded ? 'rotate-180' : ''}`} />
           </button>
           {isBendahara && g.countBelum > 0 && (
             <button
               onClick={() => ingatkan(g)}
               title="Ingatkan via WhatsApp"
               aria-label={`Ingatkan ${g.nama} via WhatsApp`}
-              className="press shrink-0 w-11 h-11 mt-3 mr-2 inline-flex items-center justify-center rounded-xl text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+              className="press shrink-0 w-11 h-11 self-center mr-2 inline-flex items-center justify-center rounded-xl text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
             </button>
@@ -644,7 +646,8 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           lima kontrol yang bisa diketuk tanpa hasil, berdiri di atas "Gagal
           memuat data". Kas Hadiran & Kas RT sudah menyembunyikan saringannya
           di keadaan yang sama; halaman ini satu-satunya tab yang tidak. */}
-      {!(error && list.length === 0) && (<>
+      {!(error && list.length === 0) && (
+      <div className="space-y-3">
       {/* Search */}
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -686,7 +689,8 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           onChange: setTalSort,
         }}
       />
-      </>)}
+      </div>
+      )}
 
       <CrossFade loading={loading} skeleton={(
         /* Geometri WAJIB sama dgn baris asli di renderGroup (px-4, avatar w-9,

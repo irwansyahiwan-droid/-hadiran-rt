@@ -758,7 +758,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   terbaca utk lansia/mata yg sulit bedakan warna) + tanda minus + badge
                   "Perlu Perhatian" di header. Chip di baris nominal (bukan eyebrow) supaya
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
-              <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
+              <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
                 <span className="font-display text-[clamp(1.9rem,9vw,2.6rem)] font-extrabold leading-none tracking-tighter tabular-nums text-white">
                   {hidden
                     ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
