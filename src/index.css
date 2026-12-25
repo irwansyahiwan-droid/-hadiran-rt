@@ -585,7 +585,7 @@ textarea:-webkit-autofill {
   .dark .login-card { background: #051a10; }
 }
 
-/* Dark: body terlihat saat overscroll/safe-area → samakan dgn root gray-950 */
+/* Dark: body terlihat saat overscroll/safe-area → samakan dgn `.dark .app-bg` */
 .dark body { background-color: #001709; }
 
 /* (Konsolidasi 10 Jul) Blok `*:focus-visible` kedua dihapus — dobel dgn aturan
@@ -646,7 +646,10 @@ textarea:-webkit-autofill {
   background-repeat: no-repeat;
   background-attachment: local;
 }
-.dark .kanvas-cahaya { background-image: none; }
+/* Gelap: warna KANVAS, bukan `gray-950` (25 Des 2026). Keenam overlay menulis
+   `dark:bg-gray-950` (#010A04) sendiri-sendiri, jadi membuka Menu → Kartu Saya
+   menjatuhkan latar dari hijau tua ke nyaris hitam. SATU nilai dgn `.dark .app-bg`. */
+.dark .kanvas-cahaya { background-color: #001709; background-image: none; }
 /* MATERIAL-FLAT DARK (12 Jul 2026) — menuntaskan keputusan 2 Jul ke sisi gelap.
    Aura radial (emerald .30 + teal .22 + sky .15) DIHAPUS. Kanvas light sudah
    diratakan 2 Jul dgn alasan tercatat ("hijau di atas abu = zona transisi muddy"),
@@ -1833,8 +1836,11 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   .label-field {
     @apply block text-caption font-semibold text-ink-sub dark:text-gray-400 mb-2;
   }
+  /* Ikon kaca pembesar WAJIB `left-4` di tiap call-site (25 Des 2026): 16px =
+     bantalan baris daftar di bawahnya, jadi ikon & avatar satu garis. Dulu tiga
+     halaman 12px, lima halaman 14px. `pl-10` = 16 + ikon 16 + jarak 8. */
   .field-search {
-    @apply w-full pl-9 pr-9 py-3 rounded-xl bg-white dark:bg-gray-900
+    @apply w-full pl-10 pr-9 py-3 rounded-xl bg-white dark:bg-gray-900
            border border-control dark:border-control-dark
            text-body dark:text-gray-100
            placeholder-gray-500 dark:placeholder-gray-400;

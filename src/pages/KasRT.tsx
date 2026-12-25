@@ -1024,7 +1024,7 @@ export default function KasRTPage() {
           <div aria-hidden="true">
             <div className="space-y-3 mb-3">
               <div className="relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 {/* `<input disabled>` asli, bukan div: kolom cari app 16px (anti-zoom
                     iOS, aturan global `input`), jadi div ber-`text-body` 2px lebih
                     pendek. `disabled` = tak bisa difokus di dalam aria-hidden. */}
@@ -1074,7 +1074,7 @@ export default function KasRTPage() {
           {/* Cari + filter tipe + sort mutasi */}
           <div className="space-y-3 mb-3">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
               name="cari-mutasi"
@@ -1271,14 +1271,18 @@ export default function KasRTPage() {
                 sheet ini satu-satunya "detail transaksi" tanpa ubin, jadi
                 ketukan pada baris berubin mendarat di lembar yang bicara
                 dgn bahasa lain. */}
-            <div className={`icon-tile w-11 h-11 rounded-xl flex items-center justify-center mb-3 ${selectedRow.tipe === 'masuk' ? 'bg-emerald-100 dark:bg-emerald-900/30' : 'bg-rose-100 dark:bg-rose-900/30'}`}>
+            <div className="flex items-start gap-3">
+            <div className={`icon-tile w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${selectedRow.tipe === 'masuk' ? 'bg-emerald-100 dark:bg-emerald-900/30' : 'bg-rose-100 dark:bg-rose-900/30'}`}>
               {selectedRow.tipe === 'masuk'
                 ? <ArrowDownLeft className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 : <ArrowUpRight className="w-5 h-5 text-neg dark:text-rose-400" />}
             </div>
+            <div className="min-w-0 flex-1">
             <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug text-balance">{selectedRow.keterangan ? ikatFrasa(selectedRow.keterangan) : (selectedRow.tipe === 'masuk' ? 'Pemasukan' : 'Pengeluaran')}</h2>
             <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(selectedRow.tanggal)}</p>
-            <div className="inset-soft rounded-2xl p-4 space-y-3 mt-3">
+            </div>
+            </div>
+            <div className="inset-soft rounded-2xl p-4 space-y-3 mt-4">
               <div className="flex items-center justify-between">
                 <span className="text-body text-ink-faint dark:text-gray-400">Tipe</span>
                 <span className={`text-body font-semibold ${selectedRow.tipe === 'masuk' ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}`}>

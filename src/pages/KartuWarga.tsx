@@ -186,7 +186,7 @@ export default function KartuWarga({ open, onClose }: Props) {
   const coba = () => setPercobaan((n) => n + 1);
 
   return (
-    <div ref={dlg.panelRef} {...dlg.panelProps} className={`fixed inset-0 z-overlay bg-sunken kanvas-cahaya dark:bg-gray-950 ${exit.closing ? 'page-out-right' : 'page-in-right'} overflow-y-auto [overscroll-behavior:contain]`}>
+    <div ref={dlg.panelRef} {...dlg.panelProps} className={`fixed inset-0 z-overlay bg-sunken kanvas-cahaya ${exit.closing ? 'page-out-right' : 'page-in-right'} overflow-y-auto [overscroll-behavior:contain]`}>
       <OverlayHeader
         icon={UserRound}
         title="Kartu Saya"
@@ -329,7 +329,7 @@ function KartuKerangka({ perkiraan, bentuk }: { perkiraan: DataKartu | null; ben
             <div className="min-w-0 flex-1">
               <p className="text-body"><span className={`${bar} h-4 w-36`} /></p>
               {/* Kalimat ASLI `invisible` (ia melipat 2 baris @390 kalau ada riwayat). */}
-              <p className="text-caption mt-0.5 grid">
+              <p className="text-balance text-caption mt-0.5 grid">
                 <span className="invisible col-start-1 row-start-1">{lunas > 0 ? `Pernah ditalangi ${lunas}×, semuanya sudah lunas.` : 'Belum pernah kena talangan.'}</span>
                 <span className="col-start-1 row-start-1"><span className={`${bar} h-3 w-52 max-w-full`} /></span>
               </p>
@@ -386,9 +386,9 @@ function KartuKerangka({ perkiraan, bentuk }: { perkiraan: DataKartu | null; ben
           <div className="min-w-0 flex-1">
             <p className="text-caption"><span className={`${bar} h-3 w-32`} /></p>
             <p className="text-body"><span className={`${bar} h-4 w-52 max-w-full`} /></p>
+            {(perkiraan ? perkiraan.giliran : true) && <p className="text-caption mt-0.5"><span className={`${bar} h-3 w-56 max-w-full`} /></p>}
           </div>
         </div>
-        {(perkiraan ? perkiraan.giliran : true) && <p className="text-caption mt-3"><span className={`${bar} h-3 w-56 max-w-full`} /></p>}
         {perkiraan && perkiraan.sudahMenerima.length > 0 && (
           <div className="mt-4 border-t border-line dark:border-gray-800 pt-4">
             <p className="text-micro"><span className={`${bar} h-3 w-24`} /></p>
@@ -496,7 +496,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
         ) : (
           <div className="min-w-0">
             <p className="text-body font-semibold text-ink dark:text-gray-100">Tidak ada talangan</p>
-            <p className="text-caption text-ink-sub dark:text-gray-400 mt-0.5">
+            <p className="text-balance text-caption text-ink-sub dark:text-gray-400 mt-0.5">
               {lunas.length > 0 ? `Pernah ditalangi ${lunas.length}×, semuanya sudah lunas.` : 'Belum pernah kena talangan.'}
             </p>
           </div>
@@ -663,13 +663,15 @@ function KartuSohibul({ kartu }: { kartu: DataKartu }) {
           ) : (
             <p className="text-body font-semibold text-ink dark:text-gray-100">Belum ada jadwal</p>
           )}
+          {/* DI DALAM kolom teks, bukan di bawah ubin: kalimat ini menerangkan
+              tanggal tepat di atasnya. */}
+          {kartu.giliran && (
+            <p className="text-caption text-ink-sub dark:text-gray-400 mt-0.5">
+              {kartu.giliran.sisaSebelum === 0 ? 'Ini tarikan berikutnya.' : `${kartu.giliran.sisaSebelum} tarikan lagi sebelum giliran ini.`}
+            </p>
+          )}
         </div>
       </div>
-      {kartu.giliran && (
-        <p className="text-caption text-ink-sub dark:text-gray-400 mt-3">
-          {kartu.giliran.sisaSebelum === 0 ? 'Ini tarikan berikutnya.' : `${kartu.giliran.sisaSebelum} tarikan lagi sebelum giliran ini.`}
-        </p>
-      )}
       {kartu.sudahMenerima.length > 0 && (
         <div className="mt-4 border-t border-line dark:border-gray-800 pt-4">
           <div className="flex items-baseline justify-between gap-3">
@@ -719,7 +721,7 @@ function PilihNama({
         </p>
       </div>
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
         <input
           name="cari-nama"
           autoComplete="off"

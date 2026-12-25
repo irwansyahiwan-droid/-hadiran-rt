@@ -650,7 +650,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
       <div className="space-y-3">
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input
           name="cari-talangan"
           autoComplete="off"

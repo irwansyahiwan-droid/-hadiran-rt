@@ -215,7 +215,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
   // (halaman induk ikut bergeser / pull-to-refresh terpicu). `.sheet-panel` sudah
   // punya ini; overlay full-screen tidak lewat kelas itu.
   return (
-    <div ref={dlg.panelRef} {...dlg.panelProps} className={`fixed inset-0 z-overlay bg-sunken kanvas-cahaya dark:bg-gray-950 ${exit.closing ? 'page-out-right' : 'page-in-right'} overflow-y-auto [overscroll-behavior:contain]`}>
+    <div ref={dlg.panelRef} {...dlg.panelProps} className={`fixed inset-0 z-overlay bg-sunken kanvas-cahaya ${exit.closing ? 'page-out-right' : 'page-in-right'} overflow-y-auto [overscroll-behavior:contain]`}>
       <OverlayHeader
         icon={History}
         title="Riwayat Aktivitas"
@@ -235,7 +235,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
         {!error && (<>
         {/* Search */}
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
             name="cari-aktivitas"

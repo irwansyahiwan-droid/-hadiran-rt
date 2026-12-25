@@ -1026,8 +1026,13 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           style={trxDrag.style}
           {...trxDrag.handlers}
         >
-          <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto mb-4" />
-          <div className="mb-3">{ubinTrx(selectedTrx.tipe)}</div>
+          <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto mb-6" />
+          {/* Ubin DI SAMPING judul (25 Des 2026) — anatomi yang sama dgn sheet Tarikan
+              (avatar · judul · tanggal) & baris yang baru diketuk. Dulu ubin
+              memakan satu baris sendirian di atas judul. */}
+          <div className="flex items-start gap-3">
+          {ubinTrx(selectedTrx.tipe)}
+          <div className="min-w-0 flex-1">
           {/* SATU anatomi dgn sheet detail Kas RT (26 Sep 2026) — KATA juga:
               "Nominal" & "Saldo setelah" (dulu "Jumlah" & "Saldo Setelah";
               kata disetujui user). Judul
@@ -1038,7 +1043,9 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               18px bold; dua sheet "detail transaksi", dua kostum. */}
           <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug text-balance">{ikatFrasa(selectedTrx.keterangan)}</h2>
           <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(selectedTrx.tanggal)}</p>
-          <div className="inset-soft rounded-2xl p-4 space-y-3 mt-3">
+          </div>
+          </div>
+          <div className="inset-soft rounded-2xl p-4 space-y-3 mt-4">
             <div className="flex items-center justify-between">
               <span className="text-body text-ink-faint dark:text-gray-400">Nominal</span>
               <span className={`font-display text-amount font-semibold tabular-nums ${warnaNominal(selectedTrx.tipe, selectedTrx.nominal)}`}>
