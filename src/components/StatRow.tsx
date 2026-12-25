@@ -30,9 +30,12 @@ export interface StatItem {
  */
 export default function StatRow({
   items,
+  kaki,
   className = '',
 }: {
   items: StatItem[];
+  /** Baris kaki di dalam kartu yang sama (mis. nominal talangan di Absensi). */
+  kaki?: ReactNode;
   className?: string;
 }) {
   const cols = items.length;
@@ -75,6 +78,7 @@ export default function StatRow({
           </div>
         ))}
       </div>
+      {kaki && <div className="mt-4 -mb-2 border-t border-line dark:border-gray-800 pt-3">{kaki}</div>}
     </div>
   );
 }

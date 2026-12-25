@@ -1,6 +1,6 @@
 import { useSaving, useAksiBerat, useKembaliDariLatar } from '../lib/hooks';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, Calendar, CheckCircle2, Coins, Lock, MoreVertical, Pencil, Plus,
   Play, RefreshCw, RotateCcw, Search, UserCheck, X, AlertTriangle, MessageCircle, FileText, Share2, Loader2 } from 'lucide-react';
@@ -306,23 +306,29 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
 
   if (loadingAbsensi) {
     return (
-      <div className="space-y-8 pb-2">
+      /* Kerangka mencermin susunan asli (25 Des 2026): yang lama 4 kartu + 3 kotak
+         filter, padahal layarnya SATU kartu 3 kolom berkaki lalu judul · aksi
+         massal · chip · kolom cari. */
+      <div className="space-y-4 pb-2">
         {/* Back header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 h-11">
           <div className="skeleton w-9 h-9 rounded-xl shrink-0" />
           <div className="flex-1 space-y-2">
             <div className="skeleton h-4 w-44 rounded-full" />
             <div className="skeleton h-2.5 w-28 rounded-full" />
           </div>
         </div>
-        {/* Stats bar */}
-        <div className="grid grid-cols-4 gap-2">
-          {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-16 rounded-2xl" />)}
+        <div className="skeleton h-[8.5rem] rounded-3xl" />
+        <div className="skeleton h-5 w-40 rounded-full" />
+        <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
+          <div className="skeleton h-11 rounded-xl" />
+          <div className="skeleton h-11 rounded-xl" />
+          <div className="skeleton h-11 w-20 rounded-xl" />
         </div>
-        {/* Filter tabs */}
-        <div className="grid grid-cols-3 gap-2">
-          {[0, 1, 2].map((i) => <div key={i} className="skeleton h-9 rounded-xl" />)}
+        <div className="flex gap-2">
+          {['w-20', 'w-16', 'w-16', 'w-20'].map((w, i) => <div key={i} className={`skeleton h-11 ${w} rounded-full`} />)}
         </div>
+        <div className="skeleton h-[3.125rem] rounded-xl" />
         {/* Warga list */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
           {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -342,7 +348,10 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
   return (
     /* pb menyisakan ruang utk tumpukan tombol fixed di bawah (Simpan ± Batalkan)
        — tanpa ini baris warga terakhir tertutup & tak bisa di-tap. */
-    <div className={`space-y-8 ${tarikan.status === 'selesai' ? 'pb-28' : 'pb-14'}`}>
+    /* `space-y-4`, bukan 8 (25 Des 2026). Enam blok berjarak 32px mendorong baris
+       warga pertama ke y≈650 @360×844, sedangkan tombol Simpan mulai di ±690 —
+       layar tempat bendahara MENCENTANG 69 nama dibuka nyaris tanpa satu pun nama. */
+    <div className={`space-y-4 ${tarikan.status === 'selesai' ? 'pb-28' : 'pb-14'}`}>
       {/* Back header */}
       <div className="flex items-center gap-3">
         <button onClick={jaga.mintaTutup} aria-label="Kembali" className="press w-11 h-11 -ml-2 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
@@ -375,19 +384,22 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
           { label: 'Titip', value: titipCount, tone: 'info' },
           { label: 'Tdk Hadir', value: tidakCount, tone: 'neg' },
         ]}
+        /* Talangan — nominal EKSAK, satu baris lega. Duduk DI DALAM kartu
+           hitungannya (25 Des 2026): ia akibat langsung angka "Tdk Hadir" di
+           atasnya, dan sebagai pita abu sendiri di atas kanvas ia terbaca seperti
+           kontrol nonaktif. */
+        kaki={
+          <div className="flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-caption font-medium text-ink-sub dark:text-gray-300">
+              <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark shrink-0" />
+              Talangan
+            </span>
+            <span className="font-display text-amount font-semibold tabular-nums text-warn dark:text-warn-dark">
+              {formatRupiahPlain(talanganTotal)}
+            </span>
+          </div>
+        }
       />
-
-      {/* Talangan — nominal EKSAK, satu baris lega (pola baris panel "Alur Kas
-          Hadiran": label kiri, nominal kanan, token `warn` sama dgn sebelumnya). */}
-      <div className="flex items-center justify-between gap-3 rounded-2xl inset-soft px-4 py-3">
-        <span className="inline-flex items-center gap-2 text-caption font-medium text-ink-sub dark:text-gray-300">
-          <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark shrink-0" />
-          Talangan
-        </span>
-        <span className="font-display text-amount font-semibold tabular-nums text-warn dark:text-warn-dark">
-          {formatRupiahPlain(talanganTotal)}
-        </span>
-      </div>
 
       {/* Title + count (jumlah PEMBAYAR — Sohibul Bait tidak termasuk) */}
       <div className="flex items-center justify-between">
@@ -1079,6 +1091,35 @@ export default function JadwalPage() {
   const [error, setError] = useState(false);
   const [selectedTarikan, setSelectedTarikan] = useState<Tarikan | null>(null);
   const [navigatingId, setNavigatingId] = useState<string | null>(null);
+
+  /* Editor absensi menggantikan daftar di gulungan `window` yang SAMA (25 Des
+     2026). Dulu ia terbuka dari atas hanya karena KEBETULAN: kerangka muatnya
+     lebih pendek dari layar, jadi peramban menjepit gulir ke 0 — di layar pendek
+     atau kerangka yang lebih tinggi, judul & tombol Kembali tertinggal di atas.
+     Kini dinyatakan: buka = dari atas, kembali = ke baris tadi, sesudah SIMPAN =
+     ke atas (kartu hasilnya di sana). Kembaran perbaikan Kartu Saya. */
+  const posisiDaftar = useRef(0);
+  const pernahBuka = useRef(false);
+  function bukaAbsensi(t: Tarikan) {
+    haptic();
+    posisiDaftar.current = window.scrollY;
+    setNavigatingId(t.id);
+    setSelectedTarikan(t);
+  }
+  /* `useEffect`, BUKAN `useLayoutEffect`: editor mendaftar ke back-stack
+     (`pushState`) di efeknya sendiri, dan saat itu peramban mencatat posisi
+     gulir entri DAFTAR. Digulir ke 0 lebih dulu, yang tercatat 0 — lalu "Kembali"
+     memulihkan 0 itu di atas posisi yang baru saja kita setel (terukur). Efek
+     anak berjalan sebelum efek induk, jadi di sini urutannya benar. */
+  useEffect(() => {
+    if (selectedTarikan) {
+      pernahBuka.current = true;
+      window.scrollTo(0, 0);
+    } else if (pernahBuka.current) {
+      pernahBuka.current = false;
+      window.scrollTo(0, posisiDaftar.current);
+    }
+  }, [selectedTarikan]);
   const [lastResult, setLastResult] = useState<AbsensiResult | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
   const [editingTarikan, setEditingTarikan] = useState<Tarikan | null>(null);
@@ -1167,7 +1208,7 @@ export default function JadwalPage() {
         tarikan={selectedTarikan}
         wargaList={wargaList}
         onBack={() => setSelectedTarikan(null)}
-        onSaved={(result) => { setLastResult(result); setShowSuccess(true); setSelectedTarikan(null); load(); }}
+        onSaved={(result) => { posisiDaftar.current = 0; setLastResult(result); setShowSuccess(true); setSelectedTarikan(null); load(); }}
         onCancelled={() => { setSelectedTarikan(null); load(); }}
       />
     );
@@ -1439,7 +1480,7 @@ export default function JadwalPage() {
                       <div className="aksi-lentur flex items-center gap-2 max-[359px]:gap-0 max-[359px]:-mr-2 shrink-0">
                         {isSelesai ? (
                           <button
-                            onClick={() => { haptic(); setNavigatingId(t.id); setSelectedTarikan(t); }}
+                            onClick={() => bukaAbsensi(t)}
                             disabled={navigatingId === t.id}
                             /* Nama IKUT NOMOR TARIKAN (30 Agu 2026). Sebelumnya
                                string tetap "Hitung Ulang", dan daftar ini punya
@@ -1476,7 +1517,7 @@ export default function JadwalPage() {
                         ) : isNext ? (
                           // Giliran berikutnya = satu-satunya baris yang tombolnya BERLABEL.
                           <button
-                            onClick={() => { haptic(); setNavigatingId(t.id); setSelectedTarikan(t); }}
+                            onClick={() => bukaAbsensi(t)}
                             disabled={navigatingId === t.id}
                             /* Di bawah 360px pil ini jadi bulat 44px & labelnya
                                `sr-only` (26 Sep 2026): pil berlabel + tombol menu
@@ -1506,7 +1547,7 @@ export default function JadwalPage() {
                              pil "Proses" tarikan berikutnya. Area sentuh tetap 44px;
                              isian hanya muncul saat hover. */
                           <button
-                            onClick={() => { haptic(); setNavigatingId(t.id); setSelectedTarikan(t); }}
+                            onClick={() => bukaAbsensi(t)}
                             disabled={navigatingId === t.id}
                             title="Proses tarikan"
                             aria-label={`Proses tarikan #${t.nomor}`}
