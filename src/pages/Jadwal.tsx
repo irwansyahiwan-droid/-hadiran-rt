@@ -872,7 +872,7 @@ function EditTarikanModal({ tarikan, tarikanList, wargaList, onClose, onSaved }:
     <div className="fixed inset-0 z-overlay flex items-end sm:items-center justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
       <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
-        <div className="-mt-2 mb-1 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
+        <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
         {/* Tanpa ✕: form ini sudah punya Batal di kaki + pegangan seret —
@@ -1004,7 +1004,7 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
     <div className="fixed inset-0 z-overlay flex items-end sm:items-center justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
       <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
-        <div className="-mt-2 mb-1 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
+        <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
         {/* Tanpa ✕: form ini sudah punya Batal di kaki + pegangan seret —
@@ -1473,11 +1473,11 @@ export default function JadwalPage() {
 
                 <div className="shrink-0">
                     {isBendahara ? (
-                      /* <360px: dua tombol 44px berdempetan & masuk 8px ke bantalan
-                         kanan (glyph-nya 20px di tengah kotak, jadi tetap berjarak).
-                         16px itu persis yang kurang: tanggal "Jum, 15 Jan 2027"
-                         terbelah jadi "Jum," / "15 Jan 2027" di 320px. */
-                      <div className="aksi-lentur flex items-center gap-2 max-[359px]:gap-0 max-[359px]:-mr-2 shrink-0">
+                      /* <390px (dulu <360): dua tombol 44px berdempetan & masuk 8px
+                         ke bantalan kanan (glyph-nya 20px di tengah kotak, jadi tetap
+                         berjarak). 16px itu persis yang kurang: tanggal "Jum, 15 Jan
+                         2027" terbelah jadi "Jum," / "15 Jan 2027" di 320px. */
+                      <div className="aksi-lentur flex items-center gap-2 max-[389px]:gap-0 max-[389px]:-mr-2 shrink-0">
                         {isSelesai ? (
                           <button
                             onClick={() => bukaAbsensi(t)}
@@ -1524,16 +1524,22 @@ export default function JadwalPage() {
                                menyisakan 53px untuk nama @320, dan "Carduki"
                                terbelah jadi "Carduk / i". Nama aksesibelnya tetap
                                "Proses" (sr-only tetap di pohon aksesibilitas) dan
-                               fill brand tetap menandai giliran berikutnya. */
-                            className="btn-brand flex items-center justify-center gap-2 min-h-[44px] px-4 max-[359px]:w-11 max-[359px]:px-0 rounded-full text-caption active:scale-[0.97] active:opacity-90 transition duration-ketuk"
+                               fill brand tetap menandai giliran berikutnya.
+                               360–389px (25 Des 2026): ikonnya dilepas & bantalan
+                               12px, katanya TETAP. Pil penuh menyisakan ±78px untuk
+                               nama, jadi baris TERPENTING di daftar ini satu-satunya
+                               yang pecah empat baris ("Riduan / Tagor", "Min, /
+                               3 Jan 2027") di lebar HP Android paling umum — lebih
+                               buruk daripada di 320px, yang sudah punya katupnya. */
+                            className="btn-brand flex items-center justify-center gap-2 min-h-[44px] px-4 max-[389px]:px-3 max-[359px]:w-11 max-[359px]:px-0 rounded-full text-caption active:scale-[0.97] active:opacity-90 transition duration-ketuk"
                           >
                             {/* ▶, bukan ⟳: ⟳ milik "Hitung ulang" (tarikan selesai)
                                 dan pil ini dulu memakainya — satu-satunya tempat
                                 aturan "Play ≠ ⟳" di bawah dilanggar. ⟳ tetap muncul
                                 BERPUTAR selagi memproses, sama dgn tombol ikon. */}
                             {navigatingId === t.id
-                              ? <RefreshCw className="w-3 h-3 max-[359px]:w-4 max-[359px]:h-4 animate-spin" />
-                              : <Play className="w-3 h-3 max-[359px]:w-4 max-[359px]:h-4" />}
+                              ? <RefreshCw className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4 animate-spin" />
+                              : <Play className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4" />}
                             <span className="max-[359px]:sr-only">{navigatingId === t.id ? 'Memproses…' : 'Proses'}</span>
                           </button>
                         ) : (
@@ -1626,7 +1632,7 @@ export default function JadwalPage() {
             onClick={(e) => e.stopPropagation()}
             style={rowDrag.style}
           >
-            <div className="-mt-2 mb-3 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...rowDrag.handlers}>
+            <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...rowDrag.handlers}>
               <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
             </div>
             <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug">

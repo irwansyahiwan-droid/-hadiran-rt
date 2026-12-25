@@ -332,6 +332,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
           mask-image: var(--ikon-kalender);
   -webkit-mask-size: contain;
           mask-size: contain;
+  /* WAJIB `content-box` (25 Des 2026): asal mask bawaan = border-box, jadi
+     `contain` ikut mengisi padding & ikonnya tercetak 32px — dua kali niatnya,
+     menempel ke tahun "12/25/2026" dan dua kali chevron `select` di atasnya. */
+  -webkit-mask-origin: content-box;
+          mask-origin: content-box;
   -webkit-mask-position: center;
           mask-position: center;
   -webkit-mask-repeat: no-repeat;
@@ -346,6 +351,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
    di ketiga call-site) karena 134px tak cukup dgn bantalan berapa pun.
    Glyph tetap di pita 6..40px dari tepi kanan (`kontras-nonteks` E). */
 input[type="date"].field { padding-inline-end: 0.5rem; }
+/* Chromium memberi bungkus isian tanggal bantalan 1px atas-bawah, jadi kolomnya
+   lebih tinggi ±2px daripada "Nominal" di sebelahnya (25 Des 2026). */
+input[type="date"].field::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
 
 /* ── Panah `<select>` — lucide chevron-down, bukan glyph bawaan (26 Sep 2026)
    Kembaran persis ikon kalender di atas, untuk kontrol native KEDUA di form

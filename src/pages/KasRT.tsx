@@ -1250,7 +1250,7 @@ export default function KasRTPage() {
             onClick={(e) => e.stopPropagation()}
             style={rowDrag.style}
           >
-            <div className="-mt-2 mb-3 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...rowDrag.handlers}>
+            <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...rowDrag.handlers}>
               <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
             </div>
             {/* Ubin ikon = ubin BARIS yang baru diketuk (↙ masuk hijau, ↗ keluar
