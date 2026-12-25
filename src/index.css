@@ -1214,6 +1214,16 @@ html:not(.dark) .bg-emerald-100 { background-color: #DAF1E5; }
 /* Latar sheet & dialog: hijau-gelap, bukan abu. Kepekatannya setara black/40 & /50. */
 html:not(.dark) .sheet-backdrop.bg-black\/40 { background-color: rgba(8, 24, 18, 0.44); }
 html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgba(8, 24, 18, 0.54); }
+/* Carousel Beranda: di HP tetangga dipotong tepi layar; di layar lebar ia
+   melebur, karena tepi kolom di sana bukan tepi apa pun.
+   `clip`: `hidden` masih bisa digeser scrollIntoView sehingga kartu melenceng. */
+.carousel-lebar { overflow: clip; }
+@media (min-width: 513px) {
+  .carousel-lebar {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  }
+}
 /* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap tetap rose-700. */
 html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 

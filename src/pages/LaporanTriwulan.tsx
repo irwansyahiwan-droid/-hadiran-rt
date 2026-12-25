@@ -121,7 +121,7 @@ const barRedup = 'inline-block align-middle rounded-full skeleton-bar';
 
 function HeroKerangka() {
   return (
-    <div className="relative overflow-hidden rounded-3xl hero-emerald" style={{ padding: '18px 20px 16px', boxShadow: 'var(--hero-shadow)' }}>
+    <div className="relative overflow-hidden rounded-3xl hero-emerald px-6 py-5 max-[359px]:px-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
       <div className="relative flex items-center gap-2 mb-3">
         <span className="h-4 w-4 shrink-0 rounded-lg skeleton skeleton-hero" />
         <p className="text-micro"><span className={`${barHero} h-2.5 w-36`} /></p>
@@ -338,7 +338,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
         {/* Tutup Buku Sekarang — snapshot posisi kas s/d hari ini. Kerangkanya
             duduk di tempat yang sama, jadi pilihan di bawahnya tak bergeser. */}
         {loading ? <HeroKerangka /> : snap && (snap.jumlahTransaksi > 0 || snap.tarikanSelesai > 0) && (
-          <div className="rise relative overflow-hidden rounded-3xl hero-emerald" style={{ padding: '18px 20px 16px', boxShadow: 'var(--hero-shadow)' }}>
+          <div className="rise relative overflow-hidden rounded-3xl hero-emerald px-6 py-5 max-[359px]:px-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
             {/* Permukaan `hero-emerald` (30 Agu 2026) — sebelumnya `.hero-card
                 hero-noise`, gradient BERBEDA dari hero se-app lainnya. Bersama
                 JadwalWarga ini dua sisa terakhir yang memakainya; Beranda —

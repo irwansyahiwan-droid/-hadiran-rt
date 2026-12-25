@@ -11,11 +11,18 @@ import { heroRingkas, useUkuranLayar } from '../lib/hooks';
 import rtBendahara from '../assets/rt-bendahara.jpg';
 import dashboardPhone from '../assets/dashboard-phone.jpg';
 
-/* Geometri kartu 3D. Lebar/spacing dihitung dari lebar viewport carousel (responsif).
+/* Geometri kartu — RATA, tanpa 3D (26 Des 2026, permintaan user: "ada yang
+   miring"). Dulu tetangga diputar rotateY 7° dan terselip di balik kartu aktif,
+   jadi yang terlihat cuma lempeng trapesium kabur. Kini ia berdiri tegak
+   JARAK_KARTU px di samping kartu aktif dengan sudut bulat utuh. Lebar/spacing dihitung dari lebar viewport carousel (responsif).
    Tinggi: maksimum tetap (300) agar tumpukan kartu konsisten di HP normal, TAPI
    menyusut di layar pendek (mis. iPhone SE 667px) supaya hero tak menelan >½ layar
    pertama & seksi di bawahnya tetap mengintip (lihat cardHeight()). */
 const CARD_H = 300;     // tinggi kartu maksimum (px)
+const TEPI_KARTU = 32;  // sisa tiap sisi layar: jarak + intipan tetangga
+const LEBAR_MAKS = 366; // kartu berhenti melebar di layar 430px ke atas
+const JARAK_KARTU = 10; // celah kartu aktif ke tetangga
+const SKALA_SAMPING = 0.92;
 const TOP = 8;          // offset atas kartu di dalam viewport
 const CARD_GAP = 18;    // sisa tinggi viewport di luar kartu (TOP + napas bawah)
 /* Ruang PUDAR bayangan di bawah kartu aktif. `--hero-shadow` menjangkau
@@ -144,8 +151,8 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
            memudar dari abu ke hijau tua. */
         className="mx-auto hero-emerald relative overflow-hidden flex flex-col"
         style={{
-          // Rumus lebar IDENTIK dgn cardW: min(viewport - 44, 326).
-          width: 'min(calc(100% - 44px), 326px)',
+          // Rumus lebar IDENTIK dgn cardW; 100% di sini = kolom isi (layar − 2×16).
+          width: `min(calc(100% - ${2 * TEPI_KARTU - 32}px), ${LEBAR_MAKS}px)`,
           height: cardHeight(vh, vw),
           marginTop: TOP,
           borderRadius: 'var(--hero-radius)',
@@ -316,7 +323,7 @@ function AbsensiArt() {
 function KartuArt() {
   const titik: ('h' | 't' | 's')[] = ['h', 'h', 't', 'h', 's', 'h', 'h', 'h', 't', 'h'];
   return (
-    <div aria-hidden className="pointer-events-none absolute bottom-4 right-3 w-28 rotate-6 rounded-2xl bg-white/15 p-2 ring-1 ring-inset ring-white/25">
+    <div aria-hidden className="pointer-events-none absolute bottom-0 right-0 w-28 rounded-2xl bg-white/15 p-2 ring-1 ring-inset ring-white/25">
       <div className="flex items-center gap-2">
         <span className="h-5 w-5 shrink-0 rounded-full bg-white/90 ring-2 ring-[var(--gold-songket)]" />
         <div className="min-w-0 flex-1 space-y-1">
@@ -399,7 +406,7 @@ interface Props {
   onNavigate?: (tab: string) => void;
   /** Konten kartu SALDO (rumah) — dibangun di Beranda agar tetap memegang data
    *  live, Odometer, hide-amount & refresh. Carousel hanya membungkusnya dengan
-   *  bingkai kartu 3D + dekorasi kaca. */
+   *  bingkai kartu + dekorasi kaca. */
   heroSlide?: React.ReactNode;
   /** Sapuan sheen sekali-muat pada kartu saldo (kunjungan pertama sesi). */
   heroSweep?: boolean;
@@ -501,8 +508,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const cardW = Math.min(vw - 44, 326);
-  const spacing = Math.round(cardW * 0.82);
+  const cardW = Math.min(vw - 2 * TEPI_KARTU, LEBAR_MAKS);
+  const spacing = Math.round(cardW * (1 + SKALA_SAMPING) / 2 + JARAK_KARTU);
 
   /* Ukuran LAYAR → tinggi kartu (menyusut di HP pendek/sempit). Lacak
      resize/rotasi.
@@ -651,21 +658,13 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     >
       <div
         ref={viewportRef}
-        className="relative w-full overflow-hidden"
+        /* `-mx-4`: viewport selebar LAYAR, jadi kartu tetangga dipotong tepi HP
+           seperti deretan kartu biasa. Leburnya hanya di layar lebar (index.css).
+           `isolate` WAJIB: z-index kartu (50) dulu terkurung oleh `perspective`;
+           tanpa konteks sendiri kartu tercat DI ATAS Header saat digulir. */
+        className="carousel-lebar relative isolate -mx-4 overflow-hidden"
         style={{
-          height: viewportH + NAPAS_BAYANG, marginBottom: -(NAPAS_BAYANG + INDICATOR_NAIK), perspective: '1500px', perspectiveOrigin: `50% ${(viewportH * 0.42).toFixed(1)}px` /* 42% tinggi LAMA — NAPAS_BAYANG tak boleh menggeser kemiringan tetangga */, touchAction: 'pan-y',
-          // Fade halus di tepi kiri/kanan → kartu tetangga yang mengintip MELEBUR
-          // di tepi layar, bukan terpotong garis keras (teks tak lagi "kepotong").
-          //
-          // 16px, DIPERSEMPIT dari 28px (5 Agu). Peek tetangga cuma selebar ~22px
-          // (tepi kartu aktif 352 → 374 di layar 390); ramp 28px memakan lebih dari
-          // separuhnya, jadi bagian paling terang peek pun cuma 1,47:1 lawan kanvas.
-          // Yang dulu dijaga ramp lebar = fragmen TEKS kartu tetangga, dan itu kini
-          // nol lewat `contentOpacity` — sisa yang di-mask cuma tepi BERWARNA. Ramp
-          // menyempit hanya menggeser titik lebur ke luar, tak pernah mendekati kartu
-          // aktif: jaraknya 22px di 390px DAN di 360px (kartu ikut menyempit).
-          maskImage: 'linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%)',
+          height: viewportH + NAPAS_BAYANG, marginBottom: -(NAPAS_BAYANG + INDICATOR_NAIK), touchAction: 'pan-y',
         }}
         onMouseEnter={() => { hoverRef.current = true; }}
         onMouseLeave={() => { hoverRef.current = false; }}
@@ -685,28 +684,14 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
           const ad = Math.abs(d);
           const c1 = Math.min(ad, 1);
           const active = i === index;
-          const scale = (1 - c1 * 0.12) * (pressed && active && !dragging ? 0.985 : 1);
-          // Falloff opacity kartu tetangga. 0.45 (tetangga → 0.55), turun dari 0.72.
-          //
-          // Nilai 0.72 dipasang untuk meredam FRAGMEN TEKS kartu tetangga (mask tepi
-          // 28px tak boleh dilebarkan — akan melarutkan tepi kartu aktif di HP sempit).
-          // Tapi pekerjaan itu kini dipikul `contentOpacity` di bawah, yang sudah
-          // menyentuh NOL tepat di posisi tetangga (c1=1 → 1-1.35 < 0). Dua rem untuk
-          // satu tujuan, dan yang lebih tua menagih ongkosnya ke peek: diukur di
-          // produksi (5 Agu) piksel tetangga rgb(229,236,242) lawan kanvas
-          // rgb(236,241,247) = 1,05:1 di terang dan 1,02:1 di gelap — tumpukan 3D-nya
-          // praktis LENYAP saat diam, dan seluruh isyarat "ada 6 kartu lagi" jatuh ke
-          // titik indikator 7×4px di bawahnya. 0.55 mengembalikan peek sbg KARTU
-          // (tepi berwarna), teks tetap dijaga contentOpacity.
-          const opacity = Number((1 - c1 * 0.45).toFixed(3));
+          const scale = (1 - c1 * (1 - SKALA_SAMPING)) * (pressed && active && !dragging ? 0.985 : 1);
+          // Tetangga sedikit mundur, tapi tetap terbaca sebagai KARTU berwarna.
+          const opacity = Number((1 - c1 * 0.3).toFixed(3));
           // Konten (eyebrow/judul/desc/nominal) memudar LEBIH CEPAT dari kartunya:
           // kartu tetangga menyisakan tepi warna bersih (peek "ada lagi") TANPA
-          // fragmen kata yang terbaca — memenuhi niat asli di komentar opacity di
-          // atas. Teks menyingkap mulus saat kartu maju (feel wallet bertumpuk).
+          // fragmen kata yang terbaca. Teks menyingkap mulus saat kartu maju.
           const contentOpacity = Number(Math.max(0, 1 - c1 * 1.35).toFixed(3));
-          const ty = (c1 * 10).toFixed(2);
           const x = (d * spacing).toFixed(2);
-          const ry = (Math.max(-1, Math.min(1, d)) * -7).toFixed(2);
           const z = Math.round(50 - ad * 10);
           // Saldo: gradient dari util .hero-emerald (satu sumber, index.css) → background inline kosong.
           const grad = isSaldo ? '' : promo!.grad;
@@ -739,7 +724,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    (kartu, dua scrim, ring dalam, songket, skeleton) HARUS memakai
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
                 borderRadius: 'var(--hero-radius)', padding: 24, boxSizing: 'border-box', background: grad, color: '#fff',
-                transform: `translateX(${x}px) translateY(${ty}px) scale(${scale.toFixed(3)}) rotateY(${ry}deg)`,
+                transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
                 opacity, zIndex: z, willChange: 'transform, opacity',
                 transition: dragging ? 'none' : `transform 0.62s ${EASE}, opacity 0.45s ${EASE}, box-shadow 0.45s ${EASE}`,
                 boxShadow: active
@@ -889,7 +874,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                   sudah tertulis di tempat lain: permukaan carousel ini sengaja
                   FLAT & tegas (glass/glow/noise DITOLAK), dan kanon §7 melarang
                   loop dekoratif abadi. Kartu tetap "hidup" lewat autoplay,
-                  tumpukan 3D, drag, dan indikator — bukan lewat kilau. */}
+                  deret kartu, drag, dan indikator — bukan lewat kilau. */}
             </div>
           );
         })}
@@ -930,7 +915,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 //
                 // Alasan itu SUDAH TIDAK BERLAKU. Slide promo dipangkas 6 → 1,
                 // jadi count = 2 dan 2 × 45 = 90px: masih terbaca sebagai
-                // kelompok rapat di bawah kartu 326px. Pengecualiannya lahir
+                // kelompok rapat di bawah kartu. Pengecualiannya lahir
                 // dari jumlah slide, bukan dari sifat indikatornya — maka
                 // gerbangnya sekarang jumlah slide juga, dan kompromi lamanya
                 // kembali sendiri kalau carousel tumbuh lagi. Jangan dijadikan
