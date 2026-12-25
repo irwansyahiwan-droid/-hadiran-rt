@@ -206,7 +206,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
   const petunjuk = (
     <div className="flex items-center gap-2 text-micro text-ink-faint dark:text-gray-400">
       <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-      <span>Ketuk satu aktivitas untuk lihat penjelasan alur &amp; pencatatannya.</span>
+      <span>Ketuk aktivitas untuk melihat rinciannya.</span>
     </div>
   );
 
@@ -428,7 +428,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                                 SATU-SATUNYA penanda bahwa baris bisa dibuka — jadi kontrol
                                 non-teks yang dituntut 3:1 (§1.4.11), bukan hiasan. Nilai lama
                                 terukur 1,47:1 di kartu putih & 2,04:1 di `gray-900`; halaman
-                                sampai perlu kalimat bantu "Ketuk satu aktivitas…" untuk
+                                sampai perlu kalimat bantu "Ketuk aktivitas…" untuk
                                 menambalnya, dan kalimat itu gejalanya.
 
                                 Ia juga menyimpang sendirian: dari 45 pemakaian `text-gray-300`,
