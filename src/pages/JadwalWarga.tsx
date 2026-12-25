@@ -557,7 +557,8 @@ export default function JadwalWargaPage() {
               subTab === id ? 'text-white hover:bg-white/10' : 'text-gray-500 dark:text-gray-400 pilihan-hover'
             }`}
           >
-            <Icon className="w-4 h-4 shrink-0" /> <span className="potong-lentur">{label}</span>
+            {/* Di bawah 360px ikonnya mengalah: label menempel ke tepi pil. */}
+            <Icon className="w-4 h-4 shrink-0 max-[359px]:hidden" /> <span className="potong-lentur">{label}</span>
           </button>
         ))}
       </div>

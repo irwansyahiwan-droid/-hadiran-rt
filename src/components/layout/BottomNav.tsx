@@ -117,7 +117,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                 menjatuhkannya ke ±4,1:1 (terukur saat kapsul 3 Agu). Tonal
                 container gelap justru menaikkannya ke 7,7:1 — sejalan pula dgn
                 aturan panel di permukaan gelap app ini yang memang `bg-black/xx`. */}
-            <span className="absolute left-1/2 -translate-x-1/2 top-3 w-16 h-8 rounded-full bg-[#D5EADE] dark:bg-brand/40" />
+            <span className="absolute left-1/2 -translate-x-1/2 top-3 w-16 max-[359px]:w-14 h-8 rounded-full bg-[#D5EADE] dark:bg-brand/40" />
           </div>
         )}
         {visibleTabs.map(({ id, label, icon: Icon }) => {
@@ -150,7 +150,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                   berpindah hanya pil tonal di belakangnya. Ikon 24px duduk di
                   blok h-8 yg sejajar persis dgn pil. Aktif tetap DIISI (fill
                   tint) → outline→solid, active terbaca "padat" bukan cuma warna. */}
-              <span className="flex items-center justify-center w-16 h-8 rounded-full transition-colors duration-ketuk group-hover:bg-ink/[0.06] dark:group-hover:bg-white/10">
+              <span className="flex items-center justify-center w-16 max-[359px]:w-14 h-8 rounded-full transition-colors duration-ketuk group-hover:bg-ink/[0.06] dark:group-hover:bg-white/10">
                 {/* Warna 150ms (bukan 300): nav ditekan puluhan kali sehari →
                     respons harus crisp; gerak "hidup" cukup dari pil spring. */}
                 <Icon

@@ -78,7 +78,8 @@ function terapkan(wadah: HTMLElement) {
   wadah.style.scrollPaddingBottom = bawah ? `${bawah}px` : '';
 }
 
-function wadahGulir(el: HTMLElement): HTMLElement {
+/** Wadah yang benar-benar menggulir di sekitar `el` (overlay), atau dokumen. */
+export function wadahGulir(el: HTMLElement): HTMLElement {
   for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
     const oy = getComputedStyle(p).overflowY;
     if (oy === 'auto' || oy === 'scroll') return p;

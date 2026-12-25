@@ -62,8 +62,11 @@ const NAPAS_BAYANG = 28;
  *  isi butuh 176px @640 dan 180px @667, sementara rumus 32% memberi 205 dan
  *  213 → 29–33px ruang kosong menganga di bawah nominal, justru di HP yang
  *  paling sempit. 184 = 180 + satu napas kecil; `Math.min` menjaga layar yang
- *  lebih pendek lagi tetap proporsional. */
+ *  lebih pendek lagi tetap proporsional.
+ *  LANTAI 176 (26 Des 2026): HP dimiringkan (844×390) dulu memberi 125px dan
+ *  pil "Defisit" terpotong dasar kartu. */
 const CARD_H_RINGKAS = 184;
+const CARD_H_LANTAI = 176;
 
 /* `vw` ikut ditimbang sejak 24 Agu 2026 — ringkas bisa dipicu sumbu LEBAR
    juga (lihat `heroRingkas`). Urutan cabangnya sengaja tak berubah kecuali
@@ -71,7 +74,7 @@ const CARD_H_RINGKAS = 184;
    layar 320x800 memenuhi syarat itu sementara kaki statnya justru dilepas —
    memberi kartu 300px penuh untuk isi yang tinggal ~180px akan menganga. */
 function cardHeight(vh: number, vw: number): number {
-  if (heroRingkas(vh, vw)) return Math.min(CARD_H_RINGKAS, Math.round(vh * 0.32));
+  if (heroRingkas(vh, vw)) return Math.min(CARD_H_RINGKAS, Math.max(CARD_H_LANTAI, Math.round(vh * 0.32)));
   if (vh >= 740) return CARD_H;
   return Math.max(264, Math.round(vh * 0.41));
 }

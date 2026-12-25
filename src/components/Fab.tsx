@@ -43,7 +43,8 @@ export default function Fab({ onClick, label, icon: Icon = Plus, ariaLabel, over
      sengaja TIDAK dipakai: dengan ia, FAB balik 900ms setelah gulir berhenti —
      tepat pada detik warga berdiam untuk MEMBACA nominal, jadi ia menutupi
      angka itu lagi dan tujuan menyingkirnya batal. Naik = niat ke aksi. */
-  const menyingkir = useScrollHide({ threshold: 80 });
+  const wadahRef = useRef<HTMLDivElement>(null);
+  const menyingkir = useScrollHide({ threshold: 80, ref: wadahRef });
 
   /* FOKUS PAPAN KETIK MENGEMBALIKANNYA. Tanpa ini FAB tak tergapai Tab SAMA
      SEKALI — bukan kadang-kadang (terukur 19 Agu 2026: `FAB kena Tab ke- -1`).
@@ -75,10 +76,8 @@ export default function Fab({ onClick, label, icon: Icon = Plus, ariaLabel, over
   /* FAB mencadangkan ruangnya di `scroll-padding-bottom` wadah gulirnya, sama
      seperti bar nav. Tanpa itu Tab maju meratakan baris ke tepi bawah dan FAB
      menutupinya — terukur 13 Sep 2026: 63 baris Kelola Anggota tertutup 36%
-     (di overlay FAB tak pernah menyingkir: `useScrollHide` mendengar gulir
-     `window`, overlay menggulir wadahnya sendiri) dan "Hapus tarikan #20" di
+     (FAB overlay baru ikut menyingkir sejak 26 Des 2026, lewat `ref`) dan "Hapus tarikan #20" di
      Kas Hadiran tertutup 80%. */
-  const wadahRef = useRef<HTMLDivElement>(null);
   useCadanganGulir(wadahRef, 'bawah');
 
   return (

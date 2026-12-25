@@ -1895,6 +1895,8 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
            border border-control dark:border-control-dark
            text-body dark:text-gray-100
            placeholder-gray-500 dark:placeholder-gray-400;
+    /* Teks bantuan yang tak muat (320px) berakhir elipsis, bukan terpenggal. */
+    text-overflow: ellipsis;
   }
   /* Fokus field: cincin PADAT, bukan alpha 30%. Versi lama
      (border #10B981 + ring rgba(16,185,129,.30)) cuma 1,29–1,71:1 lawan latar

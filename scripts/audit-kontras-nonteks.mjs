@@ -892,6 +892,10 @@ for (const theme of ['light', 'dark']) {
             ['b-sheet-anggota-tambah', () => page.getByRole('button', { name: /Tambah anggota/i }).first()],
             ['b-sheet-anggota-ubah', () => page.locator('[role="dialog"] button').filter({ has: page.locator('svg.lucide-pencil') }).first()],
           ]) {
+            /* FAB menyingkir saat overlay digulir turun (26 Des 2026), dan
+               auditView di atas menggulirnya → kembali ke puncak dulu. */
+            await page.evaluate(() => [...document.querySelectorAll('[role="dialog"]')].at(-1)?.scrollTo(0, 0));
+            await page.waitForTimeout(450);
             const pemicu = buka();
             if (!(await pemicu.count())) { console.log(`  [${theme}] DILEWAT ${sheet} — pemicunya tak ada`); continue; }
             await pemicu.click();

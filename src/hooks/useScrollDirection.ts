@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
+import { wadahGulir } from './useCadanganGulir';
 
 /* ── SATU sumber scroll untuk seluruh app ──────────────────────────────
    Dulu Header, BottomNav, dan Fab masing-masing memasang
@@ -44,27 +45,47 @@ function subscribe(fn: Listener): () => void {
   };
 }
 
+/** Kembaran `handleScroll` untuk wadah ber-gulir sendiri (overlay). */
+function dengarWadah(wadah: HTMLElement, fn: Listener): () => void {
+  let akhir = wadah.scrollTop;
+  const onGulir = () => {
+    // Clamp yang sama: pantulan iOS di ujung bukan perubahan arah.
+    const y = Math.min(Math.max(0, wadah.scrollTop), Math.max(0, wadah.scrollHeight - wadah.clientHeight));
+    if (y === akhir) return;
+    const prev = akhir;
+    akhir = y;
+    fn(y, prev);
+  };
+  wadah.addEventListener('scroll', onGulir, { passive: true });
+  return () => wadah.removeEventListener('scroll', onGulir);
+}
+
 /* ── Sembunyi mengikuti arah scroll (BottomNav & Fab) ───────────────────
    Scroll TURUN melewati `threshold` → true (sembunyi/mengkerut); scroll NAIK
    → false (muncul). Opsi `idleExpandMs`: setelah diam sekian ms, kembalikan
    ke false (Fab memanjang lagi saat berhenti). Histeresis ±4px sama persis
-   dgn logika lama agar tak gemetar di getaran scroll kecil. */
+   dgn logika lama agar tak gemetar di getaran scroll kecil.
+   `ref` (26 Des 2026): elemen di dalam overlay ber-gulir sendiri mendengar
+   WADAH itu, bukan `window` — tanpa ini FAB Kelola Anggota tak pernah
+   menyingkir dan terus menutupi nama & tombol ubah. */
 export function useScrollHide(
-  { threshold = 80, idleExpandMs }: { threshold?: number; idleExpandMs?: number } = {},
+  { threshold = 80, idleExpandMs, ref }: { threshold?: number; idleExpandMs?: number; ref?: RefObject<HTMLElement> } = {},
 ): boolean {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let idle: ReturnType<typeof setTimeout> | undefined;
-    const unsub = subscribe((y, prev) => {
+    const arah: Listener = (y, prev) => {
       if (y > prev + 4 && y > threshold) setHidden(true);   // turun → sembunyi
       else if (y < prev - 4) setHidden(false);              // naik → muncul
       if (idleExpandMs) {
         clearTimeout(idle);
         idle = setTimeout(() => setHidden(false), idleExpandMs); // diam → muncul lagi
       }
-    });
+    };
+    const wadah = ref?.current ? wadahGulir(ref.current) : document.documentElement;
+    const unsub = wadah === document.documentElement ? subscribe(arah) : dengarWadah(wadah, arah);
     return () => { unsub(); clearTimeout(idle); };
-  }, [threshold, idleExpandMs]);
+  }, [threshold, idleExpandMs, ref]);
   return hidden;
 }
 

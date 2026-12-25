@@ -393,7 +393,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
               {sharingKey === 'snap' ? (
                 <><RefreshCw className="w-4 h-4 animate-spin" /> Menyiapkan gambar…</>
               ) : (
-                <><Share2 className="w-4 h-4" /> Bagikan ke WhatsApp (PNG)</>
+                <><Share2 className="w-4 h-4 shrink-0 max-[359px]:hidden" /> Bagikan ke WhatsApp (PNG)</>
               )}
             </button>
           </div>
