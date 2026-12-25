@@ -185,17 +185,22 @@ for (const f of ['public/og-hadiran.jpg']) {
 }
 
 // ── P. Splash iOS: di-BAKE pada tone kanvas ───────────────────────────────
-console.log(`\n=== P. SPLASH iOS — latar wajib ${KANVAS} ===`);
+/* Harapannya kanvas APP (`.app-bg`), bukan `CETAK.canvas`: sejak 25 Des 2026
+   app memakai #EEF3F0 sementara cetak & landing masih #CFE6D8. */
+const cssApp = readFileSync('src/index.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const KANVAS_APP = MUTASI === '1' ? '#ECF1F7' : cssApp.match(/\n\.app-bg\s*\{[^}]*?background-color:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+if (!KANVAS_APP) { console.log('  ! PROBE CACAT: background-color .app-bg tak terbaca'); process.exit(2); }
+console.log(`\n=== P. SPLASH iOS — latar wajib ${KANVAS_APP} ===`);
 const SDIR = 'public/splash';
 const splash = existsSync(SDIR) ? readdirSync(SDIR).filter((f) => f.endsWith('.png')).sort() : [];
 for (const f of splash) {
   const rgb = await piksel(`${SDIR}/${f}`, (x) => [...x.getImageData(4, 4, 1, 1).data].slice(0, 3));
   populasi++;
-  const want = toRgb(KANVAS);
+  const want = toRgb(KANVAS_APP);
   const beda = Math.max(...rgb.map((v, i) => Math.abs(v - want[i])));
   const ok = beda <= TOLERANSI;
   if (!ok) gagal++;
-  if (!ok) console.log(`  GAGAL ${f.padEnd(24)} latar ${toHex(rgb)} ≠ ${KANVAS}`);
+  if (!ok) console.log(`  GAGAL ${f.padEnd(24)} latar ${toHex(rgb)} ≠ ${KANVAS_APP}`);
 }
 console.log(`  ${splash.length} splash diperiksa`);
 

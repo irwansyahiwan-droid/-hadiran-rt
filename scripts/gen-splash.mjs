@@ -7,9 +7,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const svg = readFileSync(new URL('../src/assets/logo-rt.svg', import.meta.url), 'utf8');
 
-// Selaras index.html: #CFE6D8 (kroma 30 Agu 2026 = manifest background_color).
-// WAJIB sama dgn token `sunken`, body, .app-bg, manifest, landing.html & warnaCetak.
-const BG = '#CFE6D8';
+// Kanvas app #EEF3F0 (ringan, 25 Des 2026). WAJIB sama dgn body, .app-bg,
+// #app-splash di index.html & manifest background_color. Token `sunken`,
+// landing.html & warnaCetak masih di #CFE6D8 — sengaja, belum diputuskan.
+const BG = '#EEF3F0';
 
 // 8 ukuran sesuai apple-touch-startup-image di index.html
 const SIZES = [

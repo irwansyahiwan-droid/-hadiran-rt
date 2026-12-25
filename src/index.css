@@ -218,9 +218,9 @@ body {
      DIKUNCI di OKLab. Layar berhenti terbaca abu tanpa satu pun angka kontras
      bergerak turun — `#005044` 7,10 → 7,16 · `#75320B` 7,14 → 7,20 ·
      `#34453B` 7,68 → 7,75. Itu seluruh alasan memilih tuas kroma, bukan L. */
-  /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Token
-     `sunken`, manifest, splash, landing & warnaCetak (PDF/PNG) SENGAJA masih
-     di nilai lama — di luar lingkup brief itu, bukan drift yang tak terlihat. */
+  /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Splash,
+     manifest & gen-splash ikut (sinkron di sini). Token `sunken`, landing &
+     warnaCetak (PDF/PNG) SENGAJA masih di nilai lama — bukan drift. */
   background-color: #EEF3F0;
   /* 'Inter Variable' = self-hosted; @font-face-nya di ATAS berkas ini, menunjuk
      `src/fonts/inter-latin.woff2` (hasil `npm run gen:font`). Sampai 5 Sep 2026
