@@ -828,8 +828,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   /* Permukaan slide carousel per tema (BannerCarousel membacanya inline).
      Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
   --slide-shadow: var(--hero-shadow);
-  --slide-kartu: linear-gradient(150deg, #8C6217 0%, #69470F 100%);
-  --slide-target-pudar: linear-gradient(90deg, #0f786c 34%, rgba(15, 120, 108, .4) 64%, rgba(15, 120, 108, 0) 88%);
+  --slide-kartu: linear-gradient(208deg, #8C6217 0%, #775112 44%, #63430E 100%);
+  --slide-target-pudar: linear-gradient(90deg, #0e6e63 34%, rgba(14, 110, 99, .4) 64%, rgba(14, 110, 99, 0) 88%);
   --slide-target-dasar: linear-gradient(to top, rgba(11, 94, 85, .82), rgba(11, 94, 85, .34) 46%, transparent);
   --hero-divider: rgba(255, 255, 255, 0.16);
 }
@@ -1091,10 +1091,15 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      blok .dark punya nilainya sendiri. Alpha ambient 0,32 di render DITURUNKAN
      ke 0,24: diukur piksel, 0,32 memuncak Δ71 — lebih gelap dari `.float` (Δ65),
      tangga kebalik. 0,24 → Δ63, urutan lift < float terjaga. */
+  /* DISETEL ULANG untuk kanvas #EEF3F0 (25 Des 2026). Resep di atas lahir di
+     kanvas mint: di kanvas pucat cincin + border `line` + kontak .20 terbaca
+     garis DOBEL dan sela antar-kartu jadi abu kotor. Tinta kini hijau hero, dan
+     ambient tetap dalam (28px) — kedalaman jangan dibuang, itu yang bikin
+     kartu terbaca "redup" (2 Sep). */
   --shadow-card:
-    0 0 0 1px rgba(8, 30, 19, 0.08),
-    0 3px 6px -2px rgba(8, 30, 19, 0.20),
-    0 16px 32px -10px rgba(8, 30, 19, 0.24);
+    0 0 0 1px rgba(16, 72, 50, 0.03),
+    0 2px 4px -2px rgba(16, 72, 50, 0.16),
+    0 14px 28px -12px rgba(16, 72, 50, 0.26);
   /* ALPHA DINAIKKAN (30 Agu 2026) — konsekuensi dari "Bayangan Dipertegas"
      di atas. Diukur pakai canvas shadow rig (sample piksel di bawah tepi
      kartu, delta dari kanvas #CFE6D8): `.lift` yg baru punya PUNCAK 106,8
@@ -1182,8 +1187,11 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   /* RINGAN (25 Des 2026, brief user): #0A5230→#08492B→#032A17 + scrim gelap
      pojok kiri-atas → ramp di bawah, tanpa scrim. Putih SOLID di stop paling
      terang cuma 4,66:1, jadi teks kecil di hero wajib putih penuh (aturan di
-     bawah) — ambang permukaan ini AA 4,5, bukan AAA app. */
-  background-image: linear-gradient(150deg, #1C845D 0%, #17795A 52%, #106648 100%);
+     bawah) — ambang permukaan ini AA 4,5, bukan AAA app.
+     CAHAYA PINDAH KE KANAN-ATAS (25 Des 2026, poles kontras): stop paling terang
+     dulu jatuh tepat di belakang label 11px kiri-atas. Kini ia di pojok ikon &
+     songket (ambang ikon 3:1); teks duduk di #157253 (5,89) → #0F5F43 (7,67). */
+  background-image: linear-gradient(208deg, #1C845D 0%, #157253 44%, #0F5F43 100%);
 }
 /* Putih 90/95% di atas #1C845D = 4,10/4,37:1 → gagal AA. Terang saja. */
 html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: #FFFFFF; }
@@ -1896,7 +1904,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    stop di bawahnya sudah 7,4:1. Bayang kanan-bawah TIDAK diturunkan (menambah
    kontras, bukan mengurangi) → arah cahaya kartu tetap terbaca. */
 .hero-sheen {
-  background: radial-gradient(120% 80% at 14% -10%, rgba(255, 255, 255, 0.06), transparent 56%);
+  background: radial-gradient(120% 80% at 86% -10%, rgba(255, 255, 255, 0.06), transparent 56%);
 }
 /* Bayang kanan-bawah hanya di gelap (25 Des 2026). */
 .dark .hero-sheen {

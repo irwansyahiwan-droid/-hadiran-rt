@@ -117,7 +117,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                 menjatuhkannya ke ±4,1:1 (terukur saat kapsul 3 Agu). Tonal
                 container gelap justru menaikkannya ke 7,7:1 — sejalan pula dgn
                 aturan panel di permukaan gelap app ini yang memang `bg-black/xx`. */}
-            <span className="absolute left-1/2 -translate-x-1/2 top-3 w-16 h-8 rounded-full bg-brand/[0.14] dark:bg-brand/40" />
+            <span className="absolute left-1/2 -translate-x-1/2 top-3 w-16 h-8 rounded-full bg-[#D5EADE] dark:bg-brand/40" />
           </div>
         )}
         {visibleTabs.map(({ id, label, icon: Icon }) => {
