@@ -121,7 +121,7 @@ export default function BackupRestore({ open, onClose }: Props) {
           <div className="flex items-start gap-2 bg-rose-50 dark:bg-rose-900/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl p-3 mb-4">
             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
             <p className="text-pretty text-caption text-rose-700 dark:text-rose-300 leading-relaxed">
-              Memulihkan akan <b>mengganti seluruh data saat ini</b> dengan isi file backup. Tindakan ini tidak bisa dibatalkan — pastikan kamu sudah membuat backup terbaru lebih dulu.
+              Memulihkan akan <b>mengganti seluruh data saat ini</b> dengan isi file backup. Tindakan ini tidak bisa dibatalkan — pastikan Anda sudah membuat backup terbaru lebih dulu.
             </p>
           </div>
 

@@ -480,7 +480,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-body font-semibold text-gray-900 dark:text-gray-100 potong-lentur">{sohibulWarga.nama}</p>
-              <p className="text-caption font-medium text-warn dark:text-amber-400">Sohibul Bait · penerima (tidak bayar)</p>
+              <p className="text-caption font-medium text-warn dark:text-amber-400">Sohibul Bait · tidak bayar</p>
             </div>
             <Tag tone="warning" className="shrink-0">
               <Lock className="w-3 h-3" /> Penerima
