@@ -29,7 +29,10 @@
 
 export const CETAK = {
   // Permukaan & garis
-  canvas:  '#CFE6D8', // = token `sunken` / body / .app-bg (kroma, 30 Agu 2026)
+  canvas:  '#EEF3F0', // = token `sunken` / body / .app-bg (ringan, 25 Des 2026)
+  /* Baris selang-seling EXCEL. Dulu = `canvas`; dipaku di nilai lamanya saat
+     kanvas dimudakan — #EEF3F0 nyaris hilang di lembar putih & fotokopi. */
+  zebra:   '#CFE6D8',
   surface: '#FFFFFF',
   /* SENGAJA TIDAK sama dgn token `line` sejak app pindah ke mazhab tonal
      (24 Agu 2026). Di LAYAR kartu dipisahkan langkah nada + bayangan bertinta,
@@ -62,10 +65,12 @@ export const CETAK = {
   titip: '#2563EB', // blue-600
   emas:  '#E8B651', // = --gold-songket di index.css
 
-  /** Ramp kartu hero — cermin `.hero-emerald` di index.css (pass 4 Agu). */
-  heroRamp: ['#0A5230', '#08492B', '#032A17'] as const,
-  /** Scrim pojok kiri-atas hero — paritas `.hero-emerald`. */
-  heroScrim: 'rgba(4, 38, 24, 0.48)',
+  /** Ramp kartu hero — cermin `.hero-emerald` TERANG di index.css (25 Des 2026):
+      208deg, stop 0 / 44 / 100%, cahaya di KANAN-atas. Dikunci uji. Teks di atasnya
+      wajib putih PENUH — putih beralfa gugur di hijau ini. */
+  heroRamp: ['#1C845D', '#157253', '#0F5F43'] as const,
+  /** Pil "Defisit" di atas hero: tinta merah di pil putih — cermin `.pil-defisit`. */
+  defisit: '#B4232F',
 } as const;
 
 /** '#0B1220' → 'FF0B1220'. ExcelJS minta ARGB (alfa di DEPAN), bukan '#rrggbb'. */

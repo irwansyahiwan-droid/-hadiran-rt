@@ -27,6 +27,7 @@ import {
   fitText,
   tulisTeksJelasI,
   siapkanHurufKanvas,
+  catHero,
 } from './shareReceipt';
 import { formatRupiahPlain, formatTanggal } from './utils';
 import type { KartuWarga as DataKartu, StatusJejak } from './kartuWarga';
@@ -321,22 +322,7 @@ export async function buatPngKartuSaya(d: DataKartuSaya): Promise<File> {
 
   // ── Hero ──
   const h = g.hero;
-  const grad = ctx.createLinearGradient(20, 20, W - 60, 20 + h.h);
-  grad.addColorStop(0, CETAK.heroRamp[0]);
-  grad.addColorStop(0.52, CETAK.heroRamp[1]);
-  grad.addColorStop(1, CETAK.heroRamp[2]);
-  ctx.fillStyle = grad;
-  roundRect(ctx, 20, 20, W - 40, h.h, 24);
-  ctx.fill();
-  const scrim = ctx.createRadialGradient(20, 20, 0, 20, 20, 250);
-  scrim.addColorStop(0, CETAK.heroScrim);
-  scrim.addColorStop(0.55, 'rgba(4, 38, 24, 0)');
-  ctx.save();
-  roundRect(ctx, 20, 20, W - 40, h.h, 24);
-  ctx.clip();
-  ctx.fillStyle = scrim;
-  ctx.fillRect(20, 20, W - 40, h.h);
-  ctx.restore();
+  catHero(ctx, 20, 20, W - 40, h.h);
 
   try {
     const logo = await loadImage(LOGO_DATA_URL);
@@ -349,17 +335,17 @@ export async function buatPngKartuSaya(d: DataKartuSaya): Promise<File> {
   ctx.fillStyle = CETAK.surface;
   ctx.font = `700 16px ${displayFont}`;
   ctx.fillText('Hadiran RT', 84, 53);
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `500 11px ${rupiahFont}`;
   ctx.fillText('RT 004 / RW 006', 84, 70);
 
-  eyebrow(ctx, 'Kartu Saya', X, 112, 'rgba(255,255,255,0.9)');
+  eyebrow(ctx, 'Kartu Saya', X, 112, CETAK.surface);
 
   ctx.fillStyle = CETAK.surface;
   ctx.font = `800 ${nama.px}px ${displayFont}`;
   nama.baris.forEach((b, i) => ctx.fillText(b, X, h.namaTop + i * h.tinggiBaris + h.tinggiBaris / 2));
   if (h.rumahY !== null) {
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillStyle = CETAK.surface;
     ctx.font = `500 13px ${rupiahFont}`;
     /* `no_rumah` teks bebas dari Kelola Anggota — kata panjang dulu lari keluar
        kartu hijau (`audit:kartu-png`, data EKSTREM, 22 Okt 2026). Elipsis,
@@ -391,7 +377,7 @@ export async function buatPngKartuSaya(d: DataKartuSaya): Promise<File> {
       ctx.stroke();
     }
     /* Label huruf awal kalimat ber-tracking — paritas HeroStats layar, bukan eyebrow kapital. */
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillStyle = CETAK.surface;
     ctx.font = `600 12px ${rupiahFont}`;
     try { ctx.letterSpacing = '0.5px'; } catch { /* peramban lama */ }
     ctx.fillText(label, x, h.garisY + 22);

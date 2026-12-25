@@ -15,10 +15,8 @@
 // semuanya membaca DOM, sedangkan JPEG tak punya DOM.
 //
 // Kini permukaannya BUKAN gradient karangan melainkan `.hero-emerald` app itu
-// sendiri: `heroScrim` + `heroRamp`, dibaca dari `warnaCetak.ts` lewat
-// `scripts/lib/palet.mjs`. Arah 150deg dipertahankan apa adanya — itu yang
-// menaruh stop paling GELAP (#032A17, 15,6:1 lawan putih) tepat di pojok
-// kanan-bawah tempat URL duduk, dan stop paling terang di balik koin.
+// sendiri: `heroRamp` dari `warnaCetak.ts` lewat `scripts/lib/palet.mjs`,
+// 208deg (cahaya kanan-atas), jadi teks & URL duduk di hijau yang lebih dalam.
 //
 //   OUT=path.jpg   (default public/og-hadiran.jpg)
 import { readFileSync } from 'node:fs';
@@ -26,19 +24,9 @@ import { chromium } from 'playwright';
 import { CETAK, rgba } from './lib/palet.mjs';
 
 const [T0, T1, T2] = CETAK.heroRamp;
-const [sr, sg, sb, sa] = CETAK.heroScrim;
 
-/* Permukaannya BUKAN gradient karangan melainkan `.hero-emerald` app itu
-   sendiri — `heroScrim` + `heroRamp`, nilai & sudut sama persis.
-
-   Tiga arah sempat dirender & DIUKUR (150deg cermin app · 115deg mendatar ·
-   dibalik terang-di-kanan). Rentang hero app sempit (L38,8 → L25,2), jadi
-   ketiganya nyaris tak bisa dibedakan mata dan ketiganya lolos jauh di atas
-   ambang AAA app. Karena tak ada beda RASA yang nyata, tak ada varian yang
-   disimpan: apa pun selain cermin persis adalah penyimpangan dari app, dan
-   penyimpangan tanpa alasan justru yang membuat berkas ini melenceng dulu. */
-const PERMUKAAN = `radial-gradient(130% 72% at 0% 0%, rgba(${sr}, ${sg}, ${sb}, ${sa}), transparent 55%),
-      linear-gradient(150deg, ${T0} 0%, ${T1} 52%, ${T2} 100%)`;
+/* Permukaannya cermin `.hero-emerald` app — nilai & sudut sama persis. */
+const PERMUKAAN = `linear-gradient(208deg, ${T0} 0%, ${T1} 44%, ${T2} 100%)`;
 
 const OUT = process.env.OUT || 'public/og-hadiran.jpg';
 
@@ -72,18 +60,18 @@ const html = `<!doctype html><html><head><meta charset="utf-8"/>
   .txt{position:relative;z-index:2;margin-left:64px}
   /* Teks hero app = putih & putih-beralfa, bukan tangga mint karangan
      (#EAFBF1/#DCF3E6/#BFF0D3 dulu di sini tak punya padanan di app). */
-  .badge{display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.14);
+  .badge{display:inline-flex;align-items:center;gap:11px;background:rgba(0,0,0,.16);
     border:1px solid rgba(255,255,255,.24);padding:11px 22px;border-radius:999px;
     font-size:21px;font-weight:600;color:#fff;margin-bottom:30px}
   .dot{width:11px;height:11px;border-radius:50%;background:${GOLD};box-shadow:0 0 12px ${rgba(GOLD, 0.55)}}
   h1{font-family:'Sora',sans-serif;font-weight:800;font-size:78px;line-height:1.04;letter-spacing:-.02em;margin-bottom:22px}
   h1 .g{color:${GOLD}}
-  p{font-size:30px;color:rgba(255,255,255,.86);line-height:1.4;max-width:560px;margin-bottom:34px}
+  p{font-size:30px;color:#fff;line-height:1.4;max-width:560px;margin-bottom:34px}
   .pills{display:flex;gap:13px;flex-wrap:wrap;max-width:600px}
-  .pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  .pill{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.2);
     padding:11px 20px;border-radius:14px;font-size:22px;font-weight:600;color:#fff}
   .url{position:absolute;bottom:46px;right:84px;z-index:2;font-family:'Sora',sans-serif;
-    font-weight:600;font-size:24px;color:rgba(255,255,255,.88);letter-spacing:.01em}
+    font-weight:600;font-size:24px;color:#fff;letter-spacing:.01em}
 </style></head>
 <body>
   <div class="card">

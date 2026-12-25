@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <!-- Sama dgn kanvas halaman (body) & theme-color statis app — titik sinkron kanvas. -->
-<meta name="theme-color" content="#CFE6D8" />
+<meta name="theme-color" content="#EEF3F0" />
 <title>Panduan Pasang Hadiran RT</title>
 <style>
   :root { color-scheme: light; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: #CFE6D8;
+    background: #EEF3F0;
     color: #07160D;
     /* 560px itu lebar POSTER (buat di-screenshot & dibagikan), tapi halaman ini
        ditautkan dari landing & Warta sebagai "Lihat panduan" — warga membukanya
@@ -23,29 +23,26 @@
   }
   .poster { padding: 26px 24px 30px; }
   .header {
-    /* CERMIN `.hero-emerald` app (index.css) — scrim + ramp, nilai & sudut sama
-       persis. Sampai 5 Sep 2026 di sini `#0F4C2E → #145D39 → #1B7249`, yaitu
+    /* CERMIN `.hero-emerald` app (index.css) — ramp & sudut sama persis. Sampai 5 Sep 2026 di sini `#0F4C2E → #145D39 → #1B7249`, yaitu
        ramp pra-13-Jul yang app SUDAH BUANG justru karena teks putih kecil di
        atasnya tak lolos: stop paling terangnya #1B7249 = 5,92:1 lawan putih,
        di bawah ambang AAA 7 yang app tetapkan untuk dirinya. Komentar di
        `src/lib/shareLaporanKas.ts` menyebut ketiga nilai itu satu per satu
        sebagai ramp lama. Commit 3cade3d memindahkan KANVAS halaman ini ke rona
        Hutan tapi tidak heronya — migrasi yang berhenti separuh.
-       Sesudah: 9,28:1 di stop paling terang, 15,59:1 di yang paling gelap. */
-    background-image:
-      radial-gradient(130% 72% at 0% 0%, rgba(4, 38, 24, 0.48), transparent 55%),
-      linear-gradient(150deg, #0A5230 0%, #08492B 52%, #032A17 100%);
+       25 Des 2026: ikut hero app yang dimudakan. Teks wajib putih PENUH. */
+    background-image: linear-gradient(208deg, #1C845D 0%, #157253 44%, #0F5F43 100%);
     border-radius: 26px;
     padding: 24px;
     color: #fff;
     display: flex;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 16px 34px -16px rgba(7,30,22,.6);
+    box-shadow: 0 16px 34px -16px rgba(16,102,72,.38);
   }
   .header img { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
   .header h1 { font-size: 22px; font-weight: 800; line-height: 1.1; }
-  .header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+  .header p { font-size: 13px; margin-top: 4px; }
   /* TAUTAN sungguhan sejak 14 Sep 2026 — dulu `<div>`, padahal langkah 1
      berbunyi "Buka link di atas" dan halaman ini dibuka warga DI HP (ditautkan
      dari landing & Warta). `display:block` + tanpa garis bawah menjaga rupa

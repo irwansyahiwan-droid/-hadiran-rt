@@ -218,9 +218,9 @@ body {
      DIKUNCI di OKLab. Layar berhenti terbaca abu tanpa satu pun angka kontras
      bergerak turun — `#005044` 7,10 → 7,16 · `#75320B` 7,14 → 7,20 ·
      `#34453B` 7,68 → 7,75. Itu seluruh alasan memilih tuas kroma, bukan L. */
-  /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Splash,
-     manifest & gen-splash ikut (sinkron di sini). Token `sunken`, landing &
-     warnaCetak (PDF/PNG) SENGAJA masih di nilai lama — bukan drift. */
+  /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Token
+     `sunken`, splash, manifest, landing & warnaCetak ikut. Excel sengaja tidak
+     (`CETAK.zebra`). */
   background-color: #EEF3F0;
   /* 'Inter Variable' = self-hosted; @font-face-nya di ATAS berkas ini, menunjuk
      `src/fonts/inter-latin.woff2` (hasil `npm run gen:font`). Sampai 5 Sep 2026
@@ -652,7 +652,6 @@ textarea:-webkit-autofill {
 /* Gelap: warna KANVAS, bukan `gray-950` (25 Des 2026). Keenam overlay menulis
    `dark:bg-gray-950` (#010A04) sendiri-sendiri, jadi membuka Menu → Kartu Saya
    menjatuhkan latar dari hijau tua ke nyaris hitam. SATU nilai dgn `.dark .app-bg`. */
-html:not(.dark) .kanvas-cahaya { background-color: #EEF3F0; } /* menang atas `bg-sunken` di overlay */
 .dark .kanvas-cahaya { background-color: #001709; background-image: none; }
 /* MATERIAL-FLAT DARK (12 Jul 2026) — menuntaskan keputusan 2 Jul ke sisi gelap.
    Aura radial (emerald .30 + teal .22 + sky .15) DIHAPUS. Kanvas light sudah

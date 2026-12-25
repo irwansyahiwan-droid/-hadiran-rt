@@ -1,5 +1,5 @@
 import { LOGO_DATA_URL } from './logoBase64';
-import { bagikanFileGambar, namaBerkasPng, ukuranNominalMuat, displayFont, siapkanHurufKanvas } from './shareReceipt';
+import { bagikanFileGambar, catHero, namaBerkasPng, ukuranNominalMuat, displayFont, siapkanHurufKanvas } from './shareReceipt';
 import { CETAK } from './warnaCetak';
 import { formatRupiahBertanda } from './utils';
 
@@ -174,36 +174,13 @@ export async function shareLaporanKas(d: LaporanKasCard): Promise<void> {
   ctx.scale(scale, scale);
   ctx.textBaseline = 'alphabetic';
 
-  // Latar — token `sunken` app. Dulu #EEF2F6, tone yang tak pernah ada di app.
+  // Latar — kanvas app (token `sunken`).
   ctx.fillStyle = CETAK.canvas;
   ctx.fillRect(0, 0, W, H);
 
   // ── Hero hijau ──────────────────────────────────────────────
   const hx = PAD, hy = PAD, hw = IW, hh = HERO_H;
-  const grad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
-  /* Ramp `.hero-emerald` lewat CETAK. Nilai lama (#0F4C2E→#145D39→#1B7249)
-     adalah ramp brand-deep dari sebelum 13 Jul: makin ke kanan makin TERANG,
-     kebalikan arah hero app sekarang, dan hijau paling terangnya sudah dua kali
-     diturunkan sejak itu karena teks putih kecil di atasnya tak lolos. */
-  grad.addColorStop(0, CETAK.heroRamp[0]);
-  grad.addColorStop(0.5, CETAK.heroRamp[1]);
-  grad.addColorStop(1, CETAK.heroRamp[2]);
-  ctx.fillStyle = grad;
-  roundRect(ctx, hx, hy, hw, hh, 24);
-  ctx.fill();
-  /* Scrim pojok kiri-atas — paritas struk (`shareReceipt.ts`) & `.hero-emerald`
-     in-app (29 Sep 2026). Kartu ini satu-satunya hero tanpa scrim, jadi label &
-     keterangannya duduk di stop gradien TERANG: terukur dari piksel PNG 6,20:1
-     & 5,06:1, sementara struk di grup WA yang sama 8,84 & 7,99 (ambang app 7). */
-  const scrim = ctx.createRadialGradient(hx, hy, 0, hx, hy, 250);
-  scrim.addColorStop(0, CETAK.heroScrim);
-  scrim.addColorStop(0.55, 'rgba(4, 38, 24, 0)');
-  ctx.save();
-  roundRect(ctx, hx, hy, hw, hh, 24);
-  ctx.clip();
-  ctx.fillStyle = scrim;
-  ctx.fillRect(hx, hy, hw, hh);
-  ctx.restore();
+  catHero(ctx, hx, hy, hw, hh);
 
   // Logo + brand
   try {
@@ -218,13 +195,13 @@ export async function shareLaporanKas(d: LaporanKasCard): Promise<void> {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `700 16px ${displayFont}`; // brandmark = Sora, paritas header app
   ctx.fillText('Hadiran RT', hx + 64, hy + 35);
-  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `500 11px ${FONT}`;
   ctx.fillText('RT 004 / RW 006', hx + 64, hy + 50);
 
   // Label + saldo besar (auto-shrink agar tak melebihi kartu)
-  // Eyebrow ber-tracking, putih 0,90 — paritas label struk & HeroSaldo in-app.
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  // Eyebrow ber-tracking, putih penuh — paritas label struk & HeroSaldo in-app.
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `700 11px ${FONT}`;
   try { ctx.letterSpacing = '1.5px'; } catch { /* browser lama: tanpa tracking */ }
   ctx.fillText(d.title.toUpperCase(), hx + 20, hy + 96);
@@ -247,14 +224,14 @@ export async function shareLaporanKas(d: LaporanKasCard): Promise<void> {
     // Chip "DEFISIT" — paritas HeroSaldo in-app.
     ctx.font = `700 10px ${FONT}`;
     const cw = ctx.measureText('DEFISIT').width + 16;
-    ctx.fillStyle = CETAK.neg;
+    ctx.fillStyle = CETAK.surface;
     roundRect(ctx, hx + 20, hy + 142, cw, 18, 9);
     ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = CETAK.defisit;
     ctx.fillText('DEFISIT', hx + 28, hy + 155);
   }
 
-  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `500 11.5px ${FONT}`;
   ctx.fillText(d.rentang ? `${d.periodeLabel} · ${d.rentang}` : d.periodeLabel, hx + 20, hy + 162);
 

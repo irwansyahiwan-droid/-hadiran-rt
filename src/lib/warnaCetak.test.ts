@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { CETAK, rgb, argb } from './warnaCetak';
+import { HERO_SUDUT, HERO_TENGAH } from './shareReceipt';
 // @ts-expect-error — config Tailwind JS polos, tanpa deklarasi tipe.
 import tw from '../../tailwind.config.js';
 import stok from 'tailwindcss/colors';
@@ -93,6 +94,17 @@ describe('warnaCetak = cermin token app', () => {
     expect(CETAK.titip.toUpperCase()).toBe(String(c.blue?.[600] ?? stok.blue[600]).toUpperCase());
     const emas = /--gold-songket:\s*(#[0-9A-Fa-f]{6})/.exec(indexCss)?.[1];
     expect(emas?.toUpperCase()).toBe(CETAK.emas.toUpperCase());
+  });
+
+  /* Hero kartu WA wajib satu permukaan dgn hero app. Dibaca dari index.css,
+     bukan disalin: ramp ini pernah tertinggal dua generasi (13 Jul & 4 Agu). */
+  it('ramp hero, sudut & pil defisit persis .hero-emerald / .pil-defisit app', () => {
+    const m = /\n\.hero-emerald \{[^}]*linear-gradient\((\d+)deg, (#\w{6}) 0%, (#\w{6}) (\d+)%, (#\w{6}) 100%\)/.exec(indexCss);
+    expect(m, 'ramp .hero-emerald tak terbaca dari index.css').not.toBeNull();
+    expect([m![2], m![3], m![5]]).toEqual([...CETAK.heroRamp]);
+    expect([Number(m![1]), Number(m![4])]).toEqual([HERO_SUDUT, HERO_TENGAH * 100]);
+    const pil = /\.pil-defisit \{[^}]*[^-]color: (#\w{6})/.exec(indexCss)?.[1];
+    expect(pil).toBe(CETAK.defisit);
   });
 
   it('semua nilai berupa hex 6 digit (bukan rgb()/nama warna)', () => {

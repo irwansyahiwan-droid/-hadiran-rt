@@ -37,11 +37,6 @@ describe('palet.mjs — cermin warnaCetak.ts', () => {
     expect(MJS.heroRamp).toEqual(CETAK.heroRamp.map((c) => c.toUpperCase()));
   });
 
-  it('heroScrim terurai jadi komponen rgba yang sama', () => {
-    const n = CETAK.heroScrim.match(/[\d.]+/g)!.map(Number);
-    expect(MJS.heroScrim).toEqual(n);
-  });
-
   /* KELENGKAPAN — ini yang menutup kelasnya, bukan tiga uji di atas. */
   it('tak ada token di warnaCetak.ts yang tak dikenal palet.mjs', () => {
     const hilang = Object.keys(CETAK).filter((k) => !(k in MJS));

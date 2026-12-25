@@ -17,11 +17,9 @@
      bermode gelap memakai meta ini untuk mengecat kanvas awal & UI-nya sendiri,
      jadi yang didapat warga kedip gelap sebelum halaman terang muncul. -->
 <meta name="color-scheme" content="light" />
-<!-- = `--emerald-deep`, stop PERTAMA hero — yaitu warna yang benar-benar ada
-     tepat di bawah bilah alamat. Dulu #0D5B36, meleset 32/255 dari piksel
-     puncak halaman (#063B22 terukur), jadi bilah alamat HP dan hero di
-     bawahnya dua hijau yang berbeda. -->
-<meta name="theme-color" content="#063A21" />
+<!-- = piksel puncak halaman TERUKUR (`audit:publik`), supaya bilah alamat HP &
+     hero di bawahnya satu hijau. Ukur ulang kalau `--hero` berubah. -->
+<meta name="theme-color" content="#1A805B" />
 
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/icon-192.png" />
@@ -31,7 +29,7 @@
 <meta property="og:site_name" content="Hadiran RT 004/006" />
 <meta property="og:title" content="Hadiran RT 004/006 · Hadiran &amp; Kas Warga" />
 <meta property="og:description" content="Pantau jadwal tarikan, absensi, talangan &amp; kas RT yang transparan. Langsung dari HP, tanpa install." />
-<meta property="og:image" content="https://hadiran-rt.vercel.app/og-hadiran.jpg?v=20261024" />
+<meta property="og:image" content="https://hadiran-rt.vercel.app/og-hadiran.jpg?v=20261225" />
 <!-- Ukuran ASLI berkas (1920×1008). Sebelumnya tertulis 1200×630; WhatsApp
      memesan kotak gambar dari angka ini, jadi angka palsu = kartu terpotong. -->
 <meta property="og:image:type" content="image/jpeg" />
@@ -42,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hadiran RT 004/006 · Hadiran &amp; Kas Warga" />
 <meta name="twitter:description" content="Pantau jadwal tarikan, absensi, talangan &amp; kas RT yang transparan. Langsung dari HP, tanpa install." />
-<meta name="twitter:image" content="https://hadiran-rt.vercel.app/og-hadiran.jpg?v=20261024" />
+<meta name="twitter:image" content="https://hadiran-rt.vercel.app/og-hadiran.jpg?v=20261225" />
 
 <!-- Font self-host — subset latin yang sama dengan app (@fontsource-variable). -->
 <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -86,11 +84,10 @@
        jadi dark mode otomatis di sini cuma bikin nada melompat saat warga masuk. */
     color-scheme: light;
     --emerald-deep: #063A21;
-    --emerald: #094B2C;
-    --emerald-bright: #0A5230;
+    --hero: linear-gradient(208deg, #1C845D 0%, #157253 44%, #0F5F43 100%); /* = `.hero-emerald` terang app (25 Des 2026) */
     --brand: #0F4C2E;
     --accent: #0F4C2E;
-    --canvas: #CFE6D8;
+    --canvas: #EEF3F0;
     --surface: #FFFFFF;
     --line: #D3E0D8; /* = token `line` app (hairline whisper; 8 Okt 2026 — dulu #B7C8BD, sebelum app pindah ke mazhab tonal) */
     --control: #66786D; /* = token `control` app, isian bilah alur uang */
@@ -101,10 +98,10 @@
     --tile-bg: linear-gradient(150deg, #EAF7F0 0%, #DCF1E6 100%);
     --tile-ink: #0F4C2E;
     --cell-tint: #EAF7F0;
-    --alt-bg: linear-gradient(180deg, #FFFFFF 0%, #CFE6D8 100%);
-    /* = `--shadow-card` terang app (8 Okt 2026, varian C dipilih user): ring 1px + ambient dalam. */
-    --shadow-card: 0 0 0 1px rgba(8, 30, 19, 0.08), 0 3px 6px -2px rgba(8, 30, 19, 0.20), 0 16px 32px -10px rgba(8, 30, 19, 0.24);
-    --hero-shadow: 0 6px 16px -12px rgba(0, 0, 0, 0.28), 0 18px 40px -22px rgba(15, 40, 30, 0.40);
+    --alt-bg: linear-gradient(180deg, #FFFFFF 0%, #EEF3F0 100%);
+    /* = `--shadow-card` & `--hero-shadow` terang app (25 Des 2026). */
+    --shadow-card: 0 0 0 1px rgba(16, 72, 50, 0.03), 0 2px 4px -2px rgba(16, 72, 50, 0.16), 0 14px 28px -12px rgba(16, 72, 50, 0.26);
+    --hero-shadow: 0 18px 32px -20px rgba(16, 102, 72, 0.38);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* token easing app (src/index.css) */
     --maxw: 560px;
   }
@@ -158,9 +155,7 @@
   .hero {
     position: relative;
     overflow: hidden;
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(45,212,150,.05) 0%, rgba(45,212,150,0) 55%),
-      linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 50%, var(--emerald-bright) 100%);
+    background: var(--hero);
     color: #fff;
     /* Bawah dilebihkan agar strip showcase HP bisa overlap premium ke tepi hero. */
     padding: calc(env(safe-area-inset-top) + 40px) 0 96px;
@@ -180,7 +175,7 @@
     display: inline-flex; align-items: center;
     background: rgba(0,0,0,.24);
     border: 1px solid rgba(255,255,255,.24);
-    color: #EAFBF1;
+    color: #FFFFFF;
     font-size: 12.5px; font-weight: 600;
     padding: 7px 14px; border-radius: 999px;
     margin-bottom: 24px;
@@ -203,7 +198,7 @@
   .hero h1 .g { color: #A7F3D0; }
   .hero p.sub {
     font-size: clamp(15px, 4.2vw, 17px);
-    color: #DCF3E6; max-width: 420px; margin: 0 auto 30px;
+    color: #FFFFFF; max-width: 420px; margin: 0 auto 30px;
   }
 
   .cta-row { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto; }
@@ -266,9 +261,7 @@
     position: relative; overflow: hidden;
     border-radius: 24px; padding: 22px;
     color: #fff;
-    background:
-      radial-gradient(130% 72% at 0% 0%, rgba(4,38,24,.48), transparent 55%),
-      linear-gradient(150deg, #0A5230 0%, #08492B 52%, #032A17 100%);
+    background: var(--hero);
     box-shadow: var(--hero-shadow);
   }
   .flead::before {
@@ -286,7 +279,7 @@
   }
   .flead .fi svg { width: 22px; height: 22px; }
   .flead h3 { font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 5px; }
-  .flead p { font-size: 14px; color: #fff; opacity: .95; line-height: 1.5; max-width: 92%; }
+  .flead p { font-size: 14px; color: #fff; line-height: 1.5; max-width: 92%; }
   .fcell {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -366,7 +359,7 @@
   .roles { display: grid; gap: 14px; }
   .role { border-radius: 24px; padding: 22px; border: 1px solid var(--line); }
   .role.bendahara {
-    background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+    background: var(--hero);
     color: #fff; border: 0;
     box-shadow: var(--hero-shadow);
   }
@@ -376,7 +369,7 @@
   .role ul { list-style: none; display: grid; gap: 9px; }
   .role li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; }
   .role li svg { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 2px; }
-  .role.bendahara li { color: #E7F7EE; }
+  .role.bendahara li { color: #FFFFFF; }
   .role.bendahara .check { color: #8FF0BB; }
   .role.warga li { color: var(--ink-sub); }
   .role.warga .check { color: var(--accent); }
@@ -460,9 +453,7 @@
 
   /* Final CTA */
   .final {
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(45,212,150,.07) 0%, rgba(45,212,150,0) 55%),
-      linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+    background: var(--hero);
     color: #fff; text-align: center;
     border-radius: 24px; padding: 44px 26px; position: relative; overflow: hidden;
     box-shadow: var(--hero-shadow);
@@ -476,7 +467,7 @@
   }
   .final > * { position: relative; z-index: 1; }
   .final h2 { font-family: 'Sora', sans-serif; font-size: clamp(22px, 6vw, 27px); font-weight: 800; margin-bottom: 10px; text-wrap: balance; }
-  .final p { color: #DCF3E6; font-size: 15px; margin-bottom: 26px; max-width: 360px; margin-left: auto; margin-right: auto; }
+  .final p { color: #FFFFFF; font-size: 15px; margin-bottom: 26px; max-width: 360px; margin-left: auto; margin-right: auto; }
 
   footer { text-align: center; padding: 32px 20px calc(env(safe-area-inset-bottom) + 40px); color: var(--ink-faint); }
   footer::before { content: ""; display: block; width: 44px; height: 1px; background: var(--row); margin: 0 auto 28px; }
@@ -611,7 +602,7 @@
     </figure>
   </div>
   <div class="bn-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <p class="shots-note" data-hero style="animation-delay:.44s">Tangkapan layar asli mode Warga, diambil 29&nbsp;Sep&nbsp;2026.</p>
+  <p class="shots-note" data-hero style="animation-delay:.44s">Tangkapan layar asli mode Warga, diambil 25&nbsp;Des&nbsp;2026.</p>
 </section>
 
 <!-- ══════════ ALUR UANG ══════════ -->

@@ -114,7 +114,10 @@ for (const f of shots) {
      piksel berbayang sehingga `putih` & populasi lebih mudah dibaca manusia. */
   const top = await piksel(`${DIR}/${f}`, (x, w, h) => {
     const x0 = Math.max(1, w * 0.003 | 0), lebar = Math.max(2, w * 0.012 | 0);
-    const d = x.getImageData(x0, h * 0.20 | 0, lebar, h * 0.65 | 0).data;
+    /* Pita 77–90% tinggi: DI BAWAH gradasi `--kanvas-cahaya` (560px + header di
+       layar 844px) dan di atas bar nav. Pita lama 20–85% membaca pucuk gradasi
+       yang lebih terang, bukan kanvasnya (25 Des 2026). */
+    const d = x.getImageData(x0, h * 0.77 | 0, lebar, h * 0.13 | 0).data;
     let best = null, bl = -1, putih = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) {
       n++;

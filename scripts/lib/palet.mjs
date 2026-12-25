@@ -51,23 +51,13 @@ function ramp() {
   return stops;
 }
 
-/** Ambil `heroScrim: 'rgba(r, g, b, a)'` → [r,g,b,a]. */
-function scrim() {
-  const m = teks.match(/heroScrim\s*:\s*'rgba\(([^)]+)\)'/);
-  if (!m) throw new Error("palet.mjs: 'heroScrim' tak ada di warnaCetak.ts");
-  const n = m[1].split(',').map((s) => Number(s.trim()));
-  if (n.length !== 4 || n.some(Number.isNaN)) throw new Error(`palet.mjs: heroScrim tak terbaca: ${m[1]}`);
-  return n;
-}
-
 export const CETAK = {
-  canvas: hex('canvas'), surface: hex('surface'), line: hex('line'), divider: hex('divider'),
+  canvas: hex('canvas'), zebra: hex('zebra'), defisit: hex('defisit'), surface: hex('surface'), line: hex('line'), divider: hex('divider'),
   ink: hex('ink'), sub: hex('sub'), faint: hex('faint'), muted: hex('muted'),
   brand: hex('brand'), pos: hex('pos'), neg: hex('neg'), warn: hex('warn'),
   posTint: hex('posTint'), negTint: hex('negTint'),
   titip: hex('titip'), emas: hex('emas'),
   heroRamp: ramp(),
-  heroScrim: scrim(),
 };
 
 /** `rgba(...)` dgn alfa yang bisa disetel — dipakai glow & fill kaca. */

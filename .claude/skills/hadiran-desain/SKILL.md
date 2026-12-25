@@ -46,10 +46,11 @@ app ini rona Hutan + songket, bukan template fintech.
 
 | | TERANG | GELAP |
 |---|---|---|
-| kanvas | `#CFE6D8` L\*90,4 C=0,0308 | `#001709` |
+| kanvas | `#EEF3F0`, pucuk `#F7F9F8` (25 Des 2026, brief user) | `#001709` |
 | kartu | `#FFFFFF` **putih murni** | `gray-900` `#192920` |
 | sheet | kartu + bayangan | `gray-800` `#26362D` |
-| langkah nada kanvas→kartu | **9,6 % L** | **8,3 % L** |
+| hero | `208deg #1C845D → #157253 44% → #0F5F43`, teks putih PENUH | ramp lama |
+| langkah nada kanvas→kartu | tipis — kartu dipikul bayangan | **8,3 % L** |
 | hairline `line` | `#D3E0D8` — whisper, JANGAN digelapkan | ring cahaya `.12/.16/.19/.22` |
 
 **Hero cuma SATU permukaan: `.hero-emerald`.** `.hero-card` sudah dibuang (nol

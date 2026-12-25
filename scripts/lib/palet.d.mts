@@ -4,6 +4,5 @@
    berhenti mengekspor salah satunya, typecheck yang memberi tahu. */
 export declare const CETAK: Record<string, string> & {
   heroRamp: string[];
-  heroScrim: number[];
 };
 export declare function rgba(hex: string, a: number): string;

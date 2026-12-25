@@ -12,7 +12,7 @@ import { CETAK, argb } from './warnaCetak';
        dan lembar ini yang dibuka bendahara di layar laptop lalu dicetak.
    `BRAND` sudah benar sejak dulu; kini ia pun tak lagi ditulis tangan. */
 export const BRAND = argb(CETAK.brand);
-export const ZEBRA = argb(CETAK.canvas);
+export const ZEBRA = argb(CETAK.zebra);
 
 /**
  * TINTA ARAH UANG — cermin keputusan yang sudah diambil PDF, bukan pilihan

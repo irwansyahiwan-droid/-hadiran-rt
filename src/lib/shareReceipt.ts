@@ -216,6 +216,25 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.closePath();
 }
 
+/** Arah & stop tengah ramp hero — cermin `.hero-emerald` (dikunci warnaCetak.test). */
+export const HERO_SUDUT = 208;
+export const HERO_TENGAH = 0.44;
+/** Cat kartu hijau hero. SATU pintu untuk struk, Tutup Buku & Kartu Saya — dulu
+    tiap berkas menyalin blok ini sendiri. Titik ujungnya rumus `linear-gradient` CSS. */
+export function catHero(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r = 24) {
+  const a = (HERO_SUDUT * Math.PI) / 180;
+  const sx = Math.sin(a), sy = -Math.cos(a);
+  const p = (Math.abs(w * sx) + Math.abs(h * sy)) / 2;
+  const cx = x + w / 2, cy = y + h / 2;
+  const grad = ctx.createLinearGradient(cx - sx * p, cy - sy * p, cx + sx * p, cy + sy * p);
+  grad.addColorStop(0, CETAK.heroRamp[0]);
+  grad.addColorStop(HERO_TENGAH, CETAK.heroRamp[1]);
+  grad.addColorStop(1, CETAK.heroRamp[2]);
+  ctx.fillStyle = grad;
+  roundRect(ctx, x, y, w, h, r);
+  ctx.fill();
+}
+
 export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -341,28 +360,8 @@ export async function buatPngStruk(data: ReceiptData): Promise<File> {
   ctx.fillStyle = CETAK.canvas;
   ctx.fillRect(0, 0, W, H);
 
-  // Kartu hero — ramp `.hero-emerald`. Sampai 4 Agu 2026 komentar di sini
-  // mengaku "SATU sumber dgn index.css" sambil menyalin nilainya tangan, jadi
-  // begitu ramp app diturunkan (13 Jul lalu 4 Agu) kartu yang dikirim ke WA
-  // tetap memakai hijau versi lama. Kini benar-benar satu sumber: CETAK.
-  const grad = ctx.createLinearGradient(20, 20, W - 60, 230);
-  grad.addColorStop(0, CETAK.heroRamp[0]);
-  grad.addColorStop(0.52, CETAK.heroRamp[1]);
-  grad.addColorStop(1, CETAK.heroRamp[2]);
-  ctx.fillStyle = grad;
-  roundRect(ctx, 20, 20, W - 40, 200, 24);
-  ctx.fill();
-  // Scrim AA pojok kiri-atas (paritas .hero-emerald): zona start jewel terlalu
-  // terang utk teks putih kecil — radial gelap tipis hanya di pojok itu.
-  const scrim = ctx.createRadialGradient(20, 20, 0, 20, 20, 250);
-  scrim.addColorStop(0, CETAK.heroScrim);
-  scrim.addColorStop(0.55, 'rgba(4, 38, 24, 0)');
-  ctx.save();
-  roundRect(ctx, 20, 20, W - 40, 200, 24);
-  ctx.clip();
-  ctx.fillStyle = scrim;
-  ctx.fillRect(20, 20, W - 40, 200);
-  ctx.restore();
+  // Kartu hero — permukaan `.hero-emerald` app.
+  catHero(ctx, 20, 20, W - 40, 200);
 
   // Logo + brand
   try {
@@ -379,12 +378,12 @@ export async function buatPngStruk(data: ReceiptData): Promise<File> {
   ctx.font = `700 16px ${displayFont}`; // brandmark = Sora, paritas header app
   ctx.textBaseline = 'middle';
   ctx.fillText('Hadiran RT', 84, 53);
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `500 11px ${rupiahFont}`;
   ctx.fillText('RT 004 / RW 006', 84, 70);
 
   // Label + nominal besar (eyebrow ber-tracking + Sora, paritas hero in-app)
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `700 11px ${rupiahFont}`;
   try { ctx.letterSpacing = '1.5px'; } catch { /* browser lama: tanpa tracking */ }
   ctx.fillText(data.amountLabel.toUpperCase(), 40, 120);
@@ -413,14 +412,14 @@ export async function buatPngStruk(data: ReceiptData): Promise<File> {
     ctx.font = `700 11px ${rupiahFont}`;
     const chipW = ctx.measureText('DEFISIT').width + 18;
     const chipX = W - 40 - chipW;
-    ctx.fillStyle = CETAK.neg;
+    ctx.fillStyle = CETAK.surface;
     roundRect(ctx, chipX, 110, chipW, 20, 10);
     ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = CETAK.defisit;
     ctx.fillText('DEFISIT', chipX + 9, 121);
   }
 
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillStyle = CETAK.surface;
   ctx.font = `500 11px ${rupiahFont}`;
   ctx.fillText(data.title, 40, 195);
 
