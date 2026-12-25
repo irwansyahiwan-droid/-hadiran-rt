@@ -401,8 +401,10 @@ export default function JadwalWargaPage() {
   const selesaiCount = allTarikan.filter(t => t.status === 'selesai').length;
   const terjadwalCount = allTarikan.filter(t => t.status === 'dijadwalkan' || t.status === 'berlangsung').length;
 
-  // Stat "Selesai" di sub-tab anggota = hadir + titip + talanganLunas (sudah menyelesaikan kewajiban)
-  const selesaiAnggotaCount = wargaList.filter(w => {
+  // Stat "Lunas" di sub-tab anggota = hadir + titip + talanganLunas (kewajiban beres).
+  // Dulu "Selesai" — kata yang di sub-tab sebelah berarti jumlah TARIKAN (30),
+  // jadi "48 Selesai" di bawah hero "Tarikan Terakhir" salah baca (25 Des 2026).
+  const lunasAnggotaCount = wargaList.filter(w => {
     if (w.id === sbId) return false;
     const statusAbsensi = absensiMap[w.id];
     return statusAbsensi === 'hadir' || statusAbsensi === 'titip' || talanganLunasSet.has(w.id);
@@ -566,10 +568,10 @@ export default function JadwalWargaPage() {
           {/* Stat bar — StatRow bersama (satu kartu berkolom, sama dgn Beranda/Jadwal) */}
           <StatRow
             items={[
-              /* 'Selesai' netral (ink): dulu hijau sama persis dgn 'Hadir', dan
+              /* 'Lunas' netral (ink): dulu hijau sama persis dgn 'Hadir', dan
                  angkanya pun kerap kembar → dua kolom terbaca satu hal. Hijau
                  kini hanya berarti KEHADIRAN. */
-              { label: 'Selesai', value: selesaiAnggotaCount, tone: 'ink' },
+              { label: 'Lunas', value: lunasAnggotaCount, tone: 'ink' },
               { label: 'Hadir', value: hadirCount, tone: 'pos' },
               { label: 'Titip', value: titipCount, tone: 'info' },
               { label: 'Tidak', value: tidakHadirCount, tone: 'neg' },
