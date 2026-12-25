@@ -327,7 +327,7 @@ export default function JadwalWargaPage() {
             44. Kerangka lama masih dua pil abu terpisah dari zaman "dua tombol"
             — 13px lebih pendek, dan seluruh isi di bawahnya (StatRow, cari,
             chip, daftar) turun 12–16px saat data datang. */}
-        <div className="flex rounded-2xl border border-control dark:border-control-dark bg-white dark:bg-gray-900 p-1">
+        <div className="flex rounded-2xl border border-pilihan dark:border-pilihan-dark rest-terang bg-white dark:bg-gray-900 p-1">
           {[0, 1].map((i) => (
             <div key={i} className="flex-1 min-h-[44px] py-3 text-center text-body">
               <span className="inline-block h-3.5 w-28 max-w-[80%] align-middle rounded-lg skeleton" />
@@ -512,7 +512,7 @@ export default function JadwalWargaPage() {
       <div
         role="tablist"
         aria-label="Tampilan jadwal"
-        className="relative flex rounded-2xl border border-control dark:border-control-dark bg-white dark:bg-gray-900 p-1"
+        className="relative flex rounded-2xl border border-pilihan dark:border-pilihan-dark rest-terang bg-white dark:bg-gray-900 p-1"
       >
         {/* Pil aktif meluncur — 2 segmen, jadi 0% / 100% dari setengah lebar. */}
         <span
@@ -715,7 +715,7 @@ export default function JadwalWargaPage() {
                 onClick={cetakJadwal}
                 disabled={allTarikan.length === 0}
                 aria-busy={pdfSibuk || undefined}
-                className="press flex items-center gap-2 min-h-[44px] px-3 rounded-xl bg-white dark:bg-gray-800 border border-control dark:border-control-dark text-caption font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 transition-colors"
+                className="press flex items-center gap-2 min-h-[44px] px-3 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang text-caption font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 transition-colors"
               >
                 {pdfSibuk ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
                 PDF Jadwal

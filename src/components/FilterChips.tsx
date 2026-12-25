@@ -198,7 +198,7 @@ export default function FilterChips<T extends string, S extends string = string>
                      aktif → hierarki rancu. Simetri kontras light↔dark itu keliru: gelap-di-
                      atas-terang tak silau, kebalikannya silau. Audit akan lapor 4.06 utk chip
                      ini — itu FP sampel BORDER gray-700, bukan fill. Jangan "perbaiki" lagi. */
-                  : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-control dark:border-control-dark pilihan-hover'
+                  : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-pilihan dark:border-pilihan-dark rest-terang pilihan-hover'
               }`}
             >
               {f.label}
@@ -220,7 +220,7 @@ export default function FilterChips<T extends string, S extends string = string>
             aria-expanded={sortOpen}
             aria-label={`Urutkan: ${sortLabel}`}
             title={ringkas ? `Urutkan: ${sortLabel}` : undefined}
-            className={`press inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full text-caption font-semibold bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-control dark:border-control-dark pilihan-hover transition-colors ${ringkas ? 'w-11' : padat ? 'px-3' : 'px-4'}`}
+            className={`press inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full text-caption font-semibold bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-pilihan dark:border-pilihan-dark rest-terang pilihan-hover transition-colors ${ringkas ? 'w-11' : padat ? 'px-3' : 'px-4'}`}
           >
             {/* Dua cabang statis, bukan kelas bersyarat — `audit:ikon` membaca
                 ukuran dari kelas LITERAL. Ringkas = ikon mandiri 16px
@@ -274,7 +274,7 @@ export default function FilterChips<T extends string, S extends string = string>
           type="button"
           onClick={() => { haptic(); sort.onCycle(); }}
           aria-label={`Urutkan: ${sort.label}`}
-          className={`press shrink-0 inline-flex items-center gap-2 min-h-[44px] ${padat ? 'px-3' : 'px-4'} rounded-full text-caption font-semibold bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-control dark:border-control-dark pilihan-hover transition-colors`}
+          className={`press shrink-0 inline-flex items-center gap-2 min-h-[44px] ${padat ? 'px-3' : 'px-4'} rounded-full text-caption font-semibold bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-pilihan dark:border-pilihan-dark rest-terang pilihan-hover transition-colors`}
         >
           <ArrowDownUp className="w-3.5 h-3.5" />
           {sort.label}

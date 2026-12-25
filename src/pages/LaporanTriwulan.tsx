@@ -83,7 +83,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
           </span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${keluarTransfer || keluar === 0 ? NETRAL : 'text-neg dark:text-rose-400'}`}>{formatRupiahArah(keluar, '-')}</span>
         </div>
-        <div className="flex items-center justify-between text-caption pt-2 border-t border-control dark:border-control-dark">
+        <div className="flex items-center justify-between text-caption pt-2 border-t border-line dark:border-control-dark">
           <span className="font-semibold text-gray-700 dark:text-gray-300">{saldoLabel}</span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-gray-900 dark:text-gray-100'}`}>
             {saldo < 0 ? '-' : ''}{formatRupiahPlain(saldo)}
@@ -172,7 +172,7 @@ function LedgerKerangka({ atas, bawah }: { atas: number; bawah: number }) {
       <p className="text-micro mb-2"><span className={`${barRedup} h-2.5 w-24`} /></p>
       <div className="space-y-2">
         {Array.from({ length: atas }).map((_, i) => <BarisKerangka key={`a${i}`} />)}
-        <BarisKerangka className="pt-2 border-t border-control dark:border-control-dark" kiri="w-20" kanan="w-24" />
+        <BarisKerangka className="pt-2 border-t border-line dark:border-control-dark" kiri="w-20" kanan="w-24" />
         {Array.from({ length: bawah }).map((_, i) => <BarisKerangka key={`b${i}`} kiri="w-32" />)}
       </div>
     </div>

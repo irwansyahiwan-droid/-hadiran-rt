@@ -143,7 +143,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
                     ? t === 'masuk'
                       ? 'bg-pos text-white border-pos pilihan-isi-hover'
                       : 'bg-neg text-white border-neg pilihan-isi-hover'
-                    : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-control dark:border-control-dark pilihan-hover'
+                    : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-pilihan dark:border-pilihan-dark pilihan-hover'
                 }`}
               >
                 {/* Ikon lucide (bukan panah unicode) — rima dgn ikon tile mutasi */}
@@ -830,9 +830,9 @@ export default function KasRTPage() {
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
                 <p className={`${TEKS_KERANGKA} text-body font-bold`}><TeksKerangka teks="Masuk vs Keluar" bar="h-4 w-28" /></p>
-                <div className="flex flex-wrap items-center gap-1">
+                <div className="flex flex-wrap items-center gap-2">
                   {[3, 6, 12].map((p) => (
-                    <span key={p} className="shrink-0 min-h-[44px] px-3 inline-flex items-center justify-center rounded-full text-caption font-semibold whitespace-nowrap bg-white dark:bg-gray-800 border border-control dark:border-control-dark">
+                    <span key={p} className="shrink-0 min-h-[44px] px-3 inline-flex items-center justify-center rounded-full text-caption font-semibold whitespace-nowrap bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang">
                       <span className="invisible">{p} bln</span>
                     </span>
                   ))}
@@ -878,7 +878,7 @@ export default function KasRTPage() {
                       `shrink-0`, jadi saat teks 200% grupnya sendiri melebar ke
                       369px (> viewport 360) dan induk yang sudah wrap tak bisa
                       menolong — yang perlu melipat adalah isi grup ini. */}
-                  <div className="flex flex-wrap items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     {[3, 6, 12].map((p) => (
                       <button
                         key={p}
@@ -893,7 +893,7 @@ export default function KasRTPage() {
                         className={`press shrink-0 min-h-[44px] px-3 inline-flex items-center justify-center rounded-full text-caption font-semibold whitespace-nowrap transition-colors ${
                           chartPeriod === p
                             ? 'bg-brand text-white pilihan-isi-hover'
-                            : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-control dark:border-control-dark pilihan-hover'
+                            : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-pilihan dark:border-pilihan-dark rest-terang pilihan-hover'
                         }`}
                       >
                         {/* "3 bln", bukan "3B" — singkatan sandi utk pembaca lansia;
@@ -1034,11 +1034,11 @@ export default function KasRTPage() {
                   sama seperti FilterChips asli yang meringkas urutannya di sana. */}
               <div className="flex flex-wrap items-center gap-2">
                 {[0, 1, 2].map((i) => (
-                  <span key={i} className="inline-flex items-center min-h-[44px] px-4 rounded-full text-caption bg-white dark:bg-gray-800 border border-control dark:border-control-dark">
+                  <span key={i} className="inline-flex items-center min-h-[44px] px-4 rounded-full text-caption bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang">
                     <span className="inline-block align-middle h-3 w-8 rounded-lg skeleton" />
                   </span>
                 ))}
-                <span className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 border border-control dark:border-control-dark" />
+                <span className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang" />
               </div>
             </div>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">

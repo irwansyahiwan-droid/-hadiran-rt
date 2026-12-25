@@ -359,6 +359,12 @@ export default {
            Kini 3,26 kanvas / 3,66 putih, tetap di atas 3:1. `.dark` ikut naik: gray-700 #374151 hanya 1,72:1 lawan
            sheet gelap. Diukur: scripts/audit-kontras-nonteks.mjs. */
         control: { DEFAULT: '#788A7E', dark: '#65776C' },
+        /* Tepi TOMBOL & PILIHAN berlabel (chip, segmen, sekunder) — 26 Des 2026.
+           §1.4.11 menuntut 3:1 untuk batas KOLOM ISIAN (kosong = tak terlihat);
+           tombol berlabel dikenali dari teksnya, jadi tak perlu tepi `control`
+           yang di kanvas muda membuat layar terbaca gambar kerangka. Kolom isian
+           TETAP `control`. Gelap tak berubah. */
+        pilihan: { DEFAULT: '#C3D3CA', dark: '#65776C' },
         /* ── Teks (semua lolos kontras AA di atas putih) ────────────── */
         ink: {
           DEFAULT: '#07160D', // judul / nominal utama (near-black, kontras maksimal)

@@ -433,7 +433,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         </button>
         <button
           onClick={() => setAll('tidak_hadir')}
-          className="press flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-control dark:border-control-dark text-gray-600 dark:text-gray-300 text-caption font-semibold hover:bg-gray-100 active:bg-gray-100 dark:hover:bg-gray-700 dark:active:bg-gray-700 transition-colors"
+          className="press flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-600 dark:text-gray-300 text-caption font-semibold hover:bg-gray-100 active:bg-gray-100 dark:hover:bg-gray-700 dark:active:bg-gray-700 transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset
@@ -1254,7 +1254,7 @@ export default function JadwalPage() {
               title="Unduh PDF"
               aria-label="Unduh PDF jadwal"
               aria-busy={pdfSibuk || undefined}
-              className="press relative w-10 h-11 inline-flex items-center justify-center bg-white dark:bg-gray-800 border border-control dark:border-control-dark text-gray-700 dark:text-gray-300 rounded-xl rest hover:bg-gray-50 dark:hover:bg-gray-700 before:absolute before:-inset-1 before:content-['']"
+              className="press relative w-10 h-11 inline-flex items-center justify-center bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 rounded-xl rest hover:bg-gray-50 dark:hover:bg-gray-700 before:absolute before:-inset-1 before:content-['']"
             >
               {pdfSibuk ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
             </button>
@@ -1649,7 +1649,7 @@ export default function JadwalPage() {
               )}
               <button
                 onClick={() => { setRowTarikan(null); setEditingTarikan(rowTarikan); }}
-                className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-control dark:border-control-dark text-gray-700 dark:text-gray-300 text-body font-semibold"
+                className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold"
               >
                 <Pencil className="w-4 h-4" /> Revisi jadwal
               </button>

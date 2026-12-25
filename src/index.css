@@ -1129,6 +1129,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
    diff piksel sebelum/sesudah (2.104 piksel identik di TIGA layar = chrome
    bersama, bukan isi halaman). Fallback `0 0 #0000` = perilaku Tailwind. */
 .rest       { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-rest); }
+/* `.rest` yang hanya hidup di TERANG: pemisah chip putih dari kanvas muda. */
+html:not(.dark) .rest-terang { box-shadow: var(--shadow-rest); }
 .lift       { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-card); }
 .float      { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-float); }
 .float-high { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-high); }
@@ -1303,10 +1305,15 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 /* Pass kontras-tercetak (8 Jul): fill #EFF3F8→#E9EEF5 (± setara kanvas, sedikit
    lebih dalam) — panel di dalam kartu putih sebelumnya nyaris lebur; step tonal
    dinaikkan agar terbaca jelas sebagai panel. Tetap fill polos tanpa tepi/dimensi. */
+/* 26 Des 2026: abu rata #EAEFEC → nyaris putih + garis halus. Di kanvas muda
+   panel lamanya jadi bidang TERGELAP di layar (Rekap Kas RT, Tutup Buku); kini
+   batasnya dari garis, bukan dari menggelapkan isi. */
 .inset-soft {
-  background-color: #EAEFEC;
+  background-color: #F5F9F7;
+  box-shadow: inset 0 0 0 1px #E1E9E4;
 }
 .dark .inset-soft {
+  box-shadow: none;
   background-color: rgba(255, 255, 255, 0.06);
 }
 
@@ -1339,12 +1346,16 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
   left: var(--di-l, 4.25rem);
   right: var(--di-r, 1rem);
   height: 1px;
-  background: #D2DCD5;          /* rona Hutan (24 Agu 2026). Lebih terang dari line #C5CFDB (pass Etched Premium 26 Jul: #DCE2EA→#D1DAE5, ikut naik serempak edge-family) — hierarki boundary-kartu-memimpin tetap terjaga */
+  background: #DFE8E2;          /* rona Hutan (24 Agu 2026). Lebih terang dari line #C5CFDB (pass Etched Premium 26 Jul: #DCE2EA→#D1DAE5, ikut naik serempak edge-family) — hierarki boundary-kartu-memimpin tetap terjaga */
 }
 .divide-inset::after { bottom: 0; }
 .list-inset > * + *::before { top: 0; }
 .dark .divide-inset::after,
 .dark .list-inset > * + *::before { background: rgba(255, 255, 255, 0.08); }
+
+/* Batang progres (kehadiran, target Kas RT): satu hijau dgn kartu hero, bukan
+   emerald terang. Ujung terpudar #1C845D 4,2:1 lawan treknya (§1.4.11 ≥3:1). */
+html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C845D, #106648); }
 
 /* ── Teks baris: memotong, tapi mengalah saat ruangnya benar-benar habis ───
    `.potong-lentur` = pengganti `truncate` untuk teks yang isinya BERMAKNA
@@ -1819,7 +1830,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
      menang (lapisan utilities di atas components). */
   .btn-secondary {
     border-radius: 0.75rem;   /* = rounded-xl, kembar .btn-brand */
-    @apply border border-control dark:border-control-dark
+    @apply border border-pilihan dark:border-pilihan-dark
            text-body font-semibold text-gray-600 dark:text-gray-300
            hover:bg-gray-50 dark:hover:bg-gray-800;
     transition-property: background-color, transform;
