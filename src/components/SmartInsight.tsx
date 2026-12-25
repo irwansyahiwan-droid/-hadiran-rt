@@ -1,5 +1,6 @@
 import { TrendingUp, TrendingDown, Minus, Sparkles } from 'lucide-react';
-import { formatRupiahPlain } from '../lib/utils';
+import { useHideAmount } from '../lib/hooks';
+import { formatRupiahPlain, maskRp } from '../lib/utils';
 
 interface SmartInsightProps {
   label: string;       // mis. "Pemasukan bulan ini"
@@ -42,16 +43,22 @@ export function bandingPeriode(current: number, previous: number): HasilBanding 
   return { pct: Math.round(((current - previous) / previous) * 100), alasan: null };
 }
 
-const KALIMAT: Record<AlasanTanpaPersen, string> = {
-  'tanpa-pembanding': 'Belum ada data bulan lalu untuk dibandingkan',
-  'periode-berjalan-kosong': 'Belum ada pemasukan bulan ini',
-};
+/* Periode berjalan masih NOL → sebut nominal bulan lalu (25 Des 2026, disetujui
+   user). Kalimat lamanya, "Belum ada pemasukan bulan ini", mengulang "Kas masuk
+   bulan ini Rp0" tepat di atasnya; angka pembanding inilah yang belum dikatakan. */
+function kalimatTanpaPersen(alasan: AlasanTanpaPersen, previous: string): string {
+  return alasan === 'tanpa-pembanding' ? 'Belum ada data bulan lalu untuk dibandingkan' : `Bulan lalu ${previous}`;
+}
 
 /**
  * Insight ringkas: ubah angka jadi cerita — "naik 12% vs bulan lalu".
  * Tampil hanya bila ada data pembanding yang berarti.
  */
 export default function SmartInsight({ label, current, previous, className = '' }: SmartInsightProps) {
+  /* Ikut "Sembunyikan nominal" — kartu ini dulu satu-satunya nominal di Kas RT
+     yang tetap terbaca saat mode itu menyala. */
+  const hidden = useHideAmount();
+  const rp = (n: number) => maskRp(formatRupiahPlain(n), hidden, 4);
   const { pct, alasan } = bandingPeriode(current, previous);
   const dir = pct === null ? 'flat' : pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
 
@@ -70,11 +77,11 @@ export default function SmartInsight({ label, current, previous, className = '' 
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-caption font-bold text-gray-800 dark:text-gray-100 leading-tight">
-          {label} <span className="font-display tabular-nums">{formatRupiahPlain(current)}</span>
+          {label} <span className="font-display tabular-nums">{rp(current)}</span>
         </p>
-        <p className="text-caption text-gray-500 dark:text-gray-400 mt-0.5 flex items-center gap-1">
+        <p className="text-caption angka-prosa text-gray-500 dark:text-gray-400 mt-0.5 flex items-center gap-1">
           {pct === null ? (
-            KALIMAT[alasan!]
+            kalimatTanpaPersen(alasan!, rp(previous))
           ) : (
             <>
               <Ic className={`w-3.5 h-3.5 ${tone.c}`} />

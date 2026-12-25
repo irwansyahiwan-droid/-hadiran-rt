@@ -830,7 +830,7 @@ export default function KasHadiranPage() {
                     juga menyembunyikan warna grafik. Ikon + label + nominal
                     kini satu pernyataan, bukan tiga suara. */}
                 <TrendingUp className="w-3.5 h-3.5 text-pos dark:text-pos-dark" />
-                <span className="text-body text-balance text-ink-sub dark:text-gray-400">Kas Hadiran Terkumpul</span>
+                <span className="text-body text-balance text-ink-sub dark:text-gray-400">Terkumpul</span>
               </div>
               {/* NOL tak punya arah (21 Okt 2026, disetujui user): Rp0 bertinta
                   netral (tinta baris Setoran), ikon tetap — ia menandai jenis
