@@ -41,8 +41,8 @@ fokus kerja; SuccessOverlay "honor" satu-satunya momen seremoni).
   lingkaran kosong border abu). Ketuk baris memutar status.
 - **Sohibul Bait = amber honor:** baris terkunci `bg-amber-50/60` + badge
   "Penerima" amber + ikon gembok — bukan warna talangan, ini kehormatan.
-- **Sorot giliran berikutnya:** edge kiri 3px `brand-500` di baris + tombol
-  Proses `.btn-brand`; tarikan terjadwal lain = Proses tonal emerald-50.
+- **Sorot giliran berikutnya:** baris pertama kartu Terjadwal + satu-satunya
+  tombol berlabel (Proses `.btn-brand`); tarikan terjadwal lain = ikon ▶ polos.
 - **Tarikan selesai:** nama turun ke `ink-sub` (de-emphasis teks, bukan abu
   pudar), aksi tinggal "Hitung Ulang" ikon.
 - **"Sohibul nonaktif"** = rose-500 inline di caption — peringatan data.
@@ -60,9 +60,12 @@ di list, sengaja.
 - **Header:** judul + caption "N selesai · N terjadwal"; muat ulang 44px;
   PDF (outline); "+ Jadwal" `.btn-brand` (bendahara). FAB "Proses" = tarikan
   giliran berikutnya, langsung ke editor absensi.
-- **List tarikan:** satu kartu `rounded-3xl` + `divide-inset`; baris = nomor,
+- **List tarikan:** dua kartu ber-`LabelKelompok` lewat `kelompokJadwal()` —
+  Terjadwal (terdekat di atas) lalu Selesai (terbaru di atas); kartu
+  `rounded-3xl` + `divide-inset`; baris = nomor,
   nama + tanggal, aksi kanan (Proses pill / Hitung Ulang ikon / titik-tiga →
-  sheet WA + Revisi). Warga view-only = Tag status.
+  sheet WA + Revisi). Warga view-only: tanpa pil status, label kelompok yang
+  menyebutnya.
 - **Editor Absensi (AbsensiView):** back header → StatRow 4 kolom live →
   bulk 3 tombol tonal (Semua Hadir / Semua Titip / Reset, semua ber-undo) →
   FilterChips + search → kartu list warga (baris Sohibul terkunci di atas,

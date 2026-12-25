@@ -20,6 +20,8 @@ import Tag from '../components/Tag';
 import AvatarPeci from '../components/AvatarPeci';
 import FilterChips from '../components/FilterChips';
 import StatRow from '../components/StatRow';
+import LabelKelompok from '../components/LabelKelompok';
+import { kelompokJadwal } from '../lib/kelompokJadwal';
 import PageHeader from '../components/layout/PageHeader';
 import ClearButton from '../components/ClearButton';
 import InfoTip from '../components/InfoTip';
@@ -735,11 +737,15 @@ export default function JadwalWargaPage() {
           {allTarikan.length === 0 ? (
             <EmptyState icon={CalendarDays} title="Belum ada jadwal" subtitle="Jadwal tarikan akan muncul di sini." />
           ) : (
+            <div className="space-y-5 pt-2">
+            {kelompokJadwal(allTarikan).map((kelompok) => (
+            <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
+            <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
-              {allTarikan.map((t, idx) => {
+              {kelompok.isi.map((t, idx) => {
                 const isSelesai = t.status === 'selesai';
                 const lh = labelHariTarikan(t);
-                const isLast = idx === allTarikan.length - 1;
+                const isLast = idx === kelompok.isi.length - 1;
                 return (
                   <div
                     key={t.id}
@@ -749,10 +755,10 @@ export default function JadwalWargaPage() {
                   >
                     {/* Badge nomor = IDENTITAS, netral. Statusnya dulu ter-encode
                         tiga kali di baris ini: fill badge (brand vs abu), redupnya
-                        nama, dan pill status. Sandi yang dibuang = fill badge,
-                        karena nomor tarikan bukan status. Redupnya nama DIPERTAHANKAN
-                        (itu hierarki lampau vs mendatang, bukan status), dan pill
-                        tetap satu-satunya yang menyebut status dengan kata. */}
+                        nama, dan pill status. Nomor tarikan bukan status, jadi
+                        fill-nya netral. Pill per baris ikut dibuang (25 Des 2026):
+                        label kelompok di atas kartu sudah menyebut "Terjadwal" /
+                        "Selesai" sekali untuk semuanya. */}
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-body bg-brand-tint dark:bg-brand-tint-gelap text-ink-sub dark:text-gray-200">
                       {t.nomor}
                     </div>
@@ -762,25 +768,18 @@ export default function JadwalWargaPage() {
                       <p className={`text-body font-semibold truncate ${isSelesai ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'}`}>
                         {t.sohibul_bait ? t.sohibul_bait.nama : <span className="font-medium text-ink-faint dark:text-gray-400">{SOHIBUL_KOSONG}</span>}
                       </p>
-                      <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">
-                        {formatTanggal(t.tanggal)}
-                        {lh && <> · <LabelHari label={lh} /></>}
-                        {t.sohibul_bait && t.sohibul_bait.status_aktif === false && (
-                          <span className="text-rose-500 dark:text-rose-400 font-semibold"> · Sohibul nonaktif</span>
-                        )}
-                      </p>
+                      <MetaPisah className="text-caption text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
+                        formatTanggal(t.tanggal),
+                        lh && <LabelHari label={lh} />,
+                        t.sohibul_bait?.status_aktif === false && <span className="text-rose-500 dark:text-rose-400 font-semibold">Sohibul nonaktif</span>,
+                      ]} />
                     </div>
-
-                    {/* Status pakai komponen Tag bersama — pill ini dulu ditulis
-                        tangan (border+bg sendiri) padahal Tag sudah jadi sumber
-                        tunggal pill status se-app (tone + ring "tercetak"). */}
-                    <Tag tone={isSelesai ? 'neutral' : 'success'} className="shrink-0">
-                      {isSelesai ? <Check className="w-3 h-3" /> : <span className="w-1.5 h-1.5 rounded-full bg-current" />}
-                      {isSelesai ? 'Selesai' : 'Terjadwal'}
-                    </Tag>
                   </div>
                 );
               })}
+            </div>
+            </section>
+            ))}
             </div>
           )}
         </div>

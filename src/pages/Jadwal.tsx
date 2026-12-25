@@ -10,6 +10,8 @@ import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
 import ErrorState from '../components/ErrorState';
 import FilterChips from '../components/FilterChips';
 import StatRow from '../components/StatRow';
+import LabelKelompok from '../components/LabelKelompok';
+import { kelompokJadwal } from '../lib/kelompokJadwal';
 import { HeroStats } from '../components/HeroSaldo';
 import Tag from '../components/Tag';
 import SuccessOverlay from '../components/SuccessOverlay';
@@ -1338,6 +1340,10 @@ export default function JadwalPage() {
 
       {/* List — cross-fade skeleton → konten */}
       <CrossFade loading={loading} skeleton={(
+        <div className="space-y-2">
+        {/* Baris label kelompok ("Terjadwal") ikut dicadangkan — kotaknya lahir
+            dari tangga huruf yang sama, jadi kartu tak turun saat data datang. */}
+        <p className="text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-20 align-middle rounded-full skeleton" /></p>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
           {[...Array(5)].map((_, i) => (
             <div key={i} className={`flex items-center gap-3 px-4 py-4 [--di-l:3.5rem] [--di-r:1rem] ${i < 4 ? 'divide-inset' : ''}`}>
@@ -1349,6 +1355,7 @@ export default function JadwalPage() {
               <div className="h-6 w-16 skeleton rounded-lg shrink-0" />
             </div>
           ))}
+        </div>
         </div>
       )}>
         {error ? (
@@ -1365,10 +1372,14 @@ export default function JadwalPage() {
             : undefined}
         />
       ) : (
+        <div className="space-y-5">
+        {kelompokJadwal(tarikanList).map((kelompok) => (
+        <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
+        <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
-          {tarikanList.map((t, idx) => {
+          {kelompok.isi.map((t, idx) => {
             const lh = labelHariTarikan(t);
-            const isLast    = idx === tarikanList.length - 1;
+            const isLast    = idx === kelompok.isi.length - 1;
             const isSelesai = t.status === 'selesai';
             const isNext    = t.id === nextDijadwal?.id;
 
@@ -1380,17 +1391,12 @@ export default function JadwalPage() {
                    ke-71 tak menunggu 2,5 detik). Daftar ini termasuk empat daftar
                    terakhir yang belum kebagian. */
                 style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
-                /* Edge kiri = sinyal "giliran berikutnya" SAJA (token brand);
-                   tarikan selesai sudah cukup de-emphasized lewat teks abu.
-                   1px, bukan 3px (24 Agu 2026): DESIGN.md §6 melarang
-                   "border-left/right > 1px sebagai stripe aksen", dan stripe
-                   tebal di sini memang berlebih — baris ini SUDAH satu-satunya
-                   yang tombolnya berlabel kata ("Proses"), jadi sinyalnya
-                   sudah dibawa KATA (kanon yang sama dgn chip "Defisit").
-                   Di 1px ia jatuh persis di jalur border kartu dan terbaca
-                   sebagai ruas berwarna pada tepi kartu itu sendiri — penanda
-                   baris aktif ala Linear, bukan pita aksen. */
-                className={`rise flex items-center gap-3 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}${isNext ? ' border-l border-l-brand-500 dark:border-l-emerald-500' : ''}`}
+                /* Tanpa garis tepi kiri di baris berikutnya (25 Des 2026): baris itu
+                   kini selalu membuka kartu Terjadwal, jadi garisnya terpotong
+                   lengkung sudut kartu dan `border-l` menggeser isinya 1px dari
+                   baris di bawahnya. Sinyalnya tetap dua: posisi teratas dan
+                   satu-satunya tombol yang berlabel kata ("Proses"). */
+                className={`rise flex items-center gap-3 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
               >
                 {/* Nomor tarikan — INDEKS, bukan judul (24 Agu 2026).
                     Dulu `text-subtitle font-bold`: ukuran & bobot yang persis sama
@@ -1417,18 +1423,20 @@ export default function JadwalPage() {
                   <p className={`text-pretty text-body font-semibold line-clamp-2 leading-snug break-words ${isSelesai ? 'text-ink-sub dark:text-gray-400' : 'text-gray-900 dark:text-gray-100'}`}>
                     {t.sohibul_bait ? t.sohibul_bait.nama : <span className="font-medium text-ink-faint dark:text-gray-400">{SOHIBUL_KOSONG}</span>}
                   </p>
-                  <p className="text-caption font-medium text-ink-faint dark:text-gray-400 mt-0.5">
-                    {formatTanggal(t.tanggal)}
-                    {lh && <> · <LabelHari label={lh} /></>}
-                    {t.sohibul_bait && t.sohibul_bait.status_aktif === false && (
-                      <span className="text-rose-500 dark:text-rose-400 font-semibold"> · Sohibul nonaktif</span>
-                    )}
-                  </p>
+                  <MetaPisah className="text-caption font-medium text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
+                    formatTanggal(t.tanggal),
+                    lh && <LabelHari label={lh} />,
+                    t.sohibul_bait?.status_aktif === false && <span className="text-rose-500 dark:text-rose-400 font-semibold">Sohibul nonaktif</span>,
+                  ]} />
                 </div>
 
                 <div className="shrink-0">
                     {isBendahara ? (
-                      <div className="flex items-center gap-2 shrink-0">
+                      /* <360px: dua tombol 44px berdempetan & masuk 8px ke bantalan
+                         kanan (glyph-nya 20px di tengah kotak, jadi tetap berjarak).
+                         16px itu persis yang kurang: tanggal "Jum, 15 Jan 2027"
+                         terbelah jadi "Jum," / "15 Jan 2027" di 320px. */
+                      <div className="flex items-center gap-2 max-[359px]:gap-0 max-[359px]:-mr-2 shrink-0">
                         {isSelesai ? (
                           <button
                             onClick={() => { haptic(); setNavigatingId(t.id); setSelectedTarikan(t); }}
@@ -1539,6 +1547,9 @@ export default function JadwalPage() {
               </div>
             );
           })}
+        </div>
+        </section>
+        ))}
         </div>
         )}
       </CrossFade>
