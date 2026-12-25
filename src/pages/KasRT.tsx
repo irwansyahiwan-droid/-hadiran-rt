@@ -1031,7 +1031,7 @@ export default function KasRTPage() {
             </div>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className={`flex items-start gap-2 px-4 py-4 [--di-l:3.75rem]${i < 4 ? ' divide-inset' : ''}`}>
+                <div key={i} className={`flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem]${i < 4 ? ' divide-inset' : ''}`}>
                   <div className="w-9 h-9 rounded-xl skeleton shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-body leading-snug"><span className="inline-block align-middle h-4 w-full rounded-lg skeleton" /></p>
@@ -1133,6 +1133,11 @@ export default function KasRTPage() {
                      baris). Nominal & ikon kini bertumpu pada baris PERTAMA
                      judul, sama seperti kolom angka Rekap per Kategori.
 
+                     Bantalan samping 12px di <360px (25 Des 2026): baris bernominal
+                     jutaan menyisakan 91px di 320px, sedangkan kategori
+                     "Pemeliharaan" selebar ±94px — ia terbelah di tengah kata.
+                     8px yang dibebaskan cukup; kerangka di atas ikut.
+
                      Tinggi cadangan `contain-intrinsic-block-size` = tinggi ISI,
                      TANPA padding (17 Okt 2026). Nilai lama 76px adalah tinggi
                      baris UTUH satu-baris, padahal peramban menambahkan py-4 di
@@ -1144,7 +1149,7 @@ export default function KasRTPage() {
                      365–320px: ≥370 hampir semua 64 · 345–369 ±69 (360: 37×64 +
                      12×83) · <345 ±79 (320: 11×64 + 38×83). Kesalahan panjang
                      halaman sisa ±20px lawan 357/604px dulu. */
-                  className={`rise w-full text-left flex items-start gap-2 px-4 py-4 [--di-l:3.75rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_64px] max-[369px]:[contain-intrinsic-block-size:auto_69px] max-[344px]:[contain-intrinsic-block-size:auto_79px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
+                  className={`rise w-full text-left flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_64px] max-[369px]:[contain-intrinsic-block-size:auto_69px] max-[344px]:[contain-intrinsic-block-size:auto_79px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
                 >
                   {/* Saldo Awal NETRAL (27 Sep 2026): ia titik mulai, bukan
                       pemasukan — tak ikut Penerimaan di rekap, dan hero, rekap &

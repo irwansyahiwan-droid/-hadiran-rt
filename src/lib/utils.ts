@@ -162,7 +162,11 @@ export function ikatFrasa(teks: string): string {
     .replace(/\b(kas) (rt|hadiran)\b/gi, `$1${NBSP}$2`)
     // Tanda pisah tak pernah MEMBUKA baris (28 Sep 2026: "… terverifikasi" /
     // "— warga tidak bisa…" di Tentang @320) — ia terikat ke kata sebelumnya.
-    .replace(/ — /g, `${NBSP}— `);
+    .replace(/ — /g, `${NBSP}— `)
+    // Awalan SATU huruf bertanda hubung tak ditinggal sendirian di ujung baris
+    // (25 Des 2026: "… Rapihin U-" / "Dith." di Kas RT @320). U+2060 = perekat
+    // selebar nol, jadi tanda hubungnya tetap tanda hubung biasa.
+    .replace(/(?<!\p{L})(\p{L})-(?=\p{L})/gu, '$1-\u2060');
 }
 
 /**

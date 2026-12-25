@@ -236,6 +236,10 @@ describe('ikatFrasa — frasa tak terbelah di teks bebas layar', () => {
   it('tanggal ikut terikat', () => {
     expect(ikatFrasa('Setoran 28 Agu 2026')).toBe(`Setoran 28${NBSP}Agu${NBSP}2026`);
   });
+  it('awalan satu huruf bertanda hubung menempel; kata berhubung biasa tidak', () => {
+    expect(ikatFrasa('Rapihin U-Dith. Jl Karya')).toBe('Rapihin U-\u2060Dith. Jl Karya');
+    expect(ikatFrasa('Lain-lain anak-anak')).toBe('Lain-lain anak-anak');
+  });
   it('teks lain tak berubah', () => {
     expect(ikatFrasa('Donasi Rawat Inap')).toBe('Donasi Rawat Inap');
   });
