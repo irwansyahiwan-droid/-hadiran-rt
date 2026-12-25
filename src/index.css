@@ -218,7 +218,10 @@ body {
      DIKUNCI di OKLab. Layar berhenti terbaca abu tanpa satu pun angka kontras
      bergerak turun — `#005044` 7,10 → 7,16 · `#75320B` 7,14 → 7,20 ·
      `#34453B` 7,68 → 7,75. Itu seluruh alasan memilih tuas kroma, bukan L. */
-  background-color: #CFE6D8;
+  /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Token
+     `sunken`, manifest, splash, landing & warnaCetak (PDF/PNG) SENGAJA masih
+     di nilai lama — di luar lingkup brief itu, bukan drift yang tak terlihat. */
+  background-color: #EEF3F0;
   /* 'Inter Variable' = self-hosted; @font-face-nya di ATAS berkas ini, menunjuk
      `src/fonts/inter-latin.woff2` (hasil `npm run gen:font`). Sampai 5 Sep 2026
      baris ini menunjuk `import '@fontsource-variable/inter'` di main.tsx —
@@ -632,11 +635,11 @@ textarea:-webkit-autofill {
      atas NAIK (sub 11,00 → 12,75). Gelap sengaja tetap rata.
      SATU SUMBER: `--kanvas-cahaya` dipakai juga oleh `.kanvas-cahaya` di lima
      overlay layar penuh — ubah gradasinya di sini, keduanya ikut. */
-  background-color: #CFE6D8;
+  background-color: #EEF3F0;
   background-image: var(--kanvas-cahaya);
   background-repeat: no-repeat;
 }
-:root { --kanvas-cahaya: linear-gradient(180deg, #E3F5EA 0px, #CFE6D8 560px); }
+:root { --kanvas-cahaya: linear-gradient(180deg, #F7F9F8 0px, #EEF3F0 560px); }
 /* Overlay layar penuh (Tentang, Kelola Anggota, Riwayat Aktivitas, Laporan
    Triwulan, Backup) menggulir DIRINYA SENDIRI (`fixed` + `overflow-y-auto`),
    jadi latar biasa akan diam di tempat sementara isi bergulir. `local`
@@ -649,6 +652,7 @@ textarea:-webkit-autofill {
 /* Gelap: warna KANVAS, bukan `gray-950` (25 Des 2026). Keenam overlay menulis
    `dark:bg-gray-950` (#010A04) sendiri-sendiri, jadi membuka Menu → Kartu Saya
    menjatuhkan latar dari hijau tua ke nyaris hitam. SATU nilai dgn `.dark .app-bg`. */
+html:not(.dark) .kanvas-cahaya { background-color: #EEF3F0; } /* menang atas `bg-sunken` di overlay */
 .dark .kanvas-cahaya { background-color: #001709; background-image: none; }
 /* MATERIAL-FLAT DARK (12 Jul 2026) — menuntaskan keputusan 2 Jul ke sisi gelap.
    Aura radial (emerald .30 + teal .22 + sky .15) DIHAPUS. Kanvas light sudah
@@ -819,9 +823,14 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      dibuang — hero sub-page kini pakai bayangan yang SAMA dgn kartu saldo aktif
      di BannerCarousel (flat-BYOND, sudah "nyatu" duluan menurut user): dua drop
      terkontain nada netral+green-ink. Hero se-app = satu keluarga bayangan. */
-  --hero-shadow:
-    0 6px 16px -12px rgba(0, 0, 0, 0.28),
-    0 18px 40px -22px rgba(6, 34, 21, 0.42);
+  /* RINGAN (25 Des 2026): satu lapis bertinta hijau hero. Resep lama hidup di `.dark`. */
+  --hero-shadow: 0 18px 32px -20px rgba(16, 102, 72, 0.38);
+  /* Permukaan slide carousel per tema (BannerCarousel membacanya inline).
+     Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
+  --slide-shadow: var(--hero-shadow);
+  --slide-kartu: linear-gradient(150deg, #8C6217 0%, #69470F 100%);
+  --slide-target-pudar: linear-gradient(90deg, #0f786c 34%, rgba(15, 120, 108, .4) 64%, rgba(15, 120, 108, 0) 88%);
+  --slide-target-dasar: linear-gradient(to top, rgba(11, 94, 85, .82), rgba(11, 94, 85, .34) 46%, transparent);
   --hero-divider: rgba(255, 255, 255, 0.16);
 }
 
@@ -840,6 +849,13 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      glow .18 → .05 — paritas dgn sisi terang yang juga turun dua lever. */
   --hero-gradient: linear-gradient(135deg, #042716 0%, #073B22 50%, #094B2C 100%);
   --hero-glow: radial-gradient(120% 90% at 100% 0%, rgba(45, 212, 150, 0.05) 0%, rgba(45, 212, 150, 0) 55%);
+  --hero-shadow:
+    0 6px 16px -12px rgba(0, 0, 0, 0.28),
+    0 18px 40px -22px rgba(6, 34, 21, 0.42);
+  --slide-shadow: 0 18px 40px -22px rgba(15,40,30,.40), 0 6px 16px -12px rgba(0,0,0,.28);
+  --slide-kartu: linear-gradient(150deg,#74500f 0%,#3a2403 100%);
+  --slide-target-pudar: linear-gradient(90deg, #0f786c 0%, rgba(15,120,108,.84) 34%, rgba(15,120,108,0) 64%);
+  --slide-target-dasar: linear-gradient(to top, rgba(6,34,28,.82), rgba(6,34,28,.34) 46%, transparent);
 }
 
 /* Grain/noise overlay — keeps the gradient from looking flat */
@@ -868,11 +884,13 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      benang emas justru menang dan kartu terbaca seperti jaring, bukan kain
      bermotif. Motifnya identitas (jangan dihapus) — tapi ia latar, dan nominal
      saldo yang harus memimpin. Turun bersama peredupan ramp, bukan sendirian. */
-  opacity: 0.45;
+  opacity: 0.28; /* 0.45 → 0.28 di terang (25 Des 2026); gelap tetap 0.45 di bawah */
   mix-blend-mode: soft-light;
   -webkit-mask-image: radial-gradient(150% 100% at 100% 4%, #000 0%, rgba(0,0,0,0.5) 34%, transparent 66%);
   mask-image: radial-gradient(150% 100% at 100% 4%, #000 0%, rgba(0,0,0,0.5) 34%, transparent 66%);
 }
+
+.dark .songket-weave { opacity: 0.45; }
 
 .hero-divider-x {
   height: 1px;
@@ -1161,14 +1179,22 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
 }
 
 .hero-emerald {
-  background-image:
-    radial-gradient(130% 72% at 0% 0%, rgba(4, 38, 24, 0.48), transparent 55%),
-    /* Stop terang #2CC06E → #157A45 (13 Jul) → #0A5230 (4 Agu, pass kontras
-       maksimal): putih solid 5,38 → 7,92:1, caption emerald-100 ≈7,0:1. Glow sudut ikut
-       diredam .10 di token --hero-glow (titik terburuk ada di sana, bukan di
-       ujung gradient). Selaras peredupan --hero-gradient. */
-    linear-gradient(150deg, #0A5230 0%, #08492B 52%, #032A17 100%);
+  /* RINGAN (25 Des 2026, brief user): #0A5230→#08492B→#032A17 + scrim gelap
+     pojok kiri-atas → ramp di bawah, tanpa scrim. Putih SOLID di stop paling
+     terang cuma 4,66:1, jadi teks kecil di hero wajib putih penuh (aturan di
+     bawah) — ambang permukaan ini AA 4,5, bukan AAA app. */
+  background-image: linear-gradient(150deg, #1C845D 0%, #17795A 52%, #106648 100%);
 }
+/* Putih 90/95% di atas #1C845D = 4,10/4,37:1 → gagal AA. Terang saja. */
+html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: #FFFFFF; }
+/* Kapsul di hero ("Bukan saya?" Kartu Saya): putih 10% di atas ramp baru = 4,44:1
+   → panel gelap tipis, bahasa yang sama dgn chip lain di hero. Terang saja. */
+html:not(.dark) .hero-emerald .bg-white\/10 { background-color: rgba(0, 0, 0, 0.12); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.dark) .hero-emerald .bg-white\/10:hover { background-color: rgba(0, 0, 0, 0.20); }
+}
+/* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap tetap rose-700. */
+html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 
 /* ── Permukaan brand di DARK — diredupkan (12 Jul 2026) ────────────────────
    Gradient hero dirancang untuk kanvas TERANG; dipasang apa adanya di atas
@@ -1870,6 +1896,10 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
    stop di bawahnya sudah 7,4:1. Bayang kanan-bawah TIDAK diturunkan (menambah
    kontras, bukan mengurangi) → arah cahaya kartu tetap terbaca. */
 .hero-sheen {
+  background: radial-gradient(120% 80% at 14% -10%, rgba(255, 255, 255, 0.06), transparent 56%);
+}
+/* Bayang kanan-bawah hanya di gelap (25 Des 2026). */
+.dark .hero-sheen {
   background:
     radial-gradient(120% 80% at 14% -10%, rgba(255, 255, 255, 0.06), transparent 56%),
     radial-gradient(90% 75% at 100% 115%, rgba(0, 0, 0, 0.18), transparent 60%);

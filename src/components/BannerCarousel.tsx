@@ -248,10 +248,10 @@ function TargetPhoto() {
       <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgba(20,118,107,.34), rgba(8,72,64,.60))', mixBlendMode: 'multiply' }} />
       <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgba(190,240,214,.12), transparent 42%)', mixBlendMode: 'soft-light' }} />
       {/* Fade kiri → lebur ke gradient kartu (judul tetap terbaca). */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0f786c 0%, rgba(15,120,108,.84) 34%, rgba(15,120,108,0) 64%)' }} />
+      <div className="absolute inset-0" style={{ background: 'var(--slide-target-pudar)' }} />
       {/* Scrim bawah → progress & tanggal tetap legibel di atas foto.
           Lebih tinggi & pekat: dua perhentian agar transisi halus tapi teks tegas. */}
-      <div className="absolute inset-x-0 bottom-0 h-[58%]" style={{ background: 'linear-gradient(to top, rgba(6,34,28,.82), rgba(6,34,28,.34) 46%, transparent)' }} />
+      <div className="absolute inset-x-0 bottom-0 h-[58%]" style={{ background: 'var(--slide-target-dasar)' }} />
     </div>
   );
 }
@@ -436,16 +436,16 @@ const PROMOS: PromoSlide[] = [
          anggaran unduh dinaikkan untuk ini). Dulu kartu itu cuma di menu ⋮,
          padahal isinya yang paling PRIBADI di app. Kalau HP ini sudah
          memilih nama, judulnya = nama itu (lihat render). Gradien coklat-emas
-         songket: beda dari saldo (hijau) & target (teal); ujung terangnya
-         #74500f = 7,25:1 lawan putih — AAA di seluruh kartu, tanpa bersandar
-         pada scrim. Deskripsi PENDEK (19 Okt 2026, disetujui user): versi
+         songket: beda dari saldo (hijau) & target (teal); nilainya per tema di
+         `--slide-kartu` (index.css) — ujung terangnya lolos AA lawan putih
+         tanpa bersandar pada scrim. Deskripsi PENDEK (19 Okt 2026, disetujui user): versi
          "…dalam satu kartu." membuat nama terpanjang ("Saman Suryadi ( Mono )",
          3 baris @360px) mendorong teks sampai tepi bawah kartu — 1 dari 70
          nama; versi ini 0 dari 70 di 320/360/390. Kartu bertinggi TETAP:
          judulnya nama warga dari DB, jadi panjangnya bukan milik kita. */
       id: 'kartu-warga', kind: 'kartu', eyebrow: 'KARTU SAYA',
       judul: 'Cek status Anda', desc: 'Talangan, kehadiran & giliran Anda.', icon: UserRound,
-      grad: 'linear-gradient(150deg,#74500f 0%,#3a2403 100%)', glow: 'rgba(232,182,81,0.5)',
+      grad: 'var(--slide-kartu)', glow: 'rgba(232,182,81,0.5)',
       cta: { label: 'Buka Kartu Saya', kartu: true },
     },
 ];
@@ -740,7 +740,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 opacity, zIndex: z, willChange: 'transform, opacity',
                 transition: dragging ? 'none' : `transform 0.62s ${EASE}, opacity 0.45s ${EASE}, box-shadow 0.45s ${EASE}`,
                 boxShadow: active
-                  ? '0 18px 40px -22px rgba(15,40,30,.40), 0 6px 16px -12px rgba(0,0,0,.28)'
+                  ? 'var(--slide-shadow)'
                   : '0 10px 24px -18px rgba(0,0,0,.32)',
                 cursor: dragging ? 'grabbing' : 'grab', WebkitFontSmoothing: 'antialiased',
               }}
@@ -768,12 +768,14 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
               {/* Permukaan bersih & tegas: hanya hairline tepi tipis + scrim bawah ringan
                   agar teks legibel. Tanpa gloss/noise/vignette berat. */}
               <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(0,0,0,.18)' }} />
-              <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to top, rgba(0,0,0,.28), rgba(0,0,0,0) 46%)' }} />
+              {/* Kedua scrim hitam GELAP SAJA sejak 25 Des 2026: di terang permukaannya
+                  sendiri yang menanggung kontras (lihat .hero-emerald & --slide-*). */}
+              <div className="hidden dark:block pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to top, rgba(0,0,0,.28), rgba(0,0,0,0) 46%)' }} />
               {/* Scrim ATAS — simetris dgn scrim bawah. Gradient stop teratas (mis.
                   saldo #2CC06E, target #2cb8a5) terlalu terang utk teks putih
                   (eyebrow 11px & desc 14px < 4.5:1). Scrim ini menarik kontras
                   eyebrow/judul/desc ke ≥4.5:1 tanpa mengubah warna brand gradient. */}
-              <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,0) 56%)' }} />
+              <div className="hidden dark:block pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,0) 56%)' }} />
 
               {/* Motif anyaman ketupat (songket) — identitas RT, HANYA kartu saldo.
                   Di bawah konten z-[3]; di-mask ke sudut kanan-atas → nominal kiri bersih. */}
