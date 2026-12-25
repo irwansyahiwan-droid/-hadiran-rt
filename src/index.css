@@ -828,7 +828,10 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
   --slide-shadow: var(--hero-shadow);
   --slide-kartu: linear-gradient(208deg, #8C6217 0%, #775112 44%, #63430E 100%);
-  --slide-target-pudar: linear-gradient(90deg, #0e6e63 34%, rgba(14, 110, 99, .4) 64%, rgba(14, 110, 99, 0) 88%);
+  --slide-target-pudar: linear-gradient(90deg, #0e6e63 36%, rgba(14, 110, 99, .42) 62%, rgba(14, 110, 99, 0) 86%);
+  /* Foto slide Target: satu warna teal. Langit biru aslinya bertabrakan dgn kartu. */
+  --foto-target-saring: grayscale(1) contrast(1.12) brightness(1.3);
+  --foto-target-tinta: linear-gradient(180deg, #4DB3A3, #1F8375);
   --slide-target-dasar: linear-gradient(to top, rgba(11, 94, 85, .82), rgba(11, 94, 85, .34) 46%, transparent);
   --hero-divider: rgba(255, 255, 255, 0.16);
 }
@@ -853,6 +856,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
     0 18px 40px -22px rgba(6, 34, 21, 0.42);
   --slide-shadow: 0 18px 40px -22px rgba(15,40,30,.40), 0 6px 16px -12px rgba(0,0,0,.28);
   --slide-kartu: linear-gradient(150deg,#74500f 0%,#3a2403 100%);
+  --foto-target-saring: saturate(.9) contrast(1.03);
+  --foto-target-tinta: linear-gradient(180deg, rgba(20,118,107,.34), rgba(8,72,64,.60));
   --slide-target-pudar: linear-gradient(90deg, #0f786c 0%, rgba(15,120,108,.84) 34%, rgba(15,120,108,0) 64%);
   --slide-target-dasar: linear-gradient(to top, rgba(6,34,28,.82), rgba(6,34,28,.34) 46%, transparent);
 }
@@ -1200,6 +1205,15 @@ html:not(.dark) .hero-emerald .bg-white\/10 { background-color: rgba(0, 0, 0, 0.
 @media (hover: hover) and (pointer: fine) {
   html:not(.dark) .hero-emerald .bg-white\/10:hover { background-color: rgba(0, 0, 0, 0.20); }
 }
+/* Isian brand DATAR (chip aktif, sub-tab, titik carousel) sekeluarga hero —
+   #0F4C2E terbaca hitam di sebelah hero baru. Putih 7,41:1. Token `brand` tetap:
+   ia juga tinta teks & kunci warnaCetak. */
+html:not(.dark) .bg-brand { background-color: #11614A; }
+/* Tile status hijau: emerald-100 stok (#D1FAE5) terbaca mint neon di kanvas pucat. */
+html:not(.dark) .bg-emerald-100 { background-color: #DAF1E5; }
+/* Latar sheet & dialog: hijau-gelap, bukan abu. Kepekatannya setara black/40 & /50. */
+html:not(.dark) .sheet-backdrop.bg-black\/40 { background-color: rgba(8, 24, 18, 0.44); }
+html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgba(8, 24, 18, 0.54); }
 /* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap tetap rose-700. */
 html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 
@@ -1667,7 +1681,10 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
        Ramp diturunkan sepadan hero. Putaran pertama (#0F7A45) masih 6,50–6,96
        di sampel piksel `.btn-brand` penuh-lebar — tepi glossy putih di dalamnya
        ikut menerangkan baris teratas label. Turun satu step lagi: >=7,4:1. */
-    background-image: linear-gradient(180deg, #0C6238 0%, #0A5531 58%, #094A2B 100%);
+    /* SEKELUARGA HERO (25 Des 2026): sesudah hero dimudakan, tombol #0C6238→#094A2B
+       tertinggal di hijau lama yang nyaris hitam — dua hijau dalam satu layar.
+       Label di tengah tetap >= 7:1. Nilai lama hidup di `.dark .btn-brand`. */
+    background-image: linear-gradient(180deg, #14694F 0%, #105D45 58%, #0E543F 100%);
     color: #fff;
     /* MATERIAL-FLAT (2 Jul): glow emerald besar 12/28 dibuang — di dunia kartu
        flat, CTA cukup menonjol dari warna brand + contact tipis (ala myBCA/
@@ -1688,6 +1705,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
     transition-duration: var(--dur-press);
     transition-timing-function: var(--ease-out-expo);
   }
+  .dark .btn-brand { background-image: linear-gradient(180deg, #0C6238 0%, #0A5531 58%, #094A2B 100%); }
   /* Hover CTA = filter, BUKAN font-weight. `font-weight: 800` melebarkan label
      1,75px & menggeser ikon panah 0,88px (ukur Playwright) — itu properti
      LAYOUT, jadi tiap frame transisi memicu reflow, bukan komposit. Di iOS

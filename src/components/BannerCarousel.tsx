@@ -242,10 +242,10 @@ function TargetPhoto() {
         height={760}
         loading="lazy"
         className="absolute right-0 top-0 h-full w-[68%] object-cover"
-        style={{ objectPosition: '72% center', filter: 'saturate(.9) contrast(1.03)' }}
+        style={{ objectPosition: '72% center', filter: 'var(--foto-target-saring)' }}
       />
       {/* Duotone teal — selaraskan cast biru foto dgn gradient slide. */}
-      <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgba(20,118,107,.34), rgba(8,72,64,.60))', mixBlendMode: 'multiply' }} />
+      <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'var(--foto-target-tinta)', mixBlendMode: 'multiply' }} />
       <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgba(190,240,214,.12), transparent 42%)', mixBlendMode: 'soft-light' }} />
       {/* Fade kiri → lebur ke gradient kartu (judul tetap terbaca). */}
       <div className="absolute inset-0" style={{ background: 'var(--slide-target-pudar)' }} />

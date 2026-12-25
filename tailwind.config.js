@@ -354,9 +354,11 @@ export default {
            (bg-gray-50) cuma 1,03:1, jadi kolom isian tak punya penanda apa pun yang
            lolos §1.4.11: 34 dari 34 gagal. #64748B = 4,19 / 4,76 (margin lega supaya
            tak jatuh lagi kalau kanvas disetel ulang). Tetap hairline 1px — lever yang
-           sama, bukan bingkai. `.dark` ikut naik: gray-700 #374151 hanya 1,72:1 lawan
+           sama, bukan bingkai.
+           25 Des 2026: #66786D → #788A7E — di kanvas #EEF3F0 garis lama terbaca kerangka.
+           Kini 3,26 kanvas / 3,66 putih, tetap di atas 3:1. `.dark` ikut naik: gray-700 #374151 hanya 1,72:1 lawan
            sheet gelap. Diukur: scripts/audit-kontras-nonteks.mjs. */
-        control: { DEFAULT: '#66786D', dark: '#65776C' },
+        control: { DEFAULT: '#788A7E', dark: '#65776C' },
         /* ── Teks (semua lolos kontras AA di atas putih) ────────────── */
         ink: {
           DEFAULT: '#07160D', // judul / nominal utama (near-black, kontras maksimal)
