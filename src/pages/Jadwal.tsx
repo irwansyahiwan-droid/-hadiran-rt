@@ -1254,7 +1254,7 @@ export default function JadwalPage() {
               title="Unduh PDF"
               aria-label="Unduh PDF jadwal"
               aria-busy={pdfSibuk || undefined}
-              className="press relative w-10 h-11 inline-flex items-center justify-center bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 rounded-xl rest hover:bg-gray-50 dark:hover:bg-gray-700 before:absolute before:-inset-1 before:content-['']"
+              className="press relative w-10 h-11 inline-flex items-center justify-center bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 rounded-xl rest-terang hover:bg-gray-50 dark:hover:bg-gray-700 before:absolute before:-inset-1 before:content-['']"
             >
               {pdfSibuk ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
             </button>

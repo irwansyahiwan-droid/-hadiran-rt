@@ -758,14 +758,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
               {/* Permukaan bersih & tegas: hanya hairline tepi tipis + scrim bawah ringan
                   agar teks legibel. Tanpa gloss/noise/vignette berat. */}
               <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(0,0,0,.18)' }} />
-              {/* Kedua scrim hitam GELAP SAJA sejak 25 Des 2026: di terang permukaannya
-                  sendiri yang menanggung kontras (lihat .hero-emerald & --slide-*). */}
-              <div className="hidden dark:block pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to top, rgba(0,0,0,.28), rgba(0,0,0,0) 46%)' }} />
-              {/* Scrim ATAS — simetris dgn scrim bawah. Gradient stop teratas (mis.
-                  saldo #2CC06E, target #2cb8a5) terlalu terang utk teks putih
-                  (eyebrow 11px & desc 14px < 4.5:1). Scrim ini menarik kontras
-                  eyebrow/judul/desc ke ≥4.5:1 tanpa mengubah warna brand gradient. */}
-              <div className="hidden dark:block pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', background: 'linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,0) 56%)' }} />
+              {/* Tanpa scrim hitam di kedua tema (terang 25 Des, gelap 26 Des 2026):
+                  permukaannya sendiri yang menanggung kontras (.hero-emerald & --slide-*). */}
 
               {/* Motif anyaman ketupat (songket) — identitas RT, HANYA kartu saldo.
                   Di bawah konten z-[3]; di-mask ke sudut kanan-atas → nominal kiri bersih. */}

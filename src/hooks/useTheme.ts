@@ -38,7 +38,7 @@ export function useTheme() {
     // SAMA dan WAJIB dijaga sepasang: memperbaiki satu saja berarti bar status
     // balik ke palet lama begitu warga menekan toggle tema (persis yang terjadi
     // 26 Agu 2026 — index.html diperbaiki, hook ini terlewat).
-    const color = isDark ? '#001709' : '#FFFFFF';
+    const color = isDark ? '#0A1711' : '#FFFFFF';
     document
       .querySelectorAll('meta[name="theme-color"]')
       .forEach((m) => m.setAttribute('content', color));

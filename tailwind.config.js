@@ -205,7 +205,7 @@ export default {
           600: '#48594E',
           700: '#34453B',
           800: '#26362D',
-          900: '#192920',
+          900: '#1B2C23',
           950: '#010A04',
         },
         /* ── Brand hijau (sumber: hero gradient di index.css) ──────────
@@ -290,7 +290,7 @@ export default {
           /* = remap `dark:text-rose-400` di index.css (#FFAEB8); dulu #FDA4AF, nilai
              remap SEBELUM 26 Agu — kembaran kasus `pos.dark` di atas. 8,70 kartu · 7,28 sheet. */
           dark: '#FFAEB8',
-          'dark-fill': '#F43F5E', // tanda grafik mode gelap (rose-500) — 4,83:1
+          'dark-fill': '#EC6A7A', // tanda grafik mode gelap — #F43F5E menyala di samping hijau (26 Des 2026); 4,86:1
         },
         warn: {           // tunggakan / perhatian (amber-900) — amber-700 gagal AA di kanvas/banner, amber-800 #92400E 7,10/6,26; kini 9,07 / 8,00
           /* #92400E → #78350F (4 Agu) → #75320B (29 Agu, langkah nada kanvas).
@@ -363,8 +363,8 @@ export default {
            §1.4.11 menuntut 3:1 untuk batas KOLOM ISIAN (kosong = tak terlihat);
            tombol berlabel dikenali dari teksnya, jadi tak perlu tepi `control`
            yang di kanvas muda membuat layar terbaca gambar kerangka. Kolom isian
-           TETAP `control`. Gelap tak berubah. */
-        pilihan: { DEFAULT: '#C3D3CA', dark: '#65776C' },
+           TETAP `control`, di kedua tema. */
+        pilihan: { DEFAULT: '#C3D3CA', dark: '#35493E' },
         /* ── Teks (semua lolos kontras AA di atas putih) ────────────── */
         ink: {
           DEFAULT: '#07160D', // judul / nominal utama (near-black, kontras maksimal)

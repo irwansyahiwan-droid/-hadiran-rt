@@ -634,7 +634,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             dan 44px lebih lebar dari kartu asli, jadi konten melompat & menyempit.) */}
         <BannerSkeleton vh={vh} vw={vw} />
         {/* Wakil banner Talangan — anatomi & kotak baris PERSIS banner asli. */}
-        <div className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-amber-200/60 bg-amber-50/90 px-4 py-3 dark:border-amber-800/40 dark:bg-amber-900/20">
+        <div className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-amber-200/60 bg-amber-50/90 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/[0.08]">
           <div className="h-5 w-5 shrink-0 rounded-lg skeleton" />
           <div className="min-w-0 flex-1">
             <p className="text-body"><span className="inline-block h-3.5 w-40 align-middle rounded-lg skeleton" /></p>
@@ -846,8 +846,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           href={pathTab('talangan')}
           onClick={(e) => klikTautanSpa(e, () => onNavigate('talangan'))}
           className="press w-full flex items-center gap-3 min-h-[56px] px-4 py-3 rounded-2xl
-                     bg-amber-50/90 dark:bg-amber-900/20
-                     border border-amber-200/60 dark:border-amber-800/40
+                     bg-amber-50/90 dark:bg-amber-400/[0.08]
+                     border border-amber-200/60 dark:border-amber-400/20
                      transition-colors hover:border-amber-400 dark:hover:border-amber-600"
         >
           <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />

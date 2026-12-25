@@ -56,6 +56,7 @@ const IZIN_KELAS = [
 
 /* ── IZIN B — resep box-shadow di index.css, satu per satu dgn alasan ───── */
 const IZIN_CSS = [
+  ['inset 0 0 0 1px rgba(255, 255, 255, 0.06)', 'garis tepi .inset-soft gelap, kembar baris di bawah'],
   ['inset 0 0 0 1px #E1E9E4', 'garis tepi panel .inset-soft, bukan elevasi; `border` menggeser isi 1px, `outline` bersudut siku di iOS < 16.4'],
   // ── FUNGSIONAL: bukan tinggi, tapi keadaan atau penanda ──────────────────
   ['0 0 0 2px #FFFFFF', 'cincin fokus §2.4.13 — putih, satu-satunya warna yang aman di DUA tema'],
@@ -74,7 +75,7 @@ const IZIN_CSS = [
    '.btn-danger — kembar .btn-brand, tinta rose'],
   ['0 -1px 0 0 #D3E0D8, 0 -8px 24px -12px rgba(8, 30, 19, 0.14)',
    '.nav-dock — ambient NAIK (bar nempel tepi bawah; drop ke bawah itu bahasa kapsul) + hairline token `line`'],
-  ['0 -1px 0 0 rgba(255, 255, 255, 0.14), 0 -8px 24px -12px rgba(0, 0, 0, 0.6)',
+  ['0 -1px 0 0 rgba(255, 255, 255, 0.08), 0 -8px 24px -12px rgba(0, 0, 0, 0.6)',
    '.nav-dock gelap — hairline jadi ring cahaya; tinta hitam BENAR di atas kanvas near-black'],
 
   // ── MEDIA LAIN: Login punya kanvas hijau gelap sendiri ───────────────────

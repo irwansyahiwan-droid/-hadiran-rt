@@ -220,7 +220,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           {/* Mulai dari emerald-600: fill informatif (role=progressbar) wajib ≥3:1
               vs track gray-100 (WCAG 1.4.11) — ujung from-emerald-400 lama 1,8:1 */}
           <div
-            className={`h-full w-full origin-left rounded-full transition-transform duration-rayakan ease-out batang-progres dark:bg-gradient-to-r dark:from-emerald-600 ${tercapai ? 'dark:to-brand' : 'dark:to-emerald-700'}`}
+            className="h-full w-full origin-left rounded-full transition-transform duration-rayakan ease-out batang-progres"
             style={{ transform: `scaleX(${Math.min(pct, 100) / 100})` }}
           />
         </div>

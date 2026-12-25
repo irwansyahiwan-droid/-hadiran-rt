@@ -792,11 +792,11 @@ export default function KasHadiranPage() {
               </InfoTip>
             </p>
             <span
-              className="flex items-center gap-1 px-3 py-1 bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-800 dark:text-white dark:ring-0 rounded-full text-micro font-bold"
+              className="flex items-center gap-1 px-3 py-1 bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:ring-emerald-400/25 rounded-full text-micro font-bold"
               aria-label={`${tarikanSelesai.length} tarikan selesai`}
             >
               {tarikanSelesai.length}
-              <span className="font-medium dark:opacity-90">tarikan</span>
+              <span className="font-medium">tarikan</span>
             </span>
           </div>
           <div className="space-y-2">
@@ -1074,7 +1074,7 @@ export default function KasHadiranPage() {
                           {/* emerald-600: fill informatif (role=progressbar) wajib ≥3:1
                               vs track gray-100 (WCAG 1.4.11) — emerald-400 cuma 1,8:1 */}
                           <div
-                            className="h-full w-full origin-left batang-progres dark:bg-emerald-500 rounded-full transition-transform duration-rayakan ease-out"
+                            className="h-full w-full origin-left batang-progres rounded-full transition-transform duration-rayakan ease-out"
                             style={{ transform: `scaleX(${Math.min(pctHadir, 100) / 100})` }}
                           />
                         </div>
