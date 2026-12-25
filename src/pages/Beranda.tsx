@@ -378,11 +378,10 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
   const teksNominal = (nominal: number) =>
     maskRp(formatRupiah(nominal), hidden, 4);
 
-  const trxRow = (trx: TrxItem, idx: number, lastInGroup: boolean, showDate: boolean, hideSub = false) => (
+  const trxRow = (trx: TrxItem, lastInGroup: boolean, showDate: boolean, hideSub = false) => (
     <button
       key={trx.id}
       onClick={() => { haptic(); setSelectedTrx(trx); }}
-      style={{ animationDelay: `${Math.min(idx, 8) * 0.04}s` }}
       className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup ? '' : 'divide-inset'}`}
     >
       {ubinTrx(trx.tipe)}
@@ -421,7 +420,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
    * beberapa nama; nominal = jumlahnya. Dibuka satu ketuk → baris aslinya muncul
    * apa adanya (nama sebagai judul, aturan lama tetap berlaku).
    */
-  const trxFoldRow = (run: { key: string; sub: string; items: TrxItem[]; total: number }, idx: number, lastInGroup: boolean) => {
+  const trxFoldRow = (run: { key: string; sub: string; items: TrxItem[]; total: number }, lastInGroup: boolean) => {
     const open = openFold.has(run.key);
     const seg = run.sub.split(' · ');
     /* Spasi tak-putus "Tarikan #N" milik baris SUB (menjaga nomor tetap
@@ -447,7 +446,6 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             });
           }}
           aria-expanded={open}
-          style={{ animationDelay: `${Math.min(idx, 8) * 0.04}s` }}
           className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup && !open ? '' : 'divide-inset'}`}
         >
           {ubinTrx(run.items[0].tipe)}
@@ -482,7 +480,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             {teksNominal(run.total)}
           </span>
         </button>
-        {open && run.items.map((trx, ii) => trxRow(trx, idx, lastInGroup && ii === run.items.length - 1, false, true))}
+        {open && run.items.map((trx, ii) => trxRow(trx, lastInGroup && ii === run.items.length - 1, false, true))}
       </div>
     );
   };
@@ -534,10 +532,9 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     // Sort 'nominal' → baris tak berurut kronologis, kelompok tanggal menyesatkan.
     if (!trxGroups) {
       return visibleTrx.map((trx, idx) =>
-        trxRow(trx, idx, idx === visibleTrx.length - 1, true),
+        trxRow(trx, idx === visibleTrx.length - 1, true),
       );
     }
-    let idx = 0;
     return trxGroups.map((g, gi) => (
       <div key={g.key}>
         {/* Kepala kelompok: tanggal SEKALI + net hari itu (pola buku besar bank).
@@ -565,8 +562,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         {buildRuns(g.items, g.key).map((r, ri, arr) => {
           const last = ri === arr.length - 1;
           return r.kind === 'run'
-            ? trxFoldRow(r, idx++, last)
-            : trxRow(r.item, idx++, last, false);
+            ? trxFoldRow(r, last)
+            : trxRow(r.item, last, false);
         })}
       </div>
     ));
@@ -900,7 +897,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               const next = idx === 0;
               const lh = labelHariTarikan(j);
               return (
-              <div key={j.id} style={{ animationDelay: `${idx * 0.05}s` }} className={`rise flex items-center gap-2 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < jadwalList.length - 1 ? 'divide-inset' : ''}`}>
+              <div key={j.id} className={`rise flex items-center gap-2 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < jadwalList.length - 1 ? 'divide-inset' : ''}`}>
                 {/* Avatar + badge nomor */}
                 <div className="relative shrink-0">
                   <AvatarPeci nama={j.sohibul_bait?.nama ?? '?'} sorot={next} ukuran={11} />

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { AlertTriangle, CheckCircle2, ChevronDown, RefreshCw, RotateCcw, Search, Trash2, MessageCircle, Eye, EyeOff } from 'lucide-react';
 import ClearButton from '../components/ClearButton';
-import { useCountUp, useHideAmount, toggleHideAmount, useKembaliDariLatar, usePerTanggal } from '../lib/hooks';
+import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useKembaliDariLatar, usePerTanggal } from '../lib/hooks';
 import { supabase } from '../lib/supabase';
 import { bacaSemuaRes } from '../lib/bacaSemua';
 import { getPageCache, setPageCache } from '../lib/pageCache';
@@ -327,7 +327,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   const totalBelumLunas = list.filter(t => !t.status_lunas).reduce((s, t) => s + t.nominal, 0);
   const countBelum = list.filter(t => !t.status_lunas).length;
   const countLunas = list.filter(t => t.status_lunas).length;
-  const animatedTotal = useCountUp(totalBelumLunas);
+  const animatedTotal = useCountUp(totalBelumLunas, 1000, useFirstPlay('Talangan-hero'));
   const hidden = useHideAmount();
 
   // Kirim pengingat talangan ke warga via WhatsApp (semua tunggakan belum lunas)
@@ -340,12 +340,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
     if (!ok) showToast('Nomor HP belum tersimpan — pilih kontak manual di WhatsApp', 'info');
   }
 
-  /* `idx` HANYA untuk jeda stagger, bukan data. Sengaja dioper dari pemanggil
-     alih-alih dihitung di sini: renderGroup dipakai TIGA kartu berbeda
-     (Berganda / Daftar Talangan / Sudah Lunas), masing-masing dgn urutannya
-     sendiri — kalau indeksnya diambil dari satu daftar gabungan, kartu kedua &
-     ketiga mulai dari jeda yang sudah dipuncak dan seluruh isinya masuk serempak. */
-  function renderGroup(g: WargaGroup, showAll = false, idx = 0) {
+  function renderGroup(g: WargaGroup, showAll = false) {
     const isExpanded = expandedId === g.warga_id;
     const belumEntries = g.entries.filter(e => !e.status_lunas).sort((a, b) => (a.tarikan?.nomor ?? 0) - (b.tarikan?.nomor ?? 0));
     const lunasEntries = g.entries.filter(e => e.status_lunas).sort((a, b) => (a.tarikan?.nomor ?? 0) - (b.tarikan?.nomor ?? 0));
@@ -362,8 +357,6 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
          sebelum tepi kanan baris. */
       <div
         key={g.warga_id}
-        /* Stagger masuk — dialek gerak bersama (lihat Jadwal.tsx). */
-        style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
         className="rise [--di-l:4rem] [--di-r:1rem]"
       >
         {/* Group header */}
@@ -563,7 +556,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   }
 
   return (
-    <div className="space-y-8 pb-2 page-enter">
+    <div className="space-y-8 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Dulu halaman ini cuma
           menampilkan baris "← Kembali" TANPA nama halaman — warga yang masuk
           lewat pintasan Beranda mendarat di layar tanpa identitas. Panah kembali
@@ -741,7 +734,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                 Tunggakan Berganda
               </SectionTitle>
               <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
-                {berganda.map((g, i) => renderGroup(g, false, i))}
+                {berganda.map((g) => renderGroup(g))}
               </div>
             </div>
           )}
@@ -751,7 +744,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
             <div>
               <SectionTitle className="mt-6" count={single.length}>Daftar Talangan</SectionTitle>
               <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
-                {single.map((g, i) => renderGroup(g, false, i))}
+                {single.map((g) => renderGroup(g))}
               </div>
             </div>
           )}
@@ -761,7 +754,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
             <div>
               <SectionTitle className="mt-6" tone="muted" count={lunas.length}>Sudah Lunas</SectionTitle>
               <div ref={lunasRef} className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
-                {lunasTampil.map((g, i) => renderGroup(g, true, i))}
+                {lunasTampil.map((g) => renderGroup(g, true))}
                 {lunasDilipat && (
                   <button
                     type="button"

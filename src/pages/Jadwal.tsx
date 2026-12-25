@@ -1215,7 +1215,7 @@ export default function JadwalPage() {
   }
 
   return (
-    <div className="space-y-8 pb-2 page-enter">
+    <div className="space-y-8 pb-2">
       <SuccessOverlay
         show={showSuccess}
         variant="honor"
@@ -1427,11 +1427,6 @@ export default function JadwalPage() {
             return (
               <div
                 key={t.id}
-                /* Stagger masuk — dialek gerak yang sama dgn Kas RT / Kas Hadiran /
-                   Riwayat (`.rise` + delay inline, dipuncak di idx 10 supaya baris
-                   ke-71 tak menunggu 2,5 detik). Daftar ini termasuk empat daftar
-                   terakhir yang belum kebagian. */
-                style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
                 /* Tanpa garis tepi kiri di baris berikutnya (25 Des 2026): baris itu
                    kini selalu membuka kartu Terjadwal, jadi garisnya terpotong
                    lengkung sudut kartu dan `border-l` menggeser isinya 1px dari

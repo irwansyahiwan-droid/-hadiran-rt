@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useFirstPlay } from '../../lib/hooks';
 
 export interface MonthBar {
   label: string;
@@ -6,14 +7,15 @@ export interface MonthBar {
   keluar: number;
 }
 
-/** Bar chart bulanan — masuk (hijau) vs keluar (merah), bar tumbuh saat load. */
+/** Bar chart bulanan — masuk (hijau) vs keluar (merah), bar tumbuh SEKALI per sesi.
+ *  Dulu ia runtuh & tumbuh lagi tiap kali data disegarkan atau tab dibuka. */
 export default function MonthlyBars({ data }: { data: MonthBar[] }) {
-  const [grown, setGrown] = useState(false);
+  const pertama = useFirstPlay('grafik-bulanan');
+  const [grown, setGrown] = useState(!pertama);
   useEffect(() => {
-    setGrown(false);
     const id = requestAnimationFrame(() => setGrown(true));
     return () => cancelAnimationFrame(id);
-  }, [data]);
+  }, []);
 
   const max = Math.max(1, ...data.flatMap((d) => [d.masuk, d.keluar]));
   const H = 96; // tinggi area bar

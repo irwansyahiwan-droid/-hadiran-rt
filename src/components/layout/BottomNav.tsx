@@ -93,7 +93,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
         }}
       >
       <div className="relative max-w-lg mx-auto flex items-stretch h-[70px]">
-        {/* Indikator pil meluncur (spring) — slot selebar tombol, pil di area ikon.
+        {/* Indikator pil meluncur — slot selebar tombol, pil di area ikon.
             Row TANPA padding horizontal agar slot = lebar tombol persis. */}
         {activeIndex >= 0 && (
           <div
@@ -102,7 +102,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
             style={{
               width: `${100 / visibleTabs.length}%`,
               transform: `translateX(${activeIndex * 100}%)`,
-              transitionTimingFunction: 'var(--ease-spring)',
+              transitionTimingFunction: 'var(--ease-out-expo)',
             }}
           >
             {/* Pil aktif ala Google (Material 3): tonal DATAR — satu fill tint

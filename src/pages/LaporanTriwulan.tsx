@@ -438,7 +438,6 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
           rows.map((r, idx) => (
             <div
               key={r.key}
-              style={{ animationDelay: `${Math.min(idx, 6) * 0.05}s` }}
               className="rise bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4 space-y-3"
             >
               <div className="flex items-end justify-between gap-2">

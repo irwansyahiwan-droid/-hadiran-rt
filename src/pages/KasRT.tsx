@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { RefreshCw, Landmark, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Flag, FileText, Search, Download, Pencil, Plus, Trash2, Eye, EyeOff, Share2, RotateCcw, Loader2, Image as ImageIcon } from 'lucide-react';
-import { useCountUp, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
+import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
 import ClearButton from '../components/ClearButton';
 import FilterChips from '../components/FilterChips';
 import InfoTip from '../components/InfoTip';
@@ -423,7 +423,7 @@ export default function KasRTPage() {
   /* Kartu target menilai target yang tenggatnya LEWAT dgn saldo per tenggat,
      bukan saldo hari ini (lihat `saldoKasRTPer`). */
   const saldoPada = useCallback((tgl: string) => saldoKasRTPer(list, tgl), [list]);
-  const animatedSaldo = useCountUp(saldo);
+  const animatedSaldo = useCountUp(saldo, 1000, useFirstPlay('KasRT-hero'));
   const hidden = useHideAmount();
   /* Ekspor & bagikan = aksi BERAT (chunk diunduh saat diketuk + berkas dirender
      di main thread). Lihat `useAksiBerat` di lib/hooks.ts: ia yang memasang
@@ -608,7 +608,7 @@ export default function KasRTPage() {
 
   return (
     <>
-      <div className="space-y-8 pb-2 page-enter">
+      <div className="space-y-8 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP;
             tumpukan dua baris dulu menambah ±56px chrome sebelum hero. */}
         <PageHeader
@@ -1136,7 +1136,6 @@ export default function KasRTPage() {
                   type={bisaDetail ? 'button' : undefined}
                   onClick={bisaDetail ? () => { haptic(); setSelectedRow(k); } : undefined}
                   aria-label={bisaDetail ? `${editable ? 'Aksi' : 'Lihat detail'}: ${k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran')}` : undefined}
-                  style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
                   /* `items-start`, BUKAN `items-center`: judul di sini
                      `line-clamp-2` jadi barisnya bisa dua, dan dgn perataan
                      tengah tile ikon & nominal mengambang di antara baris 1

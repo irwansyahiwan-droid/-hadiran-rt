@@ -596,17 +596,6 @@ textarea:-webkit-autofill {
    menimpa input yang sudah punya focus-ring .field sendiri. SATU sumber kini
    aturan :is(...) di atas. */
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0);   }
-}
-
-.page-enter {
-  /* backwards (bukan both): jangan retain transform saat diam → cegah
-     containing block yg merusak posisi modal fixed di dalam halaman. */
-  animation: fadeIn var(--dur-masuk) ease-out backwards;
-}
-
 /* ── Panggung app: latar dalam + aura emerald lembut (brand) ──────────
    Glow halus di atas & sudut bikin tampilan "hidup"/wah tapi tetap clean;
    attachment:fixed → aura diam saat scroll (terasa atmosferik, bukan ramai).
@@ -944,7 +933,7 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   /* Nama lama tetap hidup — dipakai 4 resep tombol (.press, .btn-brand,
      .btn-danger, .btn-secondary). Sebuah invarian yang tak punya nama tak
      bisa dilanggar secara terlihat. */
-  --dur-press: var(--dur-ketuk);
+  --dur-press: var(--dur-masuk);
   /* Apple clean — pemisahan kartu dari "satu step tonal + bayangan crisp
      terarah", BUKAN halo. Halo putih dihapus (biang "berkabut"), tint emerald
      dihapus (biang muddy). Semua netral abu-ink → bayangan bersih & mahal.
@@ -1640,6 +1629,11 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
   transition-timing-function: var(--ease-out-expo);
 }
 .press:active { transform: scale(0.97); }
+/* Yang selebar kartu menyusut lebih sedikit: 3% dari 358px = 11px, terbaca
+   layar goyang — apalagi saat jari cuma hendak menggulir. */
+:is(.press, .btn-brand, .btn-danger, .btn-secondary).w-full:active { transform: scale(0.985); }
+/* Turun cepat, lepas pelan. */
+:is(.press, .btn-brand, .btn-danger, .btn-secondary):active { transition-duration: var(--dur-kilat); }
 
 /* Press feedback TRANSFORM-SAFE untuk tombol ikon/utility yang centering-nya
    sudah pakai transform (mis. "×" bersihkan: absolute + -translate-y-1/2).
@@ -1999,11 +1993,13 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%);
 }
 
-/* Staggered list entrance — set animation-delay inline per item */
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+/* Baris daftar masuk — serentak, TANPA animation-delay per baris */
+/* SATU KETUKAN = SATU GERAK (26 Des 2026, permintaan user: "waktu di klik kurang
+   enak"). Terukur: satu ketukan tab menyalakan halaman bergeser + halaman naik +
+   pudar kerangka + 60–70 baris naik bergiliran (tunda s/d 350ms) + angka &
+   grafik mengulang, baru diam 0,6–1,6 dtk — juga di kunjungan kedua. Kini yang
+   bergerak HALAMANNYA; baris hanya memudar serentak, tanpa naik & tanpa tunda. */
+@keyframes riseIn { from { opacity: 0; } to { opacity: 1; } }
 /* `backwards`, BUKAN `both` (30 Agu 2026). Keyframe akhir `riseIn` —
    opacity 1, translateY(0) — PERSIS sama dgn keadaan dasar elemen, jadi bagian
    `forwards` dari `both` tak menahan apa pun yang berguna; yang ia tahan justru
@@ -2012,10 +2008,8 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    lapisan komposit dirasterisasi grayscale — tipis & berpinggir di kartu putih,
    apa pun setelan font-smoothing. Terukur di satu layar: 18 elemen `.rise`,
    semuanya kartu daftar putih, semuanya menyimpan matrix itu.
-   `backwards` DIPERTAHANKAN & wajib: ia yang menahan baris di keyframe `from`
-   sebelum gilirannya datang, dan itulah yang membuat stagger bekerja.
-   Aman terhadap reduced-motion — blok di bawah sudah menolkan `animation-delay`. */
-.rise { animation: riseIn var(--dur-masuk) var(--ease-out-expo) backwards; }
+   Sejak 26 Des 2026 geraknya opacity saja, jadi alasan matrix itu tinggal sejarah. */
+.rise { animation: riseIn var(--dur-ketuk) var(--ease-out-expo) backwards; }
 
 /* ── Isi yang lahir DI TEMPAT (akordeon dibuka, pesan galat muncul) ──────────
    Bukan layar/lembar baru, jadi bukan `.rise` (10px, 0.5s — itu untuk daftar
@@ -2040,7 +2034,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes revealFadeIn { from { opacity: 0; } to { opacity: 1; } }
-/* `backwards`, BUKAN `both` — alasan yang sama dgn `.page-enter` di atas: `both`
+/* `backwards`, BUKAN `both` — `both`
    menahan `transform: translateY(0)` selamanya, dan elemen ber-transform jadi
    containing block bagi keturunan `position: fixed`. Hari ini semua pemakainya
    aman (ConfirmDestruktif Talangan dirender di tingkat halaman, di luar blok
@@ -2063,7 +2057,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 /* overscroll-behavior: contain → scroll di dalam sheet yang mentok tak
    "merembet" (chain) menggeser halaman di belakangnya. Berlaku utk semua
    bottom-sheet yg panel-nya jadi area scroll (mis. modal Kas RT / Setor). */
-/* fill BACKWARDS (bukan both) — alasan sama dgn .page-enter: fill-forwards
+/* fill BACKWARDS (bukan both) — fill-forwards
    MENAHAN `transform: translateY(0)` selamanya, dan di cascade nilai animasi
    menang atas inline style → transform drag-to-dismiss (ikut jari) & luncuran
    keluar dismiss() tak pernah render. Backwards: begitu entrance selesai,
@@ -2114,12 +2108,12 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    menjembatani celah → terbaca sebagai satu transformasi, bukan dua objek. */
 @keyframes cfIn  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cfOut { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(2px); } }
-.cf-in  { animation: cfIn var(--dur-lapisan) ease both; }
-.cf-out { animation: cfOut var(--dur-lapisan) ease forwards; pointer-events: none; }
+.cf-in  { animation: cfIn var(--dur-masuk) ease both; }
+.cf-out { animation: cfOut var(--dur-masuk) ease forwards; pointer-events: none; }
 
 /* Transisi antar-tab terarah (geser sesuai posisi tab) */
-@keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
 .page-in-right { animation: slideInRight var(--dur-masuk) var(--ease-out-expo) backwards; }
 .page-in-left  { animation: slideInLeft var(--dur-masuk) var(--ease-out-expo) backwards; }
 
@@ -2177,7 +2171,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
 /* Exit sub-page full-screen (Kelola Anggota, Riwayat, dst.): mundur ke arah
    datangnya (kanan) + fade — spasial konsisten dgn page-in-right. Lebih cepat
    dari enter (exit = sistem merespons). Tukar kelas via useClosePhase. */
-@keyframes slideOutRight { to { opacity: 0; transform: translateX(20px); } }
+@keyframes slideOutRight { to { opacity: 0; transform: translateX(12px); } }
 .page-out-right { animation: slideOutRight var(--dur-kilat) var(--ease-out-expo) forwards; pointer-events: none; }
 
 /* Sukses cinematic — overlay, lingkaran, centang gores, confetti */

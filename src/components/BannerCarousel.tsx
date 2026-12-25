@@ -215,7 +215,9 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
 }
 
 /** Satu easing untuk semua transisi kartu/sheen/indikator → tak drift antar-tempat. */
-const EASE = 'cubic-bezier(.22,.61,.36,1)';
+const EASE = 'cubic-bezier(.32,.72,0,1)';
+/** SATU durasi juga: dulu kartu 0,62 · pudar 0,45 · isi 0,42 — tak pernah tiba bersama. */
+const DUR = 'var(--dur-lapisan)';
 /** Drop-shadow gelap halus untuk teks putih di atas gradient/foto — jaga kontras AA tanpa glow berwarna. */
 const TEXT_SHADOW = '0 1px 3px rgba(2,12,8,.34)';
 
@@ -476,7 +478,6 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [pressed, setPressed] = useState(false);
   /* Autoplay BARU mulai setelah warga menyentuh carousel sekali (`engaged`).
      Di HP tak ada hover untuk menjeda, jadi tanpa gerbang ini kartu SALDO —
      satu-satunya angka yang ingin dibaca warga saat membuka app — berputar
@@ -498,7 +499,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
 
   // Lebar viewport → lebar & spacing kartu (responsif, mobile-first).
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [vw, setVw] = useState(340);
+  // Tebakan awal = lebar sebenarnya, supaya kartu tak meluncur ke tempatnya tiap Beranda dibuka.
+  const [vw, setVw] = useState(() => Math.min(document.documentElement.clientWidth || 340, 512));
   useLayoutEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
@@ -607,7 +609,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     movedRef.current = false;
     startX.current = e.clientX;
     startY.current = e.clientY;
-    setPressed(true); pressedRef.current = true;
+    pressedRef.current = true;
     // Sengaja TIDAK setPointerCapture di sini — capture sejak sentuh bisa menelan
     // klik tombol di dalam kartu (Terkumpul/Talangan/Setor Kas RT, chevron CTA).
     // Capture baru dipasang saat drag benar-benar mulai (di onMove).
@@ -637,7 +639,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     if (didDrag) ni = Math.max(0, Math.min(count - 1, index + Math.round(-d / spacing)));
     setDrag(0);
     setDragging(false); draggingRef.current = false;
-    setPressed(false); pressedRef.current = false;
+    pressedRef.current = false;
     // Swipe pertama membangunkan autoplay; swipe berikutnya = ambil alih → stop.
     if (didDrag) { if (engaged) setStopped(true); else setEngaged(true); }
     if (ni !== index) { haptic(); setIndex(ni); }
@@ -684,7 +686,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
           const ad = Math.abs(d);
           const c1 = Math.min(ad, 1);
           const active = i === index;
-          const scale = (1 - c1 * (1 - SKALA_SAMPING)) * (pressed && active && !dragging ? 0.985 : 1);
+          const scale = (1 - c1 * (1 - SKALA_SAMPING));
           // Tetangga sedikit mundur, tapi tetap terbaca sebagai KARTU berwarna.
           const opacity = Number((1 - c1 * 0.3).toFixed(3));
           // Konten (eyebrow/judul/desc/nominal) memudar LEBIH CEPAT dari kartunya:
@@ -726,7 +728,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 borderRadius: 'var(--hero-radius)', padding: 24, boxSizing: 'border-box', background: grad, color: '#fff',
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
                 opacity, zIndex: z, willChange: 'transform, opacity',
-                transition: dragging ? 'none' : `transform 0.62s ${EASE}, opacity 0.45s ${EASE}, box-shadow 0.45s ${EASE}`,
+                transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,
                 boxShadow: active
                   ? 'var(--slide-shadow)'
                   : '0 10px 24px -18px rgba(0,0,0,.32)',
@@ -741,7 +743,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 style={{
                   inset: '-12%',
                   transform: `translateX(${(-d * 16 * pf).toFixed(2)}px) translateY(${(-d * 4 * pf).toFixed(2)}px)`,
-                  transition: dragging ? 'none' : `transform 0.62s ${EASE}`,
+                  transition: dragging ? 'none' : `transform ${DUR} ${EASE}`,
                 }}
               >
                 <div className="absolute" style={{ top: '-26%', right: '-16%', width: '76%', height: '76%', background: 'radial-gradient(circle at 62% 38%, rgba(255,255,255,.18), rgba(255,255,255,0) 62%)' }} />
@@ -777,13 +779,13 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    selaras dgn aria-hidden kartu (tak ada focusable di dalam aria-hidden). */
                 <div
                   className="relative z-[3] flex h-full flex-col"
-                  style={{ opacity: contentOpacity, transition: dragging ? 'none' : `opacity 0.42s ${EASE}` }}
+                  style={{ opacity: contentOpacity, transition: dragging ? 'none' : `opacity ${DUR} ${EASE}` }}
                   {...(!active ? ({ inert: '' } as Record<string, string>) : {})}
                 >
                   {heroSlide}
                 </div>
               ) : (
-                <div className="relative z-[3] flex h-full flex-col" style={{ textShadow: TEXT_SHADOW, opacity: contentOpacity, transition: dragging ? 'none' : `opacity 0.42s ${EASE}` }}>
+                <div className="relative z-[3] flex h-full flex-col" style={{ textShadow: TEXT_SHADOW, opacity: contentOpacity, transition: dragging ? 'none' : `opacity ${DUR} ${EASE}` }}>
                   {/* Chevron CTA mid-kanan (slide dengan tujuan navigasi). Hover =
                       cincin MENGUAT, latar tak disentuh (resep `.pilihan-hover`):
                       menaikkan fill putih justru menurunkan kontras chevron putih.
@@ -936,7 +938,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                     Rel abu ini juga bikin bar progress autoplay akhirnya terbaca. */}
                 <span
                   className="block h-1 overflow-hidden rounded-full bg-control dark:bg-control-dark transition-colors group-hover:bg-ink-faint dark:group-hover:bg-gray-400"
-                  style={{ width: isActive ? 26 : 7, transition: reduced ? 'none' : `width 0.42s ${EASE}` }}
+                  style={{ width: isActive ? 26 : 7, transition: reduced ? 'none' : `width ${DUR} ${EASE}` }}
                 >
                   {isActive && !reduced && !stopped && engaged && (
                     <span ref={progressBarRef} className="block h-full w-full origin-left rounded-full bg-brand dark:bg-brand-linkDark" style={{ transform: 'scaleX(0)' }} />

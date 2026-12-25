@@ -10,7 +10,7 @@ import { useDialog } from '../hooks/useDialog';
 import { useJagaIsian } from '../hooks/useJagaIsian';
 import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
-import { useCountUp, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
+import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
 import AvatarPeci from '../components/AvatarPeci';
 import EmptyState from '../components/EmptyState';
 import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
@@ -324,7 +324,7 @@ export default function KasHadiranPage() {
   const totalSetor = transaksi.filter(t => t.tipe === 'setor_kas_rt').reduce((s, t) => s + t.nominal, 0);
   const totalKasTerkumpul = tarikanSelesai.reduce((s, t) => s + (t.total_terkumpul ?? 0), 0);
   const saldo = hitungSaldoHadiran(totalKasTerkumpul, totalTalanganBelum, totalSetor);
-  const animatedSaldo = useCountUp(saldo);
+  const animatedSaldo = useCountUp(saldo, 1000, useFirstPlay('KasHadiran-hero'));
   /* Aksi BERAT (chunk diunduh saat diketuk + berkas dirender di main thread).
      Satu instans per TOMBOL, bukan satu untuk halaman: latch-nya per instans,
      jadi menyatukannya membuat "Bagikan" ikut terkunci saat PDF disiapkan. */
@@ -943,7 +943,7 @@ export default function KasHadiranPage() {
                   action={{ label: 'Reset filter', icon: RotateCcw, onClick: () => setHadiranFilter('semua') }}
                 />
               ) : (
-                displayTarikan.map((t, idx) => {
+                displayTarikan.map((t) => {
                   const kasHadiran = t.total_terkumpul ?? 0;
                   // Sohibul Bait = 45.000 per pembayar; kas = 5.000 per pembayar → sohibul = kas × 9
                   const sohibulTerima = kasHadiran * 9;
@@ -954,7 +954,6 @@ export default function KasHadiranPage() {
                     <div
                       key={t.id}
                       className="rise lift bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 overflow-hidden"
-                      style={{ animationDelay: `${Math.min(idx, 10) * 0.05}s` }}
                     >
 
                       {/* ── Timeline mini-header ─────────────────────── */}

@@ -521,7 +521,7 @@ export default function JadwalWargaPage() {
           style={{
             width: 'calc(50% - 0.25rem)',
             transform: subTab === 'anggota' ? 'translateX(0)' : 'translateX(100%)',
-            transitionTimingFunction: 'var(--ease-spring)',
+            transitionTimingFunction: 'var(--ease-out-expo)',
           }}
         />
         {(SUB_TABS).map(([id, label, Icon], i) => (
@@ -650,8 +650,6 @@ export default function JadwalWargaPage() {
                        rem) sudah menghabiskan 361px SEBELUM nama dapat ruang —
                        jadi tak ada yang bisa mengalah dan chip mendorong halaman
                        geser samping. Dengan wrap, chip turun sebaris. */
-                    /* Stagger masuk — dialek gerak bersama (lihat Jadwal.tsx). */
-                    style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
                     /* gap-2, bukan gap-3: baris ini punya EMPAT kolom (nomor ·
                        avatar · nama · chip), bukan dua seperti baris Jadwal.
                        Tiga celah × 4px selisih = 12px yang diambil dari nama —
@@ -752,8 +750,6 @@ export default function JadwalWargaPage() {
                 return (
                   <div
                     key={t.id}
-                    /* Stagger masuk — dialek gerak bersama (lihat Jadwal.tsx). */
-                    style={{ animationDelay: `${Math.min(idx, 10) * 0.035}s` }}
                     className={`rise flex items-center gap-2 px-4 py-4 [--di-l:4rem] ${!isLast ? 'divide-inset' : ''}`}
                   >
                     {/* Badge nomor = IDENTITAS, netral. Statusnya dulu ter-encode
