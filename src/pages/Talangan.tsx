@@ -371,7 +371,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
             tombol barisnya. Waktu isi baris dipindah ke perataan atas tapi wadah
             ini masih `items-center`, WA tertinggal mengambang di tengah dan
             terpisah jauh dari chevron — dua kolom kanan yang tak lagi sejajar. */}
-        <div className="flex items-start">
+        <div className="baris-lentur flex items-start">
           <button
             onClick={() => setExpandedId(isExpanded ? null : g.warga_id)}
             aria-expanded={isExpanded}
@@ -384,7 +384,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                17 / 19 / 28px dari baris pertama nama, tergantung barisnya satu
                atau dua). Kini semuanya bertumpu pada baris PERTAMA nama, sama
                seperti baris mutasi Kas RT & kolom Rekap per Kategori. */
-            className="flex-1 min-w-0 flex items-start gap-3 px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 transition-colors text-left cursor-pointer"
+            className="baris-lentur [--ubin:3.05rem] flex-1 min-w-0 flex items-start gap-3 px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 transition-colors text-left cursor-pointer"
           >
             {/* Avatar 36 (bukan 44) & padding 16 (bukan 20): baris ini menanggung
                 blok shrink-0 avatar, chevron & tombol WA (nominal dulu juga,
@@ -476,7 +476,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
         {isExpanded && (
           <div className="reveal border-t border-line dark:border-gray-800 list-inset [--di-l:3.75rem] [--di-r:1rem]">
             {(showAll ? [...belumEntries, ...lunasEntries] : belumEntries).map(t => (
-              <div key={t.id} className="flex items-center gap-2 px-4 py-3">
+              <div key={t.id} className="baris-lentur [--ubin:2.8rem] flex items-center gap-2 px-4 py-3">
                 <div className={`icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-caption font-bold ${
                   t.status_lunas
                     ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300'

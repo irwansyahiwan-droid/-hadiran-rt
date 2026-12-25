@@ -383,7 +383,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
       key={trx.id}
       onClick={() => { haptic(); setSelectedTrx(trx); }}
       style={{ animationDelay: `${Math.min(idx, 8) * 0.04}s` }}
-      className={`press rise w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup ? '' : 'divide-inset'}`}
+      className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup ? '' : 'divide-inset'}`}
     >
       {ubinTrx(trx.tipe)}
       <div className="flex-1 min-w-0">
@@ -448,7 +448,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           }}
           aria-expanded={open}
           style={{ animationDelay: `${Math.min(idx, 8) * 0.04}s` }}
-          className={`press rise w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup && !open ? '' : 'divide-inset'}`}
+          className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup && !open ? '' : 'divide-inset'}`}
         >
           {ubinTrx(run.items[0].tipe)}
           {/* Hierarki dibalik dari `sub` aslinya: NOMOR TARIKAN jadi judul, jenis
@@ -552,7 +552,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             persis jenis cacat yang paling gampang tertangkap mata ("hampir
             sejajar"), dan alasan yang sama sudah dipakai SectionTitle untuk
             menolak `px-1`. Satu kartu = satu tepi. */}
-        <div className={`flex items-baseline justify-between gap-3 px-4 pt-5 pb-3 ${gi > 0 ? 'border-t border-line dark:border-gray-800' : ''}`}>
+        <div className={`flex flex-wrap items-baseline justify-between gap-x-3 px-4 pt-5 pb-3 ${gi > 0 ? 'border-t border-line dark:border-gray-800' : ''}`}>
           <span className="text-micro font-semibold uppercase tracking-wide angka-prosa text-ink-faint dark:text-gray-400">{g.label}</span>
           {/* Tanpa merah (26 Sep 2026): di Beranda SATU-SATUNYA arus negatif
               adalah setoran ke Kas RT (baris talangan selalu masuk), jadi net
@@ -932,7 +932,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                       membawa satu hal saja: siapa. */}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="baris-lentur [--sisa:0px] flex items-center justify-between gap-2">
                     <p className="text-body font-semibold text-ink dark:text-gray-100 leading-tight potong-lentur flex-1">{j.sohibul_bait ? j.sohibul_bait.nama : <span className="font-medium text-ink-faint dark:text-gray-400">{SOHIBUL_KOSONG}</span>}</p>
                     {/* Pil "Giliran berikutnya" DIBUANG dari baris `next`
                         (30 Agu 2026) — ORNAMEN KEEMPAT untuk satu fakta yang

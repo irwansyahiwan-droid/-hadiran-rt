@@ -1433,6 +1433,23 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   }
 }
 
+/* ── Baris daftar saat huruf browser DIPERBESAR (25 Des 2026) ───────────────
+   Baris = [ubin] [nama `flex-1 min-w-0`] [nominal/tombol `shrink-0`]. Pada teks
+   200% ubin & tombol (rem) ikut dua kali lipat, dan yang menyusut cuma nama:
+   terukur 0px @390 — "Jadwal Berikutnya" mencetak "Terjadwal" + tanggal TANPA
+   nama. Di sini nama mengambil sisa baris di samping ubinnya, sisanya turun
+   rata kanan (kolom uang tetap satu tepi); `--sisa: 0px` = rata kiri.
+   `--ubin` = lebar ubin + jaraknya (0 kalau tak ada).
+   18em = 288px pada font 16px, jadi TAK PERNAH menyala di ukuran huruf biasa
+   (320px sekalipun); pada 200% = 576px, menyala di semua HP. Bukan 22.4em:
+   itu juga menyala di 320px berhuruf biasa, yang susunannya sudah diputuskan. */
+@media (max-width: 18em) {
+  .baris-lentur { flex-wrap: wrap; row-gap: 0.25rem; }
+  .baris-lentur > .flex-1 { flex-basis: calc(100% - var(--ubin, 0px)); }
+  .baris-lentur > :last-child:not(.flex-1) { margin-left: var(--sisa, auto); max-width: 100%; }
+  .aksi-lentur { flex-wrap: wrap; justify-content: flex-end; }
+}
+
 /* ── Icon tile — chip ikon tonal DATAR (Material 3) ────────────────────────
    MATERIAL-FLAT (2 Jul): sheen + ring + contact dibuang — chip ikon = tint
    bg-*-100 polos dari Tailwind di call-site, persis tonal chip Google/myBCA.

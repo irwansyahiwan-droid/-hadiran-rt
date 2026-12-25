@@ -220,7 +220,7 @@ interface KasHadiranCache {
    kata seperti "Robyansyah" patah di tengah ("Robyansya" / "h") — `audit:kata-
    patah` (15 Okt 2026, data Tarikan #23). Bertumpuk, kolom nama ±204px. Di
    360/390px tetap sebaris, tak berubah. */
-const KOLOM_NAMA_LABEL = 'flex-1 min-w-0 flex items-center gap-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-1';
+const KOLOM_NAMA_LABEL = 'baris-lentur flex-1 min-w-0 flex items-center gap-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-1';
 
 export default function KasHadiranPage() {
   const { isBendahara } = useAuthContext();

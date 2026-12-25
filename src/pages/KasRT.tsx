@@ -1149,7 +1149,7 @@ export default function KasRTPage() {
                      365–320px: ≥370 hampir semua 64 · 345–369 ±69 (360: 37×64 +
                      12×83) · <345 ±79 (320: 11×64 + 38×83). Kesalahan panjang
                      halaman sisa ±20px lawan 357/604px dulu. */
-                  className={`rise w-full text-left flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_64px] max-[369px]:[contain-intrinsic-block-size:auto_69px] max-[344px]:[contain-intrinsic-block-size:auto_79px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
+                  className={`rise baris-lentur [--ubin:2.8rem] w-full text-left flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_64px] max-[369px]:[contain-intrinsic-block-size:auto_69px] max-[344px]:[contain-intrinsic-block-size:auto_79px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
                 >
                   {/* Saldo Awal NETRAL (27 Sep 2026): ia titik mulai, bukan
                       pemasukan — tak ikut Penerimaan di rekap, dan hero, rekap &

@@ -1396,7 +1396,7 @@ export default function JadwalPage() {
                    lengkung sudut kartu dan `border-l` menggeser isinya 1px dari
                    baris di bawahnya. Sinyalnya tetap dua: posisi teratas dan
                    satu-satunya tombol yang berlabel kata ("Proses"). */
-                className={`rise flex items-center gap-3 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
+                className={`rise baris-lentur [--ubin:2.55rem] flex items-center gap-3 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
               >
                 {/* Nomor tarikan — INDEKS, bukan judul (24 Agu 2026).
                     Dulu `text-subtitle font-bold`: ukuran & bobot yang persis sama
@@ -1436,7 +1436,7 @@ export default function JadwalPage() {
                          kanan (glyph-nya 20px di tengah kotak, jadi tetap berjarak).
                          16px itu persis yang kurang: tanggal "Jum, 15 Jan 2027"
                          terbelah jadi "Jum," / "15 Jan 2027" di 320px. */
-                      <div className="flex items-center gap-2 max-[359px]:gap-0 max-[359px]:-mr-2 shrink-0">
+                      <div className="aksi-lentur flex items-center gap-2 max-[359px]:gap-0 max-[359px]:-mr-2 shrink-0">
                         {isSelesai ? (
                           <button
                             onClick={() => { haptic(); setNavigatingId(t.id); setSelectedTarikan(t); }}
