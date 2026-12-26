@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { AlertTriangle, RefreshCw, ArrowUpRight, ArrowDownLeft, Wallet, ArrowLeftRight, CalendarDays, Receipt, Eye, EyeOff, ChevronRight, ChevronDown, Crown, Check } from 'lucide-react';
+import NominalDetail from '../components/NominalDetail';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import { showToast } from '../lib/toast';
@@ -1043,12 +1044,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           </div>
           </div>
           <div className="inset-soft rounded-2xl p-4 space-y-3 mt-4">
-            <div className="flex items-center justify-between">
-              <span className="text-body text-ink-faint dark:text-gray-400">Nominal</span>
-              <span className={`font-display text-amount font-semibold tabular-nums ${warnaNominal(selectedTrx.tipe, selectedTrx.nominal)}`}>
-                {teksNominal(selectedTrx.nominal)}
-              </span>
-            </div>
+            <NominalDetail teks={teksNominal(selectedTrx.nominal)} warna={warnaNominal(selectedTrx.tipe, selectedTrx.nominal)} />
             {selectedTrx.saldoSetelah !== null && (
               <div className="flex items-center justify-between">
                 <span className="text-body text-ink-faint dark:text-gray-400">Saldo setelah</span>

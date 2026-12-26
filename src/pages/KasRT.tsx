@@ -13,6 +13,7 @@ import { formatRupiahArah, formatRupiahPlain, formatTanggal, formatTanggalRingka
 import HeroSaldo, { HeroAction } from '../components/HeroSaldo';
 import PageHeader from '../components/layout/PageHeader';
 import EmptyState from '../components/EmptyState';
+import NominalDetail from '../components/NominalDetail';
 import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
 
 /* Kalimat layar kosong daftar mutasi — SATU sumber untuk `EmptyState` dan
@@ -1282,21 +1283,14 @@ export default function KasRTPage() {
             </div>
             </div>
             <div className="inset-soft rounded-2xl p-4 space-y-3 mt-4">
+              <NominalDetail
+                teks={maskRp(`${selectedRow.tipe === 'masuk' ? '+' : '-'}${formatRupiahPlain(selectedRow.nominal)}`, hidden, 4)}
+                warna={selectedRow.tipe === 'masuk' ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}
+              />
               <div className="flex items-center justify-between">
                 <span className="text-body text-ink-faint dark:text-gray-400">Tipe</span>
                 <span className={`text-body font-semibold ${selectedRow.tipe === 'masuk' ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}`}>
                   {selectedRow.tipe === 'masuk' ? 'Pemasukan' : 'Pengeluaran'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-body text-ink-faint dark:text-gray-400">Nominal</span>
-                {/* Wajah nominal KANONIK (`text-amount font-semibold`) — sama
-                    persis dgn baris "Jumlah" di sheet detail Beranda: panel
-                    `.inset-soft` yang sama, label `text-body` yang sama, pekerjaan
-                    yang sama. Dulu di sini 16px/700, di sana 17px/600: satu
-                    pekerjaan, dua kostum. */}
-                <span className={`font-display text-amount font-semibold tabular-nums ${selectedRow.tipe === 'masuk' ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}`}>
-                  {maskRp(`${selectedRow.tipe === 'masuk' ? '+' : '-'}${formatRupiahPlain(selectedRow.nominal)}`, hidden, 4)}
                 </span>
               </div>
               {/* Kategori & saldo berjalan: keduanya TURUN dari baris daftar ke

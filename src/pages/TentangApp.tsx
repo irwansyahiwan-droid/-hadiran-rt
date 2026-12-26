@@ -107,7 +107,7 @@ export default function TentangApp({ open, onClose }: Props) {
           <ul className="space-y-3">
             {IURAN.map((i) => (
               <li key={i.b} className="flex gap-3">
-                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
                 <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{i.b}:</b> {ikatFrasa(i.t)}
                 </p>
@@ -136,7 +136,7 @@ export default function TentangApp({ open, onClose }: Props) {
           <ul className="space-y-3">
             {sumber(jumlahAktif).map((s) => (
               <li key={s.b} className="flex gap-3">
-                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
                 <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{s.b}:</b> {ikatFrasa(s.t)}
                 </p>
@@ -153,7 +153,7 @@ export default function TentangApp({ open, onClose }: Props) {
           <ul className="space-y-3">
             {KEAMANAN.map((k) => (
               <li key={k.b} className="flex gap-3">
-                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
                 <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{k.b}:</b> {ikatFrasa(k.t)}
                 </p>

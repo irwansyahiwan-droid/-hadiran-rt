@@ -303,6 +303,8 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
                     label={isDark ? 'Mode Terang' : 'Mode Gelap'}
                     onClick={onToggleTheme}
                   />
+                  {/* Garis: keluar bukan sekadar menu lain. */}
+                  <div role="separator" className="my-2 mx-3 h-px bg-line dark:bg-white/10" />
                   <MenuItem icon={LogOut} label="Keluar" onClick={onLogout} danger />
                 </div>
               </>

@@ -1335,7 +1335,7 @@ export default function KasHadiranPage() {
                           <span className="text-ink-sub dark:text-gray-400">Potongan admin</span>
                           <span className="font-display font-semibold tabular-nums text-neg dark:text-rose-400 whitespace-nowrap">{maskRp(`-${formatRupiahPlain(POTONGAN_ADMIN)}`, hidden, 4)}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-3 pt-2 border-t border-line dark:border-gray-800">
+                        <div className="flex items-center justify-between gap-3 pt-2 border-t border-line dark:border-white/10">
                           <span className="font-bold text-ink dark:text-gray-100">Diterima bersih</span>
                           <span className="font-display font-semibold tabular-nums text-pos dark:text-emerald-400 whitespace-nowrap">{maskRp(formatRupiahPlain(pendapatanBersih), hidden, 4)}</span>
                         </div>

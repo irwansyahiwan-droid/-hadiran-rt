@@ -20,7 +20,7 @@ export default function EmptyState({ icon: Icon, title, subtitle, className = ''
     <div data-keadaan="kosong" className={`flex flex-col items-center justify-center text-center px-6 py-12 ${className}`}>
       <div className="relative w-28 h-24 mb-4">
         {/* Backdrop lembut */}
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-100/70 to-emerald-50/40 dark:from-gray-800 dark:to-gray-800/50" />
+        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#DAF1E5] to-[#F3F9F6] dark:from-gray-800 dark:to-gray-800/50" />
 
         {/* Tiga bintik dekoratif DIBUANG (6 Agu). Kelas `.blob` yang membuatnya
             mengambang sudah dihapus 10 Jul, jadi yang tersisa cuma tiga titik
@@ -34,12 +34,12 @@ export default function EmptyState({ icon: Icon, title, subtitle, className = ''
             empty-state terasa "milik app ini", bukan SaaS generik. Emerald (bukan
             emas: jaga scope `--gold-songket` honor). Statik di belakang tile yang
             mengambang → parallax halus. */}
-        <span aria-hidden className="absolute inset-0 m-auto w-[68px] h-[68px] rotate-45 rounded-[15px] border border-emerald-400/35 dark:border-emerald-300/15" />
+        <span aria-hidden className="absolute inset-0 m-auto w-[68px] h-[68px] rotate-45 rounded-[15px] border border-brand-link/20 dark:border-emerald-300/15" />
 
         {/* Tile ikon di tengah — token `lift` (crisp card language), bukan shadow-lg
             generik. `empty-bob` = pop masuk lalu mengambang halus (scene bernapas). */}
         <div className="empty-bob lift absolute inset-0 m-auto w-14 h-14 rounded-2xl bg-white dark:bg-gray-900 flex items-center justify-center">
-          <Icon className="w-7 h-7 text-emerald-500 dark:text-emerald-400" />
+          <Icon className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
         </div>
       </div>
 

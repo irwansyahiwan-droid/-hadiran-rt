@@ -1207,6 +1207,16 @@ html:not(.dark) .bg-brand { background-color: #11614A; }
 .dark .bg-brand { background-color: #166349; } /* putih 7,20:1 */
 /* Tile status hijau: emerald-100 stok (#D1FAE5) terbaca mint neon di kanvas pucat. */
 html:not(.dark) .bg-emerald-100 { background-color: #DAF1E5; }
+/* Tint lain ikut (26 Des 2026): mint & kuning stok Tailwind → sage & krem yang
+   sekeluarga kanvas. `:where()` supaya `hover:`/`active:` di call-site tetap menang. */
+:where(html:not(.dark)) .bg-emerald-50 { background-color: #EDF7F1; }
+:where(html:not(.dark)) :is(.bg-emerald-50\/50, .bg-emerald-50\/40, .bg-emerald-50\/70) { background-color: rgba(237, 247, 241, 0.7); }
+:where(html:not(.dark)) .border-emerald-100 { border-color: #D5EADF; }
+:where(html:not(.dark)) :is(.border-emerald-200, .border-emerald-200\/70) { border-color: #BCDDCB; }
+:where(html:not(.dark)) :is(.ring-emerald-200, .ring-emerald-200\/60) { --tw-ring-color: #BCDDCB; }
+:where(html:not(.dark)) :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-50\/60) { background-color: #FDF9EE; }
+:where(html:not(.dark)) .bg-amber-100 { background-color: #FAEFD4; }
+:where(html:not(.dark)) :is(.border-amber-100, .border-amber-200, .border-amber-200\/60, .border-amber-200\/70) { border-color: #EFDDB2; }
 /* Latar sheet & dialog: hijau-gelap, bukan abu. Kepekatannya setara black/40 & /50. */
 html:not(.dark) .sheet-backdrop.bg-black\/40 { background-color: rgba(8, 24, 18, 0.44); }
 html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgba(8, 24, 18, 0.54); }
