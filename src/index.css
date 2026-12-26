@@ -639,6 +639,14 @@ html:not(.dark) .text-gray-500 { color: #1D2D23; }  /* gray-500→slate-700: teg
    (ink > sub > faint), bukan seluruh ramp abu Tailwind — `.text-slate-600`
    sudah dilipat ke sini lebih dulu dgn alasan yang sama. */
 html:not(.dark) .text-gray-600 { color: #1D2D23; }  /* gray-600→faint: buang tangga terbalik (7,68:1 di kanvas) */
+/* DUA RUNG SAJA (26 Des 2026): `ink` untuk nama/judul/nominal, `ink-sub` untuk
+   keterangan. Sejak keterangan dipekatkan ke #1D2D23 (30 Sep), gray-900 #1B2C23
+   & gray-800 #26362D mentah jadi SETARA dgn keterangan di bawahnya, dan gray-700
+   #34453B lebih PUDAR darinya — baris total Tutup Buku terbaca lebih lemah
+   daripada rinciannya. 239+64 teks utama kini satu tinta dgn Beranda. */
+html:not(.dark) .text-gray-900,
+html:not(.dark) .text-gray-800 { color: #07160D; }
+html:not(.dark) .text-gray-700 { color: #1D2D23; }
 
 /* ── Kontras teks (DARK MODE) — cermin aturan light di atas ──────────────────
    Pass KONTRAS MAKSIMAL (4 Agu 2026). Sisi TERANG punya remap tangga teks sejak
@@ -1832,7 +1840,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   .field {
     @apply w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800
            border border-control dark:border-control-dark
-           text-body text-gray-900 dark:text-gray-100
+           text-body text-ink dark:text-gray-100
            placeholder-gray-500 dark:placeholder-gray-400;
   }
   /* ── Label kolom isian — SATU resep ────────────────────────────────────

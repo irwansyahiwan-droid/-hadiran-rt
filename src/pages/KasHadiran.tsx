@@ -857,7 +857,7 @@ export default function KasHadiranPage() {
                 pil hitungan, dan ketiga baris semuanya duduk di tepi isi kartu —
                 panel inilah yang menyimpang. */}
             <div className={`-mx-3 flex items-center justify-between gap-3 rounded-2xl p-3 mt-1 ${saldo < 0 ? 'bg-rose-50 dark:bg-rose-900/20' : 'bg-emerald-50 dark:bg-emerald-900/20'}`}>
-              <p className="text-body font-bold text-gray-800 dark:text-gray-200">Total Bersih</p>
+              <p className="text-body font-bold text-ink dark:text-gray-100">Total Bersih</p>
               <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-pos dark:text-pos-dark'}`}>
                 {maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 4)}
               </span>
@@ -1041,7 +1041,7 @@ export default function KasHadiranPage() {
                         <div className="flex items-center justify-between text-body text-ink-sub dark:text-gray-400 mb-2">
                           <span>
                             Kas Hadiran{' '}
-                            <span className="font-display font-semibold tabular-nums text-gray-800 dark:text-gray-200">{formatRupiahPlain(kasHadiran)}</span>
+                            <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100">{formatRupiahPlain(kasHadiran)}</span>
                           </span>
                           <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
                         </div>
@@ -1341,7 +1341,7 @@ export default function KasHadiranPage() {
                             <span className="w-5 text-right text-micro font-semibold tabular-nums text-ink-faint dark:text-gray-400 shrink-0">{i + 1}</span>
                             <AvatarPeci nama={p.nama} ukuran={8} />
                             <span className={KOLOM_NAMA_LABEL}>
-                              <span className="flex-1 text-body font-medium text-gray-800 dark:text-gray-200 potong-lentur">{p.nama}</span>
+                              <span className="flex-1 text-body font-medium text-ink dark:text-gray-100 potong-lentur">{p.nama}</span>
                               <Tag tone="info"><Coins className="w-3 h-3" />Titip</Tag>
                             </span>
                           </div>
@@ -1358,7 +1358,7 @@ export default function KasHadiranPage() {
                             <span className="w-5 text-right text-micro font-semibold tabular-nums text-ink-faint dark:text-gray-400 shrink-0">{i + 1}</span>
                             <AvatarPeci nama={p.nama} ukuran={8} />
                             <span className={KOLOM_NAMA_LABEL}>
-                              <span className="flex-1 text-body font-medium text-gray-800 dark:text-gray-200 potong-lentur">{p.nama}</span>
+                              <span className="flex-1 text-body font-medium text-ink dark:text-gray-100 potong-lentur">{p.nama}</span>
                               {p.lunas ? (
                                 <Tag tone="success"><Check className="w-3 h-3" />Lunas</Tag>
                               ) : (
@@ -1378,7 +1378,7 @@ export default function KasHadiranPage() {
                           <div key={p.id} className="flex items-center gap-3 py-2">
                             <span className="w-5 text-right text-micro font-semibold tabular-nums text-ink-faint dark:text-gray-400 shrink-0">{i + 1}</span>
                             <AvatarPeci nama={p.nama} ukuran={8} />
-                            <span className="flex-1 text-body font-medium text-gray-800 dark:text-gray-200 potong-lentur">{p.nama}</span>
+                            <span className="flex-1 text-body font-medium text-ink dark:text-gray-100 potong-lentur">{p.nama}</span>
                             {/* emerald-500 di atas putih cuma 2,50:1. Ia lolos
                                 sapuan karena barisnya sudah berlabel teks
                                 ("Hadir (N)" + nama) sehingga centang ini

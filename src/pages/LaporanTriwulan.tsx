@@ -52,7 +52,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
         {!!saldoAwal && (
           <div className="flex items-center justify-between text-caption">
             <span className="text-gray-500 dark:text-gray-400">Saldo Awal</span>
-            <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldoAwal < 0 ? 'text-neg dark:text-rose-400' : 'text-gray-700 dark:text-gray-300'}`}>{formatRupiahBertanda(saldoAwal)}</span>
+            <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldoAwal < 0 ? 'text-neg dark:text-rose-400' : NETRAL}`}>{formatRupiahBertanda(saldoAwal)}</span>
           </div>
         )}
         <div className="flex items-center justify-between text-caption">
@@ -84,7 +84,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${keluarTransfer || keluar === 0 ? NETRAL : 'text-neg dark:text-rose-400'}`}>{formatRupiahArah(keluar, '-')}</span>
         </div>
         <div className="flex items-center justify-between text-caption pt-2 border-t border-line dark:border-white/10">
-          <span className="font-semibold text-gray-700 dark:text-gray-300">{saldoLabel}</span>
+          <span className="font-semibold text-ink dark:text-gray-100">{saldoLabel}</span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-gray-900 dark:text-gray-100'}`}>
             {saldo < 0 ? '-' : ''}{formatRupiahPlain(saldo)}
           </span>

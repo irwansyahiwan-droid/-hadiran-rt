@@ -243,12 +243,16 @@ export default {
              Ini pelajaran ke-30 terulang di sisi TERANG — pass 26 Agu mengukur
              ulang permukaan GELAP saja. Kini 7,16:1 di kanvas #CFE6D8,
              9,09 di kartu, 9,41 di putih. ΔH 0,04° ΔC 0,0036 (rona terkunci). */
-          link: '#005044',    // teal-green untuk tautan "Lihat semua"
+          /* #005044 → #05543E (26 Des 2026) = `pos`: rona 178° (kebiruan) di
+             samping hero & kartu 160° terbaca hijau KEDUA. 8,96 putih · 8,0 kanvas. */
+          link: '#05543E',    // hijau tautan "Lihat semua"
           /* #1A9B86 → #34D399 (emerald-400): teal lama cuma 5,13:1 di atas kartu
              gray-900. #34D399 = 9,25:1, DAN menyatukan aksen gelap app — warna
              ini sudah dipakai cincin fokus `.field` gelap, jadi bukan hex baru:
              satu mint untuk tautan, tab aktif, fokus, accent-color, ::selection. */
-          linkDark: '#34D399', // pasangan link utk dark mode (tab aktif + tautan) — SATU sumber
+          /* #34D399 → #41DCA1 (26 Des 2026) = `pos.dark`: nilai remap emerald-400
+             sejak 26 Agu; tautan & tab aktif terlewat waktu itu. */
+          linkDark: '#41DCA1', // pasangan link utk dark mode (tab aktif + tautan) — SATU sumber
         },
         /* ── Semantik nominal: SATU hijau, SATU merah, SATU amber ──────
            Hindari campur red/rose & green/emerald di satu layar. */

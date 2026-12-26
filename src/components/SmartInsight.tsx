@@ -67,7 +67,7 @@ export default function SmartInsight({ label, current, previous, className = '' 
       ? { ic: TrendingUp, c: 'text-pos dark:text-pos-dark', bg: 'bg-emerald-50 dark:bg-emerald-900/20' }
       : dir === 'down'
       ? { ic: TrendingDown, c: 'text-neg dark:text-neg-dark', bg: 'bg-rose-50 dark:bg-rose-900/20' }
-      : { ic: Minus, c: 'text-gray-500 dark:text-gray-400', bg: 'bg-gray-100 dark:bg-gray-800' };
+      : { ic: Minus, c: 'text-ink-sub dark:text-gray-200', bg: 'bg-brand-tint dark:bg-brand-tint-gelap' };
   const Ic = tone.ic;
 
   return (
