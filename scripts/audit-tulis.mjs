@@ -433,7 +433,9 @@ await ujiNolBaris(
        teksnya kosong (tutup & muat-ulang di kepala overlay), dan `.first()` lalu
        mendarat di sana alih-alih di baris warga — form tak pernah terbuka dan
        sapuan melaporkannya sbg "PROBE CACAT" tanpa menyebut sebabnya. */
-    const baris = page.locator('[role="dialog"] button')
+    /* Tombol "+ Anggota" kini duduk DI ATAS daftar dgn teks "Anggota" (nama
+       aksesibelnya "Tambah anggota"), jadi saringan teks saja mendarat di sana. */
+    const baris = page.locator('[role="dialog"] button:not([aria-label="Tambah anggota"])')
       .filter({ hasText: /\S/ })
       .filter({ hasNotText: /Tambah|Cari|Tutup|Muat|Simpan/i });
     if (!(await baris.count())) return null;

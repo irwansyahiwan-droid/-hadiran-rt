@@ -137,7 +137,7 @@ function HeroKerangka() {
       {/* Tombol asli PUTIH di kedua tema, jadi barnya pun satu nada di kedua tema:
           brand tipis (label aslinya bertinta brand), bukan `.skeleton` yang di
           mode gelap jadi garis hitam pekat di atas putih. */}
-      <div className="relative min-h-[44px] rounded-2xl bg-white py-3 text-center text-body">
+      <div className="relative min-h-[44px] rounded-xl bg-white py-3 text-center text-body">
         <span className="inline-block h-3.5 w-48 max-w-[70%] align-middle rounded-full bg-brand/15" />
       </div>
     </div>
@@ -187,8 +187,8 @@ function TriwulanKerangka() {
         ))}
       </div>
       <div className="flex gap-2">
-        <div className="flex-1 min-h-[44px] rounded-2xl py-3 text-body skeleton" aria-hidden><span className="invisible">·</span></div>
-        <div className="w-24 min-h-[44px] rounded-2xl py-3 text-body skeleton" aria-hidden><span className="invisible">·</span></div>
+        <div className="flex-1 min-h-[44px] rounded-xl py-3 text-body skeleton" aria-hidden><span className="invisible">·</span></div>
+        <div className="w-24 min-h-[44px] rounded-xl py-3 text-body skeleton" aria-hidden><span className="invisible">·</span></div>
       </div>
     </div>
   );
@@ -360,7 +360,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
             <button
               onClick={() => bagikan('snap', snapToCard(snap))}
               disabled={sharingKey !== null}
-              className="press relative w-full min-h-[44px] py-3 rounded-2xl bg-white text-brand font-semibold text-body hover:bg-emerald-50 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="press relative w-full min-h-[44px] py-3 rounded-xl bg-white text-brand font-semibold text-body hover:bg-emerald-50 transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {sharingKey === 'snap' ? (
                 <><RefreshCw className="w-4 h-4 animate-spin" /> Menyiapkan gambar…</>
@@ -443,7 +443,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 <button
                   onClick={() => bagikan(r.key, triwulanToCard(r))}
                   disabled={sharingKey !== null}
-                  className="press btn-brand flex-1 min-h-[44px] py-3 text-white text-body flex items-center justify-center gap-2"
+                  className="btn-lembut flex-1 min-h-[44px] py-3 text-body flex items-center justify-center gap-2"
                 >
                   {sharingKey === r.key ? (
                     <><RefreshCw className="w-4 h-4 animate-spin" /> Menyiapkan…</>
@@ -453,7 +453,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 </button>
                 <button
                   onClick={() => cetak(r)}
-                  className="btn-secondary press min-h-[44px] px-4 py-3 rounded-2xl flex items-center justify-center gap-2"
+                  className="btn-secondary press min-h-[44px] px-4 py-3 flex items-center justify-center gap-2"
                   aria-label={`Unduh PDF ${r.label}`}
                   aria-busy={(cetakSibuk && cetakKey === r.key) || undefined}
                 >

@@ -516,7 +516,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
               type="button"
               onClick={() => { haptic(); muatSemua(); }}
               disabled={memuatSemua}
-              className="btn-secondary press min-h-[44px] px-5 py-3 rounded-2xl flex items-center justify-center gap-2 disabled:opacity-60"
+              className="btn-secondary press min-h-[44px] px-5 py-3 flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {memuatSemua && <Loader2 className="w-4 h-4 animate-spin" />}
               {memuatSemua ? 'Memuat…' : `Muat semua ${total!.toLocaleString('id-ID')} aktivitas`}

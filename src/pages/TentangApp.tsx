@@ -176,7 +176,7 @@ export default function TentangApp({ open, onClose }: Props) {
 
         <button
           onClick={() => { haptic(); exit.requestClose(); }}
-          className="btn-brand w-full min-h-[44px] py-3 text-body"
+          className="btn-secondary bg-white dark:bg-gray-900 w-full min-h-[44px] py-3"
         >
           Tutup
         </button>

@@ -130,7 +130,7 @@ export default function BackupRestore({ open, onClose }: Props) {
           {!pending ? (
             <button
               onClick={() => { haptic(); fileRef.current?.click(); }}
-              className="btn-secondary press w-full min-h-[44px] py-3 rounded-2xl flex items-center justify-center gap-2"
+              className="btn-secondary press w-full min-h-[44px] py-3 flex items-center justify-center gap-2"
             >
               <Upload className="w-4 h-4" /> Pilih File Backup
             </button>

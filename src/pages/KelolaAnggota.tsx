@@ -1,10 +1,10 @@
 import { useSaving } from '../lib/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Users, Search, RefreshCw, RotateCcw, UserPlus, Pencil,
+  Users, Search, RefreshCw, RotateCcw, Pencil,
   CheckCircle2, Phone, Home, History, AlertTriangle,
 } from 'lucide-react';
-import Fab from '../components/Fab';
+import TombolBuat from '../components/layout/TombolBuat';
 import OverlayHeader, { OverlayAction } from '../components/layout/OverlayHeader';
 import ClearButton from '../components/ClearButton';
 import EmptyState from '../components/EmptyState';
@@ -370,7 +370,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
   }, [list, search]);
   /* Kalimat layar kosong SATU sumber: `EmptyState` + pengumuman pembaca layar. */
   const kosongJudul = list.length === 0 ? 'Belum ada anggota' : 'Tidak ada hasil';
-  const kosongSub = list.length === 0 ? 'Tambahkan anggota RT lewat tombol di bawah.' : 'Coba kata kunci lain.';
+  const kosongSub = list.length === 0 ? 'Tambahkan anggota RT lewat tombol di atas.' : 'Coba kata kunci lain.';
   useUmumkanHasil(filtered.length, 'anggota', [search], `${kosongJudul}. ${kosongSub}`);
 
   if (!open) return null;
@@ -384,7 +384,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
         actions={<OverlayAction icon={RefreshCw} label="Muat ulang" onClick={load} spinning={loading} />}
       />
 
-      <main className="max-w-lg mx-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 6rem)' }}>
+      <main className="max-w-lg mx-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 1.5rem)' }}>
         {/* Penjaga `loading || error` (24 Agu 2026). Baris ini sebelumnya TANPA
             penjaga sama sekali — bahkan `loading` pun tidak — sehingga saat
             pemuatan gagal ia menulis "0 aktif · 0 total" tepat di atas
@@ -399,9 +399,21 @@ export default function KelolaAnggota({ open, onClose }: Props) {
 
             Tetap "—" dan bukan disembunyikan: barisnya di atas kolom cari, jadi
             menghilangkannya menggeser form naik lalu turun lagi saat berhasil. */}
-        <p className="text-caption text-ink-faint dark:text-gray-400">
-          {loading || error ? '—' : aktifCount} aktif · {loading || error ? '—' : list.length} total
-        </p>
+        {/* Tambah duduk sebaris hitungannya (26 Des 2026), bahasa yang sama dgn
+            "+ Tarikan" · "Setor" · "Tambah" di tab. FAB-nya dulu menutupi pensil
+            baris terakhir. */}
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-caption text-ink-faint dark:text-gray-400">
+            {loading || error ? '—' : aktifCount} aktif · {loading || error ? '—' : list.length} total
+          </p>
+          <TombolBuat
+            label="Anggota"
+            ariaLabel="Tambah anggota"
+            disabled={error}
+            gagal={error}
+            onClick={() => setForm({ mode: 'add', warga: null })}
+          />
+        </div>
 
         {/* Search — DISEMBUNYIKAN saat muat gagal (29 Sep 2026): daftar diganti
             ErrorState, jadi kolom cari tak punya apa pun untuk dicari. Kanon
@@ -525,18 +537,6 @@ export default function KelolaAnggota({ open, onClose }: Props) {
           </div>
         )}
       </main>
-
-      {/* FAB Tambah — komponen Fab, bukan tombol tangan: versi lama duduk di
-          TENGAH tanpa whitespace-nowrap (labelnya patah 2 baris di 360px), tanpa
-          kerut-saat-scroll, dan tanpa kunci lapisan GPU (FAB fixed ikut terseret
-          di iOS Safari). */}
-      <Fab
-        label="Tambah Anggota"
-        icon={UserPlus}
-        ariaLabel="Tambah anggota"
-        disabled={error}
-        onClick={() => setForm({ mode: 'add', warga: null })}
-      />
 
       {form && (
         <AnggotaFormModal

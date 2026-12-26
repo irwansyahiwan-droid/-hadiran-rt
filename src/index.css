@@ -1703,7 +1703,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   /* `.btn-mati` = tombol TERISI non-brand yang ikut bahasa ini (mis. submit
      "Masuk sebagai Bendahara": `bg-gray-900/90` + putih, di luar keluarga
      .btn-brand sehingga aturan di bawah tak pernah menjangkaunya). */
-  .btn-brand:disabled, .btn-danger:disabled, .btn-mati:disabled {
+  .btn-brand:disabled, .btn-danger:disabled, .btn-lembut:disabled, .btn-mati:disabled {
     background-image: none;
     background-color: #EAEFEC;
     color: #34453B;
@@ -1714,7 +1714,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   }
   /* Press mati saat nonaktif — tombol tak boleh "menjawab" tekanan. */
   .btn-brand:disabled:active, .btn-danger:disabled:active, .btn-mati:disabled:active { transform: none; box-shadow: none; }
-  .dark .btn-brand:disabled, .dark .btn-danger:disabled, .dark .btn-mati:disabled {
+  .dark .btn-brand:disabled, .dark .btn-danger:disabled, .dark .btn-lembut:disabled, .dark .btn-mati:disabled {
     background-color: rgba(255, 255, 255, 0.08);
     /* #9CA3AF (gray-400) diukur 4,32:1 di atas fill ini — LOLOS di terang, gagal
        di GELAP. Perbaikan aslinya cuma dihitung untuk mode terang, dan tak ada
@@ -1770,6 +1770,27 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
     transition-timing-function: var(--ease-out-expo);
   }
   .btn-secondary:active { transform: scale(0.97); }
+
+  /* ── Aksi utama yang BERULANG (26 Des 2026) ───────────────────────────
+     "Bayar" di tiap baris talangan & "Bagikan PNG" di tiap kartu tutup buku
+     dulu `.btn-brand` penuh: lima tombol hijau pekat berderet saling
+     membatalkan, tak ada yang utama. Isian tint + tinta brand; hijau pekat
+     tinggal untuk SATU aksi per layar. */
+  .btn-lembut {
+    border-radius: 0.75rem;
+    font-weight: 600;
+    background-color: #E6F4EB;   /* = brand-tint */
+    color: #0B4A37;
+    transition-property: transform, background-color;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out-expo);
+  }
+  .dark .btn-lembut { background-color: #17452D; color: #D1FAE5; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-lembut:hover { background-color: #D8EDE0; }
+    .dark .btn-lembut:hover { background-color: #1D5537; }
+  }
+  .btn-lembut:active { transform: scale(0.97); }
 
   /* ── Hover PILIHAN — chip filter, periode grafik, Pemasukan/Pengeluaran,
      sub-tab (14 Sep 2026) ───────────────────────────────────────────────

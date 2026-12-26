@@ -515,8 +515,11 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                     /* Bernama per-item (kanon "Proses tarikan #N"): satu warga bisa
                        punya 3 baris "Bayar" dalam satu lipatan. */
                     aria-label={processingId === t.id ? undefined : `${confirmId === t.id ? 'Yakin? ' : ''}Bayar talangan tarikan #${t.tarikan?.nomor ?? ''}`}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[44px] px-4 rounded-xl text-white text-caption font-semibold active:scale-[0.97] active:opacity-90 transition duration-ketuk shrink-0 whitespace-nowrap ${
-                      confirmId === t.id ? 'bg-brand' : 'btn-brand'
+                    className={`inline-flex items-center justify-center gap-1 min-h-[44px] px-4 text-caption shrink-0 whitespace-nowrap ${
+                      /* Lembut selagi berderet (satu warga bisa 5 baris), PENUH
+                         begitu ia bertanya "Yakin?": yang pekat cuma yang
+                         sedang menunggu jawaban. */
+                      confirmId === t.id || processingId === t.id ? 'btn-brand' : 'btn-lembut'
                     }`}
                   >
                     {processingId === t.id ? (

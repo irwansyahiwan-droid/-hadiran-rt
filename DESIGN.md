@@ -118,7 +118,7 @@ rounded:
   xl: "12px"         # input, tombol, tile 28–44px (rounded-xl)
   2xl: "16px"        # panel padat, tile 48–72px (rounded-2xl)
   3xl: "24px"        # kartu konten, hero, tile >=76px (rounded-3xl, --hero-radius)
-  full: "9999px"     # FAB, chip, tag, avatar bulat
+  full: "9999px"     # chip, tag, avatar bulat
 spacing:
   "0.5": "2px"
   "1": "4px"
@@ -436,7 +436,7 @@ kartu (`.lift/.float/.nav-dock`) mendapat `border: 1px solid CanvasText`; di
 ## 5. Components
 
 ### Buttons
-- **Shape:** 12px (`rounded-xl`). Pill (9999px) hanya untuk FAB, chip, tag.
+- **Shape:** 12px (`rounded-xl`). Pill (9999px) hanya untuk chip, tag. Aksi utama yang BERULANG di daftar/kartu memakai `.btn-lembut` (tint); `.btn-brand` untuk satu aksi per layar.
 - **Primary (`.btn-brand`):** gradient emerald `#0C6238 → #0A5531 → #094A2B`, teks putih,
   **glossy top edge + contact tipis** (glow emerald besar dibongkar — CTA cukup menonjol dari
   warna brand). `:active` → `scale(0.97)` ease-out-expo 0,16s.
@@ -484,7 +484,7 @@ kartu (`.lift/.float/.nav-dock`) mendapat `border: 1px solid CanvasText`; di
 ### Navigation
 - **Bottom nav (`.nav-dock`):** **bar DOK penuh** nempel tepi bawah layar ala
   Google/myBCA/BYOND — **BUKAN** kapsul melayang. Indikator tab aktif = **pill tonal datar**
-  (Material 3), ikon 24px diam. Tab "Hadiran" (id internal tetap `'kas'`). FAB di zona jempol;
+  (Material 3), ikon 24px diam. Tab "Hadiran" (id internal tetap `'kas'`). Tombol buat di kepala halaman (`TombolBuat`), tanpa FAB;
   `ExportMenu` align kiri. Di Mode Warga tab "Talangan" disembunyikan dari nav.
 - **Header:** sticky kaca; pakai `translate3d + backface-hidden + will-change` (fix lompat iOS
   Safari fixed/backdrop-filter — berlaku app-wide untuk Header/Toaster/popover/nav).
