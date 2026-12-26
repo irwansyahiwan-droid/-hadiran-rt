@@ -774,7 +774,7 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   /* Permukaan slide carousel per tema (BannerCarousel membacanya inline).
      Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
   --slide-shadow: var(--hero-shadow);
-  --slide-kartu: linear-gradient(208deg, #8C6217 0%, #775112 44%, #63430E 100%);
+  --slide-kartu: linear-gradient(180deg, #8C6217 0%, #775112 44%, #63430E 100%);
   --slide-target-pudar: linear-gradient(90deg, #0e6e63 36%, rgba(14, 110, 99, .42) 62%, rgba(14, 110, 99, 0) 86%);
   /* Foto slide Target: satu warna teal. Langit biru aslinya bertabrakan dgn kartu. */
   --foto-target-saring: grayscale(1) contrast(1.12) brightness(1.3);
@@ -802,7 +802,7 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
     0 6px 16px -12px rgba(0, 0, 0, 0.28),
     0 18px 40px -22px rgba(6, 34, 21, 0.42);
   --slide-shadow: 0 18px 40px -22px rgba(15,40,30,.40), 0 6px 16px -12px rgba(0,0,0,.28);
-  --slide-kartu: linear-gradient(208deg, #7A5615 0%, #6A4A11 44%, #573C0C 100%);
+  --slide-kartu: linear-gradient(180deg, #7A5615 0%, #6A4A11 44%, #573C0C 100%);
   --foto-target-saring: grayscale(1) contrast(1.12) brightness(1.3) brightness(.88);
   --foto-target-tinta: linear-gradient(180deg, #4DB3A3, #1F8375);
   --slide-target-pudar: linear-gradient(90deg, #0d655b 36%, rgba(13, 101, 91, .42) 62%, rgba(13, 101, 91, 0) 86%);
@@ -824,8 +824,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
    Kisi belah-ketupat benang emas tipis di atas gradient emerald → kesan kain
    songket/anyaman bambu: app ini "kampung kita", bukan dompet bank generik.
    Dekoratif murni (pointer-events-none, di bawah konten z-[3]); soft-light
-   melebur benang ke permukaan (bukan stiker tempel); di-mask ke sudut
-   kanan-ATAS supaya nominal saldo besar di kiri tetap bersih & legibel.
+   melebur benang ke permukaan (bukan stiker tempel); di-mask memudar
+   dari ATAS supaya nominal saldo besar di kiri tetap bersih & legibel.
    Statis → idle tetap tenang (tak ada loop), tak melawan reduced-motion. */
 .songket-weave {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 16 L16 0 L32 16 L16 32 Z' fill='none' stroke='%23E8B651' stroke-width='1.25'/%3E%3C/svg%3E");
@@ -837,8 +837,11 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      saldo yang harus memimpin. Turun bersama peredupan ramp, bukan sendirian. */
   opacity: 0.28; /* 0.45 → 0.28 (terang 25 Des, gelap 26 Des 2026) */
   mix-blend-mode: soft-light;
-  -webkit-mask-image: radial-gradient(150% 100% at 100% 4%, #000 0%, rgba(0,0,0,0.5) 34%, transparent 66%);
-  mask-image: radial-gradient(150% 100% at 100% 4%, #000 0%, rgba(0,0,0,0.5) 34%, transparent 66%);
+  /* Memudar RATA dari atas, setangkup kiri-kanan (26 Des 2026); dulu hanya di
+     sudut kanan-atas. Login menimpa mask-nya sendiri. */
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.5) 30%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.5) 30%, transparent 62%);
 }
 
 
@@ -1133,8 +1136,12 @@ html:not(.dark) .rest-terang { box-shadow: var(--shadow-rest); }
      bawah) — ambang permukaan ini AA 4,5, bukan AAA app.
      CAHAYA PINDAH KE KANAN-ATAS (25 Des 2026, poles kontras): stop paling terang
      dulu jatuh tepat di belakang label 11px kiri-atas. Kini ia di pojok ikon &
-     songket (ambang ikon 3:1); teks duduk di #157253 (5,89) → #0F5F43 (7,67). */
-  background-image: linear-gradient(208deg, #1C845D 0%, #157253 44%, #0F5F43 100%);
+     songket (ambang ikon 3:1); teks duduk di #157253 (5,89) → #0F5F43 (7,67).
+     CAHAYA TEGAK (26 Des 2026): 208deg → 180deg. User tiga kali melaporkan kartu
+     ini "miring" padahal bingkainya terukur 16/16px tanpa rotasi — yang miring
+     terang-gelapnya: pojok kanan-atas terang, kiri-bawah gelap. Sejak ini cahaya
+     hero datang rata dari ATAS; jangan kembalikan ke sudut diagonal. */
+  background-image: linear-gradient(180deg, #1C845D 0%, #157253 44%, #0F5F43 100%);
 }
 /* Putih 90/95% di atas #1C845D = 4,10/4,37:1 → gagal AA. Terang saja. */
 html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: #FFFFFF; }
@@ -1207,7 +1214,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    satu keluarga & satu arah cahaya (kanan-atas) dgn hero terang, dua langkah
    lebih dalam. Putih 7,20 di stop paling terang → 10,41; white/80 5,3. */
 .dark .hero-emerald {
-  background-image: linear-gradient(208deg, #166349 0%, #115A3F 44%, #0C4934 100%);
+  background-image: linear-gradient(180deg, #166349 0%, #115A3F 44%, #0C4934 100%);
 }
 
 /* (.hero-setor biru & .hero-slate abu DIHAPUS 30 Jul — dua ramp itu memakai
@@ -1905,7 +1912,8 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
    stop di bawahnya sudah 7,4:1. Bayang kanan-bawah TIDAK diturunkan (menambah
    kontras, bukan mengurangi) → arah cahaya kartu tetap terbaca. */
 .hero-sheen {
-  background: radial-gradient(120% 80% at 86% -10%, rgba(255, 255, 255, 0.06), transparent 56%);
+  /* Rata selebar kartu & habis sebelum label: sorot pojok membuat kartu terbaca miring. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 12%);
 }
 
 /* Shimmer skeleton — replaces flat pulse for a premium loading feel */

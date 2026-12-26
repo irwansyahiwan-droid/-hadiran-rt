@@ -158,7 +158,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
           height: cardHeight(vh, vw),
           marginTop: TOP,
           borderRadius: 'var(--hero-radius)',
-          padding: 24,
+          padding: '24px 20px',
           boxSizing: 'border-box',
           boxShadow: 'var(--hero-shadow)',
         }}
@@ -433,7 +433,7 @@ const PROMOS: PromoSlide[] = [
          begitu diubah, kartu ini diam-diam mempromosikan angka lama. */
       id: 'target-kas-rt', kind: 'target', eyebrow: 'TARGET KAS RT',
       judul: 'Bersama menabung untuk warga', desc: 'Lihat progres target kas RT tahun ini.', icon: Target,
-      grad: 'linear-gradient(150deg,#2cb8a5 0%,#0a564e 100%)', glow: 'rgba(45,212,191,0.55)',
+      grad: 'linear-gradient(180deg,#2cb8a5 0%,#0a564e 100%)', glow: 'rgba(45,212,191,0.55)',
       cta: { label: 'Lihat Kas RT', tab: 'kas-rt' },
     },
     /* LIMA slide promo DIBUANG (24 Agu 2026) — 7 titik jadi 2.
@@ -648,7 +648,6 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
   }
 
   const currentFloat = index - drag / spacing;
-  const pf = reduced ? 0 : 1;
 
   return (
     <section
@@ -727,7 +726,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    §7 melarang radius kartu di atas 24px. Enam lapis kartu ini
                    (kartu, dua scrim, ring dalam, songket, skeleton) HARUS memakai
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
-                borderRadius: 'var(--hero-radius)', padding: 24, boxSizing: 'border-box', background: grad, color: '#fff',
+                borderRadius: 'var(--hero-radius)', padding: '24px 20px', boxSizing: 'border-box', background: grad, color: '#fff',
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
                 opacity, zIndex: z, willChange: 'transform, opacity',
                 transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,
@@ -737,27 +736,13 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 cursor: dragging ? 'grabbing' : 'grab', WebkitFontSmoothing: 'antialiased',
               }}
             >
-              {/* Sorot lembut tunggal di kanan-atas, ikut parallax tipis saat swipe →
-                  dimensi halus tanpa kesan "berbayang". (Gaya flat/tegas ala BYOND.) */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute"
-                style={{
-                  inset: '-12%',
-                  transform: `translateX(${(-d * 16 * pf).toFixed(2)}px) translateY(${(-d * 4 * pf).toFixed(2)}px)`,
-                  transition: dragging ? 'none' : `transform ${DUR} ${EASE}`,
-                }}
-              >
-                {/* Jari-jari dalam PERSEN kotaknya & selalu lebih pendek dari jarak ke
-                    tepinya (60% < 62% ke bawah), jadi cahayanya habis SEBELUM kotak
-                    berakhir. `circle … 62%` dulu berjari-jari ±135px di kotak yang
-                    cuma menyisakan ±100px ke bawah: cahaya terpotong rata dan terbaca
-                    sbg persegi terang (ketahuan di simulator iPhone, 26 Des 2026). */}
-                <div className="absolute" style={{ top: '-26%', right: '-16%', width: '76%', height: '76%', background: 'radial-gradient(ellipse 43% 60% at 62% 38%, rgba(255,255,255,.18), rgba(255,255,255,0))' }} />
-                {promo?.kind === 'app' && (
-                  <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.2px)', backgroundSize: '17px 17px', opacity: 0.6 }} />
-                )}
-              </div>
+              {/* Cahaya rata dari ATAS, sama dgn `.hero-sheen` hero lain (26 Des 2026).
+                  Dulu sorot bundar di pojok kanan: satu sisi terang & satu sisi gelap
+                  membuat kartu yang lurus terbaca miring. */}
+              <div aria-hidden className="hero-sheen pointer-events-none absolute inset-0" />
+              {promo?.kind === 'app' && (
+                <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.2px)', backgroundSize: '17px 17px', opacity: 0.6 }} />
+              )}
 
               {/* Foto Pak RT & Bendahara — kartu target. Di bawah overlay & teks. */}
               {promo?.kind === 'target' && <TargetPhoto />}
@@ -771,7 +756,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
               {/* Motif anyaman ketupat (songket) — identitas RT: kartu saldo & Kartu Saya
                   (26 Des 2026). Di layar pendek slide Kartu Saya kehilangan KartuArt dan
                   tinggal bidang coklat polos; warnanya memang diambil dari songket.
-                  Di bawah konten z-[3]; di-mask ke sudut kanan-atas → nominal kiri bersih. */}
+                  Di bawah konten z-[3]; memudar dari atas → nominal bersih. */}
               {(isSaldo || promo?.kind === 'kartu') && <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)' }} />}
 
               {/* ---------- KONTEN ---------- */}
@@ -804,7 +789,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                       onClick={(e) => { e.stopPropagation(); haptic(); onOpenKartu(); }}
                       aria-label={promo!.cta.label}
                       tabIndex={active ? 0 : -1}
-                      className="press absolute right-[-4px] top-[calc(50%-19px)] z-10 grid h-[38px] w-[38px] place-items-center rounded-full bg-white/20 ring-1 ring-inset ring-white/15 hover:ring-2 hover:ring-white/60 before:absolute before:-inset-[3px] before:content-['']"
+                      className="press absolute right-0 top-[calc(50%-19px)] z-10 grid h-[38px] w-[38px] place-items-center rounded-full bg-white/20 ring-1 ring-inset ring-white/15 hover:ring-2 hover:ring-white/60 before:absolute before:-inset-[3px] before:content-['']"
                     >
                       <ChevronRight className="h-5 w-5" strokeWidth={2.2} />
                     </button>
@@ -816,7 +801,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                       onClick={(e) => { e.stopPropagation(); const c = promo!.cta; if (c && 'tab' in c) klikTautanSpa(e, () => { haptic(); onNavigate(c.tab); }); }}
                       aria-label={promo!.cta.label}
                       tabIndex={active ? 0 : -1}
-                      className="press absolute right-[-4px] top-[calc(50%-19px)] z-10 grid h-[38px] w-[38px] place-items-center rounded-full bg-white/20 ring-1 ring-inset ring-white/15 hover:ring-2 hover:ring-white/60 before:absolute before:-inset-[3px] before:content-['']"
+                      className="press absolute right-0 top-[calc(50%-19px)] z-10 grid h-[38px] w-[38px] place-items-center rounded-full bg-white/20 ring-1 ring-inset ring-white/15 hover:ring-2 hover:ring-white/60 before:absolute before:-inset-[3px] before:content-['']"
                     >
                       <ChevronRight className="h-5 w-5" strokeWidth={2.2} />
                     </a>

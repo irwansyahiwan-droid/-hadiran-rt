@@ -218,7 +218,7 @@ export default function JadwalWargaPage() {
     <PageHeader
       title="Jadwal Tarikan"
       actions={
-        <button onClick={() => load()} aria-label="Muat ulang" className="press w-11 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+        <button onClick={() => load()} aria-label="Muat ulang" className="press -mr-4 w-11 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
           <RefreshCw className={`w-4 h-4 text-gray-500 dark:text-gray-400 ${loading ? 'animate-spin' : ''}`} />
         </button>
       }
@@ -291,7 +291,7 @@ export default function JadwalWargaPage() {
           <div className="hero-sheen pointer-events-none absolute inset-0" />
           {/* Pohon SAMA dgn hero asli (flex-col + pembungkus `mt-auto`) — lihat
               catatan geseran hantu di atas. */}
-          <div className="relative flex flex-1 flex-col gap-3 p-6">
+          <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
           {/* Tinggi tiap blok = tinggi KOTAK BARIS aslinya (diukur 360px: eyebrow
               20, judul 68, progres 28). Batang skeleton sengaja lebih tipis dari
               huruf, jadi kalau blok pembungkusnya tak dipatok, skeleton berakhir
@@ -438,7 +438,7 @@ export default function JadwalWargaPage() {
               di 390/430 ada sisa ±23px yang dulu menggenang di bawah pil
               (terukur atas 31 lawan bawah 52px). `gap-3`, bukan `space-y-3`:
               margin `space-y` mengalahkan `mt-auto`. */}
-          <div className="relative flex flex-1 flex-col gap-3 p-6">
+          <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
             <p className="inline-flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
               Tarikan Terakhir
               <InfoTip label="Tarikan" tone="onDark">

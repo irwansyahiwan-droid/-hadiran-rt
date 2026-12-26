@@ -690,7 +690,7 @@ export default function KasRTPage() {
                permukaan hero (`hero-emerald`), bukan kartu putih: anatominya
                sudah cermin, warnanya yang dulu tidak, jadi CrossFade memudarkan
                putih → hijau tua di elemen terbesar layar. */
-            <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald p-6">
+            <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald px-5 py-6">
               <div className="flex items-center justify-between">
                 <div className="skeleton skeleton-hero h-3 w-36 rounded-full" />
                 <div className="flex gap-2">

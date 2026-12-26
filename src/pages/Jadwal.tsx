@@ -1350,7 +1350,7 @@ export default function JadwalPage() {
         {/* Label di puncak, badan menempel ke dasar (`mt-auto`) — aturan hero
             yang sama dgn `HeroSaldo`: sisa lantai tak menggenang di bawah kaki
             statistik (terukur atas 24 lawan bawah 49px di semua lebar). */}
-        <div className="relative flex flex-1 flex-col p-6">
+        <div className="relative flex flex-1 flex-col px-5 py-6">
           <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
             <Calendar className="h-4 w-4 shrink-0 text-white/80" />
             <span className="potong-lentur">{nextDijadwal ? 'Tarikan Berikutnya' : 'Jadwal Tarikan'}</span>

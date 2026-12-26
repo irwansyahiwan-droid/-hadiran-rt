@@ -296,6 +296,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
         className="songket-weave pointer-events-none absolute inset-0"
         style={{
           opacity: 0.26,
+          backgroundPosition: '0 0',
           WebkitMaskImage:
             'radial-gradient(88% 52% at 100% 0%, #000 0%, rgba(0,0,0,0.4) 38%, transparent 72%)',
           maskImage:

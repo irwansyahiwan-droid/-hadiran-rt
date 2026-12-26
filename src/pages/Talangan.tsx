@@ -591,7 +591,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
              seragam pola KasHadiran — bukan blok abu polos. Permukaan & padding
              ikut hero yang sedang dimuat (`hero-emerald`, p-6 spt HeroSaldo),
              bukan kartu putih p-5. Tinggi tetap via HERO_MIN_H. */
-          <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald p-6">
+          <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald px-5 py-6">
             <div className="flex items-center justify-between">
               <div className="skeleton skeleton-hero h-3 w-44 rounded-full" />
               <div className="skeleton skeleton-hero h-9 w-9 rounded-full" />

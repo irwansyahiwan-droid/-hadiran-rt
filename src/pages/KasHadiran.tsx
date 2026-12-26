@@ -667,7 +667,7 @@ export default function KasHadiranPage() {
         <CrossFade
           loading={loading}
           skeleton={
-            <div style={{ boxShadow: 'var(--hero-shadow)' }} className={`relative overflow-hidden rounded-3xl hero-emerald p-6 ${HERO_H_CLS}`}>
+            <div style={{ boxShadow: 'var(--hero-shadow)' }} className={`relative overflow-hidden rounded-3xl hero-emerald px-5 py-6 ${HERO_H_CLS}`}>
               <div className="flex items-center justify-between">
                 <div className="skeleton skeleton-hero h-3 w-28 rounded-full" />
                 <div className="flex gap-2">

@@ -268,7 +268,9 @@ export default function HeroSaldo({
           DASAR (`mt-auto`), jadi bantalan atas & bawah sama — pola kartu bank,
           sama dgn kartu Beranda. Terukur 26 Sep 2026: Kas Hadiran @360/390
           atas 38 lawan bawah 63px. Tanpa sisa tinggi, tak ada yang bergeser. */}
-      <div className="relative flex flex-1 flex-col p-6">
+      {/* Samping 20px = kartu putih di bawahnya (26 Des 2026): dulu 24, jadi garis
+          kiri isi bergeser tiap pindah kartu. Berlaku di semua hero & kerangkanya. */}
+      <div className="relative flex flex-1 flex-col px-5 py-6">
         {/* Label & aksi satu baris: label `min-w-0` mengalah, tombol `shrink-0`
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
@@ -284,7 +286,7 @@ export default function HeroSaldo({
             <span className="potong-lentur text-balance">{ikatFrasa(label)}</span>
             {info}
           </p>
-          {actions && <div className="-mr-2 flex shrink-0 items-center">{actions}</div>}
+          {actions && <div className="-mr-4 flex shrink-0 items-center" /* gambar IKON-nya (bukan kotak 44px) yang berhenti di tepi isi */>{actions}</div>}
         </div>
 
         {/* Nominal SELALU dapat lebar kartu penuh; pil status turun ke baris

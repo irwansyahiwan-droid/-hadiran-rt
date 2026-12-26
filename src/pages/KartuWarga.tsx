@@ -268,7 +268,7 @@ const LEBAR_NAMA = ['w-2/5', 'w-1/2', 'w-1/3', 'w-3/5', 'w-2/5', 'w-1/2', 'w-1/3
 function IdentitasKerangka() {
   return (
     <div aria-hidden="true" className="relative overflow-hidden rounded-3xl hero-emerald" style={{ boxShadow: 'var(--hero-shadow)' }}>
-      <div className="relative p-6">
+      <div className="relative px-5 py-6">
         <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
           <Contact className="h-4 w-4 shrink-0 text-white/80" />
           <span className="potong-lentur">{'Anggota Hadiran · RT\u00A0004/006'}</span>
@@ -424,7 +424,7 @@ function KepalaKartu({ warga, kartu, onGanti }: { warga: Warga; kartu: DataKartu
   return (
     <div className="relative overflow-hidden rounded-3xl hero-emerald" style={{ boxShadow: 'var(--hero-shadow)' }}>
       <div className="hero-sheen pointer-events-none absolute inset-0" />
-      <div className="relative p-6">
+      <div className="relative px-5 py-6">
         <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
           <Contact className="h-4 w-4 shrink-0 text-white/80" />
           <span className="potong-lentur">{'Anggota Hadiran · RT\u00A0004/006'}</span>

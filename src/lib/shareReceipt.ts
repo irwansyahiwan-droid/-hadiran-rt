@@ -217,7 +217,7 @@ export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w
 }
 
 /** Arah & stop tengah ramp hero — cermin `.hero-emerald` (dikunci warnaCetak.test). */
-export const HERO_SUDUT = 208;
+export const HERO_SUDUT = 180;
 export const HERO_TENGAH = 0.44;
 /** Cat kartu hijau hero. SATU pintu untuk struk, Tutup Buku & Kartu Saya — dulu
     tiap berkas menyalin blok ini sendiri. Titik ujungnya rumus `linear-gradient` CSS. */

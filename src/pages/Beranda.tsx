@@ -712,7 +712,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                     → "SALDO KAS" / "HADIRAN", 2 baris, semua kata utuh. */}
                 <span className="potong-lentur text-balance text-micro font-bold uppercase tracking-[0.12em] max-[359px]:tracking-[0.06em] text-white">Saldo <span className="whitespace-nowrap max-[359px]:whitespace-normal">Kas Hadiran</span></span>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="-mr-3 flex shrink-0 items-center gap-3" /* gambar IKON-nya (bukan kotak 38px) yang berhenti di tepi isi */>
                 {/* Ikon POLOS, tanpa chip lingkaran. Dua kapsul `bg-white/15
                     ring-inset` dulu jadi bentuk paling menonjol kedua di kartu
                     setelah nominalnya — dua "tombol" penuh untuk dua utilitas
