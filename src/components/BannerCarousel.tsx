@@ -748,7 +748,12 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                   transition: dragging ? 'none' : `transform ${DUR} ${EASE}`,
                 }}
               >
-                <div className="absolute" style={{ top: '-26%', right: '-16%', width: '76%', height: '76%', background: 'radial-gradient(circle at 62% 38%, rgba(255,255,255,.18), rgba(255,255,255,0) 62%)' }} />
+                {/* Jari-jari dalam PERSEN kotaknya & selalu lebih pendek dari jarak ke
+                    tepinya (60% < 62% ke bawah), jadi cahayanya habis SEBELUM kotak
+                    berakhir. `circle … 62%` dulu berjari-jari ±135px di kotak yang
+                    cuma menyisakan ±100px ke bawah: cahaya terpotong rata dan terbaca
+                    sbg persegi terang (ketahuan di simulator iPhone, 26 Des 2026). */}
+                <div className="absolute" style={{ top: '-26%', right: '-16%', width: '76%', height: '76%', background: 'radial-gradient(ellipse 43% 60% at 62% 38%, rgba(255,255,255,.18), rgba(255,255,255,0))' }} />
                 {promo?.kind === 'app' && (
                   <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.2px)', backgroundSize: '17px 17px', opacity: 0.6 }} />
                 )}
