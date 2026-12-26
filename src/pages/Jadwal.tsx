@@ -2,8 +2,9 @@ import { useSaving, useAksiBerat, useKembaliDariLatar } from '../lib/hooks';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, Calendar, CheckCircle2, Coins, Lock, MoreVertical, Pencil, Plus,
+  ArrowLeft, Calendar, Check, CheckCircle2, Coins, Lock, MoreVertical, Pencil, Plus,
   Play, RefreshCw, RotateCcw, Search, UserCheck, X, AlertTriangle, MessageCircle, FileText, Share2, Loader2 } from 'lucide-react';
+import AvatarPeci from '../components/AvatarPeci';
 import ClearButton from '../components/ClearButton';
 import EmptyState from '../components/EmptyState';
 import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
@@ -75,23 +76,20 @@ const NEXT_STATUS: Record<AbsensiStatus, AbsensiStatus> = {
 };
 
 // Bahasa visual per status di daftar hadir.
-const STATUS_UI: Record<AbsensiStatus, { label: string; text: string; ava: string; hover: string }> = {
+const STATUS_UI: Record<AbsensiStatus, { label: string; text: string; hover: string }> = {
   hadir: {
     label: 'Hadir',
     text: 'text-emerald-700 dark:text-emerald-400',
-    ava: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400',
     hover: 'hover:bg-emerald-50/50 dark:hover:bg-emerald-900/15',
   },
   titip: {
     label: 'Titip · iuran masuk',
     text: 'text-blue-700 dark:text-blue-400',
-    ava: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400',
     hover: 'hover:bg-blue-50/50 dark:hover:bg-blue-900/15',
   },
   tidak_hadir: {
     label: 'Tidak hadir → Talangan',
     text: 'text-neg dark:text-rose-400',
-    ava: 'bg-rose-50 dark:bg-rose-900/25 text-neg dark:text-rose-400',
     hover: 'hover:bg-rose-50/30 dark:hover:bg-rose-900/15',
   },
 };
@@ -314,8 +312,8 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
          massal · chip · kolom cari. */
       <div className="space-y-4 pb-2">
         {/* Back header */}
-        <div className="flex items-center gap-3 h-11">
-          <div className="skeleton w-9 h-9 rounded-xl shrink-0" />
+        <div className="flex items-center gap-1 h-11">
+          <div className="w-11 -ml-2 flex justify-center shrink-0"><div className="skeleton w-5 h-5 rounded-full" /></div>
           <div className="flex-1 space-y-2">
             <div className="skeleton h-4 w-44 rounded-full" />
             <div className="skeleton h-2.5 w-28 rounded-full" />
@@ -356,7 +354,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
        layar tempat bendahara MENCENTANG 69 nama dibuka nyaris tanpa satu pun nama. */
     <div className={`space-y-4 ${tarikan.status === 'selesai' ? 'pb-28' : 'pb-14'}`}>
       {/* Back header */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1">
         <button onClick={jaga.mintaTutup} aria-label="Kembali" className="press w-11 h-11 -ml-2 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
           <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-300" />
         </button>
@@ -405,8 +403,8 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
       />
 
       {/* Title + count (jumlah PEMBAYAR — Sohibul Bait tidak termasuk) */}
-      <div className="flex items-center justify-between">
-        <p className="text-body font-semibold text-gray-700 dark:text-gray-300">Daftar Hadir <span className="font-normal text-ink-faint dark:text-gray-400">(pembayar)</span></p>
+      <div className="flex items-center gap-2">
+        <p className="text-body font-semibold text-ink dark:text-gray-100">Daftar Hadir <span className="font-normal text-ink-faint dark:text-gray-400">(pembayar)</span></p>
         {/* Ring beralfa, kembar chip `SectionTitle` — `ring-line` padat lebur
             ke kanvas terang (1,035:1), lihat catatan di sana. */}
         <span className="font-display text-micro font-bold tabular-nums rounded-full ring-1 ring-inset min-w-[1.375rem] px-2 py-0.5 text-center text-ink-faint dark:text-gray-400 ring-gray-500/25 dark:ring-gray-700">
@@ -415,28 +413,31 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
       </div>
 
       {/* Bulk actions */}
+      {/* Satu wajah, warna di IKON saja (26 Des 2026): dulu hijau, biru & abu
+          berjejer tepat di atas chip hijau pekat, empat warna untuk dua baris
+          kontrol. */}
       {/* "Reset" memakai lebar ALAMINYA (26 Sep 2026): dibagi tiga sama rata,
           "Semua Hadir" patah dua baris di 360px (lebar ACUAN) & keduanya di
-          320px. Di bawah 360px ikon kedua tombol "Semua …" ikut dilepas — label
+          320px. Di bawah 390px ikon kedua tombol "Semua …" ikut dilepas — label
           katanya yang membawa makna, ikonnya pengulang. */}
       <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
         <button
           onClick={() => setAll('hadir')}
-          className="press flex items-center justify-center gap-2 min-h-[44px] py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/25 border border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 text-caption font-semibold hover:bg-emerald-100 active:bg-emerald-100 dark:hover:bg-emerald-900/40 dark:active:bg-emerald-900/40 transition-colors"
+          className="btn-secondary press bg-white dark:bg-gray-900 flex items-center justify-center gap-2 min-h-[44px] py-2 text-caption"
         >
-          <UserCheck className="w-3.5 h-3.5 max-[359px]:hidden" />
+          <UserCheck className="w-3.5 h-3.5 shrink-0 text-pos dark:text-emerald-400 max-[389px]:hidden" />
           Semua Hadir
         </button>
         <button
           onClick={() => setAll('titip')}
-          className="press flex items-center justify-center gap-2 min-h-[44px] py-2 rounded-xl bg-blue-50 dark:bg-blue-900/25 border border-blue-200 dark:border-blue-800/50 text-blue-700 dark:text-blue-300 text-caption font-semibold hover:bg-blue-100 active:bg-blue-100 dark:hover:bg-blue-900/40 dark:active:bg-blue-900/40 transition-colors"
+          className="btn-secondary press bg-white dark:bg-gray-900 flex items-center justify-center gap-2 min-h-[44px] py-2 text-caption"
         >
-          <Coins className="w-3.5 h-3.5 max-[359px]:hidden" />
+          <Coins className="w-3.5 h-3.5 shrink-0 text-setor-500 dark:text-blue-300 max-[389px]:hidden" />
           Semua Titip
         </button>
         <button
           onClick={() => setAll('tidak_hadir')}
-          className="press flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-600 dark:text-gray-300 text-caption font-semibold hover:bg-gray-100 active:bg-gray-100 dark:hover:bg-gray-700 dark:active:bg-gray-700 transition-colors"
+          className="btn-secondary press bg-white dark:bg-gray-900 flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 text-caption"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset
@@ -478,9 +479,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             tidak bisa di-tap (hadir/titip/tidak hadir) & di luar hitungan talangan. */}
         {sohibulWarga && (
           <div className="w-full flex items-center gap-3 p-3 [--di-l:3.5rem] [--di-r:0.75rem] divide-inset bg-amber-50/60 dark:bg-amber-900/15">
-            <div className="icon-tile w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-caption font-bold bg-amber-100 dark:bg-amber-900/30 text-warn dark:text-amber-400">
-              {sohibulWarga.nama.charAt(0)}
-            </div>
+            <AvatarPeci nama={sohibulWarga.nama} ukuran={8} sorot />
             <div className="flex-1 min-w-0">
               <p className="text-body font-semibold text-gray-900 dark:text-gray-100 potong-lentur">{sohibulWarga.nama}</p>
               <p className="text-caption font-medium text-warn dark:text-amber-400">Sohibul Bait · tidak bayar</p>
@@ -516,9 +515,11 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
                 idx < filtered.length - 1 ? 'divide-inset' : ''
               } ${ui.hover}`}
             >
-              <div className={`icon-tile w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-caption font-bold ${ui.ava}`}>
-                {w.nama.charAt(0)}
-              </div>
+              {/* Inisial NETRAL (26 Des 2026), sama dgn daftar ini di sisi warga.
+                  Dulu ubinnya ikut warna status: sebelum ada yang ditandai, 69
+                  ubin merah di atas 69 baris merah. Statusnya sudah dibawa kata
+                  & lingkaran di kanan. */}
+              <AvatarPeci nama={w.nama} ukuran={8} />
               <div className="flex-1 min-w-0">
                 {/* `.potong-lentur`, BUKAN `truncate` (24 Agu 2026). Padanannya di
                     sisi warga (JadwalWarga.tsx) sudah pindah 19 Agu; editor
@@ -541,8 +542,8 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
               </div>
               {/* Indikator status: hadir ✓ emerald · titip koin biru · tidak hadir lingkaran kosong */}
               {st === 'hadir' ? (
-                <div className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 bg-pos border-pos">
-                  <CheckCircle2 className="w-4 h-4 text-white" />
+                <div className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 bg-pos border-pos dark:bg-emerald-600 dark:border-emerald-600">
+                  <Check className="w-4 h-4 text-white" />
                 </div>
               ) : st === 'titip' ? (
                 <div className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 bg-setor-500 border-setor-500">
@@ -589,7 +590,10 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             disabled={saving || cancelling}
             className="btn-brand w-full py-4 text-body flex items-center justify-center gap-2"
           >
-            <RefreshCw className={`w-4 h-4 ${saving ? 'animate-spin' : ''}`} />
+            {/* ⟳ = hitung ULANG (kanon baris Jadwal); simpan pertama = centang. */}
+            {saving || tarikan.status === 'selesai'
+              ? <RefreshCw className={`w-4 h-4 ${saving ? 'animate-spin' : ''}`} />
+              : <Check className="w-4 h-4" />}
             {saving ? 'Menghitung…' : tarikan.status === 'selesai' ? 'Hitung Ulang Iuran' : 'Simpan & Hitung Iuran'}
           </button>
 
@@ -1527,7 +1531,7 @@ export default function JadwalPage() {
                           <button
                             onClick={() => bukaAbsensi(t)}
                             disabled={navigatingId === t.id}
-                            /* Di bawah 360px pil ini jadi bulat 44px & labelnya
+                            /* Di bawah 360px tombol ini jadi kotak 44px & labelnya
                                `sr-only` (26 Sep 2026): pil berlabel + tombol menu
                                menyisakan 53px untuk nama @320, dan "Carduki"
                                terbelah jadi "Carduk / i". Nama aksesibelnya tetap
@@ -1539,7 +1543,7 @@ export default function JadwalPage() {
                                yang pecah empat baris ("Riduan / Tagor", "Min, /
                                3 Jan 2027") di lebar HP Android paling umum — lebih
                                buruk daripada di 320px, yang sudah punya katupnya. */
-                            className="btn-brand flex items-center justify-center gap-2 min-h-[44px] px-4 max-[389px]:px-3 max-[359px]:w-11 max-[359px]:px-0 rounded-full text-caption active:scale-[0.97] active:opacity-90 transition duration-ketuk"
+                            className="btn-brand flex items-center justify-center gap-2 min-h-[44px] px-4 max-[389px]:px-3 max-[359px]:w-11 max-[359px]:px-0 text-caption active:scale-[0.97] active:opacity-90 transition duration-ketuk"
                           >
                             {/* ▶, bukan ⟳: ⟳ milik "Hitung ulang" (tarikan selesai)
                                 dan pil ini dulu memakainya — satu-satunya tempat
