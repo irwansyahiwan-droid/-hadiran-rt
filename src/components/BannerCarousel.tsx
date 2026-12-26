@@ -14,14 +14,16 @@ import dashboardPhone from '../assets/dashboard-phone.jpg';
 /* Geometri kartu — RATA, tanpa 3D (26 Des 2026, permintaan user: "ada yang
    miring"). Dulu tetangga diputar rotateY 7° dan terselip di balik kartu aktif,
    jadi yang terlihat cuma lempeng trapesium kabur. Kini ia berdiri tegak
-   JARAK_KARTU px di samping kartu aktif dengan sudut bulat utuh. Lebar/spacing dihitung dari lebar viewport carousel (responsif).
+   di samping kartu aktif. Sejak hari yang sama kartunya SELEBAR KOLOM ISI:
+   dulu tepinya 32px sedangkan judul & semua kartu di bawahnya 16px, dan
+   intipan tetangga hanya ada di kanan — itu yang terbaca "miring". Kini
+   tetangga menunggu tepat di luar layar; tandanya baris titik di bawah kartu.
+   Lebar/spacing dihitung dari lebar viewport carousel (responsif).
    Tinggi: maksimum tetap (300) agar tumpukan kartu konsisten di HP normal, TAPI
    menyusut di layar pendek (mis. iPhone SE 667px) supaya hero tak menelan >½ layar
    pertama & seksi di bawahnya tetap mengintip (lihat cardHeight()). */
 const CARD_H = 300;     // tinggi kartu maksimum (px)
-const TEPI_KARTU = 32;  // sisa tiap sisi layar: jarak + intipan tetangga
-const LEBAR_MAKS = 366; // kartu berhenti melebar di layar 430px ke atas
-const JARAK_KARTU = 10; // celah kartu aktif ke tetangga
+const TEPI_KARTU = 16;  // = padding halaman (px-4), supaya sejajar kartu di bawahnya
 const SKALA_SAMPING = 0.92;
 const TOP = 8;          // offset atas kartu di dalam viewport
 const CARD_GAP = 18;    // sisa tinggi viewport di luar kartu (TOP + napas bawah)
@@ -151,8 +153,8 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
            memudar dari abu ke hijau tua. */
         className="mx-auto hero-emerald relative overflow-hidden flex flex-col"
         style={{
-          // Rumus lebar IDENTIK dgn cardW; 100% di sini = kolom isi (layar − 2×16).
-          width: `min(calc(100% - ${2 * TEPI_KARTU - 32}px), ${LEBAR_MAKS}px)`,
+          // Selebar kolom isi (layar − 2×16) = cardW.
+          width: '100%',
           height: cardHeight(vh, vw),
           marginTop: TOP,
           borderRadius: 'var(--hero-radius)',
@@ -510,8 +512,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const cardW = Math.min(vw - 2 * TEPI_KARTU, LEBAR_MAKS);
-  const spacing = Math.round(cardW * (1 + SKALA_SAMPING) / 2 + JARAK_KARTU);
+  const cardW = vw - 2 * TEPI_KARTU;
+  const spacing = Math.ceil(cardW * (1 + SKALA_SAMPING) / 2 + TEPI_KARTU);
 
   /* Ukuran LAYAR → tinggi kartu (menyusut di HP pendek/sempit). Lacak
      resize/rotasi.
@@ -660,8 +662,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
     >
       <div
         ref={viewportRef}
-        /* `-mx-4`: viewport selebar LAYAR, jadi kartu tetangga dipotong tepi HP
-           seperti deretan kartu biasa. Leburnya hanya di layar lebar (index.css).
+        /* `-mx-4`: viewport selebar LAYAR, jadi saat digeser kartu lewat sampai
+           tepi HP, dan bayangan kartu aktif tak terpenggal. Leburnya hanya di layar lebar (index.css).
            `isolate` WAJIB: z-index kartu (50) dulu terkurung oleh `perspective`;
            tanpa konteks sendiri kartu tercat DI ATAS Header saat digulir. */
         className="carousel-lebar relative isolate -mx-4 overflow-hidden"

@@ -1226,8 +1226,8 @@ html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgba(8, 24, 18,
 .carousel-lebar { overflow: clip; }
 @media (min-width: 513px) {
   .carousel-lebar {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
   }
 }
 /* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap: merah muda pucat, 6,55:1. */

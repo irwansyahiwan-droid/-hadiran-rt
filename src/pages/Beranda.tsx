@@ -879,7 +879,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 melihat); yang ditambah cuma nama untuk yang tidak melihat.
                 Nama barunya MEMUAT teks terlihat, jadi §2.5.3 "Label in Name"
                 tetap terpenuhi & perintah suara "lihat semua" tetap cocok. */
-            <a href={pathTab('jadwal')} onClick={(e) => klikTautanSpa(e, () => onNavigate('jadwal'))} aria-label="Lihat semua jadwal" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
+            <a href={pathTab('jadwal')} onClick={(e) => klikTautanSpa(e, () => onNavigate('jadwal'))} aria-label="Lihat semua jadwal" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 max-[359px]:-ml-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
               Lihat semua
               <ChevronRight className="w-4 h-4 transition-transform duration-ketuk group-hover:translate-x-0.5 group-active:translate-x-0.5" />
             </a>
@@ -973,7 +973,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         <SectionTitle
           count={trxItems.length}
           action={
-            <a href={pathTab('kas')} onClick={(e) => klikTautanSpa(e, () => onNavigate('kas'))} aria-label="Lihat semua transaksi" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
+            <a href={pathTab('kas')} onClick={(e) => klikTautanSpa(e, () => onNavigate('kas'))} aria-label="Lihat semua transaksi" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 max-[359px]:-ml-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
               Lihat semua
               <ChevronRight className="w-4 h-4 transition-transform duration-ketuk group-hover:translate-x-0.5 group-active:translate-x-0.5" />
             </a>
