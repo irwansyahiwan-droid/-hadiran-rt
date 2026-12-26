@@ -36,13 +36,16 @@ interface ExportMenuProps {
    *  tapi di latch sinkron `useAksiBerat()`; `disabled` baru berlaku sesudah
    *  React render, dan ketukan kedua yang bermasalah datang sebelum itu. */
   busy?: boolean;
+  /** Tombol ikon-saja — dipakai bendahara, yang kepalanya juga memuat aksi buat
+   *  (`TombolBuat`). Rupa & lebarnya = tombol PDF di kepala Jadwal. */
+  ringkas?: boolean;
 }
 
 /** Tombol "Ekspor" + dropdown — menyatukan aksi ekspor yang JARANG dipakai
- *  (PDF / Excel) ke satu menu, agar aksi utama (FAB) tak tersaingi di toolbar.
+ *  (PDF / Excel) ke satu menu, agar aksi utama (`TombolBuat`) tak tersaingi di toolbar.
  *  Satu aksi primer per layar. Popover ringan (bukan sheet) selaras menu Header:
  *  tutup via Escape / klik luar. */
-export default function ExportMenu({ items, disabled = false, disabledReason, busy = false }: ExportMenuProps) {
+export default function ExportMenu({ items, disabled = false, disabledReason, busy = false, ringkas = false }: ExportMenuProps) {
   const [open, setOpen] = useState(false);
   /* Sisi buka DIHITUNG dari letak tombol saat dibuka (`sisiPopover`), bukan
      prop `align` dari call-site — prop itu tertinggal di "left" sesudah tombol
@@ -135,7 +138,7 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
            (fill .inset-soft + label ink-faint) ada di index.css, jadi keadaan
            nonaktif di sini terbaca 8,9:1 — bukan `opacity-50` yang dulu
            menjatuhkan label ke 2,2:1 (lihat `npm run audit:mati`). */
-        className="btn-mati press flex items-center gap-2 bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold min-h-[44px] px-3 py-2 rounded-xl rest-terang hover:bg-gray-50 dark:hover:bg-gray-700 disabled:border-transparent disabled:shadow-none"
+        className={`btn-mati press relative flex items-center justify-center gap-2 ${ringkas ? "w-10 before:absolute before:-inset-1 before:content-['']" : 'px-3'} bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold min-h-[44px] py-2 rounded-xl rest-terang hover:bg-gray-50 dark:hover:bg-gray-700 disabled:border-transparent disabled:shadow-none`}
       >
         {/* Ikon ditukar di tempat, label TETAP "Ekspor": label yang memanjang
             jadi "Menyiapkan…" menekan judul halaman di sebelahnya dan itu
@@ -143,8 +146,10 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
             disampaikan toast — yang sekaligus dibacakan pembaca layar lewat
             region live permanen Toaster. */}
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-        Ekspor
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-ketuk ${open ? 'rotate-180' : ''}`} />
+        {/* `text-[0px]`: teks khusus pembaca layar ini tak punya piksel, tapi rect-nya
+            ada — `audit:mati` mengukurnya seolah label nonaktif (1,32:1 palsu). */}
+        <span className={ringkas ? 'sr-only text-[0px]' : undefined}>Ekspor</span>
+        {!ringkas && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-ketuk ${open ? 'rotate-180' : ''}`} />}
       </button>
       {disabled && disabledReason && <span id={alasanId} className="sr-only">{disabledReason}</span>}
 

@@ -18,6 +18,7 @@ import SuccessOverlay from '../components/SuccessOverlay';
 import ConfirmDestruktif from '../components/ConfirmDestruktif';
 import CrossFade from '../components/CrossFade';
 import PageHeader from '../components/layout/PageHeader';
+import TombolBuat from '../components/layout/TombolBuat';
 import { supabase } from '../lib/supabase';
 import { useAuthContext } from '../context/AuthContext';
 import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, SOHIBUL_KOSONG } from '../lib/utils';
@@ -28,6 +29,7 @@ import { fetchAbsensiTersimpan } from '../lib/absensiTersimpan';
 import { hitungUlangNomorJadwal } from '../lib/jadwalNomor';
 import { openWa, pesanTarikan } from '../lib/waReminder';
 import { useBackDismiss } from '../hooks/useBackDismiss';
+import { useScrollHide } from '../hooks/useScrollDirection';
 import { useJagaIsian } from '../hooks/useJagaIsian';
 import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
@@ -134,6 +136,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
      mencatat talangan ke seluruh anggota (69 × Rp50.000) di 4 tabel. Jalur
      gagal-muat di bawah sudah dijaga dari akibat yang SAMA; jalur normal belum. */
   const [tanyaKosong, setTanyaKosong] = useState(false);
+  const navMenyingkir = useScrollHide({ threshold: 80 });
   const [loadingAbsensi, setLoadingAbsensi] = useState(true);
   const [absensiError, setAbsensiError] = useState(false);
   const [muatUlang, setMuatUlang] = useState(0);
@@ -553,14 +556,34 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         })}
       </div>
 
-      {/* Sticky action buttons — melayang di atas nav dok (bar 70px + safe-area).
-          Offset SAMA dgn FAB & padding-bottom main di App (4.5rem + 1.75rem)
-          → satu garis dasar utk semua aksi melayang. */}
+      {/* Sticky action buttons — melayang di atas nav dok (bar 70px + safe-area),
+          offset SAMA dgn padding-bottom main di App (4.5rem + 1.75rem).
+          IKUT TURUN saat nav menyingkir (26 Des 2026): dulu ia bertahan 100px dari
+          tepi bawah tanpa apa pun di bawahnya, dan nama warga mengintip di antara
+          tombol & tepi layar (terlihat di simulator iPhone). Sinyal, kurva & durasi
+          = BottomNav, jadi keduanya bergerak sebagai satu benda. */}
       <div
-        className="fixed left-0 right-0 px-5 z-fab"
-        style={{ bottom: 'calc(4.5rem + env(safe-area-inset-bottom) + 1.75rem)' }}
+        className="fixed left-0 right-0 px-4 z-fab"
+        style={{
+          bottom: 'calc(4.5rem + env(safe-area-inset-bottom) + 1.75rem)',
+          transform: navMenyingkir ? 'translate3d(0, 5.25rem, 0)' : 'translate3d(0, 0, 0)',
+          transition: 'transform 0.32s var(--ease-out-expo)',
+          willChange: 'transform',
+          WebkitBackfaceVisibility: 'hidden',
+          backfaceVisibility: 'hidden',
+        }}
       >
-        <div className="max-w-lg mx-auto space-y-2">
+        {/* Baris daftar memudar ke kanvas di belakang tombol, bukan terpotong.
+            Tepi bawahnya melewati layar, jadi celah di bawah tombol ikut tertutup. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-6 -bottom-32 bg-sunken dark:bg-[#0A1711]"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 3.5rem)',
+            maskImage: 'linear-gradient(to bottom, transparent, #000 3.5rem)',
+          }}
+        />
+        <div className="relative max-w-lg mx-auto space-y-2">
           <button
             onClick={() => { haptic(12); if (hadirCount === 0 && titipCount === 0) setTanyaKosong(true); else simpan(); }}
             disabled={saving || cancelling}
@@ -1265,25 +1288,13 @@ export default function JadwalPage() {
               memuat) keduanya kosong, jadi formulir menawarkan "Tambah Tarikan #1"
               dan menyimpan `total_warga: 0` padahal RT sudah punya puluhan
               tarikan. Tabel `tarikan` tak punya batasan nomor unik, jadi tak ada
-              yang menolaknya. Aturan yang sama dgn FAB Kas RT & Kas Hadiran
+              yang menolaknya. Aturan yang sama dgn Kas RT & Kas Hadiran
               (`disabled={error}`), plus `loading` karena di sini angkanya
               diturunkan dari daftar itu sendiri. */}
           {isBendahara && (
-            <button
-              onClick={() => { haptic(); setCreatingTarikan(true); }}
-              aria-label="Tambah jadwal tarikan"
-              disabled={loading || error}
-              /* Kalimat yang sama dgn FAB Kas — hanya saat GAGAL: selagi memuat
-                 tombol "Coba lagi" belum ada di layar. */
-              title={error ? 'Data belum termuat — tekan “Coba lagi” dulu' : undefined}
-              className="press flex items-center gap-2 btn-brand text-body min-h-[44px] px-3 py-2 rounded-xl"
-            >
-              {/* "Tarikan", bukan "Jadwal": toast sesudahnya berbunyi "Tarikan #N
-                  ditambahkan", dan app menyebut bendanya "tarikan" di mana-mana.
-                  Tombol ini satu-satunya yang menyebutnya "jadwal" — yang ditekan
-                  dan yang muncul harus memakai kata yang sama. */}
-              <Plus className="w-4 h-4" /> Tarikan
-            </button>
+            /* "Tarikan", bukan "Jadwal": toast sesudahnya berbunyi "Tarikan #N
+               ditambahkan" — yang ditekan dan yang muncul memakai kata yang sama. */
+            <TombolBuat label="Tarikan" ariaLabel="Tambah jadwal tarikan" disabled={loading || error} gagal={error} onClick={() => setCreatingTarikan(true)} />
           )}
         </>}
       />

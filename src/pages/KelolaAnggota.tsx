@@ -529,12 +529,11 @@ export default function KelolaAnggota({ open, onClose }: Props) {
       {/* FAB Tambah — komponen Fab, bukan tombol tangan: versi lama duduk di
           TENGAH tanpa whitespace-nowrap (labelnya patah 2 baris di 360px), tanpa
           kerut-saat-scroll, dan tanpa kunci lapisan GPU (FAB fixed ikut terseret
-          di iOS Safari). overNav=false karena halaman overlay tak punya nav. */}
+          di iOS Safari). */}
       <Fab
         label="Tambah Anggota"
         icon={UserPlus}
         ariaLabel="Tambah anggota"
-        overNav={false}
         disabled={error}
         onClick={() => setForm({ mode: 'add', warga: null })}
       />

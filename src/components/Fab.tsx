@@ -9,9 +9,6 @@ interface FabProps {
   label: string;
   icon?: LucideIcon;
   ariaLabel?: string;
-  /** Halaman overlay (Kelola Anggota dll.) tak punya bottom-nav → FAB duduk
-   *  lebih rendah. Default true = ada nav yang harus dilewati. */
-  overNav?: boolean;
   /** Matikan aksi-BUAT saat halamannya GAGAL memuat (24 Agu 2026).
    *
    *  Ketiga halaman ber-FAB sudah menonaktifkan `ExportMenu` saat gagal — jalan
@@ -27,7 +24,9 @@ interface FabProps {
 }
 
 /** Floating Action Button — aksi-buat utama di ZONA JEMPOL (kanan-bawah),
- *  melayang di atas bottom-nav & menghormati safe-area. Pola fintech 2026
+ *  menghormati safe-area. Sejak 26 Des 2026 hanya untuk halaman OVERLAY (Kelola
+ *  Anggota, tanpa bottom-nav & tanpa nominal); tab bendahara memakai `TombolBuat`
+ *  di kepala halaman supaya tak ada yang melayang di atas uang. Pola fintech 2026
  *  (Revolut/Cash App/Jago): aksi paling sering dipakai dalam jangkauan satu
  *  tangan, bukan di pojok atas. Memakai resep .btn-brand (gradient + glow) +
  *  .press (spring) → konsisten dgn CTA utama lain. z-30 → di bawah sheet/modal
@@ -38,7 +37,7 @@ interface FabProps {
  *  melayang di jalur nominal rata-kanan, dan di "Rekap per Kategori" Kas RT ia
  *  memotong angka "+Rp17.566.000" (terlihat di screenshot 390px). Di app kas,
  *  tak boleh ada elemen yang menutupi nominal: itu angka yang dicari warga. */
-export default function Fab({ onClick, label, icon: Icon = Plus, ariaLabel, overNav = true, disabled = false }: FabProps) {
+export default function Fab({ onClick, label, icon: Icon = Plus, ariaLabel, disabled = false }: FabProps) {
   /* Menyingkir saat scroll turun, kembali saat scroll NAIK. `idleExpandMs`
      sengaja TIDAK dipakai: dengan ia, FAB balik 900ms setelah gulir berhenti —
      tepat pada detik warga berdiam untuk MEMBACA nominal, jadi ia menutupi
@@ -99,9 +98,7 @@ export default function Fab({ onClick, label, icon: Icon = Plus, ariaLabel, over
            kosong. `100%` (bukan `100vw`) = lebar containing block TANPA
            scrollbar, jadi di Windows pun jatuh tepat di garis kolom. */
         right: 'max(1rem, calc((100% - 32rem) / 2 + 1rem))',
-        bottom: overNav
-          ? 'calc(4.5rem + env(safe-area-inset-bottom) + 1.75rem)'
-          : 'calc(env(safe-area-inset-bottom) + 1.25rem)',
+        bottom: 'calc(env(safe-area-inset-bottom) + 1.25rem)',
         /* Menyingkir = translate pada WRAPPER (bukan tombol): transform inline
            di tombol akan menimpa scale .press:active. Nilai 0 tetap dipakai
            saat tampil supaya kunci lapisan GPU tak pernah lepas. */

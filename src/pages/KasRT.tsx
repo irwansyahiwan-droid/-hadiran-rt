@@ -12,6 +12,7 @@ import { useAuthContext } from '../context/AuthContext';
 import { formatRupiahArah, formatRupiahPlain, formatTanggal, formatTanggalRingkas, haptic, ikatFrasa, maskRp, pesanError, tanggalUtuh, tanggalHariIni } from '../lib/utils';
 import HeroSaldo, { HeroAction } from '../components/HeroSaldo';
 import PageHeader from '../components/layout/PageHeader';
+import TombolBuat from '../components/layout/TombolBuat';
 import EmptyState from '../components/EmptyState';
 import NominalDetail from '../components/NominalDetail';
 import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
@@ -24,7 +25,6 @@ import ConfirmDestruktif from '../components/ConfirmDestruktif';
 import Odometer from '../components/Odometer';
 import SmartInsight from '../components/SmartInsight';
 import CrossFade from '../components/CrossFade';
-import Fab from '../components/Fab';
 import ExportMenu from '../components/ExportMenu';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import { useBackDismiss } from '../hooks/useBackDismiss';
@@ -621,14 +621,15 @@ export default function KasRTPage() {
             </InfoTip>
           }
           actions={<>
-            <button onClick={load} aria-label="Muat ulang" className="press w-11 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <button onClick={load} aria-label="Muat ulang" className="press relative w-10 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors before:absolute before:-inset-1 before:content-['']">
               <RefreshCw className={`w-4 h-4 text-gray-500 dark:text-gray-400 ${loading ? 'animate-spin' : ''}`} />
             </button>
             {/* Ekspor (PDF/Excel) disatukan ke satu menu → aksi utama "Tambah"
-                tak tersaingi di toolbar; kini hadir sebagai FAB di zona jempol.
+                tak tersaingi; untuk bendahara ia tinggal ikon (`ringkas`).
                 Sisi buka dropdown dihitung ExportMenu sendiri dari letak
                 tombolnya (lihat `sisiPopover`). */}
             <ExportMenu
+              ringkas={isBendahara}
               /* Muat gagal → ekspor dimatikan. Halaman memang sudah
                  menampilkan ErrorState tanpa angka, tapi tombol ini duduk
                  di PageHeader (di LUAR cabang error) sehingga tetap hidup —
@@ -670,6 +671,9 @@ export default function KasRTPage() {
                 },
               ]}
             />
+            {isBendahara && (
+              <TombolBuat label="Tambah" ariaLabel="Tambah transaksi Kas RT" disabled={error} gagal={error} onClick={() => { setEditing(null); setShowModal(true); }} />
+            )}
           </>}
         />
 
@@ -1355,11 +1359,6 @@ export default function KasRTPage() {
         onClose={() => setHapusRow(null)}
         onConfirm={() => { if (hapusRow) deleteRow(hapusRow); }}
       />
-
-      {/* Aksi utama di zona jempol */}
-      {isBendahara && (
-        <Fab label="Tambah" ariaLabel="Tambah transaksi Kas RT" disabled={error} onClick={() => { setEditing(null); setShowModal(true); }} />
-      )}
     </>
   );
 }

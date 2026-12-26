@@ -22,7 +22,6 @@ import ErrorState from '../components/ErrorState';
 import Odometer from '../components/Odometer';
 import Tag from '../components/Tag';
 import ConfirmDestruktif from '../components/ConfirmDestruktif';
-import Fab from '../components/Fab';
 import ExportMenu from '../components/ExportMenu';
 import { showToast, showUndo } from '../lib/toast';
 import { recomputeKasRTSaldo } from '../lib/kasRt';
@@ -34,6 +33,7 @@ import { formatRupiahPlain, formatTanggal, haptic, hitungSaldoHadiran, maskRp, t
 import CrossFade from '../components/CrossFade';
 import HeroSaldo, { HeroAction } from '../components/HeroSaldo';
 import PageHeader from '../components/layout/PageHeader';
+import TombolBuat from '../components/layout/TombolBuat';
 import type { AbsensiStatus, Tarikan, TransaksiKas, Warga } from '../lib/types';
 import { useKolomNominal } from '../lib/kolomNominal';
 
@@ -616,10 +616,11 @@ export default function KasHadiranPage() {
           title="Kas Hadiran"
           subtitle={perTanggal}
           actions={<>
-            <button onClick={load} aria-label="Muat ulang" className="press w-11 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <button onClick={load} aria-label="Muat ulang" className="press relative w-10 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors before:absolute before:-inset-1 before:content-['']">
               <RefreshCw className={`w-4 h-4 text-gray-500 dark:text-gray-400 ${loading ? 'animate-spin' : ''}`} />
             </button>
             <ExportMenu
+              ringkas={isBendahara}
               /* Muat gagal → ekspor dimatikan. Halaman memang sudah
                  menampilkan ErrorState tanpa angka, tapi tombol ini duduk
                  di PageHeader (di LUAR cabang error) sehingga tetap hidup —
@@ -648,6 +649,9 @@ export default function KasHadiranPage() {
                 },
               ]}
             />
+            {isBendahara && (
+              <TombolBuat label="Setor" icon={ArrowUpRight} ariaLabel="Setor ke Kas RT" disabled={error} gagal={error} onClick={() => setShowModal(true)} />
+            )}
           </>}
         />
 
@@ -1458,11 +1462,6 @@ export default function KasHadiranPage() {
             </button>
           </div>
         </div>
-      )}
-
-      {/* Aksi utama di zona jempol */}
-      {isBendahara && (
-        <Fab label="Setor" icon={ArrowUpRight} ariaLabel="Setor ke Kas RT" disabled={error} onClick={() => setShowModal(true)} />
       )}
     </>
   );
