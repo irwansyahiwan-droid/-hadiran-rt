@@ -87,8 +87,10 @@ export default function BackupRestore({ open, onClose }: Props) {
       <main className="max-w-lg mx-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 2rem)' }}>
         {/* Backup */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
-          <div className="flex items-center gap-2 mb-1">
-            <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+              <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            </span>
             <h2 className="text-body font-bold text-gray-900 dark:text-gray-100">Backup Data</h2>
           </div>
           <p className="text-pretty text-caption text-gray-500 dark:text-gray-400 mb-4">
@@ -115,7 +117,9 @@ export default function BackupRestore({ open, onClose }: Props) {
         {/* Restore */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-rose-200/70 dark:border-rose-900/40 lift p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Upload className="w-4 h-4 text-neg dark:text-rose-400" />
+            <span className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-900/25 flex items-center justify-center shrink-0">
+              <Upload className="w-4 h-4 text-neg dark:text-rose-400" />
+            </span>
             <h2 className="text-balance text-body font-bold text-gray-900 dark:text-gray-100">Pulihkan (Restore)</h2>
           </div>
           <div className="flex items-start gap-2 bg-rose-50 dark:bg-rose-900/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl p-3 mb-4">

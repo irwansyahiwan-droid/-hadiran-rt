@@ -775,10 +775,10 @@ export default function KasRTPage() {
             65px begitu data datang. Bersama kartu Target (147px) inilah yang
             mendorong grafik & rekap turun ~175px di Kas RT — dua blok yang
             muncul dari NOL, bukan skeleton yang tingginya meleset.
-            Skeletonnya meniru markup SmartInsight (px-4 py-3, tile 36px, dua
+            Skeletonnya meniru markup SmartInsight (px-5 py-4, tile 36px, dua
             baris caption) supaya tingginya ikut kalau anatominya berubah. */}
         {loading && (
-          <div aria-hidden="true" className="flex items-center gap-3 rounded-3xl border border-line dark:border-gray-800/60 bg-white dark:bg-gray-900 lift px-4 py-3">
+          <div aria-hidden="true" className="flex items-center gap-3 rounded-3xl border border-line dark:border-gray-800/60 bg-white dark:bg-gray-900 lift px-5 py-4">
             <div className="skeleton w-9 h-9 rounded-xl shrink-0" />
             {/* Dua baris berkotak-baris SAMA dgn SmartInsight (bukan bar 15px yang
                 kalah tinggi dari tile 36px): baris pertama teks contoh `invisible`

@@ -66,7 +66,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
      warga dapat skeleton 36px lebih lebar dari isi yang menggantikannya. */
   if (!loaded || saldo === null) {
     return (
-      <div aria-hidden="true" className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4">
+      <div aria-hidden="true" className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <div className="skeleton w-8 h-8 rounded-xl shrink-0" />
@@ -74,7 +74,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
               <div className="skeleton h-[22px] w-3/5 rounded-full" />
             </div>
           </div>
-          {isBendahara && <div className="skeleton w-9 h-9 -mr-1 rounded-xl shrink-0" />}
+          {isBendahara && <div className="skeleton w-9 h-9 -mr-2 rounded-xl shrink-0" />}
         </div>
         <div className="skeleton h-3 rounded-full" />
         {/* Kaki: struktur & kelas susun-sempit yang SAMA dgn kartu asli
@@ -150,7 +150,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
 
   return (
     <>
-      <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4">
+      <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${tercapai ? 'bg-emerald-500/15 dark:bg-emerald-400/15' : 'bg-emerald-100 dark:bg-emerald-900/30'}`}>
@@ -201,7 +201,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
                     termakan tepi tak menjatuhkannya lagi. Tetangganya blok teks,
                     bukan target lain, jadi aturan "dua target yang dilebarkan wajib
                     dijarakkan ≥ pelebarannya" tetap aman. */
-              className="press relative w-9 h-9 -mr-1 inline-flex items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors before:absolute before:-inset-1.5 before:content-['']"
+              className="press relative w-9 h-9 -mr-2 inline-flex items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors before:absolute before:-inset-1.5 before:content-['']"
             >
               <Pencil className="w-4 h-4" />
             </button>

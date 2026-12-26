@@ -2,7 +2,7 @@ import { useSaving } from '../lib/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Users, Search, RefreshCw, RotateCcw, Pencil,
-  CheckCircle2, Phone, Home, History, AlertTriangle,
+  Check, Phone, Home, History, AlertTriangle,
 } from 'lucide-react';
 import TombolBuat from '../components/layout/TombolBuat';
 import OverlayHeader, { OverlayAction } from '../components/layout/OverlayHeader';
@@ -211,16 +211,18 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
           </button>
         )}
 
-        {/* Anggota susulan — tambah saja & hanya bila ada tarikan selesai */}
+        {/* Anggota susulan — tambah saja & hanya bila ada tarikan selesai.
+            Wajahnya = sakelar "Anggota aktif" (26 Des 2026): dulu kotak amber,
+            padahal ini pilihan biasa, dan amber di app ini berarti peringatan. */}
         {mode === 'add' && selesaiTarikan.length > 0 && (
-          <div className="mb-4 rounded-2xl border border-amber-200 dark:border-amber-800/50 bg-amber-50/60 dark:bg-amber-900/15 overflow-hidden">
+          <div className="mb-4 rounded-2xl border border-pilihan dark:border-pilihan-dark bg-gray-50 dark:bg-gray-800 overflow-hidden">
             <button
               onClick={() => setSusulan((s) => !s)}
               role="switch"
               aria-checked={susulan}
               className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left"
             >
-              <span className="flex items-center gap-2 text-body font-semibold text-amber-800 dark:text-amber-300">
+              <span className="flex items-center gap-2 text-body font-semibold text-gray-700 dark:text-gray-200">
                 <History className="w-4 h-4 shrink-0" />
                 Anggota susulan — sudah lunas tarikan lama
               </span>
@@ -229,10 +231,10 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
 
             {susulan && (
               <div className="px-4 pb-4 space-y-2">
-                <p className="text-pretty text-micro text-warn dark:text-amber-400 leading-relaxed">
+                <p className="text-pretty text-micro text-ink-faint dark:text-gray-300 leading-relaxed">
                   Ditandai <b>hadir</b> di tarikan terpilih lalu kas dihitung ulang. Talangan warga lain tidak terpengaruh.
                 </p>
-                <div className="rounded-xl bg-white dark:bg-gray-900 border border-amber-100 dark:border-amber-900/40 list-inset [--di-l:2.75rem] [--di-r:0.75rem] max-h-52 overflow-y-auto">
+                <div className="rounded-xl bg-white dark:bg-gray-900 border border-line dark:border-gray-700 list-inset [--di-l:2.75rem] [--di-r:0.75rem] max-h-52 overflow-y-auto">
                   {selesaiTarikan.map((t) => {
                     const on = pilih.has(t.id);
                     return (
@@ -244,7 +246,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
                         <span className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${
                           on ? 'bg-brand-500 border-brand-500' : 'border-gray-300 dark:border-gray-600'
                         }`}>
-                          {on && <CheckCircle2 className="w-3.5 h-3.5 text-white" />}
+                          {on && <Check className="w-3.5 h-3.5 text-white" />}
                         </span>
                         <span className="flex-1 min-w-0">
                           <span className="block text-body font-semibold text-gray-800 dark:text-gray-100">

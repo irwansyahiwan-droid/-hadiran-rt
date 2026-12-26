@@ -366,8 +366,11 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      sekaligus) ia mencetak "+Rp-6.195.000" hijau — tanda ganda di app kas.
      Setoran = pindahan ke Kas RT: ubin biru ↗, tinta NETRAL bertanda minus
      (aturan panel Alur Kas Hadiran, Tutup Buku, kartu PNG & PDF). */
+  /* Ubin 40px + `gap-3` (26 Des 2026), sama dgn daftar berubin lain. Dulu 44px +
+     `gap-2`: teks menempel 8px dari ubinnya. Jumlahnya sama (52px), jadi kolom
+     teks & garis pemisah tak bergeser. */
   const ubinTrx = (tipe: TrxItem['tipe']) => (
-    <div className={`icon-tile w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0 ${tipe === 'setor' ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-emerald-100 dark:bg-emerald-900/30'}`}>
+    <div className={`icon-tile w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 ${tipe === 'setor' ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-emerald-100 dark:bg-emerald-900/30'}`}>
       {tipe === 'setor'
         ? <ArrowUpRight className="w-5 h-5 text-blue-600 dark:text-blue-400" />
         : <ArrowDownLeft className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
@@ -382,7 +385,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     <button
       key={trx.id}
       onClick={() => { haptic(); setSelectedTrx(trx); }}
-      className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup ? '' : 'divide-inset'}`}
+      className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-3 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup ? '' : 'divide-inset'}`}
     >
       {ubinTrx(trx.tipe)}
       <div className="flex-1 min-w-0">
@@ -446,7 +449,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             });
           }}
           aria-expanded={open}
-          className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-2 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup && !open ? '' : 'divide-inset'}`}
+          className={`press rise baris-lentur [--ubin:3.3rem] w-full flex items-center gap-3 px-4 py-4 text-left cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 active:bg-gray-50 dark:active:bg-gray-800/60 ${lastInGroup && !open ? '' : 'divide-inset'}`}
         >
           {ubinTrx(run.items[0].tipe)}
           {/* Hierarki dibalik dari `sub` aslinya: NOMOR TARIKAN jadi judul, jenis
@@ -649,8 +652,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           </div>
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className={`flex items-center gap-2 px-4 py-4 ${i < 3 ? 'divide-inset' : ''}`}>
-                <div className="w-11 h-11 rounded-xl skeleton shrink-0" />
+              <div key={i} className={`flex items-center gap-3 px-4 py-4 ${i < 3 ? 'divide-inset' : ''}`}>
+                <div className="w-10 h-10 rounded-xl skeleton shrink-0" />
                 <div className="flex-1 space-y-2">
                   <div className="h-4 skeleton rounded-lg w-3/5" />
                   <div className="h-3 skeleton rounded-lg w-2/5" />
@@ -897,10 +900,10 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               const next = idx === 0;
               const lh = labelHariTarikan(j);
               return (
-              <div key={j.id} className={`rise flex items-center gap-2 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < jadwalList.length - 1 ? 'divide-inset' : ''}`}>
+              <div key={j.id} className={`rise flex items-center gap-3 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < jadwalList.length - 1 ? 'divide-inset' : ''}`}>
                 {/* Avatar + badge nomor */}
                 <div className="relative shrink-0">
-                  <AvatarPeci nama={j.sohibul_bait?.nama ?? '?'} sorot={next} ukuran={11} />
+                  <AvatarPeci nama={j.sohibul_bait?.nama ?? '?'} sorot={next} ukuran={10} />
                   {next && (
                     <Crown
                       className="absolute -top-2.5 left-1/2 h-4 w-4 -translate-x-1/2 -rotate-[8deg]"

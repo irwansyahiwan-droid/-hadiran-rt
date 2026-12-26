@@ -226,6 +226,20 @@ const PAGE_HELPERS = `
     );
     return !!hit && (el.contains(hit) || hit.contains(el));
   };
+  /* Tertutup chrome fixed/sticky (Header, bar nav) yang BUKAN leluhurnya. Tak
+     memakai takTerhalang: tanda grafik lazim ditumpuki saudaranya sendiri. */
+  const tertutupChrome = (el) => {
+    const r = el.getBoundingClientRect();
+    const x = Math.min(innerWidth - 1, Math.max(0, r.x + r.width / 2));
+    for (const y of [r.y - 6, r.y + r.height / 2, r.y + r.height + 6]) {
+      if (y < 0 || y >= innerHeight) continue;
+      for (let n = document.elementFromPoint(x, y); n && !n.contains(el); n = n.parentElement) {
+        const pos = getComputedStyle(n).position;
+        if (pos === 'fixed' || pos === 'sticky') return true;
+      }
+    }
+    return false;
+  };
   const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
   const jejak = (el) => el.tagName.toLowerCase() +
     (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/).slice(0, 3).join('.') : '');
@@ -320,6 +334,10 @@ async function collectGrafik(page) {
          membawa informasi yang bisa dibaca siapa pun, dan rect setipis itu
          membuat titik sampel "luar" jatuh di dalam dirinya sendiri. */
       if (r.width < 2 || r.height < 2) continue;
+      /* Di balik bar nav/Header yang disampel piksel CHROME, bukan latar grafik
+         (26 Des 2026: titik-kini Kas RT di y=816 dilaporkan 2,65:1 lawan pil nav
+         hijau, padahal latarnya 5:1). Langkah gulir berikutnya mengukurnya utuh. */
+      if (tertutupChrome(el)) continue;
       const cs = getComputedStyle(el);
       const isSvg = el.ownerSVGElement || el.tagName.toLowerCase() === 'path';
       const stroke = isSvg && cs.stroke && cs.stroke !== 'none' ? cs.stroke : null;
