@@ -357,6 +357,28 @@ input[type="date"].field { padding-inline-end: 0.5rem; }
 /* Chromium memberi bungkus isian tanggal bantalan 1px atas-bawah, jadi kolomnya
    lebih tinggi ±2px daripada "Nominal" di sebelahnya (25 Des 2026). */
 input[type="date"].field::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
+/* iPHONE (26 Des 2026). Safari iOS menggambar kolom tanggal sbg kontrol bawaannya
+   sendiri: `width: 100%` diabaikan, jadi kotaknya melewati tepi layar di form
+   bertanggal (Setor, tambah Kas RT, target, tambah jadwal), lebih tinggi dari
+   "Nominal" di sebelahnya, teksnya di tengah, tanpa ikon. Tak satu pun sapuan
+   melihatnya: Chromium & WebKit Playwright (desktop) memakai kontrol yang
+   berbeda; baru ketahuan di simulator iPhone. Digerbang `-webkit-touch-callout`
+   (hanya ada di iOS) supaya Android & laptop tak bergeser. Ikon = lucide
+   `calendar` yang sama, lewat background karena iOS tak punya
+   `::-webkit-calendar-picker-indicator`; warnanya = panah `select`. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"].field {
+    appearance: none;
+    min-width: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233E4F44' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+  }
+  .dark input[type="date"].field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4C9BB' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E"); }
+  input[type="date"].field::-webkit-date-and-time-value {
+    margin: 0;
+    min-height: 1.5em;
+    text-align: left;
+  }
+}
 
 /* ── Panah `<select>` — lucide chevron-down, bukan glyph bawaan (26 Sep 2026)
    Kembaran persis ikon kalender di atas, untuk kontrol native KEDUA di form
@@ -380,6 +402,9 @@ select.field {
   padding-right: 2.75rem;
   text-overflow: ellipsis; /* opsi panjang ("… anggota hadiran)") dulu terpotong di tengah huruf */
   background-image: var(--ikon-chevron);
+}
+/* Posisi ikon-dalam-kolom: panah select & (iOS) kalender — satu aturan. */
+select.field, input[type="date"].field {
   background-repeat: no-repeat;
   background-size: 1rem 1rem;
   background-position: right 0.875rem center;
@@ -504,20 +529,6 @@ textarea:-webkit-autofill {
   .label-bulan:nth-last-child(even) { visibility: hidden; }
   .label-bulan:nth-last-child(odd)  { overflow: visible; }
 }
-
-/* Aurora blob animation (hanya .login-bg, tidak menyentuh .app-bg) */
-@keyframes loginBlobA {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%       { transform: translate(22px, -18px) scale(1.07); }
-  66%       { transform: translate(-14px, 12px) scale(0.95); }
-}
-@keyframes loginBlobB {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  40%       { transform: translate(-18px, 20px) scale(1.05); }
-  70%       { transform: translate(16px, -10px) scale(0.97); }
-}
-.login-blob-a { animation: loginBlobA 14s ease-in-out infinite; }
-.login-blob-b { animation: loginBlobB 18s ease-in-out infinite; }
 
 /* ── Login = MEDIA TERSENDIRI, bukan anak tangga elevasi app ──────────────
    Kanvas Login bukan kanvas app: ia hijau GELAP ber-aurora, jadi bayangan di
@@ -2141,46 +2152,6 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
 @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
 .page-in-right { animation: slideInRight var(--dur-masuk) var(--ease-out-expo) backwards; }
 .page-in-left  { animation: slideInLeft var(--dur-masuk) var(--ease-out-expo) backwards; }
-
-/* ── Premium 2026 Micro-interactions (Spotlight & Shake) ────────────── */
-.login-spotlight { position: relative; }
-
-/* Digerbang `hover: hover` + `pointer: fine`: app ini dibuka warga lewat HP,
-   di sana hover tak pernah menyala — jadi layar sentuh tidak perlu memuat
-   maupun me-repaint gradient ini sama sekali. */
-@media (hover: hover) and (pointer: fine) {
-  .login-spotlight::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    /* Ikut rounded-3xl kartu. Menggantikan `overflow: hidden` di induk, yang
-       ikut memotong shake field & focus ring anak-anaknya. */
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      500px circle at var(--mouse-x, 50%) var(--mouse-y, 0px),
-      rgba(255, 255, 255, 0.25),
-      transparent 40%
-    );
-    /* z-index 0, BUKAN 10. Di z-10 lapisan ini mengecat putih 25% DI ATAS
-       tulisan: sampel piksel Playwright (kursor tepat di teks) → pemisah
-       "atau" 7.30 : 1 jatuh ke 4.06 : 1 (GAGAL AA), subtitle 8.76 → 5.58.
-       Di z-0 cahaya menyapu PERMUKAAN kartu di bawah teks — efeknya utuh,
-       kontras justru naik karena latar di belakang teks ikut terang. */
-    z-index: 0;
-    opacity: 0;
-    transition: opacity var(--dur-rayakan) ease;
-  }
-  .login-spotlight > * { position: relative; z-index: 1; }
-  .login-spotlight:hover::before { opacity: 1; }
-  .dark .login-spotlight::before {
-    background: radial-gradient(
-      500px circle at var(--mouse-x, 50%) var(--mouse-y, 0px),
-      rgba(255, 255, 255, 0.05),
-      transparent 40%
-    );
-  }
-}
 
 /* Shake kredensial salah. Tanpa fill-mode → transform balik ke none saat
    selesai (tak meninggalkan containing block). Amplitudo ±4px aman: elemen
