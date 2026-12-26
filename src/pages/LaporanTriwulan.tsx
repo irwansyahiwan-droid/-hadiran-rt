@@ -126,23 +126,13 @@ function HeroKerangka() {
         <span className="h-4 w-4 shrink-0 rounded-lg skeleton skeleton-hero" />
         <p className="text-micro"><span className={`${barHero} h-2.5 w-36`} /></p>
       </div>
-      <p className="relative text-micro mb-1"><span className={`${barHero} h-2.5 w-48`} /></p>
-      <span className="relative block text-[clamp(1.625rem,8.4vw,2.375rem)] leading-none mb-3">
+      <p className="relative text-micro mb-2"><span className={`${barHero} h-2.5 w-48`} /></p>
+      <span className="relative block text-[clamp(1.625rem,8.4vw,2.375rem)] leading-none mb-4">
         <span className="inline-block h-[1em] w-3/5 align-top rounded-xl skeleton skeleton-hero" />
       </span>
-      {/* Panel kiri berlabel SATU baris, kanan DUA ("HADIRAN / BELUM DISETOR")
-          — baris flex meregangkan keduanya setinggi yang kanan, sama dgn aslinya. */}
-      <div className="relative flex flex-wrap gap-2 mb-4">
-        {[1, 2].map((n) => (
-          <div key={n} className="flex min-w-max grow basis-0 flex-col justify-between rounded-2xl bg-black/10 px-3 py-2">
-            <div>
-              {Array.from({ length: n }).map((_, i) => (
-                <p key={i} className="text-micro"><span className={`${barHero} h-2 w-20`} /></p>
-              ))}
-            </div>
-            <p className="text-caption"><span className={`${barHero} h-3 w-24`} /></p>
-          </div>
-        ))}
+      <div className="relative flex items-baseline justify-between gap-x-3 border-t border-white/15 pt-3 mb-4">
+        <span className="text-caption"><span className={`${barHero} h-3 w-32`} /></span>
+        <span className="text-body"><span className={`${barHero} h-3 w-24`} /></span>
       </div>
       {/* Tombol asli PUTIH di kedua tema, jadi barnya pun satu nada di kedua tema:
           brand tipis (label aslinya bertinta brand), bukan `.skeleton` yang di
@@ -344,7 +334,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 JadwalWarga ini dua sisa terakhir yang memakainya; Beranda —
                 alasan asal keduanya memilih `.hero-card` — sudah pindah lebih
                 dulu. Yang disamakan MATERIALnya saja; tata letak kartu ini
-                (dua panel + kaki) memang komposisi tersendiri. */}
+                (tombol di kaki) memang komposisi tersendiri. */}
             <div className="hero-sheen pointer-events-none absolute inset-0" />
             <div className="relative flex items-center gap-2 mb-3">
               <CalendarCheck className="w-4 h-4 text-emerald-200" />
@@ -352,37 +342,19 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 Tutup Buku Sekarang
               </p>
             </div>
-            <p className="relative text-micro text-white mb-1">Total Kas RT · {snap.tanggal}</p>
-            <span className="relative block font-display text-white text-[clamp(1.625rem,8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-3">
+            <p className="relative text-micro text-white mb-2">Total Kas RT · {snap.tanggal}</p>
+            <span className="relative block font-display text-white text-[clamp(1.625rem,8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-4">
               {`${snap.rtSaldoAkhir < 0 ? '-' : ''}${formatRupiahPlain(snap.rtSaldoAkhir)}`}
             </span>
 
-            {/* Dua panel SEBARIS selama nominalnya muat, BERTUMPUK begitu tidak.
-                Dulu `grid-cols-2`: kolom 96px @320px, sedangkan "Rp1.984.200.000"
-                butuh 117,8px — nominal kiri meluber 22px menabrak panel kanan
-                (dan kanan 9px keluar panelnya sendiri), terukur `EKSTREM=1`.
-                Menyusutkan huruf tak cukup: di lantai 11px pun masih ~100px.
-                Mekanismenya: tiap panel `basis-0 grow` (sebaris = dua kolom SAMA
-                lebar, persis seperti grid) + `min-w-max` (tak pernah lebih sempit
-                dari nominalnya), jadi baris baru lahir HANYA saat kedua nominal
-                tak lagi muat berdampingan. Label `w-0 min-w-full` supaya lebar
-                satu-barisnya tak ikut menentukan kapan panel menumpuk; ia tetap
-                melipat di dalam lebar panel seperti dulu. */}
-            <div className="relative flex flex-wrap gap-2 mb-4">
-              {/* Panel di ATAS gradient harus RECESSED (black/10), bukan diterangkan
-                  (white/10): white/10 menaikkan latar ke #2C8758 → putih SOLID pun cuma
-                  4.46:1. black/10 = #136E3E → label white/90 aman di 5.43:1.
-                  `flex-col justify-between`: label di puncak, nominal di DASAR —
-                  "Hadiran · belum disetor" melipat dua baris dan dulu mendorong
-                  nominalnya 14,8px di bawah tetangganya (360 & 390px). */}
-              <div className="flex min-w-max grow basis-0 flex-col justify-between rounded-2xl bg-black/10 px-3 py-2">
-                <p className="w-0 min-w-full text-micro text-white uppercase tracking-wide text-balance">Kas RT (final)</p>
-                <p className="whitespace-nowrap text-caption font-display font-semibold text-white tabular-nums">{formatRupiahPlain(snap.rtSaldoAkhir)}</p>
-              </div>
-              <div className="flex min-w-max grow basis-0 flex-col justify-between rounded-2xl bg-black/10 px-3 py-2">
-                <MetaPisah className="w-0 min-w-full text-micro text-white uppercase tracking-wide" bagian={['Hadiran', 'belum disetor']} />
-                <p className="whitespace-nowrap text-caption font-display font-semibold text-white tabular-nums">{rpBertanda(snap.hadiranBelumSetor)}</p>
-              </div>
+            {/* SATU baris rincian di bawah garis, pola kaki hero lain (26 Des 2026).
+                Dulu dua kotak gelap: yang kiri ("Kas RT (final)") mengulang nominal
+                besar tepat di atasnya, yang kanan berlabel dua baris, jadi tingginya
+                timpang. `flex-wrap` + `ml-auto`: nominal turun ke barisnya sendiri,
+                tetap rata kanan, begitu angkanya kepanjangan (320px, `EKSTREM=1`). */}
+            <div className="relative flex flex-wrap items-baseline justify-between gap-x-3 border-t border-white/15 pt-3 mb-4">
+              <span className="text-caption text-white">Hadiran belum disetor</span>
+              <span className="ml-auto whitespace-nowrap font-display text-body font-semibold text-white tabular-nums">{rpBertanda(snap.hadiranBelumSetor)}</span>
             </div>
 
             <button
@@ -440,7 +412,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
               key={r.key}
               className="rise bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4 space-y-3"
             >
-              <div className="flex items-end justify-between gap-2">
+              <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-body font-bold text-gray-900 dark:text-gray-100">{r.label}</p>
                   <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{r.rentang}</p>

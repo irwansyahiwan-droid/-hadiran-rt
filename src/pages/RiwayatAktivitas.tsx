@@ -418,8 +418,10 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                                  app hijau/merah berarti ARAH UANG — jadi "Pengeluaran Kas RT
                                  Rp350.000" yang baru ditambahkan tampil hijau, dan menghapus
                                  pemasukan tampil merah. Jenis aksi sudah dibawa ubin ikon,
-                                 arah uang sudah dibawa judul ("Pengeluaran…"/"Pemasukan…"). */
-                              <span id={`riw-${row.id}-nominal`} className="font-display text-amount font-semibold tabular-nums text-ink dark:text-gray-100">
+                                 arah uang sudah dibawa judul ("Pengeluaran…"/"Pemasukan…").
+                                 `text-body`, bukan `text-amount` (26 Des 2026): ini catatan, bukan saldo;
+                                 ukuran lama membuat "Pengeluaran Kas RT" melipat di 390px. */
+                              <span id={`riw-${row.id}-nominal`} className="font-display text-body font-semibold tabular-nums text-ink dark:text-gray-100">
                                 {formatRupiahPlain(v.amount!)}
                               </span>
                             )}

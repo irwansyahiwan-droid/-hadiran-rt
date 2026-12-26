@@ -1387,8 +1387,8 @@ export default function JadwalPage() {
         <p className="text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-20 align-middle rounded-full skeleton" /></p>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className={`flex items-center gap-3 px-4 py-4 [--di-l:3.5rem] [--di-r:1rem] ${i < 4 ? 'divide-inset' : ''}`}>
-              <div className="w-7 h-4 skeleton rounded-lg shrink-0" />
+            <div key={i} className={`flex items-center gap-2 px-4 py-4 [--di-l:3.5rem] [--di-r:1rem] ${i < 4 ? 'divide-inset' : ''}`}>
+              <div className="w-8 h-8 skeleton rounded-xl shrink-0" />
               <div className="flex-1 space-y-2">
                 <div className="h-4 skeleton rounded-lg w-3/5" />
                 <div className="h-3 skeleton rounded-lg w-2/5" />
@@ -1432,7 +1432,7 @@ export default function JadwalPage() {
                    lengkung sudut kartu dan `border-l` menggeser isinya 1px dari
                    baris di bawahnya. Sinyalnya tetap dua: posisi teratas dan
                    satu-satunya tombol yang berlabel kata ("Proses"). */
-                className={`rise baris-lentur [--ubin:2.55rem] flex items-center gap-3 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
+                className={`rise baris-lentur [--ubin:2.55rem] flex items-center gap-2 px-4 py-3 [--di-l:3.5rem] [--di-r:1rem] transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
               >
                 {/* Nomor tarikan — INDEKS, bukan judul (24 Agu 2026).
                     Dulu `text-subtitle font-bold`: ukuran & bobot yang persis sama
@@ -1440,10 +1440,12 @@ export default function JadwalPage() {
                     membaca dua kolom yang sama-sama berteriak dan yang menang
                     justru angkanya — padahal yang dicari warga adalah NAMA.
                     Turun ke tangga caption (13px, semibold): tetap terbaca
-                    (#334155 ≈ 10,4:1), tetap `tabular-nums` supaya kolomnya
-                    lurus, tapi kembali jadi penomoran. */}
-                <span className="text-caption font-semibold text-ink-faint dark:text-gray-400 w-7 shrink-0 text-right tabular-nums">
-                  {String(t.nomor).padStart(2, '0')}.
+                    (#334155 ≈ 10,4:1), tetap `tabular-nums`.
+                    UBIN sejak 26 Des 2026, sewarna ubin nomor Jadwal warga. 32px +
+                    `gap-2` = lebar yang sama dgn 28px + `gap-3`, jadi kolom nama
+                    tak kehilangan 1px pun. */}
+                <span className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-caption font-semibold tabular-nums bg-brand-tint dark:bg-brand-tint-gelap text-ink-sub dark:text-gray-200">
+                  {t.nomor}
                 </span>
 
                 {/* Nama + tanggal = satu blok RAPAT. Tombol aksi pindah ke level
@@ -1546,17 +1548,18 @@ export default function JadwalPage() {
                              POLOS (1 Okt 2026, varian B dipilih user): 50 ubin mint
                              berderet bersaing dgn satu-satunya aksi yang relevan —
                              pil "Proses" tarikan berikutnya. Area sentuh tetap 44px;
-                             isian hanya muncul saat hover. */
+                             isian hanya muncul saat hover. Ikonnya NETRAL sejak 26 Des
+                             2026: hijau di layar ini tinggal milik pil "Proses". */
                           <button
                             onClick={() => bukaAbsensi(t)}
                             disabled={navigatingId === t.id}
                             title="Proses tarikan"
                             aria-label={`Proses tarikan #${t.nomor}`}
-                            className="w-11 h-11 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-brand dark:text-emerald-300 inline-flex items-center justify-center active:scale-[0.97] transition cursor-pointer disabled:opacity-70"
+                            className="w-11 h-11 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-ink-faint dark:text-gray-300 inline-flex items-center justify-center active:scale-[0.97] transition cursor-pointer disabled:opacity-70"
                           >
                             {navigatingId === t.id
                               ? <RefreshCw className="w-5 h-5 animate-spin" />
-                              : <Play className="w-5 h-5" />}
+                              : <Play className="w-4 h-4" />}
                           </button>
                         )}
 
