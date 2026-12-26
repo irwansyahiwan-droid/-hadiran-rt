@@ -49,7 +49,7 @@ const KARTU = '.z-banner > div';
 
 const temuan = [];
 const aaa = [];
-let kartu = 0, panduan = 0, teksDiukur = 0, tabDiperiksa = 0, cacat = 0, mendarat = 0;
+let kartu = 0, panduan = 0, lapis = 0, teksDiukur = 0, tabDiperiksa = 0, cacat = 0, mendarat = 0;
 const kena = new Set();
 // Kunci "kena" = KONTEKS (varian · lebar · tema · peran), bukan tab — satu kartu satu suara.
 const catat = (label, s) => { temuan.push(`${label} ${s}`); kena.add(label.match(/^\[([a-z]+ \d+ [a-z]+ [a-z]+)/)[1]); };
@@ -207,6 +207,25 @@ try {
     }
     if (!tampil) { console.log(`  PROBE CACAT ${tag}]: kartu tak tampil di tab mana pun`); cacat++; }
     mendarat += await page.evaluate(() => window.__mendarat || 0);
+    /* LAPIS (26 Des 2026): kartu wajib DI BAWAH layar yang dibuka dari Beranda.
+       z-banner dulu 55 > overlay 50, jadi ia menutupi nama warga di Kartu Saya. */
+    if (peran === 'warga') {
+      await gotoTab(page, 'Beranda');
+      await page.getByRole('button', { name: 'Menu' }).click();
+      await page.getByRole('menuitem', { name: /Kartu Saya/ }).click();
+      await page.locator('[role="dialog"]').first().waitFor({ timeout: 20000 });
+      await page.waitForTimeout(900);
+      const diatas = await page.evaluate((sel) => {
+        const k = document.querySelector(sel);
+        if (!k) return null;
+        const r = k.getBoundingClientRect();
+        return k.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      }, KARTU);
+      if (diatas === null) { console.log(`  PROBE CACAT ${tag}]: kartu hilang saat Kartu Saya dibuka`); cacat++; }
+      else { lapis++; if (diatas) catat(`${tag}] kartu-saya`, 'LAPIS kartu menumpang di atas layar yang dibuka'); }
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(700);
+    }
     if (ua === 'iphone' && peran === 'warga') {
       await gotoTab(page, 'Beranda');
       await page.locator(KARTU).getByRole('button', { name: 'Pasang' }).click();
@@ -219,7 +238,7 @@ try {
   await browser.close();
 }
 
-console.log(`\n=== PASANG: ${kartu} kartu · ${panduan} panduan · ${teksDiukur} teks · ${tabDiperiksa} tab diperiksa · ${temuan.length} temuan${MUTASI ? ` · MUTASI=${MUTASI}` : ''} ===`);
+console.log(`\n=== PASANG: ${kartu} kartu · ${panduan} panduan · ${teksDiukur} teks · ${tabDiperiksa} tab diperiksa · ${lapis} lapis · ${temuan.length} temuan${MUTASI ? ` · MUTASI=${MUTASI}` : ''} ===`);
 temuan.forEach((t) => console.log(`   ${t}`));
 console.log(`\nAMBANG APP · AAA 7:1 (dilaporkan, tak menggagalkan): ${aaa.length} di bawah`);
 aaa.slice(0, 12).forEach((t) => console.log(`   ${t}`));

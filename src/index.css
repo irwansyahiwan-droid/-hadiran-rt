@@ -460,6 +460,12 @@ textarea:-webkit-autofill {
      baru & cincin fokus `.field` gelap — SATU mint untuk seluruh aksen gelap. */
   outline-color: #34D399;
 }
+/* Judul yang menerima fokus lewat KODE (App: fokus yatim sesudah pindah tab;
+   Kartu Saya) bukan kontrol: tak ada yang bisa ditekan di sana. Safari iPhone
+   menganggap fokus itu "keyboard" walau pemicunya ketukan, jadi mengetuk
+   "Lihat semua" membuat judul halaman dikurung kotak hijau (26 Des 2026,
+   simulator, ketukan sungguhan; Chromium tak menampakkannya). */
+:is(h1, h2)[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   :is(button, a, summary):focus-visible { transition: outline-offset var(--dur-kilat) var(--ease-out-expo); }
 }

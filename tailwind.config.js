@@ -98,7 +98,7 @@ export default {
            z-menu    = Header SAAT menu ⋯ hidup — naik di atas scrim portal z-40
                        (header ber-transform = stacking context; dropdown z-50 di
                        dalamnya tak bisa menembus keluar), tetap di bawah overlay
-           z-banner  = prompt app-level (Install / PWA update)
+           z-banner  = kartu Pasang — di atas isi halaman, DI BAWAH nav, scrim & overlay
            z-modal   = modal di ATAS overlay (form bertumpuk) + SuccessOverlay + WelcomeSheet
            z-toast   = Toaster — SELALU paling atas & sendirian (jangan ada yg menyamai)
            z-tooltip = InfoTip portal — HARUS di atas toast agar tak pernah tertutup modal/toast manapun */
@@ -109,6 +109,10 @@ export default {
            <body> = lebih akhir di DOM. Kalau urutan itu terbalik, ketukan
            di nav saat menu terbuka akan PINDAH TAB tanpa menutup menu.
            Urutan chrome sekarang eksplisit: nav 40 < scrim 42 < menu 45. */
+        /* Kartu "Pasang Hadiran RT": DI BAWAH nav, scrim & overlay (26 Des 2026).
+           Dulu 55, jadi ia menumpang di atas Kartu Saya & sheet mana pun yang
+           dibuka dari Beranda dan menutupi nama warga (simulator iPhone). */
+        banner: '35',
         nav: '40',
         scrim: '42',
         menu: '45',
@@ -121,7 +125,6 @@ export default {
            menutup menu (diuji & diperbaiki di commit yang sama). Nilainya tidak
            berubah; yang berubah cuma: sekarang ia punya nama. */
         overlay: '50',
-        banner: '55',
         modal: '60',
         toast: '70',
         tooltip: '80',

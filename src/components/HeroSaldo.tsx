@@ -210,7 +210,7 @@ interface HeroSaldoProps {
   measure: string;
   /** Isi nominal (Odometer / teks ter-mask). */
   amount: ReactNode;
-  /** Pil status di samping nominal, mis. "Defisit". */
+  /** Pil status di awal baris keterangan, mis. "Defisit". */
   status?: ReactNode;
   /** Satu baris keterangan di bawah nominal. */
   caption?: ReactNode;
@@ -287,91 +287,30 @@ export default function HeroSaldo({
           {actions && <div className="-mr-2 flex shrink-0 items-center">{actions}</div>}
         </div>
 
-        {/* Baris nominal + pil status. DITUMPUK di bawah 360px, dan itu bukan
-            kosmetik — di bawah ambang itu ketiga syaratnya tak bisa dipenuhi
-            sekaligus di SATU baris:
-
-              nominal utuh (angka uang tak boleh terpotong)
-            + `minPx` 30px (lantai keterbacaan lansia — FitAmount berhenti
-              menyusut di sini, sengaja)
-            + pil "Defisit" `shrink-0` selebar 64px
-
-            Terukur di 320px (lebar WAJIB §1.4.10) pada saldo NYATA RT ini
-            (-Rp105.000): FitAmount mentok di lantai 30px, kotak nominal 166px
-            sementara teksnya 173,7px — meluber 7,7px ke KANAN, tepat ke tempat
-            pil duduk. Pil ber-`bg-rose-700` PEKAT, jadi ia mengecat digit
-            terakhir: warga membaca "-Rp105.00" dgn angka nol tertutup badge.
-            Kartunya `overflow-hidden`, jadi luberannya tak pernah menggeser
-            halaman & tak pernah menyentuh `truncate` — itulah kenapa ia lolos
-            `audit:reflow` (mengukur geser samping) MAUPUN `audit:potong`
-            (mengukur `truncate`/`line-clamp`), dan `audit:lebar` yang memang
-            memburu nominal meluber cuma berjalan di 360px, satu langkah di atas
-            ambang tempat cacatnya lahir.
-
-            Menumpuk memulihkan ketiganya tanpa mengorbankan satu pun: nominal
-            dapat lebar kartu PENUH (FitAmount justru menaikkan hurufnya lagi),
-            pil turun ke barisnya sendiri. Perilaku ini sudah jadi kanon di hero
-            Beranda — `flex-wrap` di sana melakukan hal yang sama; HeroSaldo
-            satu-satunya yang tak punya katupnya.
-
-            AMBANGNYA 390px sejak 2 Sep 2026 — dinaikkan dari 359px atas
-            permintaan user ("hero 360 naikin juga"), dan catatan lama yang
-            MENOLAK ambang ini sengaja ditulis ulang di sini supaya tak
-            dikembalikan diam-diam oleh sesi berikutnya.
-
-            Penolakan lama berbunyi: "kartu tumbuh 192,7 -> 240,8px (+48) dan
-            nominal melonjak ke 47px". Angkanya benar, LINGKUPNYA yang terlalu
-            luas — ia mengira SEMUA hero tumbuh. Diukur ulang per-hero di 360px:
-
-                Hadiran (punya pil "Defisit")  30 -> 40px · kartu 187 -> 233px
-                Kas RT  (tanpa pil)            39 -> 39px · kartu 256 -> 256px
-
-            Hanya hero BER-PIL yang tumbuh, karena hanya di sana ada dua anak
-            yang berebut satu baris. Dan hero ber-pil itu justru yang tadinya
-            duduk di 30px — LANTAI `minPx`, ukuran terkecil yang mungkin.
-
-            Yang memicu peninjauan: user melaporkan hero "kecil", dan
-            pengukuran menemukan ketidakmonotonan yang tak pernah terlihat —
-            360px (30px) lebih KECIL daripada 320px (34px), justru karena 320
-            sudah ditumpuk & dapat lebar penuh sementara 360 tidak. Layar lebih
-            besar memberi angka lebih kecil; itu bukan trade-off, itu cacat.
-
-            Sesudah ambang naik (Hadiran): 320 34px · 360 40px · 390 45px.
-            Ongkosnya jujur: kartu +46px di 360 dan +40px di 390, dan di 390
-            hero jadi lebih besar daripada di 430 (45 vs 40) karena baris tumpuk
-            memberi lebar penuh. Itu diterima sadar-sadar — nominal uang yang
-            terbaca menang atas tinggi kartu yang seragam.
-
-            `minPx` 30px TIDAK diturunkan & jangan pernah diturunkan: itu lantai
-            keterbacaan warga lansia. Kalau baris ini sesak lagi, naikkan
-            ambangnya satu langkah lagi — bukan lantainya.
-
-            `items-stretch` WAJIB saat menumpuk: dgn `items-start` lebar <p>
-            menyusut jadi max-content, dan FitAmount membaca `clientWidth`
-            untuk menghitung skalanya — ia akan mengukur kotak yang sudah
-            terlanjur mengecil. */}
+        {/* Nominal SELALU dapat lebar kartu penuh; pil status turun ke baris
+            keterangan (26 Des 2026). Dulu pil berbagi baris dgn nominal di
+            >390px dan duduk sendirian di bawahnya di <=390px. Riwayatnya mahal:
+            di 320px pil pekat pernah MENGECAT digit terakhir saldo
+            ("-Rp105.00"), lalu di 360px nominal mentok di lantai 30px dan jadi
+            lebih kecil daripada di 320px. Tanpa tetangga sebaris, kedua cacat
+            itu mustahil terulang dan ukurannya naik mulus mengikuti layar.
+            `minPx` 30px = lantai keterbacaan lansia, jangan diturunkan. */}
         <div className="mt-auto">
-        <div className="mt-1 flex items-end gap-x-3 max-[390px]:flex-col max-[390px]:items-stretch max-[390px]:gap-y-2">
-          <FitAmount
-            measure={measure}
-            maxPx={48}
-            minPx={30}
-            className="min-w-0 flex-1 font-display font-extrabold tracking-tighter tabular-nums text-white"
-          >
-            {amount}
-          </FitAmount>
-          {/* Pembungkus supaya pil tak ikut melar saat `items-stretch`; di >=360px
-              ia flex-item biasa sehingga tampilan lama tak bergerak sama sekali. */}
-          {/* `self-start` WAJIB seambang dgn tumpukan di atas (390px, bukan 359):
-              saat menumpuk, induknya `items-stretch`, jadi tanpa ini pembungkus
-              pil melar selebar baris (terukur 280px @360 · 310px @390 untuk pil
-              64px). Pilnya sendiri tetap rata kiri sehingga TAK terlihat beda —
-              itulah kenapa ambang yang tertinggal ini gampang lolos. Kalau ambang
-              tumpuk digeser lagi, geser baris ini di commit yang SAMA. */}
-          {status && <div className="flex shrink-0 items-end max-[390px]:self-start">{status}</div>}
-        </div>
+        <FitAmount
+          measure={measure}
+          maxPx={48}
+          minPx={30}
+          className="mt-1 font-display font-extrabold tracking-tighter tabular-nums text-white"
+        >
+          {amount}
+        </FitAmount>
 
-        {caption && <p className="mt-1 text-caption angka-prosa text-white/90">{caption}</p>}
+        {(status || caption) && (
+          <div className={`${status ? 'mt-2' : 'mt-1'} flex flex-wrap items-center gap-x-2 gap-y-1`}>
+            {status}
+            {caption && <p className="min-w-0 text-caption angka-prosa text-white/90">{caption}</p>}
+          </div>
+        )}
         {children}
         {stats && stats.length > 0 && <HeroStats items={stats} className="mt-4 pt-5" />}
         </div>

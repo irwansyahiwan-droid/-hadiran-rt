@@ -4,6 +4,7 @@ import { FileText, RefreshCw, RotateCcw, ArrowUpRight, Trash2, TrendingUp, Alert
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import FilterChips from '../components/FilterChips';
 import InfoTip from '../components/InfoTip';
+import MetaPisah from '../components/MetaPisah';
 import SectionTitle from '../components/SectionTitle';
 import { useBackDismiss } from '../hooks/useBackDismiss';
 import { useDialog } from '../hooks/useDialog';
@@ -176,30 +177,13 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
 /* Tinggi dasar hero (px) — SATU sumber utk skeleton (height) & hero asli
    (min-height) agar CrossFade bebas layout-jump. FitAmount bisa menyusut
    (30–48px) → tinggi natural hero bervariasi; min-height menahan lantai sama
-   dgn skeleton. Ubah di sini bila anatomi hero berubah.
-
-   DUA NILAI sejak 2 Sep 2026, dan itu KONSEKUENSI LANGSUNG dari ambang tumpuk
-   HeroSaldo yang naik 359 → 390px: di bawah/sama dgn 390px nominal turun ke
-   barisnya sendiri, jadi hero tumbuh. Diukur (bukan ditaksir), tinggi settle:
-   320px 226 · 360px 233 · 390px 238 · 430px 198. Lantai dipilih dari yang
-   TERTINGGI di tiap sisi ambang, supaya `min-height` menahan hero ke angka
-   yang sama persis dgn skeleton — selisih berapa pun langsung jadi CLS.
-
-   Ini pelajaran yang komentar versi lama sudah menuliskannya ("Ubah di sini
-   bila anatomi hero berubah") dan tetap nyaris terlewat: ambang tumpuk diubah
-   di HeroSaldo.tsx, sedangkan lantai yang harus mengikutinya hidup di SINI.
-   Terukur 164 → 238 = lompatan 74px, dan `audit:lompat` melaporkannya HIJAU. */
-/* Lantainya KELAS, bukan angka: dipakai di DUA tempat (kerangka & hero asli)
-   dan nilainya berbeda di dua sisi ambang tumpuk 390px —
-       > 390px  169px  nominal & pil berbagi satu baris
-       <= 390px 204px  nominal dapat barisnya sendiri
-   (26 Des 2026: dari 198/238. Tinggi alami kini 160–169 & 196–204, jadi lantai
-   lama menyisakan 34px kosong di antara label & nominal, beda sendiri dari Kas RT.)
-   Angka JS tak dipakai lagi: satu nilai inline tak bisa mengikuti lebar layar,
-   dan mengejarnya dgn listener resize berarti lantai baru mendarat SESUDAH cat
-   pertama — persis lompatan yang mau dicegah. Geser salah satu = ukur ulang
-   tinggi settle di 320/360/390/430 lalu geser dua-duanya. */
-const HERO_H_CLS = 'min-h-[169px] max-[390px]:min-h-[204px]';
+   dgn skeleton. Ubah di sini bila anatomi hero berubah. */
+/* Dipakai di DUA tempat (kerangka & hero asli), jadi wajib satu sumber. Satu
+   nilai untuk semua lebar sejak 26 Des 2026: pil "Defisit" pindah ke baris
+   keterangan, jadi tak ada lagi tumpukan yang hanya terjadi di <=390px. Tinggi
+   alami terukur 165 @320 · 172 @360 · 173 @390/430. Isi hero berubah = ukur
+   ulang keempat lebar itu. */
+const HERO_H_CLS = 'min-h-[173px]';
 
 /* Lantai tinggi kartu "Alur Kas Hadiran" — SATU sumber utk kerangka & kartu asli,
    pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 270px @390, dan tumbuh sendiri
@@ -682,11 +666,6 @@ export default function KasHadiranPage() {
             HERO_MIN_H → tak ada layout jump saat CrossFade. */}
         <CrossFade
           loading={loading}
-          /* Tinggi kerangka lewat KELAS ber-media-query (`HERO_H_CLS`), bukan
-             `style` inline: lantainya berbeda di dua sisi ambang tumpuk 390px,
-             dan satu nilai inline tak bisa mengikuti lebar layar. Komentar ini
-             sengaja di LUAR `skeleton={…}` — komentar JSX di dalam prop jadi
-             anak KEDUA & ekspresi itu cuma boleh berisi satu elemen. */
           skeleton={
             <div style={{ boxShadow: 'var(--hero-shadow)' }} className={`relative overflow-hidden rounded-3xl hero-emerald p-6 ${HERO_H_CLS}`}>
               <div className="flex items-center justify-between">
@@ -716,7 +695,7 @@ export default function KasHadiranPage() {
              putih premium; negatif ditandai chip KATA "Defisit" — rona salmon
              (text-rose-200) dulu = sinyal lemah utk mata yg sulit bedakan warna. */
           status={saldo < 0 ? (
-            <span className="pil-defisit mb-2 shrink-0 rounded-full bg-rose-700 px-2 py-0.5 text-micro font-bold uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/20">
+            <span className="pil-defisit shrink-0 rounded-full bg-rose-700 px-2 py-0.5 text-micro font-bold uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/20">
               Defisit
             </span>
           ) : undefined}
@@ -963,21 +942,18 @@ export default function KasHadiranPage() {
                     >
 
                       {/* ── Timeline mini-header ─────────────────────── */}
-                      <div className="flex items-center justify-between px-5 pt-4 pb-3">
-                        <div className="flex items-center gap-2">
-                          {/* Nomor tarikan = IDENTITAS, bukan status. Dulu ia
-                              diwarnai emerald/amber menurut ada-tidaknya talangan
-                              — padahal chip di ujung baris yang sama sudah
-                              mengatakannya dengan KATA ("11 belum lunas" /
-                              "Lunas semua"). Satu fakta dua sandi: warna jadi
-                              tebakan, dan ambernya bukan token `warn` mana pun.
-                              Kini netral (abu = penanda, sesuai sistem warna). */}
-                          <div className="icon-tile w-7 h-7 rounded-xl flex items-center justify-center text-caption font-bold shrink-0 bg-brand-tint dark:bg-brand-tint-gelap text-ink-sub dark:text-gray-200">
-                            {t.nomor}
-                          </div>
-                          <span className="w-1 h-1 bg-gray-300 dark:bg-gray-600 rounded-full" />
-                          <span className="text-micro angka-prosa text-ink-faint dark:text-gray-400">{formatTanggal(t.tanggal)}</span>
-                        </div>
+                      {/* Nomor & tanggal = SATU baris teks (26 Des 2026). Dulu nomor
+                          duduk di ubin 28px + titik abu, tepat di atas ubin inisial
+                          44px: dua kotak hijau bertumpuk beda ukuran. Namanya kini
+                          sama dgn yang dibuka saat diketuk ("Tarikan #30"). */}
+                      <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
+                        <MetaPisah
+                          className="min-w-0 text-caption max-[389px]:text-micro angka-prosa text-ink-faint dark:text-gray-400"
+                          bagian={[
+                            <span className="font-semibold text-ink dark:text-gray-100">Tarikan #{t.nomor}</span>,
+                            formatTanggal(t.tanggal),
+                          ]}
+                        />
                         {talanganInfo.count > 0 ? (
                           <Tag tone="danger" className="angka-prosa">{talanganInfo.count} belum lunas</Tag>
                         ) : (
@@ -1067,7 +1043,7 @@ export default function KasHadiranPage() {
                             Kas Hadiran{' '}
                             <span className="font-display font-semibold tabular-nums text-gray-800 dark:text-gray-200">{formatRupiahPlain(kasHadiran)}</span>
                           </span>
-                          <span className="font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
+                          <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
                         </div>
                         <div
                           className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"
