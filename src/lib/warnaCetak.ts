@@ -54,6 +54,8 @@ export const CETAK = {
   brand: '#0F4C2E', // = token `brand.DEFAULT`, wordmark & aksen tunggal
   pos:   '#05543E', // = token `pos`
   neg:   '#941136', // = token `neg`
+  posIsi: '#126B4E', // = token `pos.fill`, bulatan jejak kehadiran
+  negIsi: '#AD2D45', // = token `neg.fill`
   warn:  '#75320B', // = token `warn` (diangkat 29 Agu: 6,84 → 7,14 di kanvas baru)
 
   posTint: '#ECFDF5', // emerald-50 — fill baris saldo di kartu PNG

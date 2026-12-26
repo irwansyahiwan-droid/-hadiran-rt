@@ -41,6 +41,8 @@ describe('warnaCetak = cermin token app', () => {
     expect(CETAK.pos).toBe(c.pos.DEFAULT);
     expect(CETAK.neg).toBe(c.neg.DEFAULT);
     expect(CETAK.warn).toBe(c.warn.DEFAULT);
+    expect(CETAK.posIsi).toBe(c.pos.fill);
+    expect(CETAK.negIsi).toBe(c.neg.fill);
   });
 
   it('brand, kanvas, garis, dan tangga teks ikut token', () => {

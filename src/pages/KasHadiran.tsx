@@ -191,13 +191,15 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
    Terukur 164 → 238 = lompatan 74px, dan `audit:lompat` melaporkannya HIJAU. */
 /* Lantainya KELAS, bukan angka: dipakai di DUA tempat (kerangka & hero asli)
    dan nilainya berbeda di dua sisi ambang tumpuk 390px —
-       > 390px  198px  nominal & pil berbagi satu baris
-       <= 390px 238px  nominal dapat barisnya sendiri
+       > 390px  169px  nominal & pil berbagi satu baris
+       <= 390px 204px  nominal dapat barisnya sendiri
+   (26 Des 2026: dari 198/238. Tinggi alami kini 160–169 & 196–204, jadi lantai
+   lama menyisakan 34px kosong di antara label & nominal, beda sendiri dari Kas RT.)
    Angka JS tak dipakai lagi: satu nilai inline tak bisa mengikuti lebar layar,
    dan mengejarnya dgn listener resize berarti lantai baru mendarat SESUDAH cat
    pertama — persis lompatan yang mau dicegah. Geser salah satu = ukur ulang
    tinggi settle di 320/360/390/430 lalu geser dua-duanya. */
-const HERO_H_CLS = 'min-h-[198px] max-[390px]:min-h-[238px]';
+const HERO_H_CLS = 'min-h-[169px] max-[390px]:min-h-[204px]';
 
 /* Lantai tinggi kartu "Alur Kas Hadiran" — SATU sumber utk kerangka & kartu asli,
    pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 270px @390, dan tumbuh sendiri

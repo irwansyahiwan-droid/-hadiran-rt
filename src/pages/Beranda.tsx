@@ -20,7 +20,6 @@ import { fetchDashboardSummary } from '../lib/dashboard';
 import BannerCarousel, { BannerSkeleton } from '../components/BannerCarousel';
 import { useAuthContext } from '../context/AuthContext';
 import AvatarPeci from '../components/AvatarPeci';
-import Tag from '../components/Tag';
 import SectionTitle from '../components/SectionTitle';
 import { pathTab, klikTautanSpa } from '../lib/tautanTab';
 import { bacaNamaKartu, langgananKartuIngat } from '../lib/kartuIngat';
@@ -954,10 +953,9 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                         patah pada nama lain. Sesudah dibuang: nama dapat 272px
                         penuh di ketiga lebar, tinggi baris TIDAK berubah (76px).
 
-                        `Terjadwal` DIPERTAHANKAN di baris lain: di sana tak ada
-                        mahkota/cincin/tint yang mengatakannya, pilnya pendek,
-                        dan tak satu nama pun terpotong karenanya. */}
-                    {!next && <Tag tone="neutral" className="shrink-0">Terjadwal</Tag>}
+                        Pil `Terjadwal` di baris lain ikut DIBUANG (26 Des 2026):
+                        empat pil berisi kata yang sama di bawah judul "Jadwal
+                        Berikutnya" tak menambah apa pun. */}
                   </div>
                   <MetaPisah className="text-caption font-medium angka-prosa text-ink-faint dark:text-gray-400 mt-0.5" bagian={[`Tarikan ke-${j.nomor}`, formatTanggal(j.tanggal), lh && <LabelHari label={lh} />]} />
                 </div>

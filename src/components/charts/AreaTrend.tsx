@@ -22,7 +22,10 @@ export default function AreaTrend({ points, height = 84 }: AreaTrendProps) {
   const line = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c}`).join(' ');
   const area = `${line} L${W},${height} L0,${height} Z`;
 
+  const yAkhir = Number(coords[coords.length - 1].split(',')[1]);
+
   return (
+    <div className="relative" aria-hidden="true">
     <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" className="w-full" style={{ height }} aria-hidden="true">
       {/* Warna dari token `pos` (4 Agu 2026), bukan hex sendiri.
           Dua hal sekaligus yang diperbaiki di sini:
@@ -38,7 +41,7 @@ export default function AreaTrend({ points, height = 84 }: AreaTrendProps) {
           `currentColor` dipakai agar SATU kelas `text-*` mengatur garis DAN
           gradiennya; `<stop>` mewarisi warna teks induknya. */}
       <defs>
-        <linearGradient id="areaTrendG" x1="0" y1="0" x2="0" y2="1" className="text-pos dark:text-pos-dark-fill">
+        <linearGradient id="areaTrendG" x1="0" y1="0" x2="0" y2="1" className="text-pos-fill dark:text-pos-dark-fill">
           <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
@@ -47,7 +50,7 @@ export default function AreaTrend({ points, height = 84 }: AreaTrendProps) {
       <path
         d={line}
         fill="none"
-        className="stroke-pos dark:stroke-pos-dark-fill"
+        className="stroke-pos-fill dark:stroke-pos-dark-fill"
         /* Penanda populasi utk `npm run audit:kontras-nonteks`. Tanda grafik
            tak bisa ditemukan lewat selektor generik (svg-nya aria-hidden,
            persis supaya pembaca layar tak membacanya) — itu sebabnya garis ini
@@ -60,5 +63,13 @@ export default function AreaTrend({ points, height = 84 }: AreaTrendProps) {
         strokeLinecap="round"
       />
     </svg>
+      {/* Titik posisi TERKINI. HTML, bukan <circle>: svg-nya direntang mendatar
+          (`preserveAspectRatio="none"`), lingkaran di dalamnya jadi lonjong. */}
+      <span
+        data-grafik="titik-kini"
+        className="absolute right-0 h-2 w-2 -translate-y-1/2 translate-x-1/2 rounded-full bg-pos-fill ring-2 ring-white dark:bg-pos-dark-fill dark:ring-gray-900"
+        style={{ top: yAkhir }}
+      />
+    </div>
   );
 }

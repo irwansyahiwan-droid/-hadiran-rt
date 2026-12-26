@@ -55,7 +55,7 @@ export const CETAK = {
   canvas: hex('canvas'), zebra: hex('zebra'), defisit: hex('defisit'), surface: hex('surface'), line: hex('line'), divider: hex('divider'),
   ink: hex('ink'), sub: hex('sub'), faint: hex('faint'), muted: hex('muted'),
   brand: hex('brand'), pos: hex('pos'), neg: hex('neg'), warn: hex('warn'),
-  posTint: hex('posTint'), negTint: hex('negTint'),
+  posIsi: hex('posIsi'), negIsi: hex('negIsi'), posTint: hex('posTint'), negTint: hex('negTint'),
   titip: hex('titip'), emas: hex('emas'),
   heroRamp: ramp(),
 };

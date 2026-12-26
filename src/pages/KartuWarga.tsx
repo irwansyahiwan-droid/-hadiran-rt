@@ -558,13 +558,13 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
 
 /* Satu bulatan per tarikan SELESAI. Warna + nomor + teks sr-only (warna tak
    pernah jadi satu-satunya penanda). Hadir & tidak = isian penuh (putih di
-   atas pos/neg: 8,96 & 8,78:1); titip = cincin biru; Sohibul Bait = cincin
+   atas pos/neg `fill`: 6,48 & 6,49:1); titip = cincin biru; Sohibul Bait = cincin
    emas songket (sorot dekoratif, artinya ditulis di legenda); tanpa catatan =
    abu putus-putus. */
 const GAYA_JEJAK: Record<StatusJejak, string> = {
-  hadir: 'bg-pos text-white dark:bg-[#34B98A] dark:text-gray-950',
+  hadir: 'bg-pos-fill text-white dark:bg-[#34B98A] dark:text-gray-950',
   titip: 'bg-white text-blue-600 ring-2 ring-inset ring-blue-600 dark:bg-gray-900 dark:text-blue-400 dark:ring-blue-400',
-  tidak_hadir: 'bg-neg text-white dark:bg-[#EE7F8C] dark:text-gray-950',
+  tidak_hadir: 'bg-neg-fill text-white dark:bg-[#EE7F8C] dark:text-gray-950',
   sohibul: 'bg-white text-ink ring-2 ring-inset ring-[var(--gold-songket)] dark:bg-gray-900 dark:text-gray-100',
   kosong: 'bg-gray-50 text-ink-faint ring-1 ring-inset ring-line dark:bg-gray-800 dark:text-gray-400 dark:ring-gray-700',
 };

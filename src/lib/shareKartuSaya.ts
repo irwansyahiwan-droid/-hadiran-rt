@@ -250,7 +250,7 @@ function titik(ctx: CanvasRenderingContext2D, cx: number, cy: number, st: Status
   const penuh = st === 'hadir' || st === 'tidak_hadir';
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = st === 'hadir' ? CETAK.pos : st === 'tidak_hadir' ? CETAK.neg : CETAK.surface;
+  ctx.fillStyle = st === 'hadir' ? CETAK.posIsi : st === 'tidak_hadir' ? CETAK.negIsi : CETAK.surface;
   ctx.fill();
   if (!penuh) {
     const tebal = st === 'kosong' ? 1 : r >= 8 ? 2 : 1.5;

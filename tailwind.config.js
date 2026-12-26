@@ -283,6 +283,7 @@ export default {
              diam-diam jadi hijau KEDUA: Alur Kas Kas Hadiran #34D399 sementara
              nominal Beranda/Kas RT #41DCA1 (28 Sep 2026). 8,68 kartu · 7,27 sheet. */
           dark: '#41DCA1',
+          fill: '#126B4E', // ISIAN grafik & bulatan jejak, terang: seringan hero (26 Des 2026). Putih 6,48:1. Teks tetap DEFAULT
           'dark-fill': '#10B981', // tanda grafik mode gelap (emerald-500) — 6,99:1
         },
         neg: {            // uang keluar / negatif (rose-800) — SATU merah: rose-600 gagal AA di rose-50/kanvas, rose-700 #BE123C lolos AA tapi 6,29/5,54; diukur 6,75 di kanvas → turun lagi ke #941136: 8,78 / 7,29
@@ -290,6 +291,7 @@ export default {
           /* = remap `dark:text-rose-400` di index.css (#FFAEB8); dulu #FDA4AF, nilai
              remap SEBELUM 26 Agu — kembaran kasus `pos.dark` di atas. 8,70 kartu · 7,28 sheet. */
           dark: '#FFAEB8',
+          fill: '#AD2D45', // pasangan pos.fill — marun #941136 terbaca hitam sebagai bidang. Putih 6,49:1
           'dark-fill': '#EC6A7A', // tanda grafik mode gelap — #F43F5E menyala di samping hijau (26 Des 2026); 4,86:1
         },
         warn: {           // tunggakan / perhatian (amber-900) — amber-700 gagal AA di kanvas/banner, amber-800 #92400E 7,10/6,26; kini 9,07 / 8,00
