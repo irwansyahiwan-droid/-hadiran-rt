@@ -189,8 +189,8 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
               aria-pressed={role === r}
               className={`press min-h-[44px] py-3 rounded-xl text-body font-semibold border transition ${
                 role === r
-                  ? 'bg-brand text-white border-transparent' /* fill brand DATAR (MATERIAL-FLAT) — gradient+glow pra-flat dihapus */
-                  : 'bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 border-pilihan dark:border-pilihan-dark'
+                  ? 'bg-brand text-white border-transparent pilihan-isi-hover' /* fill brand DATAR (MATERIAL-FLAT) — gradient+glow pra-flat dihapus */
+                  : 'bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 border-pilihan dark:border-pilihan-dark pilihan-hover'
               }`}
             >
               {r === 'warga' ? 'Warga' : 'Bendahara'}

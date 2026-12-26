@@ -142,9 +142,9 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
                 className={`press inline-flex items-center justify-center gap-2 min-h-[44px] py-3 rounded-xl text-body font-semibold border transition ${
                   tipe === t
                     ? t === 'masuk'
-                      ? 'bg-pos text-white border-pos pilihan-isi-hover'
-                      : 'bg-neg text-white border-neg pilihan-isi-hover'
-                    : 'bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border-pilihan dark:border-pilihan-dark pilihan-hover'
+                      ? 'bg-brand text-white border-transparent pilihan-isi-hover'
+                      : 'bg-neg text-white border-transparent pilihan-isi-hover'
+                    : 'bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 border-pilihan dark:border-pilihan-dark pilihan-hover'
                 }`}
               >
                 {/* Ikon lucide (bukan panah unicode) — rima dgn ikon tile mutasi */}

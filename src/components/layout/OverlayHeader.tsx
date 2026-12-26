@@ -38,7 +38,7 @@ export default function OverlayHeader({
   return (
     <header
       ref={ref}
-      className="sticky top-0 z-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-line dark:border-gray-800"
+      className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-line dark:border-gray-800"
       style={{
         paddingTop: 'env(safe-area-inset-top)',
         /* Paksa layer GPU stabil — sticky ber-backdrop-filter melompat di iOS
