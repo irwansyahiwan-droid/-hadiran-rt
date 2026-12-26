@@ -82,7 +82,7 @@ export default function WelcomeSheet() {
               </span>
               <div className="min-w-0">
                 <p className="text-body font-semibold text-ink dark:text-gray-100 leading-tight">{title}</p>
-                <p className="text-caption angka-prosa text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
+                <p className="text-balance text-caption angka-prosa text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
               </div>
             </div>
           ))}
@@ -90,7 +90,7 @@ export default function WelcomeSheet() {
 
         <div className="flex items-center gap-3 mb-5 rounded-xl inset-soft px-4 py-3">
           <Eye className="w-4 h-4 text-ink-faint dark:text-gray-400 shrink-0" />
-          <p className="text-pretty text-caption text-ink-sub dark:text-gray-400 leading-snug">
+          <p className="text-balance text-caption text-ink-sub dark:text-gray-400 leading-snug">
             Ketuk ikon mata di kartu saldo untuk menyembunyikan nominal.
           </p>
         </div>

@@ -768,9 +768,11 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
               {/* Tanpa scrim hitam di kedua tema (terang 25 Des, gelap 26 Des 2026):
                   permukaannya sendiri yang menanggung kontras (.hero-emerald & --slide-*). */}
 
-              {/* Motif anyaman ketupat (songket) — identitas RT, HANYA kartu saldo.
+              {/* Motif anyaman ketupat (songket) — identitas RT: kartu saldo & Kartu Saya
+                  (26 Des 2026). Di layar pendek slide Kartu Saya kehilangan KartuArt dan
+                  tinggal bidang coklat polos; warnanya memang diambil dari songket.
                   Di bawah konten z-[3]; di-mask ke sudut kanan-atas → nominal kiri bersih. */}
-              {isSaldo && <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)' }} />}
+              {(isSaldo || promo?.kind === 'kartu') && <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)' }} />}
 
               {/* ---------- KONTEN ---------- */}
               {isSaldo ? (

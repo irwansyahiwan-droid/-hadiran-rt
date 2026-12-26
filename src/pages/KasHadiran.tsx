@@ -1219,7 +1219,9 @@ export default function KasHadiranPage() {
             onClick={(e) => e.stopPropagation()}
             style={detailDrag.style}
           >
-            <div className="pt-3 pb-2 flex justify-center touch-none cursor-grab active:cursor-grabbing shrink-0" {...detailDrag.handlers}>
+            {/* Napas gagang → kepala = sheet `p-5` lain (26 Des 2026); dulu 8px,
+                avatar menempel ke gagang. ✕ ikut turun. */}
+            <div className="pt-5 pb-4 flex justify-center touch-none cursor-grab active:cursor-grabbing shrink-0" {...detailDrag.handlers}>
               <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
             </div>
 
@@ -1431,7 +1433,7 @@ export default function KasHadiranPage() {
 
             <button
               onClick={detailDrag.dismiss}
-              className="press absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="press absolute top-6 right-2 w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
               aria-label="Tutup"
             >
               <X className="w-4 h-4" />
