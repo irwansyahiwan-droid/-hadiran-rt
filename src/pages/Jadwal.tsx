@@ -14,6 +14,7 @@ import StatRow from '../components/StatRow';
 import LabelKelompok from '../components/LabelKelompok';
 import { kelompokJadwal } from '../lib/kelompokJadwal';
 import { HeroStats } from '../components/HeroSaldo';
+import SectionTitle from '../components/SectionTitle';
 import Tag from '../components/Tag';
 import SuccessOverlay from '../components/SuccessOverlay';
 import ConfirmDestruktif from '../components/ConfirmDestruktif';
@@ -403,14 +404,9 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
       />
 
       {/* Title + count (jumlah PEMBAYAR — Sohibul Bait tidak termasuk) */}
-      <div className="flex items-center gap-2">
-        <p className="text-body font-semibold text-ink dark:text-gray-100">Daftar Hadir <span className="font-normal text-ink-faint dark:text-gray-400">(pembayar)</span></p>
-        {/* Ring beralfa, kembar chip `SectionTitle` — `ring-line` padat lebur
-            ke kanvas terang (1,035:1), lihat catatan di sana. */}
-        <span className="font-display text-micro font-bold tabular-nums rounded-full ring-1 ring-inset min-w-[1.375rem] px-2 py-0.5 text-center text-ink-faint dark:text-gray-400 ring-gray-500/25 dark:ring-gray-700">
-          {pembayarList.length}
-        </span>
-      </div>
+      <SectionTitle count={pembayarList.length} className="!mb-0">
+        <span>Daftar Hadir <span className="text-body font-normal text-ink-faint dark:text-gray-400">(pembayar)</span></span>
+      </SectionTitle>
 
       {/* Bulk actions */}
       {/* Satu wajah, warna di IKON saja (26 Des 2026): dulu hijau, biru & abu

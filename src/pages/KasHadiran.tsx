@@ -955,11 +955,13 @@ export default function KasHadiranPage() {
                           ]}
                         />
                         {talanganInfo.count > 0 ? (
-                          <Tag tone="danger" className="angka-prosa">{talanganInfo.count} belum lunas</Tag>
+                          /* AMBER (27 Des 2026) = talangan di seluruh app: Beranda, halaman
+                             Talangan, Alur Kas, PDF. Merah = uang keluar & galat. */
+                          <Tag tone="warning" className="angka-prosa">{talanganInfo.count} belum lunas</Tag>
                         ) : (
                           /* Lunas = keadaan BIASA, jadi tenang: teks + centang, tanpa
                              pil (5 Okt 2026, varian C dipilih user). Pil hijau dulu
-                             muncul di ~19 dari 22 kartu dan bersaing dgn pil merah
+                             muncul di ~19 dari 22 kartu dan bersaing dgn pil
                              "N belum lunas" — satu-satunya yang perlu menonjol.
                              Pola yang sama dgn Daftar Anggota: Hadir cukup centang,
                              pil untuk pengecualian. */
@@ -1263,7 +1265,7 @@ export default function KasHadiranPage() {
                   <>
                     <Tag tone="success">Hadir {hadirTampil.length}</Tag>
                     {titipTampil.length > 0 && <Tag tone="info">Titip {titipTampil.length}</Tag>}
-                    <Tag tone="danger">Belum lunas {tidakTampil.filter((x) => !x.lunas).length}</Tag>
+                    <Tag tone="warning">Belum lunas {tidakTampil.filter((x) => !x.lunas).length}</Tag>
                     <Tag tone="neutral">Lunas {tidakTampil.filter((x) => x.lunas).length}</Tag>
                   </>
                 )}
@@ -1364,7 +1366,7 @@ export default function KasHadiranPage() {
                               {p.lunas ? (
                                 <Tag tone="success"><Check className="w-3 h-3" />Lunas</Tag>
                               ) : (
-                                <Tag tone="danger"><AlertTriangle className="w-3 h-3" />Belum lunas</Tag>
+                                <Tag tone="warning"><AlertTriangle className="w-3 h-3" />Belum lunas</Tag>
                               )}
                             </span>
                           </div>

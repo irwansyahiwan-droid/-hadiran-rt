@@ -478,8 +478,8 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
     <section aria-label="Talangan" className={`${KARTU} p-5`}>
       <div className="flex items-center gap-3">
         {belum ? (
-          <span className="icon-tile w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center shrink-0">
-            <AlertTriangle className="w-5 h-5 text-neg dark:text-rose-400" aria-hidden="true" />
+          <span className="icon-tile w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-5 h-5 text-warn dark:text-warn-dark" aria-hidden="true" />
           </span>
         ) : (
           <span className="icon-tile w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
@@ -489,7 +489,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
         {belum ? (
           <div className="min-w-0">
             <p className="text-caption text-ink-sub dark:text-gray-400">Talangan belum lunas</p>
-            <p className="font-display text-title font-bold text-neg dark:text-rose-400 tabular-nums">
+            <p className="font-display text-title font-bold text-warn dark:text-warn-dark tabular-nums">
               {formatRupiahPlain(kartu.totalTunggakan)}
             </p>
           </div>
@@ -512,7 +512,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
                   {/* Tanggal · penarik — warga mengingat tarikan lewat SIAPA penariknya. */}
                   <MetaPisah className="text-caption text-ink-sub dark:text-gray-400" bagian={[formatTanggal(t.tanggal), t.penarik]} />
                 </div>
-                {/* Angka biasa, bukan pil (16 Okt 2026) — merahnya cukup di total kepala. */}
+                {/* Angka biasa, bukan pil (16 Okt 2026) — warnanya cukup di total kepala. */}
                 <span className="text-caption font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">
                   {formatRupiahPlain(t.nominal)}
                 </span>
@@ -557,14 +557,16 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
 }
 
 /* Satu bulatan per tarikan SELESAI. Warna + nomor + teks sr-only (warna tak
-   pernah jadi satu-satunya penanda). Hadir & tidak = isian penuh (putih di
-   atas pos/neg `fill`: 6,48 & 6,49:1); titip = cincin biru; Sohibul Bait = cincin
+   pernah jadi satu-satunya penanda). HANYA hadir yang berisian penuh (putih di
+   atas `pos-fill` 6,48:1); tidak hadir = isian merah muda bercincin tipis, bahasa
+   pil "Tidak" di Daftar Anggota (27 Des 2026: dua warna pekat berselang-seling
+   terbaca sbg papan catur, dan bentuk isi-lawan-cincin terbaca tanpa warna); titip = cincin biru; Sohibul Bait = cincin
    emas songket (sorot dekoratif, artinya ditulis di legenda); tanpa catatan =
    abu putus-putus. */
 const GAYA_JEJAK: Record<StatusJejak, string> = {
   hadir: 'bg-pos-fill text-white dark:bg-[#34B98A] dark:text-gray-950',
   titip: 'bg-white text-blue-600 ring-2 ring-inset ring-blue-600 dark:bg-gray-900 dark:text-blue-400 dark:ring-blue-400',
-  tidak_hadir: 'bg-neg-fill text-white dark:bg-[#EE7F8C] dark:text-gray-950',
+  tidak_hadir: 'bg-rose-50 text-neg ring-1 ring-inset ring-neg-fill/60 dark:bg-rose-400/10 dark:text-rose-200 dark:ring-rose-400/60',
   sohibul: 'bg-white text-ink ring-2 ring-inset ring-[var(--gold-songket)] dark:bg-gray-900 dark:text-gray-100',
   kosong: 'bg-gray-50 text-ink-faint ring-1 ring-inset ring-line dark:bg-gray-800 dark:text-gray-400 dark:ring-gray-700',
 };

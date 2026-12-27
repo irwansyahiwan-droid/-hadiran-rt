@@ -247,21 +247,21 @@ function eyebrow(ctx: CanvasRenderingContext2D, teks: string, x: number, y: numb
  *  bercincin memakai `ink` (bukan biru): 11px biru-600 di putih cuma 5,2:1,
  *  dan kompresi WhatsApp memakan sisanya. Cincinnya yang membawa status. */
 function titik(ctx: CanvasRenderingContext2D, cx: number, cy: number, st: StatusJejak, nomor: number | null, r = KARTU_SAYA.TITIK / 2) {
-  const penuh = st === 'hadir' || st === 'tidak_hadir';
+  const penuh = st === 'hadir';
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = st === 'hadir' ? CETAK.posIsi : st === 'tidak_hadir' ? CETAK.negIsi : CETAK.surface;
+  ctx.fillStyle = st === 'hadir' ? CETAK.posIsi : st === 'tidak_hadir' ? CETAK.negTint : CETAK.surface;
   ctx.fill();
   if (!penuh) {
-    const tebal = st === 'kosong' ? 1 : r >= 8 ? 2 : 1.5;
+    const tebal = st === 'kosong' || st === 'tidak_hadir' ? 1 : r >= 8 ? 2 : 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, r - tebal / 2, 0, Math.PI * 2);
-    ctx.strokeStyle = st === 'titip' ? CETAK.titip : st === 'sohibul' ? CETAK.emas : CETAK.line;
+    ctx.strokeStyle = st === 'titip' ? CETAK.titip : st === 'sohibul' ? CETAK.emas : st === 'tidak_hadir' ? CETAK.negIsi : CETAK.line;
     ctx.lineWidth = tebal;
     ctx.stroke();
   }
   if (nomor === null) return;
-  ctx.fillStyle = penuh ? CETAK.surface : st === 'kosong' ? CETAK.muted : CETAK.ink;
+  ctx.fillStyle = penuh ? CETAK.surface : st === 'kosong' ? CETAK.muted : st === 'tidak_hadir' ? CETAK.neg : CETAK.ink;
   ctx.font = `700 ${nomor >= 100 ? 9 : 10}px ${rupiahFont}`;
   ctx.textAlign = 'center';
   ctx.fillText(String(nomor), cx, cy + 0.5);
@@ -404,7 +404,7 @@ export async function buatPngKartuSaya(d: DataKartuSaya): Promise<File> {
     ctx.fillStyle = CETAK.faint;
     ctx.font = `500 13px ${rupiahFont}`;
     ctx.fillText('Talangan belum lunas', X, t.top + 30);
-    ctx.fillStyle = CETAK.neg;
+    ctx.fillStyle = CETAK.warn;
     ctx.font = `800 26px ${displayFont}`;
     ctx.fillText(formatRupiahPlain(kartu.totalTunggakan), X, t.top + 58);
     let y = t.top + 84;
