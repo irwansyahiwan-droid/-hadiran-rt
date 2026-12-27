@@ -49,7 +49,7 @@ app ini rona Hutan + songket, bukan template fintech.
 | kanvas | `#EEF3F0`, pucuk `#F7F9F8` (25 Des 2026, brief user) | `#001709` |
 | kartu | `#FFFFFF` **putih murni** | `gray-900` `#192920` |
 | sheet | kartu + bayangan | `gray-800` `#26362D` |
-| hero | `208deg #1C845D → #157253 44% → #0F5F43`, teks putih PENUH | ramp lama |
+| hero | `180deg #1A7956 → #146B4E 44% → #0F5F43`, teks putih PENUH | ramp lama |
 | langkah nada kanvas→kartu | tipis — kartu dipikul bayangan | **8,3 % L** |
 | hairline `line` | `#D3E0D8` — whisper, JANGAN digelapkan | ring cahaya `.12/.16/.19/.22` |
 

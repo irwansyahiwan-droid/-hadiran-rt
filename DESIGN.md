@@ -1,25 +1,36 @@
 ---
 name: Hadiran RT
 description: Manajemen arisan & kas RT yang tenang, jujur, dan terbaca — ketenangan fintech dengan jiwa kampung, dalam mazhab TONAL rona Hutan (kanvas senada, kartu putih, dipisah langkah nada + bayangan bertinta).
-status: Tonal rona Hutan (hue 158°; palet 24 Agu, kroma kanvas & bayangan 30 Agu 2026) — penerus Material-flat (2 Jul 2026). Sumber kebenaran = tailwind.config.js + src/index.css. Diselaraskan ke kode 28 Sep 2026.
+status: Tonal rona Hutan (hue 158°; palet 24 Agu, kroma kanvas & bayangan 30 Agu 2026) — penerus Material-flat (2 Jul 2026). Sumber kebenaran = tailwind.config.js + src/index.css. Diselaraskan ke kode 27 Des 2026 (kanvas & hero RINGAN sejak 25–26 Des).
 colors:
   brand: "#0F4C2E"
   brand-600: "#145D39"
   brand-500: "#1B7249"
-  brand-link: "#005044"
-  brand-link-dark: "#34D399"
-  btn-brand-top: "#0C6238"
-  btn-brand-mid: "#0A5531"
-  btn-brand-bottom: "#094A2B"
-  hero-top: "#0A5230"
-  hero-mid: "#08492B"
-  hero-bottom: "#032A17"
+  brand-fill: "#11614A"
+  brand-fill-dark: "#166349"
+  brand-tint: "#E6F4EB"
+  brand-tint-dark: "#17452D"
+  brand-link: "#05543E"
+  brand-link-dark: "#41DCA1"
+  btn-brand-top: "#14694F"
+  btn-brand-mid: "#105D45"
+  btn-brand-bottom: "#0E543F"
+  btn-brand-dark-top: "#17694B"
+  btn-brand-dark-bottom: "#125A41"
+  hero-top: "#1A7956"
+  hero-mid: "#146B4E"
+  hero-bottom: "#0F5F43"
+  hero-dark-top: "#166349"
+  hero-dark-mid: "#115A3F"
+  hero-dark-bottom: "#0C4934"
   pos: "#05543E"
   pos-dark: "#41DCA1"
+  pos-fill: "#126B4E"
   pos-dark-fill: "#10B981"
   neg: "#941136"
   neg-dark: "#FFAEB8"
-  neg-dark-fill: "#F43F5E"
+  neg-fill: "#AD2D45"
+  neg-dark-fill: "#EC6A7A"
   btn-danger-top: "#E11D48"
   btn-danger-mid: "#C01340"
   warn: "#75320B"
@@ -29,17 +40,19 @@ colors:
   setor-500: "#3B82F6"
   gold-songket: "#E8B651"
   surface: "#FFFFFF"
-  sunken: "#CFE6D8"
+  sunken: "#EEF3F0"
   line: "#D3E0D8"
-  control: "#66786D"
+  control: "#788A7E"
   control-dark: "#65776C"
+  pilihan: "#C3D3CA"
+  pilihan-dark: "#35493E"
   inset-soft: "#EAEFEC"
-  divider-inset: "#D2DCD5"
+  divider-inset: "#DFE8E2"
   ink: "#07160D"
   ink-sub: "#1D2D23"
-  ink-faint: "#34453B"
+  ink-faint: "#1D2D23"
   gray-400-remap: "#3E4F44"
-  gray-500-remap: "#34453B"
+  gray-500-remap: "#1D2D23"
   gray-400-remap-dark: "#B4C9BB"
   emerald-400-remap-dark: "#41DCA1"
   rose-400-remap-dark: "#FFAEB8"
@@ -53,11 +66,36 @@ colors:
   gray-600: "#48594E"
   gray-700: "#34453B"
   gray-800: "#26362D"
-  gray-900: "#192920"
+  gray-900: "#1B2C23"
   gray-950: "#010A04"
-  card-dark: "#192920"
+  card-dark: "#1B2C23"
   sheet-dark: "#26362D"
-  canvas-dark: "#001709"
+  canvas-dark: "#0A1711"
+  canvas-top: "#F7F9F8"
+  canvas-top-dark: "#10211A"
+  tint-emerald: "#EDF7F1"
+  tint-emerald-strong: "#DAF1E5"
+  tint-emerald-edge: "#BCDDCB"
+  tint-emerald-edge-soft: "#D5EADF"
+  tint-amber: "#FDF9EE"
+  tint-amber-strong: "#FAEFD4"
+  tint-amber-edge: "#EFDDB2"
+  pil-defisit: "#B4232F"
+  pil-defisit-dark: "#9F1D2B"
+  pil-defisit-dark-fill: "#FBE6E8"
+  progress-start: "#1C845D"
+  progress-end: "#106648"
+  progress-dark-start: "#1FA97A"
+  slide-kartu-top: "#8C6217"
+  slide-kartu-mid: "#775112"
+  slide-kartu-bottom: "#63430E"
+  slide-kartu-dark-top: "#7A5615"
+  slide-kartu-dark-mid: "#6A4A11"
+  slide-kartu-dark-bottom: "#573C0C"
+  slide-target: "#0E6E63"
+  slide-target-dark: "#0D655B"
+  slide-target-foto-top: "#4DB3A3"
+  slide-target-foto-bottom: "#1F8375"
 typography:
   display:
     fontFamily: "Sora Variable, Sora, Inter Variable, system-ui, sans-serif"
@@ -104,9 +142,9 @@ typography:
   micro:
     fontFamily: "Inter Variable, Inter, -apple-system, system-ui, sans-serif"
     fontSize: "0.6875rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.35
-    letterSpacing: "0.06em"
+    letterSpacing: "0.02em"
   overline:
     fontFamily: "Inter Variable, Inter, -apple-system, system-ui, sans-serif"
     fontSize: "0.6875rem"
@@ -131,7 +169,7 @@ spacing:
 components:
   button-primary:
     class: ".btn-brand"
-    background: "linear-gradient(180deg, #0C6238 0%, #0A5531 58%, #094A2B 100%)"
+    background: "linear-gradient(180deg, #14694F 0%, #105D45 58%, #0E543F 100%)"
     textColor: "{colors.surface}"
     rounded: "{rounded.xl}"
     padding: "12px 16px"
@@ -173,16 +211,16 @@ components:
     rounded: "{rounded.2xl}"
   chip-active:
     class: "FilterChips (aktif)"
-    backgroundColor: "{colors.brand}"
+    backgroundColor: "{colors.brand-fill}"
     textColor: "{colors.surface}"
     rounded: "{rounded.full}"
   hero:
     class: ".hero-emerald (lewat HeroSaldo / HeroStats)"
-    gradient: "linear-gradient(150deg, #0A5230 0%, #08492B 52%, #032A17 100%)"
+    gradient: "linear-gradient(180deg, #1A7956 0%, #146B4E 44%, #0F5F43 100%)"  # gelap: #166349 → #115A3F → #0C4934
     textColor: "{colors.surface}"
     shadow: "{--hero-shadow}"
     rounded: "{rounded.3xl}"
-    padding: "24px"
+    padding: "24px 20px"   # samping = kartu putih di bawahnya
   meta-row:
     component: "MetaPisah"
     rule: "baris meta berpemisah · boleh melipat; titik tak pernah menggantung di ujung/awal baris"
@@ -205,8 +243,8 @@ components:
 
 Hadiran RT meminjam disiplin fintech kelas atas — ketenangan, presisi, kelapangan
 ala Google/myBCA/BYOND BSI — lalu menjinakkannya jadi hangat dan lokal. Kanvas
-hijau-senada **#CFE6D8** (rona Hutan 158°) yang **rata dan tenang** menjadi panggung;
-kartu **putih murni** dipisahkan dari kanvas oleh **langkah nada** (9,6 % L) dan
+hijau-senada **#EEF3F0** (rona Hutan 158°) yang **ringan dan tenang** menjadi panggung;
+kartu **putih murni** dipisahkan dari kanvas oleh **langkah nada tipis** dan
 **bayangan bertinta hijau** (`--shadow-card`), dengan hairline `line` tinggal sebagai
 bisikan. Bukan kaca berpendar, bukan kertas melayang — permukaan datar yang tegas.
 
@@ -231,18 +269,23 @@ datang dari tone + hairline + ruang, bukan dari lapisan yang ditumpuk.
 putih + hairline sebagai SATU-SATUNYA pemisah ternyata mengejar hasil bermazhab tonal
 (Revolut/Mercury, Material 3 tone-based surfaces) dengan alat flat. Sekarang: rona
 seluruh skala abu digeser ke Hutan 158° dengan **L dikunci** (nol rasio kontras
-bergerak), kanvas diberi **kroma** (C 0,0134 → 0,0308, L & rona dikunci), pemisah
+bergerak), kanvas diberi **kroma**, pemisah
 kartu = **langkah nada + bayangan bertinta**, dan hairline **mundur** jadi bisikan.
 Kalau suatu saat terasa "kurang nendang": ukur kroma dulu, lalu bayangan — **jangan
 menggelapkan hairline**.
 
+**Lalu TONAL jadi RINGAN (25–26 Des 2026, dipilih user).** Kanvas #CFE6D8 → #EEF3F0,
+hero hijau tua diagonal → ramp hijau muda TEGAK (180deg), bayangan disetel ulang untuk
+kanvas terang, dan mode gelap ikut naik (#001709 → #0A1711). Angka kontras apa pun yang
+ditulis untuk kanvas #CFE6D8 sudah basi.
+
 **Key Characteristics:**
-- Kanvas hijau-senada **rata** (#CFE6D8) + kartu putih murni; separasi dari langkah
+- Kanvas hijau-senada **ringan** (#EEF3F0) + kartu putih murni; separasi dari langkah
   nada + bayangan bertinta, hairline cuma bisikan. **Bukan** glow, bukan kaca.
 - Satu suara brand emerald; semantik uang satu-hijau/satu-merah/satu-amber.
 - Angka memimpin: Sora + tabular-nums di mana-mana.
 - Kontras tinggi & teks nyaman — untuk warga lansia dan baca di bawah matahari.
-- Dark mode first-class (kanvas #001709, kartu #192920, sheet #26362D; separasi dari
+- Dark mode first-class (kanvas #0A1711, kartu #1B2C23, sheet #26362D; separasi dari
   ring cahaya tepi, aura emerald lembut di `.app-bg`).
 - Satu sumber per peran (token, helper, komponen) — anti-drift.
 
@@ -253,15 +296,16 @@ struktur, dan tiga warna semantik uang yang disiplin. Emas songket berdiri terpi
 sebagai warna kehormatan kultural.
 
 ### Primary
-- **Emerald Deep** (`brand` #0F4C2E, dengan #145D39 / #1B7249): Suara brand tunggal.
-  Fill chip aktif, judul kuat, tombol primer, gradient hero saldo. Satu-satunya warna
+- **Emerald Deep** (`brand` #0F4C2E, dengan #145D39 / #1B7249): Suara brand tunggal —
+  judul kuat & tinta tab aktif. Bidang terisi (chip aktif, segmen) memakai `.bg-brand` = #11614A
+  (gelap #166349); tombol primer & hero punya ramp sendiri (§5). Satu-satunya warna
   identitas — jangan tambah accent kedua.
-- **Teal-Green Tautan** (`brand-link` #005044, pasangan dark `brand-linkDark` #34D399):
-  Tautan "Lihat semua", tab aktif. Hijau sedikit kebiruan agar beda dari fill brand.
+- **Hijau Tautan** (`brand-link` #05543E = `pos`, pasangan dark `brand-linkDark` #41DCA1 =
+  `pos.dark`): tautan "Lihat semua". Dulu kebiruan (#005044); kini satu hijau dgn uang masuk.
 
 ### Secondary (scoped, BUKAN accent)
-- **Setor Blue** (`setor` #1E40AF, dengan #2563EB / #3B82F6): SINYAL STATUS. Hidup hanya
-  di kartu hero **Kas Hadiran saat sudah disetor**. Jangan perluas biru ke tempat lain.
+- **Setor Blue** (`setor` #1E40AF, dengan #2563EB / #3B82F6): penanda KATEGORI setoran/titip
+  (ikon "Setoran ke Kas RT", tag Titip). Tak pernah mewarnai nominal, dan hero biru sudah dihapus.
 - **Emas Songket** (`--gold-songket` #E8B651): Warna HONOR/dekoratif kultural, dgn
   DUA makna saja: motif `.songket-weave` pada kartu saldo, dan KEHORMATAN SOHIBUL BAIT —
   sorot "Giliran berikutnya" (mahkota + cincin avatar) di Beranda, cincin avatar
@@ -273,31 +317,32 @@ sebagai warna kehormatan kultural.
 ### Neutral (struktur — rona Hutan 158°, L dikunci ke tangga Tailwind asli)
 Seluruh skala `gray-*` ikut rona Hutan (`gray-50 #F9FAF9` … `gray-950 #010A04`), jadi
 ~1.255 pemakaian kelas abu bawaan berubah wajah tanpa satu pun rasio bergerak.
-- **Ink** (#07160D): Judul & nominal utama (near-black; 18,6:1 di putih, 14,1:1 di kanvas).
-- **Ink Sub** (#1D2D23): Teks sekunder tegas (14,5:1 di putih, 11,0:1 di kanvas).
-- **Ink Faint** (#34453B, gray-700): Tanggal/caption (10,2:1 di putih, 7,75:1 di kanvas) — tetap kebaca jelas,
-  **BUKAN** abu pudar.
+- **Ink** (#07160D): Judul & nominal utama (near-black).
+- **Ink Sub** & **Ink Faint** (keduanya #1D2D23): teks sekunder, tanggal, caption — 14,5:1 di
+  putih. Pembedanya ukuran & tebal huruf, **BUKAN** abu pudar.
 - **Surface** (#FFFFFF): Latar kartu (putih murni, flat).
-- **Sunken / Canvas** (#CFE6D8, L\*90,4 C 0,0308): Background app, **rata tanpa radial**.
+- **Sunken / Canvas** (#EEF3F0): Background app. Puncak layar sedikit lebih terang
+  (`--kanvas-cahaya` #F7F9F8 → #EEF3F0 dalam 560px; gelap #10211A → #0A1711), tanpa radial.
   Punya **sepuluh titik sinkron** — `body` · `.app-bg` · token `sunken` · `warnaCetak.ts`
   (dikunci uji) · manifest `background_color` · `landing.html --canvas` & `--alt-bg` ·
   `index.html` theme-color · splash inline · `gen-splash.mjs` · `useTheme` — anti strip
   beda tone saat overscroll. Splash PNG di-bake: regen lalu **periksa pikselnya**.
-- **Line** (#D3E0D8): Hairline tepi kartu — **bisikan**, bukan pemisah utama (1,36:1 di
-  putih). Pemisah kartu dipikul langkah nada + bayangan. **JANGAN digelapkan** — jalan itu
+- **Line** (#D3E0D8): Hairline tepi kartu — **bisikan**, bukan pemisah utama. Pemisah kartu dipikul langkah nada + bayangan. **JANGAN digelapkan** — jalan itu
   sudah buntu sembilan kali.
-- **Control** (#66786D, gelap #65776C): Border input/tombol — 4,7:1 di putih (lolos
-  §1.4.11 3:1), jauh lebih kuat dari `line`.
-  Hierarki tepi: **control > line > divider-baris**.
+- **Control** (#788A7E, gelap #65776C): Border KOLOM ISIAN — 3,66:1 di putih, 3,26:1 di
+  kanvas (§1.4.11 3:1).
+- **Pilihan** (#C3D3CA, gelap #35493E): tepi tombol & chip BERLABEL — halus, karena labelnya
+  sendiri yang mengenalkan kontrolnya. Hierarki tepi: **control > pilihan > line > divider-baris**.
 - **Inset-soft** (#EAEFEC; gelap `rgba(255,255,255,.06)`): Fill sub-panel datar di dalam kartu putih (lihat §4).
-- **Divider-inset** (#D2DCD5; gelap `rgba(255,255,255,.08)`): Hairline antar-baris di dalam kartu list (lebih terang
+- **Divider-inset** (#DFE8E2; gelap `rgba(255,255,255,.07)`): Hairline antar-baris di dalam kartu list (lebih terang
   dari `line` → boundary kartu memimpin).
-- **Canvas Dark** (#001709) · **Kartu gelap** (#192920, gray-900) · **Sheet gelap** (#26362D, gray-800).
+- **Canvas Dark** (#0A1711) · **Kartu gelap** (#1B2C23, gray-900) · **Sheet gelap** (#26362D, gray-800).
 
 ### Semantik Uang
-- **Positif/Masuk** (`pos` #05543E; gelap #41DCA1; tanda grafik gelap #10B981).
-- **Negatif/Keluar** (`neg` #941136; gelap #FFAEB8; tanda grafik gelap #F43F5E).
-- **Perhatian/Tunggakan** (`warn` #75320B; gelap #FBBF24).
+- **Positif/Masuk** (`pos` #05543E; gelap #41DCA1; ISIAN grafik `pos-fill` #126B4E, gelap #10B981).
+- **Negatif/Keluar** (`neg` #941136; gelap #FFAEB8; ISIAN grafik `neg-fill` #AD2D45, gelap #EC6A7A).
+- **Perhatian/Tunggakan** (`warn` #75320B; gelap #FBBF24) — talangan belum lunas SELALU amber,
+  di layar maupun kartu PNG.
 
 Ketiganya diturunkan sampai **≥7:1 (AAA, ambang app)** di permukaan terburuknya, bukan
 di putih. Di mode gelap token `pos.dark`/`neg.dark` SAMA dengan remap
@@ -313,8 +358,8 @@ sama berlaku di layar, PNG, PDF, dan Excel.
 
 ### Named Rules
 **The Satu-Suara Rule.** Hanya ada SATU warna brand: emerald deep. Biru `setor` dan emas
-`gold-songket` adalah pengecualian yang scoped ke satu MAKNA masing-masing (biru = sudah
-disetor, emas = kehormatan Sohibul Bait) — bukan accent tambahan.
+`gold-songket` adalah pengecualian yang scoped ke satu MAKNA masing-masing (biru = setoran &
+titip, emas = kehormatan Sohibul Bait) — bukan accent tambahan.
 
 **The Satu-Hijau-Satu-Merah-Satu-Amber Rule.** Untuk makna uang: satu hijau (`pos`),
 satu merah (`neg`), satu amber (`warn`). Jangan campur red/rose dengan green/emerald di
@@ -322,14 +367,16 @@ satu layar.
 
 **The No-Abu-Pudar Rule.** Teks tidak boleh memakai abu di bawah AA di atas putih. Dari
 SATU titik di `index.css`, `text-gray-400` → **#3E4F44** (8,7:1 di putih) dan `text-gray-500`
-/ `text-gray-600` → **#34453B** (10,2:1 di putih, 7,75:1 di kanvas), scoped `html:not(.dark)`
+→ **#1D2D23** (14,5:1 di putih), scoped `html:not(.dark)`
 agar dark mode tak ikut. Light gray
 "demi elegan" dilarang — banyak pengguna lansia & baca di bawah matahari.
 
 **The Saldo-Defisit Rule.** Saldo minus disengaja (talangan ditutup penuh dari kas).
 Nominal **tetap putih premium** di semua hero (Beranda & Kas Hadiran); negatif ditandai
-**chip kata "Defisit"** di samping angka — BUKAN mewarnai nominal jadi salmon
-(`text-rose-200` = sinyal lemah & sumbang, apalagi di atas gradient setor biru).
+**chip kata "Defisit"** (putih bertinta #B4232F; gelap #FBE6E8/#9F1D2B) — BUKAN mewarnai nominal jadi salmon (`text-rose-200` = sinyal lemah).
+Sebabnya wajib terbaca di layar yang sama lewat `kalimatSaldoTalangan()` (`src/lib/utils.ts`):
+"Saldo minus karena talangan belum lunas. Kalau semua lunas, saldo jadi Rp…". Kalimat itu duduk di
+kartu talangan (Beranda) & di bawah Total Bersih (Kas Hadiran) — bukan pemberitahuan baru.
 
 ## 3. Typography
 
@@ -352,7 +399,7 @@ POSITIF saat mengecil. **Sengaja tak ada 16px** (`text-base` tak ada): isi turun
 - **amount** — 17px, lh 1.3, -0.005em: nominal menonjol di list & baris.
 - **body** — 15px, lh 1.55: isi list/baris. Batasi prosa panjang ≤ 65–75ch.
 - **caption** — 13px, lh 1.45, +0.005em: tanggal, teks sekunder.
-- **micro** — 11px, lh 1.35, +0.06em: badge, nomor.
+- **micro** — 11px, lh 1.35, +0.02em: badge, nomor.
 - **overline** — 11px kapital, lh 1.2, +0.14em: label eyebrow.
 
 **Lantai huruf 11px** (`audit:huruf`): tak ada teks tercat di bawah anak tangga terkecil.
@@ -385,8 +432,8 @@ tidak auto-zoom saat fokus.
 ## 4. Elevation — TONAL (bukan glass, bukan kertas melayang)
 
 Mazhab **tonal**: separasi kartu dari kanvas datang dari **(1) langkah nada** (putih
-#FFF vs kanvas #CFE6D8 = 9,6 % L; gelap 8,3 % L), **(2) bayangan bertinta hijau**
-`rgba(8,30,19,…)` — bukan hitam netral — dan **(3) geometri rounded**. Hairline `line`
+#FFF vs kanvas #EEF3F0), **(2) bayangan bertinta hijau**
+`rgba(16,72,50,…)` — bukan hitam netral — dan **(3) geometri rounded**. Hairline `line`
 tetap ada sebagai bisikan tepi.
 Semua yang menumpuk lapisan sudah **dihapus**: halo putih, top-light gradient,
 inset-shadow berpahat, ambient float lebar, edge-ring ganda, sheen di icon-tile.
@@ -394,19 +441,19 @@ inset-shadow berpahat, ambient float lebar, edge-ring ganda, sheen di icon-tile.
 Di **dark mode**, drop shadow nyaris tak terbaca → separasi dipikul **ring cahaya tipis**
 di tepi + satu contact gelap.
 
-### Shadow Vocabulary — tangga elevasi `.rest · .lift · .float · .float-high`
+### Shadow Vocabulary — tangga elevasi rest, lift, float, float-high
 Keempatnya menyertakan `var(--tw-ring-offset-shadow)` & `var(--tw-ring-shadow)` — kelas
 `box-shadow` polos MENGHAPUS `ring-*` Tailwind.
 - **`.rest`** (`--shadow-rest`): kontrol kecil yang naik dari KARTU (logo, pil, chip) —
-  `0 1px 2px rgba(8,30,19,.06)`; gelap = ring cahaya `.12`.
+  `0 1px 2px rgba(8,30,19,.06)`; gelap = ring cahaya `.08`.
 - **`.lift`** (`--shadow-card`): elevasi kartu putih default.
-  - Light: `0 2px 5px -2px rgba(8,30,19,.18), 0 12px 28px -10px rgba(8,30,19,.26)` —
-    contact + ambient bertinta hijau. Kanvas antar-kartu BOLEH ternoda bayangan; itu
+  - Light: `0 0 0 1px rgba(16,72,50,.03), 0 2px 4px -2px rgba(16,72,50,.16),
+    0 14px 28px -12px rgba(16,72,50,.26)` — ring + contact + ambient bertinta hijau. Kanvas antar-kartu BOLEH ternoda bayangan; itu
     yang membuat kartu terbaca terangkat. Kartu = `bg-white` polos + `border-line`,
     **tanpa** `background-image` (top-light dibongkar) dan tanpa inset highlight.
-  - Dark: `0 0 0 1px rgba(255,255,255,.16)` (ring cahaya) + `0 2px 4px -1px rgba(0,0,0,.5)`.
+  - Dark: `0 0 0 1px rgba(255,255,255,.10)` (ring cahaya) + `0 2px 4px -1px rgba(0,0,0,.3)`.
 - **`.float`** (`--shadow-float`): popover, dropdown, bottom-sheet — ring `.06` +
-  `0 4px 12px -2px .21` + `0 16px 32px -8px .25` (tinta hijau); gelap ring `.19` +
+  `0 4px 12px -2px .21` + `0 16px 32px -8px .25` (tinta hijau); gelap ring `.14` +
   `0 16px 40px -10px rgba(0,0,0,.7)`.
 - **`.float-high`** (`--shadow-high`): benda melayang di atas scrim (SuccessOverlay).
 - **`.nav-dock`**: bar bottom-nav — **hairline atas** `#D3E0D8` (= token `line`) +
@@ -416,8 +463,7 @@ Keempatnya menyertakan `var(--tw-ring-offset-shadow)` & `var(--tw-ring-shadow)` 
   baris detail/stat. BUKAN untuk tombol/input.
 - **`.icon-tile`**: penanda semantik chip ikon — **no-op visual** (flat). Warna datang dari
   tint semantik di call-site (masuk/keluar/lunas). Jangan tambah sheen/ring/contact.
-- **`--hero-shadow`**: kartu hero gradient — `0 6px 16px -12px rgba(0,0,0,.28)`,
-  `0 18px 40px -22px rgba(6,34,21,.42)`.
+- **`--hero-shadow`**: kartu hero gradient — `0 18px 32px -20px rgba(16,102,72,.38)`.
 
 ### Named Rules
 **The Satu-Bahasa Rule.** Seluruh permukaan bicara satu mazhab (tonal). Kalau sebuah
@@ -430,24 +476,22 @@ atau BERAT huruf kecil — bukan warna.
 separasi datang dari **ring cahaya tepi**, bukan drop shadow.
 
 **The A11y-Fallback Rule.** Separasi tonal ~1.1:1 dipikul shadow → di `forced-colors: active`
-kartu (`.lift/.float/.nav-dock`) mendapat `border: 1px solid CanvasText`; di
+kartu (`.lift`, `.float`, `.nav-dock`) mendapat `border: 1px solid CanvasText`; di
 `prefers-contrast: more` shadow dipertegas. Jangan hapus fallback ini.
 
 ## 5. Components
 
 ### Buttons
 - **Shape:** 12px (`rounded-xl`). Pill (9999px) hanya untuk chip, tag. Aksi utama yang BERULANG di daftar/kartu memakai `.btn-lembut` (tint); `.btn-brand` untuk satu aksi per layar.
-- **Primary (`.btn-brand`):** gradient emerald `#0C6238 → #0A5531 → #094A2B`, teks putih,
+- **Primary (`.btn-brand`):** gradient emerald `#14694F → #105D45 → #0E543F` (gelap `#17694B → #125A41`), teks putih,
   **glossy top edge + contact tipis** (glow emerald besar dibongkar — CTA cukup menonjol dari
   warna brand). `:active` → `scale(0.97)` ease-out-expo 0,16s.
-  Ramp itu sudah diturunkan DUA kali (13 Jul, lalu pass kontras maksimal 4 Agu): tepi ATAS
-  gradient lama cuma 3,39:1 dan glossy edge menerangkan baris teratas label. Jangan
-  diterangkan lagi.
+  Diringankan 25 Des 2026 bersama hero; label di tengah tetap ≥7:1. Jangan diterangkan lagi.
 - **Danger (`.btn-danger`):** pasangan destruktif — gradient `neg` rose
   `#E11D48 → #C01340 → #941136` (putih 4,7 / 6,2 / 8,8:1), anatomi persis `.btn-brand`
   (glossy top + contact, flat).
   Untuk Pulihkan/Batalkan tarikan. Jangan salin manual glow rose lama.
-- **Secondary (`.btn-secondary`):** border `control`, teks ink-sub, hover `bg-gray-50`.
+- **Secondary (`.btn-secondary`):** border `pilihan`, teks ink-sub, hover `bg-gray-50`.
   Netral radius/lebar (call-site pegang `flex-1`/`w-full`). Pasangan footer dua-tombol.
 - **Press feedback:** `.press` (scale) untuk tombol umum; `.press-icon` (opacity,
   transform-safe) untuk tombol ikon yang sudah pakai `translate`.
@@ -470,7 +514,7 @@ kartu (`.lift/.float/.nav-dock`) mendapat `border: 1px solid CanvasText`; di
 - **Shadow:** `.lift` (satu contact whisper). Sub-panel internal pakai `.inset-soft`
   (fill datar), bukan kotak abu bergaris.
 - **List rows:** divider antar-baris pakai `.divide-inset`/`.list-inset` (hairline
-  #D2DCD5, di-inset melewati kolom ikon lewat `--di-l`/`--di-r` agar sejajar teks).
+  #DFE8E2, di-inset melewati kolom ikon lewat `--di-l`/`--di-r` agar sejajar teks).
 
 ### Inputs / Fields
 - **`.field`** (bg-gray-50) untuk form; **`.field-search`** (bg-white) untuk bilah cari.
@@ -486,15 +530,15 @@ kartu (`.lift/.float/.nav-dock`) mendapat `border: 1px solid CanvasText`; di
   Google/myBCA/BYOND — **BUKAN** kapsul melayang. Indikator tab aktif = **pill tonal datar**
   (Material 3), ikon 24px diam. Tab "Hadiran" (id internal tetap `'kas'`). Tombol buat di kepala halaman (`TombolBuat`), tanpa FAB;
   `ExportMenu` align kiri. Di Mode Warga tab "Talangan" disembunyikan dari nav.
-- **Header:** sticky kaca; pakai `translate3d + backface-hidden + will-change` (fix lompat iOS
+- **Header:** sticky, latar PADAT (kaca membuat bar status iOS jadi pita abu); pakai `translate3d + backface-hidden + will-change` (fix lompat iOS
   Safari fixed/backdrop-filter — berlaku app-wide untuk Header/Toaster/popover/nav).
-- **Z-index (tangga bernama, anti-tabrak):** fab 30 → nav 40 → overlay 50 → banner 55 →
+- **Z-index (tangga bernama, anti-tabrak):** fab 30 → banner 35 → nav 40 → menu 45 → overlay 50 →
   modal 60 → toast 70 → tooltip 80.
-- *Catatan:* class `.nav-float` (kapsul melayang) masih ada di `index.css` tapi **tidak
-  dipakai** BottomNav; nav aktif = `.nav-dock`.
 
 ### Hero Card (Signature)
-Kartu saldo gradient dengan `--hero-shadow`. **SATU varian: `.hero-emerald`** — warna hero
+Kartu saldo gradient dengan `--hero-shadow`, cahaya TEGAK dari atas (180deg, jangan diagonal —
+terbaca "miring"). Putih di label 11px ±5,7:1: lolos AA, sengaja di bawah AAA app supaya kartunya
+tetap ringan; teks kecil di hero terang karena itu wajib putih penuh. **SATU varian: `.hero-emerald`** — warna hero
 adalah IDENTITAS, bukan status. Varian `.hero-setor` (biru, saat sudah disetor) dan
 `.hero-slate` (abu, saat saldo minus) dihapus 30 Jul 2026: saldo yang sama tampil hijau di
 Beranda tapi biru di halamannya sendiri, dan biru "sudah setor" beradu dengan pil merah
@@ -515,10 +559,10 @@ ke 9,2px di 320px), dan label kaki statistik melewati `ikatFrasa` supaya frasa t
   angka yang sama.
 
 Dekorasi hero: motif songket emas `.songket-weave` (soft-light, di-mask ke sudut kanan-atas
-agar nominal kiri bersih), `.hero-sheen`, dan `.hero-sheen-sweep` sekali-muat.
+agar nominal kiri bersih), dan `.hero-sheen`.
 Saldo negatif → nominal **putih** + chip **"Defisit"** (The Saldo-Defisit Rule). Beranda
-membungkus semua hero dalam `BannerCarousel` (carousel 3D bertumpuk; permukaan flat & tegas
-ala BYOND — user TOLAK glass/glow/noise).
+membungkus semua hero dalam `BannerCarousel` (kartu RATA selebar kolom isi, tanpa rotasi & tanpa
+intipan tetangga; slide lain: Kartu Saya emas tua, Target Kas RT hijau toska berfoto; flat ala BYOND — user TOLAK glass/glow/noise).
 
 ### Baris Meta & Frasa yang Tak Boleh Patah
 - **`MetaPisah`** (`src/components/MetaPisah.tsx`) — SATU pemilik baris meta berpemisah
@@ -565,7 +609,7 @@ Jangan bikin sheet mentah.
 - **Do** hormati `prefers-reduced-motion`, `prefers-reduced-transparency`, `forced-colors`,
   `prefers-contrast` (semua sudah ditangani di `index.css`) dan pakai `useDialog` untuk tiap
   sheet/modal.
-- **Do** jaga `sunken` (#CFE6D8) sinkron di SEPULUH titiknya (lihat §2 Neutral), termasuk
+- **Do** jaga `sunken` (#EEF3F0) sinkron di SEPULUH titiknya (lihat §2 Neutral), termasuk
   splash PNG yang di-bake.
 
 ### Don't:

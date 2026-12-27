@@ -1132,16 +1132,20 @@ html:not(.dark) .rest-terang { box-shadow: var(--shadow-rest); }
 .hero-emerald {
   /* RINGAN (25 Des 2026, brief user): #0A5230→#08492B→#032A17 + scrim gelap
      pojok kiri-atas → ramp di bawah, tanpa scrim. Putih SOLID di stop paling
-     terang cuma 4,66:1, jadi teks kecil di hero wajib putih penuh (aturan di
+     terang waktu itu cuma 4,66:1, jadi teks kecil di hero wajib putih penuh (aturan di
      bawah) — ambang permukaan ini AA 4,5, bukan AAA app.
      CAHAYA PINDAH KE KANAN-ATAS (25 Des 2026, poles kontras): stop paling terang
      dulu jatuh tepat di belakang label 11px kiri-atas. Kini ia di pojok ikon &
-     songket (ambang ikon 3:1); teks duduk di #157253 (5,89) → #0F5F43 (7,67).
+     songket (ambang ikon 3:1).
      CAHAYA TEGAK (26 Des 2026): 208deg → 180deg. User tiga kali melaporkan kartu
      ini "miring" padahal bingkainya terukur 16/16px tanpa rotasi — yang miring
      terang-gelapnya: pojok kanan-atas terang, kiri-bawah gelap. Sejak ini cahaya
-     hero datang rata dari ATAS; jangan kembalikan ke sudut diagonal. */
-  background-image: linear-gradient(180deg, #1C845D 0%, #157253 44%, #0F5F43 100%);
+     hero datang rata dari ATAS; jangan kembalikan ke sudut diagonal.
+     PUNCAK DIDALAMKAN SEDIKIT (27 Des 2026): #1C845D/#157253 → #1A7956/#146B4E.
+     Label 11px duduk ±17% dari atas: putih 5,09 → 5,70:1. Sengaja berhenti di
+     sini — AAA 7:1 butuh puncak setua dasarnya, dan itu membuang kartu ringan
+     yang dipilih user 25 Des. */
+  background-image: linear-gradient(180deg, #1A7956 0%, #146B4E 44%, #0F5F43 100%);
 }
 /* Putih 90/95% di atas #1C845D = 4,10/4,37:1 → gagal AA. Terang saja. */
 html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: #FFFFFF; }

@@ -70,7 +70,7 @@ export const CETAK = {
   /** Ramp kartu hero — cermin `.hero-emerald` TERANG di index.css (25 Des 2026):
       180deg, stop 0 / 44 / 100%, cahaya rata dari ATAS. Dikunci uji. Teks di atasnya
       wajib putih PENUH — putih beralfa gugur di hijau ini. */
-  heroRamp: ['#1C845D', '#157253', '#0F5F43'] as const,
+  heroRamp: ['#1A7956', '#146B4E', '#0F5F43'] as const,
   /** Pil "Defisit" di atas hero: tinta merah di pil putih — cermin `.pil-defisit`. */
   defisit: '#B4232F',
 } as const;
