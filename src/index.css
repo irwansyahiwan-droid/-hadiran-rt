@@ -167,6 +167,12 @@ html {
      buat warga lansia. Pinch-zoom TETAP jalan (yang dimatikan hanya double-tap),
      jadi ini bukan `user-scalable=no`: aksesibilitas zoom tidak dikorbankan. */
   touch-action: manipulation;
+  /* Scrollbar laptop SELALU ada: dulu ia hilang selagi kerangka muat (halaman
+     pendek) lalu muncul lagi, dan seluruh isi bergeser 7,5px tiap ganti tab.
+     BUKAN `scrollbar-gutter: stable`: itu menyisakan celah 15px di samping bar
+     nav & scrim sheet (dipotret 27 Des 2026). Di HP scrollbar mengambang, jadi
+     tak ada bedanya. */
+  overflow-y: scroll;
   /* Native control (date picker, scrollbar, autofill, form fields) ikut tema →
      di dark mode tidak lagi muncul panel putih nyilau. Pasangan .dark di bawah. */
   color-scheme: light;
@@ -878,6 +884,10 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   --dur-masuk:   0.24s;  /* elemen masuk: baris, halaman, popover, backdrop */
   --dur-lapisan: 0.40s;  /* lapisan besar: sheet naik, silang-pudar konten  */
   --dur-rayakan: 0.60s;  /* perayaan: sukses, pop                           */
+  /* Ganti tab: pil indikator + pudar halaman, satu durasi & satu kurva
+     (permintaan user 27 Des 2026). Tanpa pantulan, hanya transform/opacity. */
+  --dur-nav:  0.22s;
+  --ease-nav: cubic-bezier(0.22, 1, 0.36, 1);
   /* >= 0.9s = suasana (shimmer, sheen, blob, konfeti) — sengaja BEBAS:
      itu bukan umpan balik atas perbuatan warga, jadi bukan tempo. */
 
@@ -2197,11 +2207,25 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
 .cf-in  { animation: cfIn var(--dur-masuk) ease both; }
 .cf-out { animation: cfOut var(--dur-masuk) ease forwards; pointer-events: none; }
 
-/* Transisi antar-tab terarah (geser sesuai posisi tab) */
+/* Ganti TAB: isi halaman cukup memudar, tanpa geser (27 Des 2026). Dulu bergeser
+   12px sesuai arah tab, bersamaan dgn pil nav yang juga meluncur mendatar. */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.page-in { animation: pageIn var(--dur-nav) var(--ease-nav) backwards; }
+.nav-indikator { transition: transform var(--dur-nav) var(--ease-nav); }
+.nav-isian     { transition: opacity var(--dur-nav) var(--ease-nav); }
+
+/* Header beda tinggi 8px antara puncak & tergulir. Ganti tab memindahkan posisi
+   gulir, jadi tanpa ini Header memuai pelan dan mendorong halaman yang sedang
+   memudar masuk. Hidup hanya selama ganti tab (App.tsx). */
+/* Penahan gulir peramban ikut mati: Safari & Chrome menggeser posisi sendiri saat
+   tinggi Header berubah, dan itu beradu dgn posisi yang sedang dipulihkan. */
+html.tab-berganti { overflow-anchor: none; }
+html.tab-berganti .kepala-app,
+html.tab-berganti .kepala-app img { transition: none; }
+
+/* Sub-halaman layar penuh (Riwayat, Kelola Anggota, dst.) tetap masuk dari kanan. */
 @keyframes slideInRight { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
 .page-in-right { animation: slideInRight var(--dur-masuk) var(--ease-out-expo) backwards; }
-.page-in-left  { animation: slideInLeft var(--dur-masuk) var(--ease-out-expo) backwards; }
 
 /* Shake kredensial salah. Tanpa fill-mode → transform balik ke none saat
    selesai (tak meninggalkan containing block). Amplitudo ±4px aman: elemen

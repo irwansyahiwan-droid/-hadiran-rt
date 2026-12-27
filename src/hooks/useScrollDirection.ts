@@ -27,7 +27,20 @@ function handleScroll() {
   if (y === lastY) return;
   const prev = lastY;
   lastY = y;
-  listeners.forEach((fn) => fn(y, prev));
+  /* Selama ganti tab (`tab-berganti`, App.tsx) gulirnya milik KODE, bukan jari. */
+  const olehKode = document.documentElement.classList.contains('tab-berganti');
+  listeners.forEach((fn) => fn(y, olehKode ? Infinity : prev));
+}
+
+/** Pindah tab menggulir halaman lewat KODE — itu bukan arah gulir jari. Tanpa ini
+ *  memulihkan posisi (0 → 1100) terbaca "gulir turun", dan di iPhone bar nav yang
+ *  baru saja diketuk menyelinap keluar layar (terukur di WebKit 27 Des 2026:
+ *  y 774 → 852; di Chromium tertutupi karena tombolnya memegang fokus).
+ *  `prev` = Infinity: pendengar ARAH membaca "naik" → bar tampil, pendengar
+ *  POSISI (Header) mendapat y yang benar. */
+export function kabariGulirKode() {
+  lastY = window.scrollY;
+  listeners.forEach((fn) => fn(lastY, Infinity));
 }
 
 function subscribe(fn: Listener): () => void {

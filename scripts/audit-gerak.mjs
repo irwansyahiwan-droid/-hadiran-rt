@@ -68,7 +68,7 @@ const CSS_MUTASI_D = '.rise{animation:none!important;opacity:.5!important;transf
    di luar: ia memang tak pernah "mendarat", jadi sifat D tak berlaku untuknya. */
 const KELAS_MASUK = [
   '.rise', '.reveal', '.reveal-fade', '.sheet-panel',
-  '.toast-in', '.cf-in', '.page-in-right', '.page-in-left', '.success-pop',
+  '.toast-in', '.cf-in', '.page-in', '.page-in-right', '.success-pop',
 ];
 
 const temuan = [];

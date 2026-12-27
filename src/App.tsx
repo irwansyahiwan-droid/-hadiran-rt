@@ -1,10 +1,11 @@
-import { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import { useAuth } from './hooks/useAuth';
 import { useTheme } from './hooks/useTheme';
 import { useBackDismiss, gantiPath, alamatSaatBoot } from './hooks/useBackDismiss';
 import { pathTab, tabDariPath } from './lib/tautanTab';
 import { bagikanHalaman } from './lib/bagikanTautan';
 import { useSwipeNavigate } from './hooks/useSwipeNavigate';
+import { kabariGulirKode } from './hooks/useScrollDirection';
 import { AuthContext } from './context/AuthContext';
 import Login from './pages/Login';
 import Header from './components/layout/Header';
@@ -14,7 +15,7 @@ import PwaUpdatePrompt from './components/PwaUpdatePrompt';
 import InstallPrompt from './components/InstallPrompt';
 import Toaster from './components/Toaster';
 import WelcomeSheet from './components/WelcomeSheet';
-import { labelTab, urutanTab, tabTerlihat, type TabName } from './components/layout/tabs';
+import { labelTab, tabTerlihat, type TabName } from './components/layout/tabs';
 import logoRT from './assets/logo-rt.svg';
 
 // Code-splitting per halaman → first load ringan di HP warga; tiap tab/overlay
@@ -101,7 +102,6 @@ export default function App() {
     try { return sessionStorage.getItem(KUNCI_WARGA) === '1'; } catch { return false; }
   });
   const [refreshKey, setRefreshKey] = useState(0);
-  const [dir, setDir] = useState(1); // arah transisi tab: 1 = ke kanan, -1 = ke kiri
   const [riwayatOpen, setRiwayatOpen] = useState(false);
   const [laporanOpen, setLaporanOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -109,16 +109,11 @@ export default function App() {
   const [tentangOpen, setTentangOpen] = useState(false);
   const [kartuOpen, setKartuOpen] = useState(false);
 
-  // Diturunkan dari daftar tab (tabs.ts), BUKAN disalin — dulu baris ini
-  // menuliskan ulang kelima id-nya, jadi menggeser urutan tab di nav diam-diam
-  // membuat arah animasi geser di sini terbalik.
-  const TAB_ORDER = urutanTab;
   const scrollPos = useRef<Record<string, number>>({});
 
   const changeTab = (tab: TabName) => {
     if (tab === activeTab) return;
     scrollPos.current[activeTab] = window.scrollY; // ingat posisi scroll tab sekarang
-    setDir(TAB_ORDER.indexOf(tab) >= TAB_ORDER.indexOf(activeTab) ? 1 : -1);
     setActiveTab(tab);
   };
 
@@ -205,14 +200,33 @@ export default function App() {
     return () => cancelAnimationFrame(raf);
   }, [activeTab]);
 
-  // Restorasi posisi scroll saat pindah tab (best-effort untuk konten yang dimuat async).
-  useEffect(() => {
+  /* Posisi gulir tab dipulihkan SEBELUM layar dicat (`useLayoutEffect`), jadi
+     halaman langsung muncul di tempatnya. Dulu digulir sesudah tampil, lalu
+     diulang di 160 & 360 ms tanpa syarat: isi melompat 0 → 1100 → 1102 → 1100 di
+     tengah pudarnya, dan warga yang sudah mulai menggulir ditarik balik.
+     Ulangannya tetap ada untuk isi yang datang belakangan, tapi hanya kalau
+     posisinya memang belum tercapai dan layar belum disentuh. */
+  useLayoutEffect(() => {
+    const html = document.documentElement;
     const target = scrollPos.current[activeTab] ?? 0;
-    if (target <= 0) { window.scrollTo(0, 0); return; }
-    const raf = requestAnimationFrame(() => window.scrollTo(0, target));
-    const t1 = setTimeout(() => window.scrollTo(0, target), 160);
-    const t2 = setTimeout(() => window.scrollTo(0, target), 360);
-    return () => { cancelAnimationFrame(raf); clearTimeout(t1); clearTimeout(t2); };
+    const gulir = () => { window.scrollTo(0, target); kabariGulirKode(); };
+    /* Header memuai/menyusut SEKETIKA selama ganti tab (lihat index.css). */
+    html.classList.add('tab-berganti');
+    gulir();
+    const selesai = setTimeout(() => html.classList.remove('tab-berganti'), 240);
+    const beres = () => { clearTimeout(selesai); html.classList.remove('tab-berganti'); };
+    if (target <= 0) return beres;
+
+    /* Header baru menyusut sesudah efek ini, dan itu menggeser posisi 8px.
+       Dibetulkan di frame yang SAMA, sebelum layar dicat. */
+    const raf = requestAnimationFrame(() => { if (window.scrollY !== target) gulir(); });
+    const kejar = () => { if (Math.abs(window.scrollY - target) > 8) gulir(); };
+    const t1 = setTimeout(kejar, 160);
+    const t2 = setTimeout(kejar, 360);
+    const lepas = () => { cancelAnimationFrame(raf); clearTimeout(t1); clearTimeout(t2); };
+    const sentuhan = ['pointerdown', 'touchmove', 'wheel', 'keydown'] as const;
+    sentuhan.forEach((n) => window.addEventListener(n, lepas, { once: true, passive: true }));
+    return () => { lepas(); beres(); sentuhan.forEach((n) => window.removeEventListener(n, lepas)); };
   }, [activeTab]);
 
   /* Pra-unduh isi app SELAGI warga mengetik sandi.
@@ -360,7 +374,7 @@ export default function App() {
         <main className="max-w-lg mx-auto px-4 pt-4" style={{ paddingBottom: 'calc(4.5rem + env(safe-area-inset-bottom) + 1.75rem + var(--ruang-pasang, 0px))' }}>
           <PullToRefresh onRefresh={handleRefresh}>
             <div {...swipe}>
-              <div key={`${activeTab}-${refreshKey}`} className={dir > 0 ? 'page-in-right' : 'page-in-left'}>
+              <div key={`${activeTab}-${refreshKey}`} className="page-in">
                 <Suspense fallback={<PageFallback />}>
                   {activeTab === 'beranda'  && <Beranda onNavigate={(tab) => changeTab(tab as TabName)} onOpenKartu={() => setKartuOpen(true)} />}
                   {activeTab === 'jadwal'   && (isWargaMode ? <JadwalWargaPage /> : <JadwalPage />)}

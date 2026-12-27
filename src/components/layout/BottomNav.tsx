@@ -98,17 +98,16 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
         {activeIndex >= 0 && (
           <div
             aria-hidden
-            className="absolute inset-y-0 left-0 pointer-events-none transition-transform duration-masuk"
+            className="nav-indikator absolute inset-y-0 left-0 pointer-events-none"
             style={{
               width: `${100 / visibleTabs.length}%`,
               transform: `translateX(${activeIndex * 100}%)`,
-              transitionTimingFunction: 'var(--ease-out-expo)',
             }}
           >
             {/* Pil aktif ala Google (Material 3): tonal DATAR — satu fill tint
                 brand, tanpa gradient/ring/glow. Bentuk stadium (rounded-full)
                 w-16 h-8 mengikuti spec indikator M3 (64×32, ikon 24). Yang
-                bergerak hanya pil-nya (slide spring antar slot).
+                bergerak hanya pil-nya (`.nav-indikator`, transform saja).
 
                 Tint diambil dari `brand` (#0F4C2E), BUKAN `brand-link`, dan di
                 GELAP sengaja MENGGELAPKAN (brand/40 di atas gray-900), bukan
@@ -143,32 +142,35 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                 haptic();
                 onChange(id);
               }}
-              className="press group relative flex flex-col items-center justify-center flex-1 w-full h-full py-2 select-none"
+              /* TANPA `.press` (27 Des 2026): `scale` saat ditekan mengecilkan
+                 ikon + label lalu mengembalikannya sambil pil masih meluncur —
+                 terukur tab menyusut 1,5px, terbaca "goyang". Umpan baliknya kini
+                 warna di pil ikon (`group-active`), ukurannya tetap. */
+              className="group relative flex flex-col items-center justify-center flex-1 w-full h-full py-2 select-none"
               aria-current={isActive ? 'page' : undefined}
             >
-              {/* Ala Google/M3: ikon DIAM di tempat (tanpa scale/lift) — yang
-                  berpindah hanya pil tonal di belakangnya. Ikon 24px duduk di
-                  blok h-8 yg sejajar persis dgn pil. Aktif tetap DIISI (fill
-                  tint) → outline→solid, active terbaca "padat" bukan cuma warna. */}
-              <span className="nav-pil flex items-center justify-center w-16 max-[359px]:w-14 h-8 rounded-full transition-colors duration-ketuk group-hover:bg-ink/[0.06] dark:group-hover:bg-white/10">
-                {/* Warna 150ms (bukan 300): nav ditekan puluhan kali sehari →
-                    respons harus crisp; gerak "hidup" cukup dari pil spring. */}
-                <Icon
-                  className={`w-6 h-6 transition-colors duration-ketuk ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
-                  strokeWidth={isActive ? 2.2 : 2}
-                  fill={isActive ? 'currentColor' : 'none'}
-                  style={{ fillOpacity: isActive ? 0.2 : 0, transition: 'fill-opacity 200ms ease-out' }}
-                />
+              {/* UKURAN TAB SAMA, aktif maupun tidak (27 Des 2026). Ikon 24px &
+                  garisnya tetap 2, label tetap semibold. Dulu tab aktif bergaris
+                  2,2 & bold: label melebar 0,5px dan bergeser tiap ganti tab.
+                  Yang membedakan: warna, isian ikon, dan pil di belakangnya. */}
+              <span className="nav-pil flex items-center justify-center w-16 max-[359px]:w-14 h-8 rounded-full group-hover:bg-ink/[0.06] group-active:bg-ink/[0.06] dark:group-hover:bg-white/10 dark:group-active:bg-white/10">
+                <span className={`relative block w-6 h-6 ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}>
+                  <Icon className="w-6 h-6" strokeWidth={2} />
+                  {/* Isian ikon aktif = lapisan sendiri yang memudar lewat
+                      `opacity`, bukan `fill-opacity` di ikonnya. */}
+                  <Icon
+                    className="nav-isian absolute inset-0 w-6 h-6"
+                    fill="currentColor"
+                    stroke="none"
+                    style={{ opacity: isActive ? 0.2 : 0 }}
+                  />
+                </span>
               </span>
-              {/* Timing spring DIHAPUS dari warna: kurva overshoot (>1) meng-
-                  extrapolate interpolasi warna melewati target (kilat aneh).
-                  Spring hanya utk transform (pil); warna = ease standar.
-
-                  Tab TAK AKTIF pun bertinta pekat (ink-sub / gray-300, ≥12:1) —
-                  bukan abu pudar. Bedanya aktif-vs-tidak dibawa pil + warna
-                  brand + tebal huruf, bukan dgn meredupkan yang tak aktif. */}
+              {/* Warna berganti SEKETIKA (tanpa transisi) — yang bergerak cukup pil.
+                  Tab TAK AKTIF pun bertinta pekat (ink-sub / gray-300, ≥12:1),
+                  bukan abu pudar. */}
               <span
-                className={`text-micro leading-none mt-1 transition-colors duration-ketuk ${isActive ? 'font-bold text-brand dark:text-brand-linkDark' : 'font-semibold text-ink-sub dark:text-gray-300'}`}
+                className={`text-micro leading-none mt-1 font-semibold ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
               >
                 {label}
               </span>
