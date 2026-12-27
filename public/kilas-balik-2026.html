@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Kilas Balik 2026 &amp; Selamat Tahun Baru 2027 · RT 004/006 Tanah Baru</title>
 <meta name="description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini. Persembahan Ketua RT &amp; Staff RT 004/006 Tanah Baru, Beji, Depok." />
 
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#061D14" />
+<meta name="theme-color" content="#051911" />
 
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/icon-192.png" />
@@ -18,14 +18,13 @@
 <meta property="og:site_name" content="Hadiran RT 004/006" />
 <meta property="og:title" content="✨ Selamat Tahun Baru 2027 — Kilas Balik Kas RT 004/006" />
 <meta property="og:description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini. Persembahan Ketua RT &amp; Staff RT 004/006 Tanah Baru." />
-<meta property="og:image" content="https://hadiran-rt.vercel.app/og-kilas-balik-2026.jpg" />
+<meta property="og:image" content="/og-kilas-balik-2026.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://hadiran-rt.vercel.app/kilas-balik-2026" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="✨ Selamat Tahun Baru 2027 — Kilas Balik Kas RT 004/006" />
 <meta name="twitter:description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini." />
-<meta name="twitter:image" content="https://hadiran-rt.vercel.app/og-kilas-balik-2026.jpg" />
+<meta name="twitter:image" content="/og-kilas-balik-2026.jpg" />
 
 <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/fraunces-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
@@ -55,19 +54,17 @@
   }
 
   :root {
-    color-scheme: dark;
-    --bg-deep: #04150E;
-    --bg-top: #061D14;
-    --bg-emerald: #0A2E20;
-    --gold-1: #FFF5D1;
-    --gold-2: #E8BE5E;
-    --gold-3: #E3B44B;
-    --cream: #F6EFE0;
-    --muted: #BDD0C5;
-    --emerald-soft: #6EE7B7;
-    --rose-soft: #FDA4AF;
-    --border-gold: rgba(232, 190, 94, 0.3);
-    --border-gold-strong: rgba(232, 190, 94, 0.52);
+    --bg-void: #03110B;
+    --bg-velvet: #072418;
+    --bg-emerald: #0E3F2B;
+    --gold-bright: #FFF5D1;
+    --gold-mid: #E8BD5B;
+    --gold-deep: #B58122;
+    --cream: #F7F1E3;
+    --muted: #B2C6BA;
+    --emerald-hi: #6EE7B7;
+    --rose-hi: #FDA4AF;
+    --border-gold: rgba(232, 189, 91, 0.32);
   }
 
   * {
@@ -81,46 +78,62 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    background: var(--bg-top);
+    background: var(--bg-void);
     color: var(--cream);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-  }
-
-  button, a {
-    font-family: inherit;
-  }
-
-  :focus-visible {
-    outline: 2.5px solid var(--gold-1);
-    outline-offset: 3px;
-  }
-
-  .btn-gold:focus-visible {
-    outline-color: #FFF5D1;
-    outline-offset: 3px;
+    user-select: none;
   }
 
   .serif { font-family: 'Fraunces', Georgia, serif; }
   .tabular { font-variant-numeric: tabular-nums; }
 
+  /* ── ATMOSFER LATAR: ROYAL VELVET + BOKEH EMAS + TEKSTUR HALUS ── */
   .stage-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     background:
-      radial-gradient(ellipse 80% 48% at 50% 24%, rgba(22, 101, 68, 0.42), transparent 64%),
-      radial-gradient(ellipse 70% 50% at 92% 100%, rgba(185, 135, 39, 0.22), transparent 65%),
-      radial-gradient(ellipse 60% 45% at 8% 88%, rgba(14, 77, 52, 0.44), transparent 60%),
-      linear-gradient(180deg, #061D14 0%, #061D14 6%, #04150E 58%, #020D08 100%);
+      radial-gradient(ellipse 90% 55% at 50% -8%, rgba(24, 114, 76, 0.58), transparent 65%),
+      radial-gradient(ellipse 65% 48% at 92% 96%, rgba(181, 129, 34, 0.25), transparent 62%),
+      radial-gradient(ellipse 55% 42% at 8% 82%, rgba(16, 84, 56, 0.48), transparent 60%),
+      linear-gradient(180deg, #061E14 0%, #03110B 58%, #020A07 100%);
   }
+
+  .velvet-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 3px);
+  }
+
+  /* Ornamen songket geometris emas */
+  .songket-top, .songket-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 9px;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0.55;
+    background:
+      linear-gradient(135deg, #E8BD5B 25%, transparent 25%) -9px 0 / 18px 9px,
+      linear-gradient(225deg, #E8BD5B 25%, transparent 25%) -9px 0 / 18px 9px;
+    background-repeat: repeat-x;
+  }
+  .songket-top { top: 0; }
+  .songket-bottom { bottom: 0; transform: scaleY(-1); }
 
   #fx-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 2;
+    z-index: 4;
     pointer-events: none;
   }
 
@@ -138,121 +151,33 @@
 
   @media (min-width: 520px) {
     .app-shell {
-      height: min(860px, 94dvh);
+      height: min(868px, 94dvh);
       margin-top: max(12px, 3dvh);
-      border-radius: 32px;
-      border: 1px solid rgba(232, 190, 94, 0.28);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 245, 209, 0.06) inset;
-      background: rgba(6, 29, 20, 0.52);
-      backdrop-filter: blur(8px);
+      border-radius: 34px;
+      border: 1px solid rgba(232, 189, 91, 0.28);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 245, 209, 0.07) inset;
+      background: rgba(5, 25, 17, 0.58);
+      backdrop-filter: blur(10px);
     }
   }
 
-  /* Ornamen songket wajik emas murni SVG di dalam bingkai */
-  .songket-top,
-  .songket-bottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 10px;
-    z-index: 25;
-    pointer-events: none;
-    opacity: 0.52;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Crect x='0' y='0' width='24' height='1' fill='%23E8BE5E' fill-opacity='0.7'/%3E%3Cpath d='M12 2 L16.5 5.5 L12 9 L7.5 5.5 Z' fill='none' stroke='%23E8BE5E' stroke-width='0.9' stroke-opacity='0.85'/%3E%3Cpath d='M12 4.1 L13.8 5.5 L12 6.9 L10.2 5.5 Z' fill='%23E8BE5E' fill-opacity='0.7'/%3E%3Ccircle cx='0' cy='5.5' r='1.1' fill='%23E8BE5E' fill-opacity='0.6'/%3E%3Ccircle cx='24' cy='5.5' r='1.1' fill='%23E8BE5E' fill-opacity='0.6'/%3E%3C/svg%3E");
-    background-repeat: repeat-x;
-    background-position: center top;
-    background-size: 24px 10px;
-  }
-  .songket-top { top: 3px; }
-  .songket-bottom { bottom: 3px; transform: scaleY(-1); }
-
-  /* Transisi bersih dari Cover ke Story tanpa ghosting */
-  .app-shell:not(.is-started) .story-header,
-  .app-shell:not(.is-started) .slides-viewport,
-  .app-shell:not(.is-started) .story-footer {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.45s ease 0.15s, visibility 0s linear 0.45s;
-  }
-
-  .app-shell.is-started .story-header,
-  .app-shell.is-started .slides-viewport,
-  .app-shell.is-started .story-footer {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity 0.45s ease 0.12s, visibility 0s;
-  }
-
   .gold-text {
-    background: linear-gradient(120deg, #FFF5D1 0%, #ECC363 35%, #FFF9E4 55%, #E3B44B 85%, #FFF2C2 100%);
-    background-size: 200% auto;
+    background: linear-gradient(115deg, #FFF7DB 0%, #E8BD5B 32%, #FFF9E6 52%, #C99129 82%, #FFF5D1 100%);
+    background-size: 210% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: shimmer 4.5s linear infinite;
+    animation: shimmer 4.2s linear infinite;
   }
 
   @keyframes shimmer {
     0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
+    100% { background-position: 210% center; }
   }
 
-  /* Primitif animasi teks editorial (backwards saja — tak pernah both) */
-  .word-mask {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: bottom;
-    padding: 0.06em 0 0.14em;
-    margin: -0.06em 0 -0.14em;
-  }
-
-  .word-in {
-    display: inline-block;
-  }
-
-  @keyframes coverPop {
-    from { opacity: 0; transform: scale(0.88) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-
-  @keyframes coverKickerTrack {
-    from { opacity: 0; letter-spacing: 0.34em; transform: translateY(6px); }
-    to { opacity: 1; letter-spacing: 0.22em; transform: translateY(0); }
-  }
-
-  @keyframes kickerTrack {
-    from { opacity: 0; letter-spacing: 0.32em; transform: translateY(6px); }
-    to { opacity: 1; letter-spacing: 0.2em; transform: translateY(0); }
-  }
-
-  @keyframes wordRise {
-    from { opacity: 0; transform: translateY(112%); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes yearUnveil {
-    from { opacity: 0; transform: translateY(105%) scale(0.94); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes filigreeDraw {
-    from { opacity: 0; transform: scaleX(0); }
-    to { opacity: 1; transform: scaleX(1); }
-  }
-
-  @keyframes textUnveil {
-    from { opacity: 0; filter: blur(4px); transform: translateY(9px); }
-    to { opacity: 1; filter: blur(0); transform: translateY(0); }
-  }
-
-  @keyframes rowSlideIn {
-    from { opacity: 0; transform: translateX(-8px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  /* Cover Screen */
+  /* ══════════════════════════════════════════════════════════════════════
+     LAYAR PEMBUKA: AMPLOP EMAS BERSEGEL LILIN 3D
+     ══════════════════════════════════════════════════════════════════════ */
   #cover-screen {
     position: absolute;
     inset: 0;
@@ -260,245 +185,267 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     text-align: center;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-    padding: calc(env(safe-area-inset-top) + 34px) 24px calc(env(safe-area-inset-bottom) + 30px);
-    background:
-      radial-gradient(circle at 50% 34%, rgba(18, 84, 57, 0.56), rgba(6, 29, 20, 0.25) 48%, rgba(4, 21, 14, 0.88) 80%);
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    padding: calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 24px);
+    background: radial-gradient(circle at 50% 42%, rgba(16, 78, 53, 0.55), rgba(3, 17, 11, 0.97) 72%);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  #cover-screen::-webkit-scrollbar { display: none; }
 
   #cover-screen.hidden {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.06);
     pointer-events: none;
-    visibility: hidden;
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.55s;
-  }
-
-  .cover-inner {
-    margin-block: auto;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .logo-badge {
-    width: 72px;
-    height: 72px;
-    border-radius: 22px;
-    padding: 6px;
-    background: linear-gradient(145deg, rgba(232, 190, 94, 0.38), rgba(10, 46, 32, 0.92));
-    border: 1px solid rgba(232, 190, 94, 0.54);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(232, 190, 94, 0.22);
-    margin-bottom: 20px;
-    animation: coverPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards, floatSlow 3.6s ease-in-out 0.65s infinite;
-  }
-
-  .logo-badge img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 16px;
-    background: #ffffff;
-    padding: 4px;
-  }
-
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
   }
 
   .eyebrow-gold {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--gold-2);
+    color: var(--gold-mid);
+    margin-bottom: 8px;
+  }
+
+  .cover-heading {
+    font-size: clamp(30px, 8.8vw, 38px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     margin-bottom: 10px;
   }
 
-  .cover-title {
-    font-weight: 700;
-    margin-bottom: 14px;
+  .cover-quote {
+    max-width: 320px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--gold-bright);
+    opacity: 0.94;
+    margin-bottom: 24px;
+  }
+
+  /* Amplop 3D */
+  .envelope-stage {
+    position: relative;
+    width: min(306px, 84vw);
+    height: 204px;
+    perspective: 1100px;
+    margin-bottom: 22px;
+    cursor: pointer;
+  }
+
+  .envelope-glow {
+    position: absolute;
+    inset: -16px;
+    border-radius: 32px;
+    background: radial-gradient(circle, rgba(232, 189, 91, 0.24) 0%, transparent 70%);
+    filter: blur(14px);
+    animation: breatheGlow 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes breatheGlow {
+    0%, 100% { opacity: 0.55; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  .envelope-body {
+    position: relative;
     width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #0E452E 0%, #072518 65%, #051A11 100%);
+    border: 1.5px solid rgba(232, 189, 91, 0.55);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(232, 189, 91, 0.08);
+    overflow: visible;
+    transform-style: preserve-3d;
   }
 
-  .cover-title-top {
-    display: block;
-    font-size: clamp(24px, 6.8vw, 32px);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+  /* Kartu undangan di dalam amplop */
+  .envelope-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 14px;
+    bottom: 14px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #FDF8EC 0%, #F2E5C7 100%);
+    border: 1px solid #C9942E;
+    padding: 16px 14px;
+    color: #08281B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
   }
 
-  .cover-title-year {
-    display: block;
-    font-size: clamp(50px, 14vw, 66px);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    margin-top: 2px;
+  .envelope-card .card-yr {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0B3A26;
+    line-height: 1;
+    margin-bottom: 4px;
   }
 
-  /* Koreografi masuk layar pembuka */
-  #cover-screen .eyebrow-gold {
-    animation: coverKickerTrack 0.65s cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
-  }
-  #cover-screen .cover-title-top .word-in {
-    animation: wordRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) calc(200ms + var(--wi, 0) * 65ms) backwards, shimmer 4.5s linear infinite;
-  }
-  #cover-screen .cover-year-in {
-    animation: yearUnveil 0.72s cubic-bezier(0.16, 1, 0.3, 1) 400ms backwards, shimmer 4.5s linear infinite;
-  }
-  #cover-screen .filigree span {
-    animation: filigreeDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 520ms backwards;
-  }
-  #cover-screen .filigree svg {
-    animation: coverPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
-  }
-  #cover-screen .cover-gift-box {
-    animation: riseIn 0.54s cubic-bezier(0.22, 1, 0.36, 1) 580ms backwards;
-  }
-  #cover-screen .cover-gift-text {
-    animation: textUnveil 0.62s cubic-bezier(0.22, 1, 0.36, 1) 660ms backwards;
-  }
-  #cover-screen .cover-pill {
-    animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 740ms backwards;
-  }
-  #cover-screen #btn-start {
-    animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 820ms backwards;
-  }
-  #cover-screen #sync-status {
-    animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 900ms backwards;
+  .envelope-card .card-sub {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8A6114;
   }
 
-  .filigree {
+  /* Saku depan amplop (lipatan kiri-kanan-bawah) */
+  .envelope-pocket {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    z-index: 4;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .envelope-pocket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(33deg, #0A3422 49.5%, transparent 50%),
+      linear-gradient(147deg, #0B3825 49.5%, transparent 50%);
+    opacity: 0.96;
+  }
+
+  .envelope-pocket::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 58%;
+    background: linear-gradient(180deg, #0D402B 0%, #072518 100%);
+    clip-path: polygon(0 100%, 50% 16%, 100% 100%);
+    border-top: 1px solid rgba(232, 189, 91, 0.35);
+  }
+
+  /* Tutup atas amplop (3D flap) */
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58%;
+    z-index: 6;
+    transform-origin: top center;
+    transition: transform 0.72s cubic-bezier(0.25, 0.9, 0.3, 1);
+    backface-visibility: hidden;
+  }
+
+  .envelope-flap-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #135237 0%, #093020 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    position: relative;
+  }
+
+  .envelope-flap-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%, 50% 95%, 96% 2%, 4% 2%, 50% 95%, 50% 100%);
+    background: rgba(232, 189, 91, 0.65);
+  }
+
+  /* Segel lilin emas logo RT */
+  .wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    z-index: 9;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #FFF4CC 0%, #E8BD5B 42%, #B58122 85%, #84590E 100%);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.6),
+      0 0 0 3px rgba(255, 245, 209, 0.35),
+      0 0 26px rgba(232, 189, 91, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 240px;
-    margin: 2px auto 16px;
-    color: var(--gold-2);
-    opacity: 0.85;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    animation: sealPulse 2.4s ease-in-out infinite;
   }
 
-  .filigree span {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(232, 190, 94, 0.72), transparent);
+  .wax-seal img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   }
 
-  .filigree svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
+  @keyframes sealPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.07); }
   }
 
-  .cover-gift-box {
-    max-width: 340px;
-    padding: 15px 20px;
-    border-radius: 18px;
-    background: linear-gradient(155deg, rgba(232, 190, 94, 0.11), rgba(10, 46, 32, 0.42));
-    border: 1px solid rgba(232, 190, 94, 0.34);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 245, 209, 0.12) inset;
-    margin-bottom: 18px;
+  /* Status amplop saat dibuka */
+  .envelope-stage.opening .wax-seal {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1.38);
+    opacity: 0;
   }
 
-  .cover-gift-text {
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
-    font-size: 16.5px;
-    line-height: 1.48;
-    color: var(--gold-1);
-    text-wrap: balance;
+  .envelope-stage.opening .envelope-flap {
+    transform: rotateX(-176deg);
+    z-index: 1;
   }
 
-  .cover-pill {
+  .envelope-stage.opening .envelope-card {
+    transform: translateY(-76px) scale(1.03);
+    z-index: 5;
+  }
+
+  .tap-hint {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 9px 18px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 26px;
-  }
-
-  .btn-gold {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 54px;
-    padding: 0 28px;
-    border-radius: 999px;
-    border: none;
+    background: rgba(232, 189, 91, 0.14);
+    border: 1px solid rgba(232, 189, 91, 0.42);
     cursor: pointer;
-    font-family: inherit;
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #062116;
-    background: linear-gradient(135deg, #FFF5D1 0%, #E8BE5E 52%, #D49E35 100%);
-    box-shadow: 0 12px 32px rgba(232, 190, 94, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.42) inset;
-    transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.15s ease, background 0.2s ease;
   }
 
-  .btn-gold svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-  }
-
-  .btn-gold:active:not(:disabled) { transform: scale(0.96); }
-  .btn-gold:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(232, 190, 94, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.58) inset;
-  }
-
-  .btn-gold:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
+  .tap-hint:active { transform: scale(0.96); }
 
   .sync-status {
-    margin-top: 16px;
     font-size: 11.5px;
     color: var(--muted);
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    min-height: 24px;
+    gap: 6px;
+    opacity: 0.88;
   }
-
-  .sync-retry-btn {
-    border: 1px solid rgba(232, 190, 94, 0.48);
-    background: rgba(232, 190, 94, 0.12);
-    color: var(--gold-1);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 12px;
-    min-height: 30px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-
-  .sync-retry-btn:hover { background: rgba(232, 190, 94, 0.22); }
 
   .dot-live {
     width: 7px;
@@ -506,25 +453,14 @@
     border-radius: 50%;
     background: #34D399;
     box-shadow: 0 0 8px #34D399;
-    flex-shrink: 0;
   }
 
   .dot-loading {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #E8BE5E;
+    background: #E8BD5B;
     animation: pulse 1s infinite;
-    flex-shrink: 0;
-  }
-
-  .dot-error {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #FDA4AF;
-    box-shadow: 0 0 8px rgba(253, 164, 175, 0.65);
-    flex-shrink: 0;
   }
 
   @keyframes pulse {
@@ -532,51 +468,80 @@
     50% { opacity: 1; transform: scale(1.15); }
   }
 
-  /* Header & Progress Bars */
+  /* ── OVERLAY HITUNG MUNDUR KILAT 2026 -> 2027 ── */
+  #countdown-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 28;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 17, 11, 0.88);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  #countdown-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #countdown-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(74px, 24vw, 118px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transform: scale(0.6);
+    opacity: 0;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+
+  #countdown-num.pop {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  #countdown-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     STORY HEADER & 6 SLIDES
+     ══════════════════════════════════════════════════════════════════════ */
   .story-header {
     position: relative;
     z-index: 20;
-    padding: calc(env(safe-area-inset-top) + 18px) 16px 8px;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px 10px;
   }
 
   .progress-bars {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 5px;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
   }
 
   .p-track {
-    appearance: none;
-    background: transparent;
-    border: none;
-    padding: 8px 0 6px;
-    min-height: 24px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    border-radius: 6px;
-  }
-
-  .p-track:focus-visible {
-    outline-offset: 1px;
-  }
-
-  .p-rail {
-    display: block;
-    width: 100%;
     height: 3.5px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.18);
     overflow: hidden;
   }
 
   .p-fill {
-    display: block;
     height: 100%;
     width: 0%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #E8BE5E, #FFF5D1);
+    background: linear-gradient(90deg, #E8BD5B, #FFF5D1);
     transition: width 0.08s linear;
   }
 
@@ -586,7 +551,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
 
   .brand-mini {
@@ -597,26 +562,25 @@
   }
 
   .brand-mini img {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 9px;
     background: #fff;
     padding: 2px;
-    border: 1px solid rgba(232, 190, 94, 0.48);
-    flex-shrink: 0;
+    border: 1px solid rgba(232, 189, 91, 0.5);
   }
 
-  .brand-mini-text { line-height: 1.2; min-width: 0; }
-  .brand-mini-title { font-size: 13px; font-weight: 700; color: var(--cream); white-space: nowrap; }
-  .brand-mini-sub { font-size: 11px; color: var(--gold-2); font-weight: 600; white-space: nowrap; }
+  .brand-mini-text { line-height: 1.2; }
+  .brand-mini-title { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+  .brand-mini-sub { font-size: 10.5px; color: var(--gold-mid); font-weight: 600; }
 
-  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; }
 
   .icon-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.07);
     color: var(--cream);
     display: inline-flex;
@@ -624,37 +588,39 @@
     justify-content: center;
     cursor: pointer;
     backdrop-filter: blur(6px);
-    transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
 
-  .icon-btn:hover {
-    background: rgba(232, 190, 94, 0.12);
-    border-color: rgba(232, 190, 94, 0.34);
-  }
   .icon-btn:active { transform: scale(0.92); }
-  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn svg { width: 17px; height: 17px; }
 
-  /* Slides Viewport */
   .slides-viewport {
     position: relative;
     flex: 1;
     overflow: hidden;
-    user-select: none;
-    touch-action: pan-y;
   }
+
+  .tap-zone-left, .tap-zone-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 12;
+  }
+  .tap-zone-left { left: 0; width: 20%; }
+  .tap-zone-right { right: 0; width: 20%; }
 
   .slide {
     position: absolute;
     inset: 0;
-    padding: 8px 22px 14px;
+    padding: 8px 20px calc(env(safe-area-inset-bottom) + 14px);
     display: flex;
     flex-direction: column;
+    justify-content: center;
     opacity: 0;
-    transform: translateY(16px) scale(0.985);
+    transform: translateY(20px) scale(0.98);
     pointer-events: none;
-    transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-width: none;
   }
 
@@ -667,144 +633,91 @@
     z-index: 15;
   }
 
-  .slide-inner {
-    margin-block: auto;
-    width: 100%;
-    padding-block: 4px;
+  /* Staggered reveal anak slide */
+  .slide.active .stagger {
+    animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .slide.active .stagger-1 { animation-delay: 0.04s; }
+  .slide.active .stagger-2 { animation-delay: 0.13s; }
+  .slide.active .stagger-3 { animation-delay: 0.22s; }
+  .slide.active .stagger-4 { animation-delay: 0.32s; }
 
-  /* Koreografi teks & baris per-peran — backwards (tidak pernah both) */
   @keyframes riseIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .slide.active .year-pill {
-    animation: riseIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0ms backwards;
-  }
-  .slide.active .slide-kicker {
-    animation: kickerTrack 0.54s cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards;
-  }
-  .slide.active .slide-title {
-    animation: none;
-  }
-  .slide.active .slide-title .word-in {
-    animation: wordRise 0.54s cubic-bezier(0.16, 1, 0.3, 1) calc(80ms + var(--wi, 0) * 48ms) backwards;
-  }
-  .slide.active .slide-title .word-in.gold-text {
-    animation: wordRise 0.54s cubic-bezier(0.16, 1, 0.3, 1) calc(80ms + var(--wi, 0) * 48ms) backwards, shimmer 4.5s linear infinite;
-  }
-  .slide.active .slide-desc {
-    animation: textUnveil 0.56s cubic-bezier(0.22, 1, 0.36, 1) 260ms backwards;
-  }
-  .slide.active .glass-card,
-  .slide.active .share-card-preview {
-    animation: riseIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 340ms backwards;
-  }
-  .slide.active .mini-stat {
-    animation: riseIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) 410ms backwards;
-  }
-  .slide.active .mini-stat:nth-child(2) {
-    animation-delay: 480ms;
-  }
-  .slide.active .ledger-row,
-  .slide.active .cat-list > div {
-    animation: rowSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .slide.active .ledger-row:nth-child(1),
-  .slide.active .cat-list > div:nth-child(1) { animation-delay: 400ms; }
-  .slide.active .ledger-row:nth-child(2),
-  .slide.active .cat-list > div:nth-child(2) { animation-delay: 455ms; }
-  .slide.active .ledger-row:nth-child(3),
-  .slide.active .cat-list > div:nth-child(3) { animation-delay: 510ms; }
-  .slide.active .ledger-row:nth-child(4),
-  .slide.active .cat-list > div:nth-child(4) { animation-delay: 565ms; }
-  .slide.active .ledger-row:nth-child(5),
-  .slide.active .cat-list > div:nth-child(5) { animation-delay: 620ms; }
-  .slide.active .ledger-row:nth-child(6),
-  .slide.active .cat-list > div:nth-child(6) { animation-delay: 675ms; }
-  .slide.active .vault-revealed .ledger-row:nth-child(1) { animation-delay: 120ms; }
-  .slide.active .vault-revealed .ledger-row:nth-child(2) { animation-delay: 185ms; }
-  .slide.active .vault-revealed .ledger-row:nth-child(3) { animation-delay: 250ms; }
-  .slide.active .vault-revealed .ledger-row:nth-child(4) { animation-delay: 315ms; }
-  .slide.active #btn-share-wa {
-    animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 480ms backwards;
-  }
-  .slide.active .btn-row {
-    animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 540ms backwards;
+  .year-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(232, 189, 91, 0.14);
+    border: 1px solid rgba(232, 189, 91, 0.4);
+    color: var(--gold-bright);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
   }
 
   .slide-kicker {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold-2);
-    margin-bottom: 8px;
+    color: var(--gold-mid);
+    margin-bottom: 6px;
   }
 
   .slide-title {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(26px, 7.6vw, 34px);
+    font-size: clamp(25px, 7.2vw, 33px);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.015em;
     color: var(--cream);
     margin-bottom: 10px;
-    text-wrap: balance;
   }
 
   .slide-desc {
-    font-size: 14px;
-    line-height: 1.56;
+    font-size: 13.5px;
+    line-height: 1.55;
     color: var(--muted);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .glass-card {
     position: relative;
-    overflow: hidden;
     border-radius: 24px;
-    padding: 20px;
-    background: linear-gradient(155deg, rgba(16, 64, 44, 0.8) 0%, rgba(7, 30, 21, 0.92) 100%);
+    padding: 18px 20px;
+    background: linear-gradient(155deg, rgba(16, 66, 46, 0.78) 0%, rgba(6, 28, 19, 0.92) 100%);
     border: 1px solid var(--border-gold);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 245, 209, 0.16) inset;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 245, 209, 0.16) inset;
     margin-bottom: 12px;
-  }
-
-  .glass-card::before,
-  .share-card-preview::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 20px;
-    right: 20px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 245, 209, 0.45), transparent);
-    pointer-events: none;
   }
 
   .big-number {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(30px, 8.8vw, 40px);
+    font-size: clamp(29px, 8.6vw, 39px);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
-    margin: 6px 0 4px;
+    margin: 5px 0 4px;
   }
 
   .stat-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   .mini-stat {
-    border-radius: 18px;
-    padding: 13px 14px;
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 12px 13px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .mini-stat-label {
@@ -816,7 +729,7 @@
 
   .mini-stat-val {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 18px;
+    font-size: 17.5px;
     font-weight: 700;
     color: var(--cream);
   }
@@ -824,8 +737,8 @@
   .cat-list {
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    margin-top: 10px;
+    gap: 10px;
+    margin-top: 8px;
   }
 
   .cat-item-top {
@@ -834,26 +747,26 @@
     align-items: baseline;
     gap: 10px;
     font-size: 12.5px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .cat-name {
     color: var(--cream);
     font-weight: 600;
-    white-space: normal;
-    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .cat-val {
-    color: var(--gold-1);
+    color: var(--gold-bright);
     font-weight: 700;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
   }
 
   .cat-bar-track {
-    height: 8px;
+    height: 7px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
@@ -862,45 +775,9 @@
   .cat-bar-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #34D399, #E8BE5E);
+    background: linear-gradient(90deg, #34D399, #E8BD5B);
     width: 0%;
     transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .vault-locked { text-align: center; padding: 26px 16px; }
-
-  .vault-icon {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 14px;
-    border-radius: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(145deg, rgba(232, 190, 94, 0.25), rgba(16, 62, 43, 0.84));
-    border: 1px solid var(--border-gold-strong);
-    color: var(--gold-1);
-    box-shadow: 0 0 30px rgba(232, 190, 94, 0.22), 0 1px 0 rgba(255, 245, 209, 0.2) inset;
-  }
-
-  .vault-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  @keyframes vaultReveal {
-    from { opacity: 0; transform: scale(0.95) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-
-  @keyframes vaultGlow {
-    0% { box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 0 0 rgba(232, 190, 94, 0.45), 0 1px 0 rgba(255, 245, 209, 0.16) inset; }
-    60% { box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 34px 4px rgba(232, 190, 94, 0.28), 0 1px 0 rgba(255, 245, 209, 0.24) inset; }
-    100% { box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 245, 209, 0.16) inset; }
-  }
-
-  .vault-revealed {
-    animation: vaultReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards, vaultGlow 1.1s ease-out backwards;
   }
 
   .ledger-row {
@@ -908,8 +785,8 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    font-size: 13px;
-    padding: 7px 0;
+    font-size: 12.8px;
+    padding: 6.5px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
@@ -917,275 +794,232 @@
   .ledger-label { color: var(--muted); }
   .ledger-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .share-card-preview {
+  /* ══════════════════════════════════════════════════════════════════════
+     SLIDE 5: KARTU GOSOK EMAS (SCRATCH-OFF FOIL CANVAS)
+     ══════════════════════════════════════════════════════════════════════ */
+  .scratch-wrapper {
     position: relative;
+    border-radius: 24px;
     overflow: hidden;
-    border-radius: 22px;
-    padding: 18px;
-    background: linear-gradient(150deg, #0E3F2B 0%, #061E14 100%);
-    border: 1.5px solid var(--border-gold-strong);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 245, 209, 0.16) inset;
-    margin-bottom: 14px;
+    border: 1.5px solid rgba(232, 189, 91, 0.55);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+    background: linear-gradient(155deg, #0E422C 0%, #051D13 100%);
+    margin-bottom: 10px;
   }
 
-  .share-card-eyebrow {
-    font-size: 11px;
+  .scratch-under {
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    touch-action: none;
+    cursor: grab;
+    transition: opacity 0.65s ease;
+  }
+
+  #scratch-canvas:active { cursor: grabbing; }
+  #scratch-canvas.cleared {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scratch-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2px 4px;
+  }
+
+  .scratch-skip-btn {
+    background: none;
+    border: none;
+    color: var(--gold-bright);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  /* ── TOMBOL AKSI ── */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14.5px;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gold-2);
-    white-space: nowrap;
+    color: #052015;
+    background: linear-gradient(135deg, #FFF5D1 0%, #E8BD5B 52%, #CF952C 100%);
+    box-shadow: 0 12px 28px rgba(232, 189, 91, 0.34), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
   }
 
-  .share-filigree {
-    height: 1px;
-    margin: 0 0 10px;
-    background: linear-gradient(90deg, rgba(232, 190, 94, 0.45), rgba(232, 190, 94, 0.12), transparent);
+  .btn-gold:active { transform: scale(0.97); }
+
+  .share-card-preview {
+    border-radius: 22px;
+    padding: 16px 18px;
+    background: linear-gradient(145deg, #0E412B 0%, #051B12 100%);
+    border: 1.5px solid rgba(232, 189, 91, 0.52);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+    margin-bottom: 12px;
   }
 
   .btn-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 9px;
+    margin-top: 8px;
   }
 
   .btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 0 14px;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 12px;
     border-radius: 14px;
-    border: 1px solid rgba(232, 190, 94, 0.42);
+    border: 1px solid rgba(232, 189, 91, 0.4);
     background: rgba(255, 255, 255, 0.06);
     color: var(--cream);
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
 
-  .btn-outline svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-
-  .btn-outline:active:not(:disabled) { transform: scale(0.97); }
-  .btn-outline:hover:not(:disabled) { background: rgba(232, 190, 94, 0.14); }
-  .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-outline:active { transform: scale(0.97); }
+  .btn-outline:hover { background: rgba(232, 189, 91, 0.14); }
 
   .story-footer {
     position: relative;
     z-index: 20;
-    padding: 8px 16px calc(env(safe-area-inset-bottom) + 18px);
+    padding: 6px 18px calc(env(safe-area-inset-bottom) + 12px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
-    color: rgba(246, 239, 224, 0.78);
+    font-size: 11.5px;
+    color: rgba(247, 241, 227, 0.65);
   }
 
   .nav-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    min-height: 44px;
-    padding: 0 16px;
+    padding: 7px 14px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: var(--cream);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.15s ease, transform 0.15s ease;
   }
 
-  .nav-pill:hover:not(:disabled) { background: rgba(232, 190, 94, 0.14); }
-  .nav-pill:active:not(:disabled) { transform: scale(0.96); }
   .nav-pill:disabled { opacity: 0.35; cursor: default; }
 
   #toast {
     position: fixed;
     left: 50%;
-    bottom: calc(env(safe-area-inset-bottom) + 84px);
+    bottom: calc(env(safe-area-inset-bottom) + 74px);
     transform: translateX(-50%) translateY(16px);
-    z-index: 50;
+    z-index: 60;
     padding: 10px 18px;
     border-radius: 999px;
-    background: rgba(232, 190, 94, 0.96);
-    color: #062116;
+    background: rgba(232, 189, 91, 0.97);
+    color: #052015;
     font-size: 13px;
     font-weight: 800;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    max-width: calc(100vw - 32px);
-    text-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
   }
 
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .year-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(232, 190, 94, 0.14);
-    border: 1px solid rgba(232, 190, 94, 0.38);
-    color: var(--gold-1);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
-
-  .year-pill svg {
-    width: 14px;
-    height: 14px;
-    color: var(--gold-2);
-    flex-shrink: 0;
-  }
-
-  /* Layar sangat sempit (320px) */
-  @media (max-width: 355px) {
-    .story-header { padding-inline: 10px; }
-    .top-row { gap: 4px; }
-    .brand-mini { gap: 6px; }
-    .brand-mini img { width: 24px; height: 24px; border-radius: 7px; padding: 1px; }
-    .ctrl-group { gap: 3px; }
-    .brand-mini-title { font-size: 11.5px; }
-    .brand-mini-sub { font-size: 11px; letter-spacing: -0.02em; }
-    .slide { padding-inline: 16px; }
-    .glass-card, .share-card-preview { padding: 16px; }
-    .story-footer { padding-inline: 12px; }
-    .nav-pill { padding: 0 13px; }
-  }
-
-  /* Layar pendek (iPhone SE / 360x568) */
-  @media (max-height: 660px) {
-    .story-header { padding: calc(env(safe-area-inset-top) + 14px) 14px 2px; }
-    .progress-bars { margin-bottom: 2px; }
-    .p-track { padding: 4px 0 3px; }
-    .slide { padding: 2px 18px 4px; }
-    .slide-kicker { margin-bottom: 4px; }
-    .slide-title { font-size: clamp(21px, 6.2vw, 25px); margin-bottom: 5px; line-height: 1.08; }
-    .slide-desc { font-size: 12.5px; line-height: 1.4; margin-bottom: 9px; }
-    .glass-card { padding: 12px 14px; border-radius: 18px; margin-bottom: 6px; }
-    .big-number { font-size: clamp(24px, 7.6vw, 29px); margin: 2px 0 2px; }
-    .stat-grid { margin-top: 6px; gap: 7px; }
-    .mini-stat { padding: 9px 11px; border-radius: 13px; }
-    .cat-list { gap: 6px; margin-top: 6px; }
-    .cat-item-top { font-size: 11.5px; margin-bottom: 2px; }
-    .cat-bar-track { height: 5px; }
-    .vault-locked { padding: 16px 12px; }
-    .vault-icon { width: 52px; height: 52px; margin-bottom: 8px; }
-    .share-card-preview { padding: 11px 14px; margin-bottom: 8px; }
-    .share-filigree { margin-bottom: 6px; }
-    .ledger-row { padding: 4px 0; font-size: 12px; }
-    .btn-row { margin-top: 6px; gap: 8px; }
-    .btn-outline { min-height: 44px; font-size: 12.5px; }
-    .story-footer { padding: 2px 14px calc(env(safe-area-inset-bottom) + 14px); }
-    .year-pill { margin-bottom: 8px; padding: 4px 12px; }
-    #cover-screen { padding: calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 22px); }
-    .logo-badge { width: 60px; height: 60px; margin-bottom: 14px; }
-    .cover-title { margin-bottom: 10px; }
-    .cover-title-year { font-size: clamp(44px, 12.5vw, 56px); }
-    .filigree { margin-bottom: 12px; }
-    .cover-gift-box { padding: 12px 16px; margin-bottom: 12px; }
-    .cover-gift-text { font-size: 15px; }
-    .cover-pill { margin-bottom: 18px; }
-  }
-
-  /* Hormati preferensi pengurangan gerak */
-  @media (prefers-reduced-motion: reduce) {
-    .gold-text { animation: none; background-position: 35% center; }
-    .logo-badge, .dot-loading, .vault-revealed,
-    .eyebrow-gold, .word-in, .cover-year-in,
-    .filigree span, .filigree svg, .cover-gift-box, .cover-gift-text,
-    .cover-pill, #btn-start, #sync-status,
-    .year-pill, .slide-kicker, .slide-desc,
-    .glass-card, .share-card-preview, .mini-stat,
-    .ledger-row, .cat-list > div, #btn-share-wa, .btn-row {
-      animation: none !important;
-      filter: none !important;
-    }
-    .slide, #cover-screen, .p-fill, .cat-bar-fill, .btn-gold, .btn-outline, .icon-btn, #toast,
-    .app-shell:not(.is-started) .story-header,
-    .app-shell:not(.is-started) .slides-viewport,
-    .app-shell:not(.is-started) .story-footer,
-    .app-shell.is-started .story-header,
-    .app-shell.is-started .slides-viewport,
-    .app-shell.is-started .story-footer {
-      transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
-    }
-  }
 </style>
 </head>
 <body>
 
 <div class="stage-bg" aria-hidden="true"></div>
+<div class="velvet-grain" aria-hidden="true"></div>
+<div class="songket-top" aria-hidden="true"></div>
+<div class="songket-bottom" aria-hidden="true"></div>
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-<div class="app-shell" id="app-shell">
-  <div class="songket-top" aria-hidden="true"></div>
-  <div class="songket-bottom" aria-hidden="true"></div>
-
+<div class="app-shell">
+  <!-- ══════════ LAYAR PEMBUKA: AMPLOP EMAS BERSEGEL 3D ══════════ -->
   <section id="cover-screen" aria-label="Pembukaan Kilas Balik 2026">
-    <div class="cover-inner">
-      <div class="logo-badge">
-        <img src="/icon-192.png" alt="Logo Hadiran RT 004/006" />
-      </div>
-      <p class="eyebrow-gold">KETUA RT &amp; STAFF MEMPERSEMBAHKAN</p>
-      <h1 class="cover-title serif">
-        <span class="cover-title-top gold-text">Selamat Tahun Baru</span>
-        <span class="cover-title-year"><span class="word-mask"><span class="word-in gold-text cover-year-in">2027</span></span></span>
-      </h1>
+    <p class="eyebrow-gold">KETUA RT &amp; STAFF MEMPERSEMBAHKAN</p>
+    <h1 class="cover-heading serif gold-text">Kado Tahun Baru 2027</h1>
+    <p class="cover-quote">“Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.”</p>
 
-      <div class="filigree" aria-hidden="true">
-        <span></span>
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1 L10.2 5.8 L15 8 L10.2 10.2 L8 15 L5.8 10.2 L1 8 L5.8 5.8 Z"/></svg>
-        <span></span>
+    <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Buka amplop kejutan Tahun Baru 2027">
+      <div class="envelope-glow" aria-hidden="true"></div>
+      <div class="envelope-body">
+        <div class="envelope-card">
+          <span class="card-yr">2026 → 2027</span>
+          <span class="card-sub">RT 004/006 Tanah Baru</span>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap">
+          <div class="envelope-flap-inner"></div>
+        </div>
+        <div class="wax-seal">
+          <img src="/icon-192.png" alt="Segel Logo RT 004/006" />
+        </div>
       </div>
+    </div>
 
-      <div class="cover-gift-box">
-        <p class="cover-gift-text">“Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.”</p>
-      </div>
+    <button id="btn-open-envelope" class="tap-hint" type="button">
+      <span>✨ Ketuk Segel Emas untuk Membuka</span>
+    </button>
 
-      <div class="cover-pill">
-        <span>RT 004 / RW 006 · Tanah Baru, Beji, Depok</span>
-      </div>
-
-      <button id="btn-start" class="btn-gold" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-        <span>Buka Kejutan 2027</span>
-      </button>
-
-      <div id="sync-status" class="sync-status" role="status" aria-live="polite">
-        <span class="dot-loading" id="sync-dot" aria-hidden="true"></span>
-        <span id="sync-label">Menyiapkan data kas asli 2026…</span>
-        <button id="btn-retry" class="sync-retry-btn" type="button" style="display:none;">Coba lagi</button>
-      </div>
+    <div id="sync-status" class="sync-status">
+      <span class="dot-loading" id="sync-dot"></span>
+      <span id="sync-label">Menghubungkan ke buku kas HadiranRT…</span>
     </div>
   </section>
 
-  <header class="story-header" aria-hidden="true" inert>
-    <nav class="progress-bars" id="progress-bars" aria-label="Pilih slide">
-      <button type="button" class="p-track" data-index="0" aria-label="Ke slide 1"><span class="p-rail"><span class="p-fill"></span></span></button>
-      <button type="button" class="p-track" data-index="1" aria-label="Ke slide 2"><span class="p-rail"><span class="p-fill"></span></span></button>
-      <button type="button" class="p-track" data-index="2" aria-label="Ke slide 3"><span class="p-rail"><span class="p-fill"></span></span></button>
-      <button type="button" class="p-track" data-index="3" aria-label="Ke slide 4"><span class="p-rail"><span class="p-fill"></span></span></button>
-      <button type="button" class="p-track" data-index="4" aria-label="Ke slide 5"><span class="p-rail"><span class="p-fill"></span></span></button>
-      <button type="button" class="p-track" data-index="5" aria-label="Ke slide 6"><span class="p-rail"><span class="p-fill"></span></span></button>
-    </nav>
+  <!-- ══════════ HITUNG MUNDUR KILAT 2026 -> 2027 ══════════ -->
+  <div id="countdown-overlay" aria-hidden="true">
+    <div id="countdown-num" class="gold-text">3</div>
+    <div id="countdown-sub">MENYAMBUT TAHUN BARU 2027</div>
+  </div>
+
+  <!-- ══════════ HEADER STORY ══════════ -->
+  <header class="story-header">
+    <div class="progress-bars" id="progress-bars">
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+    </div>
     <div class="top-row">
       <div class="brand-mini">
         <img src="/icon-192.png" alt="" />
@@ -1195,205 +1029,198 @@
         </div>
       </div>
       <div class="ctrl-group">
-        <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true" aria-label="Matikan suara" title="Suara">
-          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <svg id="icon-sound-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Suara perayaan" title="Suara">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
-        <button id="btn-pause" class="icon-btn" type="button" aria-pressed="false" aria-label="Jeda otomatis" title="Jeda">
-          <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-          <svg id="icon-play" style="display:none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Jeda atau lanjutkan" title="Jeda">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="icon-play" style="display:none" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </button>
         <button id="btn-firework" class="icon-btn" type="button" aria-label="Nyalakan kembang api" title="Kembang api">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="slides-viewport" id="slides-viewport" aria-hidden="true" inert>
-    <article class="slide" data-slide="0" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <div class="year-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-          <span>2026 → 2027 · Edisi Tutup Tahun</span>
-        </div>
-        <p class="slide-kicker">Ketua RT &amp; Staff RT 004/006</p>
-        <h2 class="slide-title">Terima kasih atas <span class="gold-text">kebersamaan</span> sepanjang 2026.</h2>
-        <p class="slide-desc">Setiap pertemuan Hadiran, setiap rupiah kas warga, dan setiap langkah gotong royong kita di Tanah Baru kini kami rangkum secara terang &amp; terbuka.</p>
-        <div class="glass-card">
-          <div class="mini-stat-label">Ringkasan Aktivitas Tercatat 2026</div>
+  <!-- ══════════ 6 SLIDE INTERAKTIF ══════════ -->
+  <main class="slides-viewport">
+    <div class="tap-zone-left" id="tap-left" aria-hidden="true"></div>
+    <div class="tap-zone-right" id="tap-right" aria-hidden="true"></div>
+
+    <!-- SLIDE 1 -->
+    <article class="slide" data-slide="0">
+      <div>
+        <div class="year-pill stagger stagger-1">🎆 2026 → 2027 · Edisi Tutup Tahun</div>
+        <p class="slide-kicker stagger stagger-1">Ketua RT &amp; Staff RT 004/006</p>
+        <h2 class="slide-title stagger stagger-2">Terima kasih atas <span class="gold-text">kebersamaan</span> sepanjang 2026.</h2>
+        <p class="slide-desc stagger stagger-3">Setiap pertemuan Hadiran, setiap rupiah kas warga, dan setiap langkah gotong royong kita di Tanah Baru kini kami rangkum secara terang &amp; terbuka.</p>
+        <div class="glass-card stagger stagger-4">
+          <div class="mini-stat-label">Jejak Kebersamaan Tercatat 2026</div>
           <div class="stat-grid">
             <div class="mini-stat">
               <div class="mini-stat-label">Tarikan Hadiran</div>
-              <div class="mini-stat-val tabular" id="s1-tarikan">—</div>
+              <div class="mini-stat-val tabular" id="s1-tarikan">0×</div>
             </div>
             <div class="mini-stat">
               <div class="mini-stat-label">Total Transaksi Kas</div>
-              <div class="mini-stat-val tabular" id="s1-transaksi">—</div>
+              <div class="mini-stat-val tabular" id="s1-transaksi">0</div>
             </div>
           </div>
         </div>
       </div>
     </article>
 
-    <article class="slide" data-slide="1" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <p class="slide-kicker">01 · Kegiatan Hadiran Warga</p>
-        <h2 class="slide-title">Silaturahmi rutin yang <span class="gold-text">menghidupkan</span> kas kita.</h2>
-        <p class="slide-desc">Dari seluruh pertemuan Hadiran yang terlaksana sepanjang tahun 2026, inilah iuran kebersamaan yang berhasil dihimpun.</p>
-        <div class="glass-card">
+    <!-- SLIDE 2 -->
+    <article class="slide" data-slide="1">
+      <div>
+        <p class="slide-kicker stagger stagger-1">01 · Kegiatan Hadiran Warga</p>
+        <h2 class="slide-title stagger stagger-2">Silaturahmi rutin yang <span class="gold-text">menghidupkan</span> kas kita.</h2>
+        <p class="slide-desc stagger stagger-3">Dari seluruh pertemuan Hadiran yang terlaksana sepanjang tahun 2026, inilah iuran kebersamaan yang berhasil dihimpun.</p>
+        <div class="glass-card stagger stagger-4">
           <div class="mini-stat-label">Total Kas Hadiran Terkumpul (2026)</div>
-          <div class="big-number gold-text tabular" id="s2-hadiran-masuk">—</div>
+          <div class="big-number gold-text tabular" id="s2-hadiran-masuk">Rp0</div>
           <div class="stat-grid">
             <div class="mini-stat">
               <div class="mini-stat-label">Disetor ke Kas RT</div>
-              <div class="mini-stat-val tabular" style="color: var(--emerald-soft)" id="s2-setor">—</div>
+              <div class="mini-stat-val tabular" style="color: var(--emerald-hi)" id="s2-setor">Rp0</div>
             </div>
             <div class="mini-stat">
               <div class="mini-stat-label">Pertemuan Selesai</div>
-              <div class="mini-stat-val tabular" id="s2-pertemuan">—</div>
+              <div class="mini-stat-val tabular" id="s2-pertemuan">0 kali</div>
             </div>
           </div>
         </div>
       </div>
     </article>
 
-    <article class="slide" data-slide="2" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <p class="slide-kicker">02 · Kontribusi Kas Warga</p>
-        <h2 class="slide-title">Dukungan tulus warga <span class="gold-text">di luar Hadiran</span>.</h2>
-        <p class="slide-desc">Warga yang tidak ikut keanggotaan Hadiran tetap bahu-membahu menjaga lingkungan lewat iuran Kas RT rutin.</p>
-        <div class="glass-card">
+    <!-- SLIDE 3 -->
+    <article class="slide" data-slide="2">
+      <div>
+        <p class="slide-kicker stagger stagger-1">02 · Kontribusi Kas Warga</p>
+        <h2 class="slide-title stagger stagger-2">Dukungan tulus warga <span class="gold-text">di luar Hadiran</span>.</h2>
+        <p class="slide-desc stagger stagger-3">Warga yang tidak ikut keanggotaan Hadiran tetap bahu-membahu menjaga lingkungan lewat iuran Kas RT rutin.</p>
+        <div class="glass-card stagger stagger-4">
           <div class="mini-stat-label">Iuran Kas Warga (Non-Hadiran) 2026</div>
-          <div class="big-number gold-text tabular" id="s3-iuran-warga">—</div>
-          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+          <div class="big-number gold-text tabular" id="s3-iuran-warga">Rp0</div>
+          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1);">
             <div class="ledger-row">
               <span class="ledger-label">Setoran dari Kas Hadiran</span>
-              <span class="ledger-val" style="color: var(--emerald-soft)" id="s3-dari-hadiran">—</span>
+              <span class="ledger-val" style="color: var(--emerald-hi)" id="s3-dari-hadiran">Rp0</span>
             </div>
             <div class="ledger-row">
               <span class="ledger-label">Pemasukan Kas RT Lainnya</span>
-              <span class="ledger-val" id="s3-lainnya">—</span>
+              <span class="ledger-val" id="s3-lainnya">Rp0</span>
             </div>
             <div class="ledger-row">
               <span class="ledger-label" style="color: var(--cream); font-weight: 700;">Total Pemasukan Kas RT 2026</span>
-              <span class="ledger-val" style="color: var(--gold-1)" id="s3-total-masuk">—</span>
+              <span class="ledger-val" style="color: var(--gold-bright)" id="s3-total-masuk">Rp0</span>
             </div>
           </div>
         </div>
       </div>
     </article>
 
-    <article class="slide" data-slide="3" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <p class="slide-kicker">03 · Kembali Untuk Warga</p>
-        <h2 class="slide-title">Ke mana saja <span class="gold-text">kas kita</span> disalurkan?</h2>
-        <p class="slide-desc">Seluruh dana yang terkumpul dikelola sepenuhnya untuk kegiatan, sosial, musholah, dan fasilitas lingkungan RT 004/006.</p>
-        <div class="glass-card">
+    <!-- SLIDE 4 -->
+    <article class="slide" data-slide="3">
+      <div>
+        <p class="slide-kicker stagger stagger-1">03 · Kembali Untuk Warga</p>
+        <h2 class="slide-title stagger stagger-2">Ke mana saja <span class="gold-text">kas kita</span> disalurkan?</h2>
+        <p class="slide-desc stagger stagger-3">Seluruh dana yang terkumpul dikelola sepenuhnya untuk kegiatan, sosial, musholah, dan fasilitas lingkungan RT 004/006.</p>
+        <div class="glass-card stagger stagger-4">
           <div class="mini-stat-label">Total Pengeluaran Kas RT 2026</div>
-          <div class="big-number tabular" style="color: var(--rose-soft)" id="s4-total-keluar">—</div>
+          <div class="big-number tabular" style="color: var(--rose-hi)" id="s4-total-keluar">Rp0</div>
           <div class="cat-list" id="s4-cat-list"></div>
         </div>
       </div>
     </article>
 
-    <article class="slide" data-slide="4" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <p class="slide-kicker">04 · Tutup Buku 31 Desember 2026</p>
-        <h2 class="slide-title">Inilah <span class="gold-text">Saldo Akhir</span> Kas RT kita menyambut 2027.</h2>
+    <!-- SLIDE 5: GOSOK LAYAR EMAS (INTERACTIVE SCRATCH-OFF) -->
+    <article class="slide" data-slide="4">
+      <div>
+        <p class="slide-kicker stagger stagger-1">04 · Tutup Buku 31 Desember 2026</p>
+        <h2 class="slide-title stagger stagger-2">Gosok lapisan emas untuk lihat <span class="gold-text">Saldo Akhir</span> 2026!</h2>
 
-        <div class="glass-card" id="vault-locked-box">
-          <div class="vault-locked">
-            <div class="vault-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <div class="scratch-wrapper stagger stagger-3" id="scratch-wrapper">
+          <div class="scratch-under">
+            <div class="mini-stat-label">Saldo Akhir Kas RT · Per 31 Des 2026</div>
+            <div class="big-number gold-text tabular" id="s5-saldo-akhir">Rp0</div>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);">
+              <div class="ledger-row">
+                <span class="ledger-label">Saldo Awal Kas RT</span>
+                <span class="ledger-val" id="s5-saldo-awal">Rp0</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Total Masuk 2026</span>
+                <span class="ledger-val" style="color: var(--emerald-hi)" id="s5-masuk">+Rp0</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Total Keluar 2026</span>
+                <span class="ledger-val" style="color: var(--rose-hi)" id="s5-keluar">-Rp0</span>
+              </div>
+              <div class="ledger-row" id="s5-belum-setor-row">
+                <span class="ledger-label">Kas Hadiran Belum Disetor</span>
+                <span class="ledger-val" style="color: var(--gold-bright)" id="s5-belum-setor">Rp0</span>
+              </div>
             </div>
-            <p class="slide-desc" style="margin-bottom: 18px;">Ketuk tombol di bawah untuk membuka saldo akhir tutup buku RT 004/006 tahun 2026.</p>
-            <button id="btn-reveal-vault" class="btn-gold" type="button" style="min-height: 48px; padding: 0 24px; font-size: 14.5px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>
-              <span>Buka Saldo Akhir 2026</span>
-            </button>
           </div>
+          <canvas id="scratch-canvas" aria-label="Gosok lapisan emas untuk membuka Saldo Akhir 2026"></canvas>
         </div>
 
-        <div class="glass-card" id="vault-opened-box" style="display: none;">
-          <div class="mini-stat-label">Saldo Akhir Kas RT · Per 31 Des 2026</div>
-          <div class="big-number gold-text tabular" id="s5-saldo-akhir">—</div>
-          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
-            <div class="ledger-row">
-              <span class="ledger-label">Saldo Awal Kas RT</span>
-              <span class="ledger-val" id="s5-saldo-awal">—</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-label">Total Masuk 2026</span>
-              <span class="ledger-val" style="color: var(--emerald-soft)" id="s5-masuk">—</span>
-            </div>
-            <div class="ledger-row">
-              <span class="ledger-label">Total Keluar 2026</span>
-              <span class="ledger-val" style="color: var(--rose-soft)" id="s5-keluar">—</span>
-            </div>
-            <div class="ledger-row" id="s5-belum-setor-row">
-              <span class="ledger-label">Kas Hadiran Belum Disetor</span>
-              <span class="ledger-val" style="color: var(--gold-1)" id="s5-belum-setor">—</span>
-            </div>
-          </div>
+        <div class="scratch-controls stagger stagger-4" id="scratch-controls">
+          <span id="scratch-progress-text">✨ Gosok pakai jari di kotak emas atas</span>
+          <button id="btn-scratch-skip" class="scratch-skip-btn" type="button">Buka langsung 🔓</button>
         </div>
       </div>
     </article>
 
-    <article class="slide" data-slide="5" aria-hidden="true" inert>
-      <div class="slide-inner">
-        <p class="slide-kicker">Selamat Tahun Baru 2027</p>
-        <h2 class="slide-title">Makin <span class="gold-text">guyub, sehat,</span> dan berkah bersama.</h2>
+    <!-- SLIDE 6: KARTU KENANGAN + SIMPAN PNG + BAGIKAN WA -->
+    <article class="slide" data-slide="5">
+      <div>
+        <p class="slide-kicker stagger stagger-1">Selamat Tahun Baru 2027</p>
+        <h2 class="slide-title stagger stagger-2">Makin <span class="gold-text">guyub, sehat,</span> dan berkah bersama.</h2>
 
-        <div class="share-card-preview">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <span class="share-card-eyebrow">RT 004/006 · TANAH BARU</span>
-            <span id="s6-badge-live" style="font-size:11px; color:var(--emerald-soft); font-weight:700; white-space:nowrap;">● Menyiapkan…</span>
+        <div class="share-card-preview stagger stagger-3">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-mid);">RT 004/006 · TANAH BARU</span>
+            <span id="s6-badge-live" style="font-size:10.5px; color:var(--emerald-hi); font-weight:700;">● Data Live</span>
           </div>
-          <div class="share-filigree" aria-hidden="true"></div>
-          <div class="serif" style="font-size:20px; font-weight:700; margin-bottom:10px;">Laporan Tutup Tahun 2026</div>
+          <div class="serif" style="font-size:19px; font-weight:700; margin-bottom:10px;">Laporan Tutup Tahun 2026</div>
           <div class="ledger-row">
             <span class="ledger-label">Kas Hadiran Terkumpul</span>
-            <span class="ledger-val" id="s6-hadiran">—</span>
+            <span class="ledger-val" id="s6-hadiran">Rp0</span>
           </div>
           <div class="ledger-row">
             <span class="ledger-label">Kas Warga (Non-Hadiran)</span>
-            <span class="ledger-val" id="s6-warga">—</span>
+            <span class="ledger-val" id="s6-warga">Rp0</span>
           </div>
           <div class="ledger-row">
             <span class="ledger-label">Total Pengeluaran</span>
-            <span class="ledger-val" style="color:var(--rose-soft)" id="s6-keluar">—</span>
+            <span class="ledger-val" style="color:var(--rose-hi)" id="s6-keluar">Rp0</span>
           </div>
-          <div class="ledger-row" style="padding-top:10px;">
+          <div class="ledger-row" style="padding-top:9px;">
             <span class="ledger-label" style="color:var(--cream); font-weight:700;">Saldo Akhir 2026</span>
-            <span class="ledger-val gold-text" style="font-size:16px;" id="s6-saldo">—</span>
+            <span class="ledger-val gold-text" style="font-size:15.5px;" id="s6-saldo">Rp0</span>
           </div>
-          <p style="margin-top:10px; font-size:11px; color:var(--muted);">Persembahan Ketua RT &amp; Staff · Didukung oleh HadiranRT</p>
+          <p style="margin-top:9px; font-size:10.5px; color:var(--muted);">Persembahan Ketua RT &amp; Staff · Didukung oleh HadiranRT</p>
         </div>
 
-        <button id="btn-share-wa" class="btn-gold" type="button" style="width:100%; min-height:48px; font-size:15px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>Bagikan ke WhatsApp Warga</span>
+        <button id="btn-save-png" class="btn-gold stagger stagger-4" type="button" style="width:100%;">
+          🖼️ Simpan Kartu Kenangan (PNG)
         </button>
 
-        <div class="btn-row">
-          <button id="btn-copy" class="btn-outline" type="button">
-            <svg id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <svg id="icon-copied" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Salin Teks</span>
-          </button>
-          <a href="/" class="btn-outline">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span>Buka HadiranRT</span>
-          </a>
+        <div class="btn-row stagger stagger-4">
+          <button id="btn-share-wa" class="btn-outline" type="button">🎉 Bagikan WA</button>
+          <a href="/" class="btn-outline">🏠 Buka HadiranRT</a>
         </div>
       </div>
     </article>
   </main>
 
-  <footer class="story-footer" aria-hidden="true" inert>
+  <footer class="story-footer">
     <button id="btn-prev" class="nav-pill" type="button">‹ Sebelumnya</button>
-    <span id="slide-counter" class="tabular">1 / 6</span>
+    <span id="slide-counter">1 / 6</span>
     <button id="btn-next" class="nav-pill" type="button">Lanjut ›</button>
   </footer>
 </div>
@@ -1402,17 +1229,10 @@
 
 <script>
 (function () {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const appShell = document.getElementById('app-shell');
-  const coverScreen = document.getElementById('cover-screen');
-  const storyHeader = document.querySelector('.story-header');
-  const storyFooter = document.querySelector('.story-footer');
-  const viewport = document.getElementById('slides-viewport');
-
+  // ── 1. DATA LIVE DARI /api/kilas-balik-2026 ──
   const state = {
     loaded: false,
     isLive: false,
-    error: false,
     hadiranMasuk2026: 0,
     hadiranMasukTotal: 0,
     hadiranSetorTotal: 0,
@@ -1429,185 +1249,36 @@
     topPengeluaran: [],
   };
 
-  const DASH = '—';
-
   const rp = (n) => {
     const abs = Math.abs(Math.round(Number(n) || 0));
-    const formatted = new Intl.NumberFormat('id-ID').format(abs);
-    return (n < 0 ? '-Rp' : 'Rp') + formatted;
+    return (n < 0 ? '-Rp' : 'Rp') + new Intl.NumberFormat('id-ID').format(abs);
   };
-
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-
-  function setShareButtonsEnabled(enabled) {
-    const shareBtn = document.getElementById('btn-share-wa');
-    const copyBtn = document.getElementById('btn-copy');
-    if (shareBtn) shareBtn.disabled = !enabled;
-    if (copyBtn) copyBtn.disabled = !enabled;
-  }
-
-  function renderUnavailableFields() {
-    [
-      's1-tarikan', 's1-transaksi',
-      's2-hadiran-masuk', 's2-setor', 's2-pertemuan',
-      's3-iuran-warga', 's3-dari-hadiran', 's3-lainnya', 's3-total-masuk',
-      's4-total-keluar',
-      's5-saldo-akhir', 's5-saldo-awal', 's5-masuk', 's5-keluar', 's5-belum-setor',
-      's6-hadiran', 's6-warga', 's6-keluar', 's6-saldo',
-    ].forEach((id) => setText(id, DASH));
-
-    const belumSetorRow = document.getElementById('s5-belum-setor-row');
-    if (belumSetorRow) belumSetorRow.style.display = '';
-
-    const catList = document.getElementById('s4-cat-list');
-    catList.textContent = '';
-    const msg = document.createElement('p');
-    msg.style.fontSize = '13px';
-    msg.style.color = 'var(--muted)';
-    msg.textContent = state.error
-      ? 'Data pengeluaran belum dapat dimuat.'
-      : 'Menyiapkan rincian pengeluaran…';
-    catList.appendChild(msg);
-
-    const badge = document.getElementById('s6-badge-live');
-    if (badge) {
-      badge.textContent = state.error ? '● Data belum tersedia' : '● Menyiapkan…';
-      badge.style.color = state.error ? 'var(--rose-soft)' : 'var(--gold-2)';
-    }
-
-    setShareButtonsEnabled(false);
-  }
-
-  function renderStaticFields() {
-    if (!state.isLive) {
-      renderUnavailableFields();
-      return;
-    }
-
-    setText('s3-dari-hadiran', rp(state.rtMasukHadiran2026));
-    setText('s3-lainnya', rp(state.rtMasukLainnya2026));
-    setText('s3-total-masuk', rp(state.rtMasukTotal));
-
-    const catList = document.getElementById('s4-cat-list');
-    catList.textContent = '';
-    const list = Array.isArray(state.topPengeluaran) ? state.topPengeluaran : [];
-    const maxKat = (list[0] && Number(list[0].total)) || 1;
-    if (list.length === 0) {
-      const msg = document.createElement('p');
-      msg.style.fontSize = '13px';
-      msg.style.color = 'var(--muted)';
-      msg.textContent = 'Belum ada pengeluaran tercatat pada periode ini.';
-      catList.appendChild(msg);
-    } else {
-      for (const item of list) {
-        const pct = Math.max(8, Math.round(((Number(item.total) || 0) / maxKat) * 100));
-        const wrap = document.createElement('div');
-
-        const top = document.createElement('div');
-        top.className = 'cat-item-top';
-
-        const nameEl = document.createElement('span');
-        nameEl.className = 'cat-name';
-        nameEl.textContent = String(item.label || 'Lain-lain');
-
-        const valEl = document.createElement('span');
-        valEl.className = 'cat-val';
-        valEl.textContent = rp(item.total);
-
-        top.appendChild(nameEl);
-        top.appendChild(valEl);
-
-        const track = document.createElement('div');
-        track.className = 'cat-bar-track';
-
-        const fill = document.createElement('div');
-        fill.className = 'cat-bar-fill';
-        fill.dataset.pct = String(pct);
-        track.appendChild(fill);
-
-        wrap.appendChild(top);
-        wrap.appendChild(track);
-        catList.appendChild(wrap);
-      }
-    }
-
-    setText('s5-saldo-awal', rp(state.rtSaldoAwal));
-    setText('s5-masuk', '+' + rp(Math.abs(state.rtMasukTotal)));
-    setText('s5-keluar', '-' + rp(Math.abs(state.rtKeluarTotal)));
-    setText('s5-belum-setor', rp(state.hadiranBelumSetor));
-
-    const belumSetorRow = document.getElementById('s5-belum-setor-row');
-    if (belumSetorRow) {
-      belumSetorRow.style.display = state.hadiranBelumSetor === 0 ? 'none' : '';
-    }
-
-    setText('s6-hadiran', rp(state.hadiranMasuk2026));
-    setText('s6-warga', rp(state.rtMasukIuranWarga2026));
-    setText('s6-keluar', '-' + rp(Math.abs(state.rtKeluarTotal)));
-    setText('s6-saldo', rp(state.rtSaldoAkhir));
-
-    const badge = document.getElementById('s6-badge-live');
-    if (badge) {
-      badge.textContent = '● Data Live';
-      badge.style.color = 'var(--emerald-soft)';
-    }
-
-    setShareButtonsEnabled(true);
-  }
 
   async function loadLaporan() {
     const dot = document.getElementById('sync-dot');
     const label = document.getElementById('sync-label');
-    const retryBtn = document.getElementById('btn-retry');
-
-    state.error = false;
-    dot.className = 'dot-loading';
-    label.textContent = 'Menyiapkan data kas asli 2026…';
-    retryBtn.style.display = 'none';
-    renderUnavailableFields();
-
     try {
       const res = await fetch('/api/kilas-balik-2026', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      Object.assign(state, data, { loaded: true, isLive: true, error: false });
+      Object.assign(state, data, { loaded: true, isLive: true });
       dot.className = 'dot-live';
       label.textContent = 'Terhubung langsung ke buku kas HadiranRT';
-      retryBtn.style.display = 'none';
       renderStaticFields();
-      if (started) refreshActiveSlideValues();
-    } catch (err) {
-      console.warn('Gagal memuat /api/kilas-balik-2026:', err);
+    } catch {
       state.loaded = true;
       state.isLive = false;
-      state.error = true;
-      dot.className = 'dot-error';
-      label.textContent = 'Data kas belum berhasil dimuat.';
-      retryBtn.style.display = 'inline-flex';
-      renderUnavailableFields();
+      dot.className = 'dot-loading';
+      label.textContent = 'Mode pratinjau lokal';
+      document.getElementById('s6-badge-live').textContent = '● Pratinjau';
+      renderStaticFields();
     }
   }
 
-  document.getElementById('btn-retry').addEventListener('click', loadLaporan);
-
-  function animateNumber(el, target, formatter, duration = 900) {
+  function animateNumber(el, target, formatter, duration = 950) {
     if (!el) return;
-    if (!state.isLive) {
-      el.textContent = DASH;
-      return;
-    }
-    if (prefersReducedMotion) {
-      el.textContent = formatter(target);
-      return;
-    }
-    const token = (Number(el.dataset.animToken) || 0) + 1;
-    el.dataset.animToken = String(token);
     const start = performance.now();
     const step = (now) => {
-      if (el.dataset.animToken !== String(token)) return;
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = formatter(Math.round(target * eased));
@@ -1617,8 +1288,50 @@
     requestAnimationFrame(step);
   }
 
+  function renderStaticFields() {
+    document.getElementById('s3-dari-hadiran').textContent = rp(state.rtMasukHadiran2026);
+    document.getElementById('s3-lainnya').textContent = rp(state.rtMasukLainnya2026);
+    document.getElementById('s3-total-masuk').textContent = rp(state.rtMasukTotal);
+
+    const catList = document.getElementById('s4-cat-list');
+    catList.innerHTML = '';
+    const maxKat = state.topPengeluaran[0]?.total || 1;
+    if (!state.topPengeluaran || state.topPengeluaran.length === 0) {
+      catList.innerHTML = '<p style="font-size:13px; color:var(--muted);">Belum ada pengeluaran tercatat pada periode ini.</p>';
+    } else {
+      for (const item of state.topPengeluaran) {
+        const pct = Math.max(8, Math.round((item.total / maxKat) * 100));
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <div class="cat-item-top">
+            <span class="cat-name">${item.label}</span>
+            <span class="cat-val">${rp(item.total)}</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" data-pct="${pct}"></div></div>
+        `;
+        catList.appendChild(div);
+      }
+    }
+
+    document.getElementById('s5-saldo-akhir').textContent = rp(state.rtSaldoAkhir);
+    document.getElementById('s5-saldo-awal').textContent = rp(state.rtSaldoAwal);
+    document.getElementById('s5-masuk').textContent = '+' + rp(state.rtMasukTotal);
+    document.getElementById('s5-keluar').textContent = '-' + rp(state.rtKeluarTotal);
+    document.getElementById('s5-belum-setor').textContent = rp(state.hadiranBelumSetor);
+    if (state.hadiranBelumSetor === 0) {
+      document.getElementById('s5-belum-setor-row').style.display = 'none';
+    }
+
+    document.getElementById('s6-hadiran').textContent = rp(state.hadiranMasuk2026);
+    document.getElementById('s6-warga').textContent = rp(state.rtMasukIuranWarga2026);
+    document.getElementById('s6-keluar').textContent = '-' + rp(state.rtKeluarTotal);
+    document.getElementById('s6-saldo').textContent = rp(state.rtSaldoAkhir);
+  }
+
+  // ── 2. WEB AUDIO PERAYAAN ──
   let soundEnabled = true;
   let audioCtx = null;
+
   function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1627,7 +1340,7 @@
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   }
 
-  function playChime(notes = [523.25, 659.25, 783.99, 1046.5], step = 0.09) {
+  function playChime(notes = [523.25, 659.25, 783.99, 1046.5], step = 0.085) {
     if (!soundEnabled) return;
     try {
       ensureAudio();
@@ -1644,53 +1357,52 @@
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now + i * step);
-        osc.stop(now + i * step + 0.6);
+        osc.stop(now + i * step + 0.62);
       });
     } catch {}
   }
 
-  /* Canvas Ambient Dust & Fireworks */
-  const canvas = document.getElementById('fx-canvas');
-  const ctx = canvas.getContext('2d');
+  // ── 3. KEMBANG API & CONFETTI HUJAN EMAS (HTML5 CANVAS) ──
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
   let particles = [];
+  let confetti = [];
   let ambientDust = [];
-  let canvasRafId = null;
-  const COLORS = ['#FFF5D1', '#E8BE5E', '#34D399', '#FBBF24', '#6EE7B7', '#FFFFFF'];
+  const COLORS = ['#FFF5D1', '#E8BD5B', '#34D399', '#FBBF24', '#6EE7B7', '#FFFFFF'];
 
-  function resizeCanvas() {
+  function resizeFx() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fxCanvas.width = window.innerWidth * dpr;
+    fxCanvas.height = window.innerHeight * dpr;
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 34; i++) {
     ambientDust.push({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       r: Math.random() * 1.8 + 0.6,
-      vy: -(Math.random() * 0.25 + 0.08),
-      alpha: Math.random() * 0.42 + 0.14,
+      vy: -(Math.random() * 0.28 + 0.08),
+      alpha: Math.random() * 0.45 + 0.14,
     });
   }
 
-  function launchFirework(x, y, count = 48) {
-    if (prefersReducedMotion) return;
+  function launchFirework(x, y, count = 52) {
     const cx = x ?? (window.innerWidth * (0.2 + Math.random() * 0.6));
-    const cy = y ?? (window.innerHeight * (0.16 + Math.random() * 0.34));
+    const cy = y ?? (window.innerHeight * (0.14 + Math.random() * 0.34));
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-      const speed = 1.6 + Math.random() * 4.6;
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+      const speed = 1.6 + Math.random() * 4.8;
       particles.push({
         x: cx,
         y: cy,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 0.8,
         gravity: 0.065,
-        drag: 0.975,
-        size: Math.random() * 2.5 + 1.2,
+        drag: 0.974,
+        size: Math.random() * 2.6 + 1.2,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
         life: 1,
         decay: 0.011 + Math.random() * 0.012,
@@ -1698,37 +1410,60 @@
     }
   }
 
+  function spawnSparkles(x, y, count = 7) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.8 + Math.random() * 2.4;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.5,
+        gravity: 0.04,
+        drag: 0.96,
+        size: Math.random() * 2.1 + 0.9,
+        color: Math.random() > 0.3 ? '#FFF5D1' : '#E8BD5B',
+        life: 0.9,
+        decay: 0.03,
+      });
+    }
+  }
+
+  function goldConfettiShower(count = 70) {
+    for (let i = 0; i < count; i++) {
+      confetti.push({
+        x: Math.random() * window.innerWidth,
+        y: -15 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: 2.2 + Math.random() * 3.2,
+        w: 6 + Math.random() * 5,
+        h: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.18,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 1,
+      });
+    }
+  }
+
   function grandCelebration() {
-    if (prefersReducedMotion) return;
-    launchFirework(window.innerWidth * 0.3, window.innerHeight * 0.24, 56);
-    setTimeout(() => launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.28, 56), 220);
-    setTimeout(() => launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.18, 68), 480);
+    launchFirework(window.innerWidth * 0.28, window.innerHeight * 0.24, 58);
+    setTimeout(() => launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.26, 58), 220);
+    setTimeout(() => launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.17, 72), 460);
+    goldConfettiShower(64);
   }
 
-  function drawStaticDust() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    for (const d of ambientDust) {
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(232, 190, 94, ${d.alpha})`;
-      ctx.fill();
-    }
-  }
+  function tickFx() {
+    fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  function tickCanvas() {
-    if (prefersReducedMotion || document.hidden) {
-      canvasRafId = null;
-      return;
-    }
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     for (const d of ambientDust) {
       d.y += d.vy;
       if (d.y < -10) { d.y = window.innerHeight + 10; d.x = Math.random() * window.innerWidth; }
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(232, 190, 94, ${d.alpha})`;
-      ctx.fill();
+      fxCtx.beginPath();
+      fxCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      fxCtx.fillStyle = `rgba(232, 189, 91, ${d.alpha})`;
+      fxCtx.fill();
     }
+
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.vx *= p.drag;
@@ -1737,37 +1472,179 @@
       p.y += p.vy;
       p.life -= p.decay;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
+      fxCtx.globalAlpha = Math.max(0, p.life);
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      fxCtx.fill();
     }
-    ctx.globalAlpha = 1;
-    canvasRafId = requestAnimationFrame(tickCanvas);
+
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const c = confetti[i];
+      c.x += c.vx + Math.sin(c.rot) * 0.4;
+      c.y += c.vy;
+      c.rot += c.vrot;
+      if (c.y > window.innerHeight + 30) { confetti.splice(i, 1); continue; }
+      fxCtx.save();
+      fxCtx.translate(c.x, c.y);
+      fxCtx.rotate(c.rot);
+      fxCtx.globalAlpha = 0.92;
+      fxCtx.fillStyle = c.color;
+      fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      fxCtx.restore();
+    }
+
+    fxCtx.globalAlpha = 1;
+    requestAnimationFrame(tickFx);
+  }
+  tickFx();
+
+  // ── 4. KARTU GOSOK EMAS (SLIDE 5 SCRATCH-OFF CANVAS) ──
+  const scratchCanvas = document.getElementById('scratch-canvas');
+  const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+  let scratchInitialized = false;
+  let scratchRevealed = false;
+  let isScratching = false;
+  let scratchCheckCounter = 0;
+
+  function initScratchFoil() {
+    if (scratchRevealed) return;
+    const rect = scratchCanvas.parentElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchCanvas.width = Math.round(rect.width * dpr);
+    scratchCanvas.height = Math.round(rect.height * dpr);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Lapisan foil emas metalik
+    const grad = sCtx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#C89228');
+    grad.addColorStop(0.28, '#F6DA86');
+    grad.addColorStop(0.52, '#D9A43B');
+    grad.addColorStop(0.76, '#FCE59E');
+    grad.addColorStop(1, '#B37E1D');
+    sCtx.globalCompositeOperation = 'source-over';
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, rect.width, rect.height);
+
+    // Garis kilau diagonal halus
+    sCtx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    sCtx.lineWidth = 1.5;
+    for (let x = -rect.height; x < rect.width + rect.height; x += 22) {
+      sCtx.beginPath();
+      sCtx.moveTo(x, 0);
+      sCtx.lineTo(x + rect.height * 0.65, rect.height);
+      sCtx.stroke();
+    }
+
+    // Bingkai dalam tipis
+    sCtx.strokeStyle = 'rgba(7, 36, 24, 0.35)';
+    sCtx.lineWidth = 2;
+    sCtx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+
+    // Teks emboss ajakan gosok
+    sCtx.fillStyle = '#072418';
+    sCtx.textAlign = 'center';
+    sCtx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+    sCtx.fillText('✨ GOSOK LAPISAN EMAS INI ✨', rect.width / 2, rect.height / 2 - 14);
+    sCtx.font = '700 22px "Fraunces", Georgia, serif';
+    sCtx.fillText('Saldo Akhir 2026', rect.width / 2, rect.height / 2 + 16);
+    sCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+    sCtx.fillStyle = 'rgba(7, 36, 24, 0.78)';
+    sCtx.fillText('Usap layar dengan jari Anda', rect.width / 2, rect.height / 2 + 40);
+
+    scratchInitialized = true;
   }
 
-  if (prefersReducedMotion) {
-    drawStaticDust();
-  } else {
-    canvasRafId = requestAnimationFrame(tickCanvas);
+  function revealScratchResult() {
+    if (scratchRevealed) return;
+    scratchRevealed = true;
+    scratchCanvas.classList.add('cleared');
+    document.getElementById('scratch-progress-text').textContent = '🎉 Saldo Akhir 2026 terbuka!';
+    document.getElementById('btn-scratch-skip').style.display = 'none';
+    playChime([587.33, 739.99, 880, 1174.66], 0.08);
+    grandCelebration();
+    animateNumber(document.getElementById('s5-saldo-akhir'), state.rtSaldoAkhir, rp, 1150);
+    elapsed = 0;
   }
 
-  /* Story Navigation & Progress */
+  function scratchAt(clientX, clientY) {
+    if (scratchRevealed || !scratchInitialized) return;
+    const rect = scratchCanvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    sCtx.globalCompositeOperation = 'destination-out';
+    sCtx.beginPath();
+    sCtx.arc(x, y, 28, 0, Math.PI * 2);
+    sCtx.fill();
+
+    spawnSparkles(clientX, clientY, 4);
+    scratchCheckCounter++;
+    if (scratchCheckCounter % 6 === 0) {
+      const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      const step = 32; // sampling cepat
+      let total = 0;
+      for (let i = 3; i < pixels.length; i += 4 * step) {
+        total++;
+        if (pixels[i] === 0) cleared++;
+      }
+      const pct = Math.round((cleared / Math.max(1, total)) * 100);
+      if (pct >= 42) {
+        revealScratchResult();
+      } else {
+        document.getElementById('scratch-progress-text').textContent = `✨ Terbuka ${Math.min(99, Math.round(pct * 2.2))}% — lanjut gosok!`;
+      }
+    }
+  }
+
+  scratchCanvas.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    isScratching = true;
+    scratchCanvas.setPointerCapture(e.pointerId);
+    scratchAt(e.clientX, e.clientY);
+  });
+  scratchCanvas.addEventListener('pointermove', (e) => {
+    if (!isScratching) return;
+    e.stopPropagation();
+    scratchAt(e.clientX, e.clientY);
+  });
+  scratchCanvas.addEventListener('pointerup', () => { isScratching = false; });
+  scratchCanvas.addEventListener('pointercancel', () => { isScratching = false; });
+  document.getElementById('btn-scratch-skip').addEventListener('click', (e) => {
+    e.stopPropagation();
+    revealScratchResult();
+  });
+
+  // ── 5. KONTROL STORY & PEMBUKAAN AMPLOP 3D ──
   const slides = Array.from(document.querySelectorAll('.slide'));
   const tracks = Array.from(document.querySelectorAll('.p-track'));
   const fills = Array.from(document.querySelectorAll('.p-fill'));
-  const SLIDE_DURATION = 7500;
+  const SLIDE_DURATION = 7800;
 
   let current = 0;
   let started = false;
   let paused = false;
-  let holding = false;
-  let vaultOpened = false;
   let elapsed = 0;
-  let lastTick = performance.now();
+  let lastTick = 0;
+  let envelopeOpening = false;
 
-  function refreshActiveSlideValues() {
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    elapsed = 0;
+    lastTick = performance.now();
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    tracks.forEach((t, i) => {
+      t.classList.toggle('done', i < current);
+      if (i > current) fills[i].style.width = '0%';
+      if (i < current) fills[i].style.width = '100%';
+    });
+
+    document.getElementById('slide-counter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').textContent = current === slides.length - 1 ? 'Ulangi ↻' : 'Lanjut ›';
+
     if (current === 0) {
       animateNumber(document.getElementById('s1-tarikan'), state.pertemuan2026, (v) => v + '×');
       animateNumber(document.getElementById('s1-transaksi'), state.totalTransaksi, (v) => new Intl.NumberFormat('id-ID').format(v));
@@ -1779,66 +1656,25 @@
       animateNumber(document.getElementById('s3-iuran-warga'), state.rtMasukIuranWarga2026, rp);
     } else if (current === 3) {
       animateNumber(document.getElementById('s4-total-keluar'), state.rtKeluarTotal, rp);
-      const bars = document.querySelectorAll('#s4-cat-list .cat-bar-fill');
-      if (prefersReducedMotion) {
-        bars.forEach((bar) => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#s4-cat-list .cat-bar-fill').forEach((bar) => {
           bar.style.width = (bar.dataset.pct || '20') + '%';
         });
-      } else {
-        bars.forEach((bar) => { bar.style.width = '0%'; });
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            bars.forEach((bar) => {
-              bar.style.width = (bar.dataset.pct || '20') + '%';
-            });
-          });
-        });
+      });
+    } else if (current === 4) {
+      if (!scratchRevealed && !scratchInitialized) {
+        setTimeout(initScratchFoil, 80);
       }
-    } else if (current === 4 && vaultOpened) {
-      animateNumber(document.getElementById('s5-saldo-akhir'), state.rtSaldoAkhir, rp);
+    } else if (current === 5) {
+      launchFirework();
     }
   }
 
-  function showSlide(index) {
-    current = Math.max(0, Math.min(slides.length - 1, index));
-    elapsed = 0;
-    lastTick = performance.now();
-
-    slides.forEach((s, i) => {
-      const isActive = i === current;
-      s.classList.toggle('active', isActive);
-      if (isActive) {
-        s.removeAttribute('aria-hidden');
-        s.removeAttribute('inert');
-        s.scrollTop = 0;
-      } else {
-        s.setAttribute('aria-hidden', 'true');
-        s.setAttribute('inert', '');
-      }
-    });
-
-    tracks.forEach((t, i) => {
-      t.classList.toggle('done', i < current);
-      if (i === current) t.setAttribute('aria-current', 'step');
-      else t.removeAttribute('aria-current');
-      if (i > current) fills[i].style.width = '0%';
-      if (i < current) fills[i].style.width = '100%';
-      if (i === current) fills[i].style.width = '0%';
-    });
-
-    setText('slide-counter', `${current + 1} / ${slides.length}`);
-    document.getElementById('btn-prev').disabled = current === 0;
-    document.getElementById('btn-next').textContent = current === slides.length - 1 ? 'Ulangi ↻' : 'Lanjut ›';
-
-    refreshActiveSlideValues();
-    if (current === 5) launchFirework();
-  }
-
   function storyLoop(now) {
-    if (started && !paused && !holding && !document.hidden) {
-      const holdAuto = (current === 4 && !vaultOpened) || current === slides.length - 1;
+    if (started && !paused) {
+      const holdAuto = (current === 4 && !scratchRevealed) || current === slides.length - 1;
       if (!holdAuto) {
-        elapsed += Math.min(250, Math.max(0, now - lastTick));
+        elapsed += now - lastTick;
         const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
         fills[current].style.width = pct + '%';
         if (elapsed >= SLIDE_DURATION) showSlide(current + 1);
@@ -1849,164 +1685,219 @@
   }
   requestAnimationFrame(storyLoop);
 
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      lastTick = performance.now();
-      if (!prefersReducedMotion && !canvasRafId) {
-        canvasRafId = requestAnimationFrame(tickCanvas);
-      }
-    }
-  });
+  function openEnvelopeSequence() {
+    if (envelopeOpening) return;
+    envelopeOpening = true;
+    ensureAudio();
+    playChime([523.25, 659.25, 783.99], 0.08);
+    document.getElementById('envelope-stage').classList.add('opening');
+    launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.44, 42);
 
-  document.getElementById('btn-start').addEventListener('click', () => {
-    coverScreen.classList.add('hidden');
-    coverScreen.setAttribute('aria-hidden', 'true');
-    coverScreen.setAttribute('inert', '');
+    // Hitung mundur kilat 3 -> 2 -> 1 -> 2027!
+    const overlay = document.getElementById('countdown-overlay');
+    const numEl = document.getElementById('countdown-num');
+    const subEl = document.getElementById('countdown-sub');
 
-    appShell.classList.add('is-started');
-    [storyHeader, storyFooter, viewport].forEach((el) => {
-      el.removeAttribute('aria-hidden');
-      el.removeAttribute('inert');
-    });
+    setTimeout(() => {
+      document.getElementById('cover-screen').classList.add('hidden');
+      overlay.classList.add('show');
+      const steps = [
+        { txt: '3', sub: 'MENYAMBUT TAHUN BARU', note: [523.25] },
+        { txt: '2', sub: 'RT 004 / RW 006 TANAH BARU', note: [659.25] },
+        { txt: '1', sub: 'SIAP-SIAP…', note: [783.99] },
+        { txt: '2027!', sub: 'SELAMAT TAHUN BARU 🎉', note: [523.25, 659.25, 783.99, 1046.5] },
+      ];
+      steps.forEach((st, idx) => {
+        setTimeout(() => {
+          numEl.classList.remove('pop');
+          void numEl.offsetWidth;
+          numEl.textContent = st.txt;
+          subEl.textContent = st.sub;
+          numEl.classList.add('pop');
+          playChime(st.note, 0.07);
+          if (idx === steps.length - 1) grandCelebration();
+        }, idx * 540);
+      });
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        started = true;
+        showSlide(0);
+      }, steps.length * 540 + 520);
+    }, 880);
+  }
 
-    started = true;
-    playChime([523.25, 659.25, 783.99, 1046.5], 0.085);
-    grandCelebration();
-    showSlide(0);
-  });
-
-  document.getElementById('btn-reveal-vault').addEventListener('click', (e) => {
-    e.stopPropagation();
-    vaultOpened = true;
-    document.getElementById('vault-locked-box').style.display = 'none';
-    const openedBox = document.getElementById('vault-opened-box');
-    openedBox.style.display = 'block';
-    openedBox.classList.remove('vault-revealed');
-    void openedBox.offsetWidth;
-    openedBox.classList.add('vault-revealed');
-    playChime([587.33, 739.99, 880, 1174.66], 0.08);
-    grandCelebration();
-    animateNumber(document.getElementById('s5-saldo-akhir'), state.rtSaldoAkhir, rp, 1200);
-    elapsed = 0;
+  document.getElementById('envelope-stage').addEventListener('click', openEnvelopeSequence);
+  document.getElementById('btn-open-envelope').addEventListener('click', openEnvelopeSequence);
+  document.getElementById('envelope-stage').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') openEnvelopeSequence();
   });
 
   const nextSlide = () => {
     if (current < slides.length - 1) showSlide(current + 1);
     else showSlide(0);
   };
-  const prevSlide = () => {
-    if (current > 0) showSlide(current - 1);
-  };
+  const prevSlide = () => { if (current > 0) showSlide(current - 1); };
 
   document.getElementById('btn-next').addEventListener('click', nextSlide);
   document.getElementById('btn-prev').addEventListener('click', prevSlide);
-
-  tracks.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      if (!started) return;
-      showSlide(idx);
-    });
-  });
-
-  /* Tap-left/right, touch swipe, and press-and-hold on .slides-viewport */
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let suppressClick = false;
-  let holdTimer = null;
-
-  function isInteractiveTarget(target) {
-    return target instanceof Element && Boolean(target.closest('button, a, input, select'));
-  }
-
-  viewport.addEventListener('touchstart', (e) => {
-    if (!started || e.touches.length !== 1) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  viewport.addEventListener('touchend', (e) => {
-    if (!started || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 250);
-      if (dx < 0) nextSlide();
-      else prevSlide();
-    }
-  }, { passive: true });
-
-  viewport.addEventListener('pointerdown', (e) => {
-    if (!started || isInteractiveTarget(e.target)) return;
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => {
-      holding = true;
-      suppressClick = true;
-    }, 200);
-  });
-
-  const endHold = () => {
-    clearTimeout(holdTimer);
-    if (holding) {
-      holding = false;
-      lastTick = performance.now();
-      setTimeout(() => { suppressClick = false; }, 120);
-    }
-  };
-  viewport.addEventListener('pointerup', endHold);
-  viewport.addEventListener('pointercancel', endHold);
-  viewport.addEventListener('pointerleave', endHold);
-
-  viewport.addEventListener('click', (e) => {
-    if (!started) return;
-    if (suppressClick) return;
-    if (isInteractiveTarget(e.target)) return;
-    const rect = viewport.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const ratio = x / rect.width;
-    if (ratio <= 0.28) prevSlide();
-    else if (ratio >= 0.72) nextSlide();
-  });
-
-  function togglePause() {
-    paused = !paused;
-    document.getElementById('icon-pause').style.display = paused ? 'none' : 'block';
-    document.getElementById('icon-play').style.display = paused ? 'block' : 'none';
-    const btn = document.getElementById('btn-pause');
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.setAttribute('aria-label', paused ? 'Lanjutkan otomatis' : 'Jeda otomatis');
-    if (!paused) lastTick = performance.now();
-  }
+  document.getElementById('tap-right').addEventListener('click', nextSlide);
+  document.getElementById('tap-left').addEventListener('click', prevSlide);
 
   document.addEventListener('keydown', (e) => {
     if (!started) return;
-    if (e.key === 'ArrowRight') {
-      nextSlide();
-    } else if (e.key === 'ArrowLeft') {
-      prevSlide();
-    } else if (e.key === ' ' || e.code === 'Space') {
-      if (!(e.target instanceof HTMLElement && e.target.closest('button, a'))) {
-        e.preventDefault();
-        togglePause();
-      }
-    }
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
   });
 
   document.getElementById('btn-sound').addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     document.getElementById('icon-sound-on').style.display = soundEnabled ? 'block' : 'none';
     document.getElementById('icon-sound-off').style.display = soundEnabled ? 'none' : 'block';
-    const btn = document.getElementById('btn-sound');
-    btn.setAttribute('aria-pressed', String(soundEnabled));
-    btn.setAttribute('aria-label', soundEnabled ? 'Matikan suara' : 'Nyalakan suara');
     if (soundEnabled) playChime([659.25, 880], 0.07);
   });
 
-  document.getElementById('btn-pause').addEventListener('click', togglePause);
+  document.getElementById('btn-pause').addEventListener('click', () => {
+    paused = !paused;
+    document.getElementById('icon-pause').style.display = paused ? 'none' : 'block';
+    document.getElementById('icon-play').style.display = paused ? 'block' : 'none';
+  });
 
   document.getElementById('btn-firework').addEventListener('click', () => {
     playChime([783.99, 1046.5], 0.07);
     grandCelebration();
+  });
+
+  // ── 6. GENERATOR KARTU KENANGAN PNG (1080×1350 SIAP STATUS WA) ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  async function generateShareCardPNG() {
+    const W = 1080, H = 1350;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const g = c.getContext('2d');
+
+    // Latar Royal Emerald
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0B3523');
+    bg.addColorStop(0.55, '#051A11');
+    bg.addColorStop(1, '#030E09');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+
+    // Cahaya emas sudut
+    const glow1 = g.createRadialGradient(W * 0.5, 160, 20, W * 0.5, 160, 520);
+    glow1.addColorStop(0, 'rgba(232,189,91,0.22)');
+    glow1.addColorStop(1, 'rgba(232,189,91,0)');
+    g.fillStyle = glow1;
+    g.fillRect(0, 0, W, H);
+
+    // Bingkai emas ganda
+    g.strokeStyle = 'rgba(232,189,91,0.65)';
+    g.lineWidth = 4;
+    g.strokeRect(42, 42, W - 84, H - 84);
+    g.strokeStyle = 'rgba(232,189,91,0.25)';
+    g.lineWidth = 1.5;
+    g.strokeRect(58, 58, W - 116, H - 116);
+
+    // Teks header
+    g.textAlign = 'center';
+    g.fillStyle = '#E8BD5B';
+    g.font = '800 22px "Plus Jakarta Sans", sans-serif';
+    g.fillText('KETUA RT & STAFF MEMPERSEMBAHKAN', W / 2, 148);
+
+    g.fillStyle = '#FFF5D1';
+    g.font = '700 68px "Fraunces", Georgia, serif';
+    g.fillText('Selamat Tahun Baru 2027', W / 2, 232);
+
+    g.fillStyle = '#B2C6BA';
+    g.font = '600 26px "Plus Jakarta Sans", sans-serif';
+    g.fillText('Kilas Balik & Laporan Kas 2026 · RT 004/006 Tanah Baru', W / 2, 286);
+
+    // Kartu Saldo Utama
+    g.fillStyle = 'rgba(14, 65, 43, 0.78)';
+    g.strokeStyle = 'rgba(232, 189, 91, 0.55)';
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.roundRect(96, 350, W - 192, 240, 32);
+    g.fill();
+    g.stroke();
+
+    g.fillStyle = '#E8BD5B';
+    g.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    g.fillText('SALDO AKHIR KAS RT · PER 31 DESEMBER 2026', W / 2, 424);
+
+    g.fillStyle = '#FFF5D1';
+    g.font = '700 84px "Fraunces", Georgia, serif';
+    g.fillText(rp(state.rtSaldoAkhir), W / 2, 526);
+
+    // 4 Baris rincian
+    const rows = [
+      ['Kas Hadiran Terkumpul (2026)', `${rp(state.hadiranMasuk2026)} (${state.pertemuan2026}×)`, '#6EE7B7'],
+      ['Kas Warga (Non-Hadiran)', rp(state.rtMasukIuranWarga2026), '#FFF5D1'],
+      ['Total Pengeluaran Warga', '-' + rp(state.rtKeluarTotal), '#FDA4AF'],
+      ['Saldo Awal Kas RT', rp(state.rtSaldoAwal), '#F7F1E3'],
+    ];
+    let y = 668;
+    for (const [lbl, val, col] of rows) {
+      g.fillStyle = 'rgba(255,255,255,0.05)';
+      g.beginPath();
+      g.roundRect(96, y - 48, W - 192, 92, 20);
+      g.fill();
+
+      g.textAlign = 'left';
+      g.fillStyle = '#B2C6BA';
+      g.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      g.fillText(lbl, 132, y + 6);
+
+      g.textAlign = 'right';
+      g.fillStyle = col;
+      g.font = '700 30px "Fraunces", Georgia, serif';
+      g.fillText(val, W - 132, y + 8);
+      y += 116;
+    }
+
+    // Quote & Footer
+    g.textAlign = 'center';
+    g.fillStyle = '#FFF5D1';
+    g.font = 'italic 28px "Fraunces", Georgia, serif';
+    g.fillText('“Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.”', W / 2, 1170);
+
+    g.fillStyle = '#E8BD5B';
+    g.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    g.fillText('RT 004 / RW 006 · TANAH BARU, BEJI, DEPOK  •  DIDUKUNG OLEH HADIRANRT', W / 2, 1242);
+
+    return new Promise((resolve) => c.toBlob((blob) => resolve(blob), 'image/png'));
+  }
+
+  document.getElementById('btn-save-png').addEventListener('click', async () => {
+    showToast('Menyiapkan kartu kenangan PNG…');
+    try {
+      const blob = await generateShareCardPNG();
+      const file = new File([blob], 'Kilas-Balik-2026-RT004-006.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Kilas Balik 2026 · RT 004/006 Tanah Baru',
+        });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Kilas-Balik-2026-RT004-006.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('Kartu PNG berhasil diunduh!');
+    } catch {
+      showToast('Gagal menyimpan kartu PNG.');
+    }
   });
 
   function buildShareMessage() {
@@ -2023,7 +1914,7 @@
       `• Total Pengeluaran: *${rp(state.rtKeluarTotal)}*`,
       `• *Saldo Akhir 2026: ${rp(state.rtSaldoAkhir)}*`,
       '',
-      '✨ Buka tampilan interaktif Kilas Balik 2026 di sini:',
+      '✨ Buka kado interaktif Kilas Balik 2026 di sini:',
       pageUrl,
       '',
       '— _Ketua RT & Staff RT 004/006 Tanah Baru_',
@@ -2031,114 +1922,22 @@
     ].join('\n');
   }
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
-  }
-
   document.getElementById('btn-share-wa').addEventListener('click', async () => {
-    if (!state.isLive) {
-      showToast('Data kas belum berhasil dimuat. Coba muat ulang halaman.');
-      return;
-    }
     const text = buildShareMessage();
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: 'Kilas Balik 2026 · RT 004/006 Tanah Baru',
-          text,
-        });
+        await navigator.share({ title: 'Kilas Balik 2026 · RT 004/006 Tanah Baru', text });
         return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
+      } catch {}
     }
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Teks siap kirim disalin! Tempel di Grup WA.');
-    } catch {
-      showToast('Silakan tekan tombol Salin Teks.');
-    }
-  });
-
-  document.getElementById('btn-copy').addEventListener('click', async () => {
-    if (!state.isLive) {
-      showToast('Data kas belum berhasil dimuat. Coba muat ulang halaman.');
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(buildShareMessage());
-      const icCopy = document.getElementById('icon-copy');
-      const icCopied = document.getElementById('icon-copied');
-      icCopy.style.display = 'none';
-      icCopied.style.display = 'block';
-      clearTimeout(icCopied._timer);
-      icCopied._timer = setTimeout(() => {
-        icCopy.style.display = 'block';
-        icCopied.style.display = 'none';
-      }, 1600);
-      showToast('Ringkasan berhasil disalin!');
+      showToast('Teks siap kirim disalin!');
     } catch {
       showToast('Gagal menyalin otomatis.');
     }
   });
 
-  function prepareWordReveal(el) {
-    if (!el || el.dataset.wordSplit === '1') return;
-    const plainText = (el.textContent || '').replace(/\s+/g, ' ').trim();
-    if (!plainText) return;
-    el.setAttribute('aria-label', plainText);
-
-    const parentIsGold = el.classList.contains('gold-text');
-    if (parentIsGold) el.classList.remove('gold-text');
-
-    const frag = document.createDocumentFragment();
-    let idx = 0;
-
-    function appendSplitText(text, isGold) {
-      const parts = text.split(/(\s+)/);
-      for (const part of parts) {
-        if (!part) continue;
-        if (/^\s+$/.test(part)) {
-          frag.appendChild(document.createTextNode(' '));
-        } else {
-          const mask = document.createElement('span');
-          mask.className = 'word-mask';
-          mask.setAttribute('aria-hidden', 'true');
-          const inner = document.createElement('span');
-          inner.className = isGold ? 'word-in gold-text' : 'word-in';
-          inner.style.setProperty('--wi', String(idx++));
-          inner.textContent = part;
-          mask.appendChild(inner);
-          frag.appendChild(mask);
-        }
-      }
-    }
-
-    for (const node of Array.from(el.childNodes)) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        appendSplitText(node.textContent || '', parentIsGold);
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        const isGold = parentIsGold || node.classList.contains('gold-text');
-        appendSplitText(node.textContent || '', isGold);
-      }
-    }
-
-    el.textContent = '';
-    el.appendChild(frag);
-    el.dataset.wordSplit = '1';
-  }
-
-  function prepareTextAnimations() {
-    if (prefersReducedMotion) return;
-    prepareWordReveal(document.querySelector('.cover-title-top'));
-    document.querySelectorAll('.slide-title').forEach(prepareWordReveal);
-  }
-
-  prepareTextAnimations();
   loadLaporan();
 })();
 </script>
