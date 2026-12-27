@@ -3,7 +3,8 @@
     { "source": "/info", "destination": "/landing.html" },
     { "source": "/warta", "destination": "/warta.html" },
     { "source": "/nobar", "destination": "/nobar.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/kilas-balik-2026", "destination": "/kilas-balik-2026.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

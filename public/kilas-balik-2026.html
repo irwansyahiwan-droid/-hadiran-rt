@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Kilas Balik 2026 &amp; Selamat Tahun Baru 2027 · RT 004/006 Tanah Baru</title>
+<meta name="description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini. Persembahan Ketua RT &amp; Staff RT 004/006 Tanah Baru, Beji, Depok." />
+
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#061D14" />
+
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+
+<!-- OpenGraph & WhatsApp Preview Card -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hadiran RT 004/006" />
+<meta property="og:title" content="✨ Selamat Tahun Baru 2027 — Kilas Balik Kas RT 004/006" />
+<meta property="og:description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini. Persembahan Ketua RT &amp; Staff RT 004/006 Tanah Baru." />
+<meta property="og:image" content="/og-kilas-balik-2026.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="✨ Selamat Tahun Baru 2027 — Kilas Balik Kas RT 004/006" />
+<meta name="twitter:description" content="Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini." />
+<meta name="twitter:image" content="/og-kilas-balik-2026.jpg" />
+
+<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/fraunces-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/fraunces-latin-wght-italic.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  }
+
+  :root {
+    --bg-deep: #04150E;
+    --bg-emerald: #0A2E20;
+    --gold-1: #FFF2C2;
+    --gold-2: #E8BE5E;
+    --gold-3: #B98727;
+    --cream: #F6EFE0;
+    --muted: #B6C9BE;
+    --emerald-soft: #6EE7B7;
+    --rose-soft: #FDA4AF;
+    --border-gold: rgba(232, 190, 94, 0.28);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .stage-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 85% 60% at 50% -10%, rgba(22, 101, 68, 0.55), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 90% 100%, rgba(185, 135, 39, 0.22), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 10% 85%, rgba(14, 77, 52, 0.45), transparent 60%),
+      linear-gradient(180deg, #061D14 0%, #04150E 55%, #020D08 100%);
+  }
+
+  /* Ornamen songket geometris emas murni CSS */
+  .songket-top, .songket-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 8px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.5;
+    background:
+      linear-gradient(135deg, #E8BE5E 25%, transparent 25%) -8px 0 / 16px 8px,
+      linear-gradient(225deg, #E8BE5E 25%, transparent 25%) -8px 0 / 16px 8px;
+    background-repeat: repeat-x;
+  }
+  .songket-top { top: 0; }
+  .songket-bottom { bottom: 0; transform: scaleY(-1); }
+
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 10;
+    height: 100dvh;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @media (min-width: 520px) {
+    .app-shell {
+      height: min(860px, 94dvh);
+      margin-top: max(12px, 3dvh);
+      border-radius: 32px;
+      border: 1px solid rgba(232, 190, 94, 0.25);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 242, 194, 0.06) inset;
+      background: rgba(6, 29, 20, 0.55);
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #FFF4CC 0%, #E8BE5E 35%, #FFF8DE 55%, #C9942E 85%, #FFF2C2 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4.5s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  #cover-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 28px);
+    background: radial-gradient(circle at 50% 35%, rgba(16, 74, 51, 0.65), rgba(4, 21, 14, 0.96) 72%);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #cover-screen.hidden {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .logo-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    padding: 6px;
+    background: linear-gradient(145deg, rgba(232, 190, 94, 0.35), rgba(10, 46, 32, 0.9));
+    border: 1px solid rgba(232, 190, 94, 0.5);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(232, 190, 94, 0.2);
+    margin-bottom: 20px;
+    animation: floatSlow 3.6s ease-in-out infinite;
+  }
+
+  .logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 4px;
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .eyebrow-gold {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-size: clamp(34px, 9.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .cover-gift-box {
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(232, 190, 94, 0.08);
+    border: 1px solid rgba(232, 190, 94, 0.3);
+    margin-bottom: 18px;
+  }
+
+  .cover-gift-text {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--gold-1);
+  }
+
+  .cover-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .btn-gold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 30px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #062116;
+    background: linear-gradient(135deg, #FFF2C2 0%, #E8BE5E 50%, #D49E35 100%);
+    box-shadow: 0 12px 32px rgba(232, 190, 94, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-gold:active { transform: scale(0.96); }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(232, 190, 94, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+  }
+
+  .sync-status {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.85;
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 8px #34D399;
+  }
+
+  .dot-loading {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #E8BE5E;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .story-header {
+    position: relative;
+    z-index: 20;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px 10px;
+  }
+
+  .progress-bars {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .p-track {
+    height: 3.5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+  }
+
+  .p-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #E8BE5E, #FFF2C2);
+    transition: width 0.08s linear;
+  }
+
+  .p-track.done .p-fill { width: 100%; }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .brand-mini img {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #fff;
+    padding: 2px;
+    border: 1px solid rgba(232, 190, 94, 0.45);
+  }
+
+  .brand-mini-text { line-height: 1.2; }
+  .brand-mini-title { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+  .brand-mini-sub { font-size: 10.5px; color: var(--gold-2); font-weight: 600; }
+
+  .ctrl-group { display: flex; align-items: center; gap: 6px; }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--cream);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn svg { width: 17px; height: 17px; }
+
+  .slides-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .tap-zone-left, .tap-zone-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 12;
+  }
+  .tap-zone-left { left: 0; width: 24%; }
+  .tap-zone-right { right: 0; width: 24%; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 10px 22px calc(env(safe-area-inset-bottom) + 18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .slide::-webkit-scrollbar { display: none; }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    z-index: 15;
+  }
+
+  .slide-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 8px;
+  }
+
+  .slide-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(26px, 7.6vw, 34px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .slide-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .glass-card {
+    position: relative;
+    border-radius: 24px;
+    padding: 20px;
+    background: linear-gradient(155deg, rgba(16, 62, 43, 0.75) 0%, rgba(7, 30, 21, 0.88) 100%);
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 242, 194, 0.14) inset;
+    margin-bottom: 12px;
+  }
+
+  .big-number {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(30px, 8.8vw, 40px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 6px 0 4px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mini-stat {
+    border-radius: 18px;
+    padding: 13px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .mini-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .mini-stat-val {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 6px;
+  }
+
+  .cat-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+
+  .cat-name {
+    color: var(--cream);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cat-val {
+    color: var(--gold-1);
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cat-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .cat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #34D399, #E8BE5E);
+    width: 0%;
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-locked { text-align: center; padding: 28px 18px; }
+
+  .vault-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(232, 190, 94, 0.25), rgba(16, 62, 43, 0.8));
+    border: 1px solid rgba(232, 190, 94, 0.55);
+    font-size: 30px;
+    box-shadow: 0 0 30px rgba(232, 190, 94, 0.22);
+  }
+
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-label { color: var(--muted); }
+  .ledger-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .share-card-preview {
+    border-radius: 22px;
+    padding: 18px;
+    background: linear-gradient(145deg, #0D3B28 0%, #061E14 100%);
+    border: 1.5px solid rgba(232, 190, 94, 0.5);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    margin-bottom: 14px;
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(232, 190, 94, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .btn-outline:active { transform: scale(0.97); }
+  .btn-outline:hover { background: rgba(232, 190, 94, 0.14); }
+
+  .story-footer {
+    position: relative;
+    z-index: 20;
+    padding: 8px 18px calc(env(safe-area-inset-bottom) + 14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: rgba(246, 239, 224, 0.65);
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-pill:disabled { opacity: 0.35; cursor: default; }
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 74px);
+    transform: translateX(-50%) translateY(16px);
+    z-index: 50;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(232, 190, 94, 0.96);
+    color: #062116;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .year-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(232, 190, 94, 0.14);
+    border: 1px solid rgba(232, 190, 94, 0.38);
+    color: var(--gold-1);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-bg" aria-hidden="true"></div>
+<div class="songket-top" aria-hidden="true"></div>
+<div class="songket-bottom" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<div class="app-shell">
+  <section id="cover-screen" aria-label="Pembukaan Kilas Balik 2026">
+    <div class="logo-badge">
+      <img src="/icon-192.png" alt="Logo Hadiran RT 004/006" />
+    </div>
+    <p class="eyebrow-gold">KETUA RT &amp; STAFF MEMPERSEMBAHKAN</p>
+    <h1 class="cover-title serif gold-text">Selamat Tahun Baru<br />2027</h1>
+
+    <div class="cover-gift-box">
+      <p class="cover-gift-text">“Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.”</p>
+    </div>
+
+    <div class="cover-pill">
+      <span>RT 004 / RW 006 · Tanah Baru, Beji, Depok</span>
+    </div>
+
+    <button id="btn-start" class="btn-gold" type="button">
+      <span>✨ Buka Kejutan 2027</span>
+    </button>
+
+    <div id="sync-status" class="sync-status">
+      <span class="dot-loading" id="sync-dot"></span>
+      <span id="sync-label">Menyiapkan data kas asli 2026…</span>
+    </div>
+  </section>
+
+  <header class="story-header">
+    <div class="progress-bars" id="progress-bars">
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+      <div class="p-track"><div class="p-fill"></div></div>
+    </div>
+    <div class="top-row">
+      <div class="brand-mini">
+        <img src="/icon-192.png" alt="" />
+        <div class="brand-mini-text">
+          <div class="brand-mini-title">Kilas Balik 2026</div>
+          <div class="brand-mini-sub">RT 004/006 · HadiranRT</div>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Suara perayaan" title="Suara">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Jeda atau lanjutkan" title="Jeda">
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="icon-play" style="display:none" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button id="btn-firework" class="icon-btn" type="button" aria-label="Nyalakan kembang api" title="Kembang api">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="slides-viewport">
+    <div class="tap-zone-left" id="tap-left" aria-hidden="true"></div>
+    <div class="tap-zone-right" id="tap-right" aria-hidden="true"></div>
+
+    <article class="slide" data-slide="0">
+      <div>
+        <div class="year-pill">🎆 2026 → 2027 · Edisi Tutup Tahun</div>
+        <p class="slide-kicker">Ketua RT &amp; Staff RT 004/006</p>
+        <h2 class="slide-title">Terima kasih atas <span class="gold-text">kebersamaan</span> sepanjang 2026.</h2>
+        <p class="slide-desc">Setiap pertemuan Hadiran, setiap rupiah kas warga, dan setiap langkah gotong royong kita di Tanah Baru kini kami rangkum secara terang &amp; terbuka.</p>
+        <div class="glass-card">
+          <div class="mini-stat-label">Ringkasan Aktivitas Tercatat 2026</div>
+          <div class="stat-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Tarikan Hadiran</div>
+              <div class="mini-stat-val tabular" id="s1-tarikan">0×</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Total Transaksi Kas</div>
+              <div class="mini-stat-val tabular" id="s1-transaksi">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="1">
+      <div>
+        <p class="slide-kicker">01 · Kegiatan Hadiran Warga</p>
+        <h2 class="slide-title">Silaturahmi rutin yang <span class="gold-text">menghidupkan</span> kas kita.</h2>
+        <p class="slide-desc">Dari seluruh pertemuan Hadiran yang terlaksana sepanjang tahun 2026, inilah iuran kebersamaan yang berhasil dihimpun.</p>
+        <div class="glass-card">
+          <div class="mini-stat-label">Total Kas Hadiran Terkumpul (2026)</div>
+          <div class="big-number gold-text tabular" id="s2-hadiran-masuk">Rp0</div>
+          <div class="stat-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Disetor ke Kas RT</div>
+              <div class="mini-stat-val tabular" style="color: var(--emerald-soft)" id="s2-setor">Rp0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Pertemuan Selesai</div>
+              <div class="mini-stat-val tabular" id="s2-pertemuan">0 kali</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="2">
+      <div>
+        <p class="slide-kicker">02 · Kontribusi Kas Warga</p>
+        <h2 class="slide-title">Dukungan tulus warga <span class="gold-text">di luar Hadiran</span>.</h2>
+        <p class="slide-desc">Warga yang tidak ikut keanggotaan Hadiran tetap bahu-membahu menjaga lingkungan lewat iuran Kas RT rutin.</p>
+        <div class="glass-card">
+          <div class="mini-stat-label">Iuran Kas Warga (Non-Hadiran) 2026</div>
+          <div class="big-number gold-text tabular" id="s3-iuran-warga">Rp0</div>
+          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div class="ledger-row">
+              <span class="ledger-label">Setoran dari Kas Hadiran</span>
+              <span class="ledger-val" style="color: var(--emerald-soft)" id="s3-dari-hadiran">Rp0</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Pemasukan Kas RT Lainnya</span>
+              <span class="ledger-val" id="s3-lainnya">Rp0</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label" style="color: var(--cream); font-weight: 700;">Total Pemasukan Kas RT 2026</span>
+              <span class="ledger-val" style="color: var(--gold-1)" id="s3-total-masuk">Rp0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="3">
+      <div>
+        <p class="slide-kicker">03 · Kembali Untuk Warga</p>
+        <h2 class="slide-title">Ke mana saja <span class="gold-text">kas kita</span> disalurkan?</h2>
+        <p class="slide-desc">Seluruh dana yang terkumpul dikelola sepenuhnya untuk kegiatan, sosial, musholah, dan fasilitas lingkungan RT 004/006.</p>
+        <div class="glass-card">
+          <div class="mini-stat-label">Total Pengeluaran Kas RT 2026</div>
+          <div class="big-number tabular" style="color: var(--rose-soft)" id="s4-total-keluar">Rp0</div>
+          <div class="cat-list" id="s4-cat-list"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="4">
+      <div>
+        <p class="slide-kicker">04 · Tutup Buku 31 Desember 2026</p>
+        <h2 class="slide-title">Inilah <span class="gold-text">Saldo Akhir</span> Kas RT kita menyambut 2027.</h2>
+
+        <div class="glass-card" id="vault-locked-box">
+          <div class="vault-locked">
+            <div class="vault-icon">🔐</div>
+            <p class="slide-desc" style="margin-bottom: 18px;">Ketuk tombol di bawah untuk membuka saldo akhir tutup buku RT 004/006 tahun 2026.</p>
+            <button id="btn-reveal-vault" class="btn-gold" type="button" style="min-height: 48px; padding: 0 24px; font-size: 14.5px;">
+              🔓 Buka Saldo Akhir 2026
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card" id="vault-opened-box" style="display: none;">
+          <div class="mini-stat-label">Saldo Akhir Kas RT · Per 31 Des 2026</div>
+          <div class="big-number gold-text tabular" id="s5-saldo-akhir">Rp0</div>
+          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div class="ledger-row">
+              <span class="ledger-label">Saldo Awal Kas RT</span>
+              <span class="ledger-val" id="s5-saldo-awal">Rp0</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Total Masuk 2026</span>
+              <span class="ledger-val" style="color: var(--emerald-soft)" id="s5-masuk">+Rp0</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-label">Total Keluar 2026</span>
+              <span class="ledger-val" style="color: var(--rose-soft)" id="s5-keluar">-Rp0</span>
+            </div>
+            <div class="ledger-row" id="s5-belum-setor-row">
+              <span class="ledger-label">Kas Hadiran Belum Disetor</span>
+              <span class="ledger-val" style="color: var(--gold-1)" id="s5-belum-setor">Rp0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide" data-slide="5">
+      <div>
+        <p class="slide-kicker">Selamat Tahun Baru 2027</p>
+        <h2 class="slide-title">Makin <span class="gold-text">guyub, sehat,</span> dan berkah bersama.</h2>
+
+        <div class="share-card-preview">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:10.5px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-2);">RT 004/006 · TANAH BARU</span>
+            <span id="s6-badge-live" style="font-size:11px; color:var(--emerald-soft); font-weight:700;">● Data Live</span>
+          </div>
+          <div class="serif" style="font-size:20px; font-weight:700; margin-bottom:12px;">Laporan Tutup Tahun 2026</div>
+          <div class="ledger-row">
+            <span class="ledger-label">Kas Hadiran Terkumpul</span>
+            <span class="ledger-val" id="s6-hadiran">Rp0</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Kas Warga (Non-Hadiran)</span>
+            <span class="ledger-val" id="s6-warga">Rp0</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Total Pengeluaran</span>
+            <span class="ledger-val" style="color:var(--rose-soft)" id="s6-keluar">Rp0</span>
+          </div>
+          <div class="ledger-row" style="padding-top:10px;">
+            <span class="ledger-label" style="color:var(--cream); font-weight:700;">Saldo Akhir 2026</span>
+            <span class="ledger-val gold-text" style="font-size:16px;" id="s6-saldo">Rp0</span>
+          </div>
+          <p style="margin-top:10px; font-size:11px; color:var(--muted);">Persembahan Ketua RT &amp; Staff · Didukung oleh HadiranRT</p>
+        </div>
+
+        <button id="btn-share-wa" class="btn-gold" type="button" style="width:100%; min-height:48px; font-size:15px;">
+          🎉 Bagikan ke WhatsApp Warga
+        </button>
+
+        <div class="btn-row">
+          <button id="btn-copy" class="btn-outline" type="button">📋 Salin Teks</button>
+          <a href="/" class="btn-outline">🏠 Buka HadiranRT</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="story-footer">
+    <button id="btn-prev" class="nav-pill" type="button">‹ Sebelumnya</button>
+    <span id="slide-counter">1 / 6</span>
+    <button id="btn-next" class="nav-pill" type="button">Lanjut ›</button>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const state = {
+    loaded: false,
+    isLive: false,
+    hadiranMasuk2026: 0,
+    hadiranMasukTotal: 0,
+    hadiranSetorTotal: 0,
+    hadiranBelumSetor: 0,
+    pertemuan2026: 0,
+    rtSaldoAwal: 0,
+    rtMasukHadiran2026: 0,
+    rtMasukIuranWarga2026: 0,
+    rtMasukLainnya2026: 0,
+    rtMasukTotal: 0,
+    rtKeluarTotal: 0,
+    rtSaldoAkhir: 0,
+    totalTransaksi: 0,
+    topPengeluaran: [],
+  };
+
+  const rp = (n) => {
+    const abs = Math.abs(Math.round(Number(n) || 0));
+    const formatted = new Intl.NumberFormat('id-ID').format(abs);
+    return (n < 0 ? '-Rp' : 'Rp') + formatted;
+  };
+
+  async function loadLaporan() {
+    const dot = document.getElementById('sync-dot');
+    const label = document.getElementById('sync-label');
+    try {
+      const res = await fetch('/api/kilas-balik-2026', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      Object.assign(state, data, { loaded: true, isLive: true });
+      dot.className = 'dot-live';
+      label.textContent = 'Terhubung langsung ke buku kas HadiranRT';
+      renderStaticFields();
+    } catch (err) {
+      console.warn('Endpoint /api/kilas-balik-2026 belum aktif di dev lokal:', err);
+      state.loaded = true;
+      state.isLive = false;
+      dot.className = 'dot-loading';
+      label.textContent = 'Pratinjau lokal (data asli tampil di Vercel / vercel dev)';
+      document.getElementById('s6-badge-live').textContent = '● Pratinjau';
+      renderStaticFields();
+    }
+  }
+
+  function animateNumber(el, target, formatter, duration = 950) {
+    if (!el) return;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatter(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = formatter(target);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function renderStaticFields() {
+    document.getElementById('s3-dari-hadiran').textContent = rp(state.rtMasukHadiran2026);
+    document.getElementById('s3-lainnya').textContent = rp(state.rtMasukLainnya2026);
+    document.getElementById('s3-total-masuk').textContent = rp(state.rtMasukTotal);
+
+    const catList = document.getElementById('s4-cat-list');
+    catList.innerHTML = '';
+    const maxKat = state.topPengeluaran[0]?.total || 1;
+    if (!state.topPengeluaran || state.topPengeluaran.length === 0) {
+      catList.innerHTML = '<p style="font-size:13px; color:var(--muted);">Belum ada pengeluaran tercatat pada periode ini.</p>';
+    } else {
+      for (const item of state.topPengeluaran) {
+        const pct = Math.max(8, Math.round((item.total / maxKat) * 100));
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <div class="cat-item-top">
+            <span class="cat-name">${item.label}</span>
+            <span class="cat-val">${rp(item.total)}</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" data-pct="${pct}"></div></div>
+        `;
+        catList.appendChild(div);
+      }
+    }
+
+    document.getElementById('s5-saldo-awal').textContent = rp(state.rtSaldoAwal);
+    document.getElementById('s5-masuk').textContent = '+' + rp(state.rtMasukTotal);
+    document.getElementById('s5-keluar').textContent = '-' + rp(state.rtKeluarTotal);
+    document.getElementById('s5-belum-setor').textContent = rp(state.hadiranBelumSetor);
+    if (state.hadiranBelumSetor === 0) {
+      document.getElementById('s5-belum-setor-row').style.display = 'none';
+    }
+
+    document.getElementById('s6-hadiran').textContent = rp(state.hadiranMasuk2026);
+    document.getElementById('s6-warga').textContent = rp(state.rtMasukIuranWarga2026);
+    document.getElementById('s6-keluar').textContent = '-' + rp(state.rtKeluarTotal);
+    document.getElementById('s6-saldo').textContent = rp(state.rtSaldoAkhir);
+  }
+
+  let soundEnabled = true;
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  }
+
+  function playChime(notes = [523.25, 659.25, 783.99, 1046.5], step = 0.09) {
+    if (!soundEnabled) return;
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * step);
+        gain.gain.setValueAtTime(0.0001, now + i * step);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + i * step + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * step + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * step);
+        osc.stop(now + i * step + 0.6);
+      });
+    } catch {}
+  }
+
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let ambientDust = [];
+  const COLORS = ['#FFF2C2', '#E8BE5E', '#34D399', '#FBBF24', '#6EE7B7', '#FFFFFF'];
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  for (let i = 0; i < 32; i++) {
+    ambientDust.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.8 + 0.6,
+      vy: -(Math.random() * 0.25 + 0.08),
+      alpha: Math.random() * 0.45 + 0.15,
+    });
+  }
+
+  function launchFirework(x, y, count = 48) {
+    const cx = x ?? (window.innerWidth * (0.2 + Math.random() * 0.6));
+    const cy = y ?? (window.innerHeight * (0.16 + Math.random() * 0.34));
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+      const speed = 1.6 + Math.random() * 4.6;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        gravity: 0.065,
+        drag: 0.975,
+        size: Math.random() * 2.6 + 1.3,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 1,
+        decay: 0.011 + Math.random() * 0.012,
+      });
+    }
+  }
+
+  function grandCelebration() {
+    launchFirework(window.innerWidth * 0.3, window.innerHeight * 0.24, 56);
+    setTimeout(() => launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.28, 56), 220);
+    setTimeout(() => launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.18, 68), 480);
+  }
+
+  function tickCanvas() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const d of ambientDust) {
+      d.y += d.vy;
+      if (d.y < -10) { d.y = window.innerHeight + 10; d.x = Math.random() * window.innerWidth; }
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232, 190, 94, ${d.alpha})`;
+      ctx.fill();
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vx *= p.drag;
+      p.vy = p.vy * p.drag + p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tickCanvas);
+  }
+  tickCanvas();
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const tracks = Array.from(document.querySelectorAll('.p-track'));
+  const fills = Array.from(document.querySelectorAll('.p-fill'));
+  const SLIDE_DURATION = 7500;
+
+  let current = 0;
+  let started = false;
+  let paused = false;
+  let vaultOpened = false;
+  let elapsed = 0;
+  let lastTick = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    elapsed = 0;
+    lastTick = performance.now();
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    tracks.forEach((t, i) => {
+      t.classList.toggle('done', i < current);
+      if (i > current) fills[i].style.width = '0%';
+      if (i < current) fills[i].style.width = '100%';
+    });
+
+    document.getElementById('slide-counter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').textContent = current === slides.length - 1 ? 'Ulangi ↻' : 'Lanjut ›';
+
+    if (current === 0) {
+      animateNumber(document.getElementById('s1-tarikan'), state.pertemuan2026, (v) => v + '×');
+      animateNumber(document.getElementById('s1-transaksi'), state.totalTransaksi, (v) => new Intl.NumberFormat('id-ID').format(v));
+    } else if (current === 1) {
+      animateNumber(document.getElementById('s2-hadiran-masuk'), state.hadiranMasuk2026, rp);
+      animateNumber(document.getElementById('s2-setor'), state.hadiranSetorTotal, rp);
+      animateNumber(document.getElementById('s2-pertemuan'), state.pertemuan2026, (v) => v + ' kali');
+    } else if (current === 2) {
+      animateNumber(document.getElementById('s3-iuran-warga'), state.rtMasukIuranWarga2026, rp);
+    } else if (current === 3) {
+      animateNumber(document.getElementById('s4-total-keluar'), state.rtKeluarTotal, rp);
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#s4-cat-list .cat-bar-fill').forEach((bar) => {
+          bar.style.width = (bar.dataset.pct || '20') + '%';
+        });
+      });
+    } else if (current === 4 && vaultOpened) {
+      animateNumber(document.getElementById('s5-saldo-akhir'), state.rtSaldoAkhir, rp);
+    } else if (current === 5) {
+      launchFirework();
+    }
+  }
+
+  function storyLoop(now) {
+    if (started && !paused) {
+      const holdAuto = (current === 4 && !vaultOpened) || current === slides.length - 1;
+      if (!holdAuto) {
+        elapsed += now - lastTick;
+        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+        fills[current].style.width = pct + '%';
+        if (elapsed >= SLIDE_DURATION) showSlide(current + 1);
+      }
+    }
+    lastTick = now;
+    requestAnimationFrame(storyLoop);
+  }
+  requestAnimationFrame(storyLoop);
+
+  document.getElementById('btn-start').addEventListener('click', () => {
+    document.getElementById('cover-screen').classList.add('hidden');
+    started = true;
+    playChime([523.25, 659.25, 783.99, 1046.5], 0.085);
+    grandCelebration();
+    showSlide(0);
+  });
+
+  document.getElementById('btn-reveal-vault').addEventListener('click', (e) => {
+    e.stopPropagation();
+    vaultOpened = true;
+    document.getElementById('vault-locked-box').style.display = 'none';
+    document.getElementById('vault-opened-box').style.display = 'block';
+    playChime([587.33, 739.99, 880, 1174.66], 0.08);
+    grandCelebration();
+    animateNumber(document.getElementById('s5-saldo-akhir'), state.rtSaldoAkhir, rp, 1200);
+    elapsed = 0;
+  });
+
+  const nextSlide = () => {
+    if (current < slides.length - 1) showSlide(current + 1);
+    else showSlide(0);
+  };
+  const prevSlide = () => { if (current > 0) showSlide(current - 1); };
+
+  document.getElementById('btn-next').addEventListener('click', nextSlide);
+  document.getElementById('btn-prev').addEventListener('click', prevSlide);
+  document.getElementById('tap-right').addEventListener('click', nextSlide);
+  document.getElementById('tap-left').addEventListener('click', prevSlide);
+
+  document.addEventListener('keydown', (e) => {
+    if (!started) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  document.getElementById('btn-sound').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('icon-sound-on').style.display = soundEnabled ? 'block' : 'none';
+    document.getElementById('icon-sound-off').style.display = soundEnabled ? 'none' : 'block';
+    if (soundEnabled) playChime([659.25, 880], 0.07);
+  });
+
+  document.getElementById('btn-pause').addEventListener('click', () => {
+    paused = !paused;
+    document.getElementById('icon-pause').style.display = paused ? 'none' : 'block';
+    document.getElementById('icon-play').style.display = paused ? 'block' : 'none';
+  });
+
+  document.getElementById('btn-firework').addEventListener('click', () => {
+    playChime([783.99, 1046.5], 0.07);
+    grandCelebration();
+  });
+
+  function buildShareMessage() {
+    const pageUrl = window.location.origin + '/kilas-balik-2026';
+    return [
+      '🎆 *SELAMAT TAHUN BARU 2027* 🎆',
+      'Warga RT 004/006 Tanah Baru, Beji, Depok',
+      '',
+      'Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.',
+      '',
+      '📊 *Ringkasan Tutup Tahun 2026:*',
+      `• Kas Hadiran Terkumpul: *${rp(state.hadiranMasuk2026)}* (${state.pertemuan2026}× pertemuan)`,
+      `• Kas Warga (Non-Hadiran): *${rp(state.rtMasukIuranWarga2026)}*`,
+      `• Total Pengeluaran: *${rp(state.rtKeluarTotal)}*`,
+      `• *Saldo Akhir 2026: ${rp(state.rtSaldoAkhir)}*`,
+      '',
+      '✨ Buka tampilan interaktif Kilas Balik 2026 di sini:',
+      pageUrl,
+      '',
+      '— _Ketua RT & Staff RT 004/006 Tanah Baru_',
+      '_Didukung oleh HadiranRT_',
+    ].join('\n');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  document.getElementById('btn-share-wa').addEventListener('click', async () => {
+    const text = buildShareMessage();
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Kilas Balik 2026 · RT 004/006 Tanah Baru',
+          text,
+        });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Teks siap kirim disalin! Tempel di Grup WA.');
+    } catch {
+      showToast('Silakan tekan tombol Salin Teks.');
+    }
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(buildShareMessage());
+      showToast('Ringkasan berhasil disalin!');
+    } catch {
+      showToast('Gagal menyalin otomatis.');
+    }
+  });
+
+  loadLaporan();
+})();
+</script>
+</body>
+</html>

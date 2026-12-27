@@ -1,0 +1,56 @@
+name: Share Kilas Balik Tahun Baru 2027 ke Grup WA
+
+on:
+  schedule:
+    # 17:00 UTC tanggal 31 Desember = 00:00 WIB tanggal 1 Januari 2027
+    - cron: '0 17 31 12 *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pilih mode eksekusi'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - test-group
+          - live
+      test_group_id:
+        description: 'Group ID grup uji coba (diisi hanya jika mode = test-group)'
+        required: false
+        default: ''
+
+jobs:
+  kirim-laporan-wa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Panggil endpoint /api/cron-tahun-baru
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          MODE: ${{ github.event.inputs.mode || 'live' }}
+          TEST_GROUP_ID: ${{ github.event.inputs.test_group_id || '' }}
+        run: |
+          if [ -z "$APP_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "ERROR: Secret APP_BASE_URL atau CRON_SECRET belum diisi di GitHub Repository Secrets."
+            exit 1
+          fi
+
+          URL="${APP_BASE_URL%/}/api/cron-tahun-baru"
+          if [ "$MODE" = "dry-run" ]; then
+            URL="${URL}?dry=1"
+          elif [ "$MODE" = "test-group" ] && [ -n "$TEST_GROUP_ID" ]; then
+            URL="${URL}?target=${TEST_GROUP_ID}"
+          fi
+
+          echo "Menjalankan mode: $MODE"
+          HTTP_CODE=$(curl -sS -w "%{http_code}" -o /tmp/resp.json \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "$URL")
+
+          cat /tmp/resp.json
+          echo ""
+          echo "HTTP Status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -ge 400 ]; then
+            exit 1
+          fi
