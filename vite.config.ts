@@ -305,8 +305,35 @@ function ikonDekoratif(): Plugin {
   };
 }
 
+/**
+ * Komentar `<!-- … -->` dibuang dari `dist/index.html` (27 Des 2026). Dua belas
+ * catatan untuk pengembang ikut terkirim ke HP warga di dokumen PERTAMA, yang
+ * menahan semua unduhan lain: 4,35 → 2,35 kB brotli. Di sumbernya tetap utuh.
+ *
+ * `<script>`/`<style>` dilewati apa adanya — `<!--` di dalamnya bukan komentar
+ * HTML. Sisa komentar sesudahnya = build MELEDAK, bukan lolos diam-diam.
+ */
+function tanpaKomentarHtml(): Plugin {
+  return {
+    name: 'tanpa-komentar-html',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const utuh = /(<(script|style)\b[\s\S]*?<\/\2>)|<!--[\s\S]*?-->\s*/g;
+        const bersih = html.replace(utuh, (_m, blok?: string) => blok ?? '');
+        if (bersih.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').includes('<!--')) {
+          throw new Error('tanpa-komentar-html: masih ada komentar tersisa di index.html');
+        }
+        return bersih;
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), cssNonBlocking(), preloadFontBody(), swManifest(), ikonDekoratif()],
+  plugins: [react(), cssNonBlocking(), preloadFontBody(), swManifest(), ikonDekoratif(), tanpaKomentarHtml()],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
