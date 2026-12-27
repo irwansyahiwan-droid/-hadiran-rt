@@ -29,3 +29,27 @@ export function kelompokJadwal(list: Tarikan[]): KelompokJadwal[] {
   ];
   return semua.filter((k) => k.isi.length > 0);
 }
+
+export interface KelompokBulan {
+  kunci: string;
+  label: string;
+  isi: Tarikan[];
+}
+
+/** Pecah daftar yang SUDAH urut menjadi bulan berurutan ("Januari 2027"). Urutan
+ *  baris tak disentuh: bulan yang sama hanya digabung kalau bersebelahan. */
+export function kelompokBulan(list: Tarikan[]): KelompokBulan[] {
+  const out: KelompokBulan[] = [];
+  for (const t of list) {
+    const kunci = t.tanggal.slice(0, 7);
+    const akhir = out[out.length - 1];
+    if (akhir?.kunci === kunci) akhir.isi.push(t);
+    else {
+      const [tahun, bulan] = kunci.split('-').map(Number);
+      // Tanggal LOKAL dari angka, bukan parse string (parse = UTC).
+      const label = new Date(tahun, bulan - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      out.push({ kunci, label, isi: [t] });
+    }
+  }
+  return out;
+}

@@ -21,8 +21,9 @@ import BannerCarousel, { BannerSkeleton } from '../components/BannerCarousel';
 import { useAuthContext } from '../context/AuthContext';
 import AvatarPeci from '../components/AvatarPeci';
 import SectionTitle from '../components/SectionTitle';
+import Tag from '../components/Tag';
 import { pathTab, klikTautanSpa } from '../lib/tautanTab';
-import { bacaNamaKartu, langgananKartuIngat } from '../lib/kartuIngat';
+import { bacaNamaKartu, bacaPilihan, langgananKartuIngat } from '../lib/kartuIngat';
 import type { DashboardSummary, Tarikan } from '../lib/types';
 import MetaPisah from '../components/MetaPisah';
 
@@ -104,6 +105,7 @@ const TRX_FETCH = 100;
 interface BerandaCache {
   summary: DashboardSummary;
   jadwalList: Tarikan[];
+  giliranSaya?: Tarikan | null;
   trxItems: TrxItem[];
   lastDelta: number;
 }
@@ -118,6 +120,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
   /* Nama yang dipilih di Kartu Saya (HP ini) — sapaan & slide carousel, tanpa
      jaringan. Berlangganan: memilih nama terjadi di lapisan DI ATAS Beranda. */
   const namaKartu = useSyncExternalStore(langgananKartuIngat, bacaNamaKartu, () => null);
+  const sayaId = useSyncExternalStore(langgananKartuIngat, bacaPilihan, () => null);
   const { isBendahara, isWargaMode } = useAuthContext();
   // Tinggi layar (ikut rotasi) → kartu saldo & skeleton-nya membaca angka yang SAMA.
   const { vh, vw } = useUkuranLayar();
@@ -127,6 +130,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
   const [cached] = useState(() => getPageCache<BerandaCache>('beranda'));
   const [summary, setSummary] = useState<DashboardSummary | null>(cached?.summary ?? null);
   const [jadwalList, setJadwalList] = useState<Tarikan[]>(cached?.jadwalList ?? []);
+  /* Giliran warga yang dipilih di Kartu Saya, kalau masih terjadwal. */
+  const [giliranSaya, setGiliranSaya] = useState<Tarikan | null>(cached?.giliranSaya ?? null);
   const [trxItems, setTrxItems] = useState<TrxItem[]>(cached?.trxItems ?? []);
   /* Nilainya tak lagi dirender (baris delta dilepas di hero, lihat catatan di
      bawah), tapi tetap DIAMBIL & DI-CACHE apa adanya supaya jalur datanya utuh.
@@ -153,7 +158,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     setError(false);
 
     try {
-    const [summaryData, jadwalRes, setorRes, talanganLunasRes, selesaiRes] = await Promise.all([
+    const [summaryData, jadwalRes, setorRes, talanganLunasRes, selesaiRes, giliranRes] = await Promise.all([
       fetchDashboardSummary(),
       supabase
         .from('tarikan')
@@ -180,11 +185,20 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         .eq('status', 'selesai')
         .order('nomor', { ascending: false })
         .limit(1),
+      sayaId
+        ? supabase
+            .from('tarikan')
+            .select('*, sohibul_bait:warga!sohibul_bait_id(*)')
+            .eq('status', 'dijadwalkan')
+            .eq('sohibul_bait_id', sayaId)
+            .order('tanggal', { ascending: true })
+            .limit(1)
+        : { data: [], error: null },
     ]);
 
     // Supabase tak melempar — cek error per hasil; tanpa ini satu query gagal
     // jadi "Belum ada jadwal/transaksi" palsu + cache tertimpa kosong.
-    const resErr = jadwalRes.error ?? setorRes.error ?? talanganLunasRes.error ?? selesaiRes.error;
+    const resErr = jadwalRes.error ?? setorRes.error ?? talanganLunasRes.error ?? selesaiRes.error ?? giliranRes.error;
     if (resErr) throw resErr;
 
     // Merge setor + talangan lunas → sort tanggal DESC → limit 20
@@ -260,10 +274,13 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
 
     setSummary(summaryData);
     setJadwalList((jadwalRes.data as Tarikan[]) ?? []);
+    const giliran = (giliranRes.data as Tarikan[] | null)?.[0] ?? null;
+    setGiliranSaya(giliran);
     setTrxItems(withSaldo);
     setPageCache<BerandaCache>('beranda', {
       summary: summaryData,
       jadwalList: (jadwalRes.data as Tarikan[]) ?? [],
+      giliranSaya: giliran,
       trxItems: withSaldo,
       lastDelta: lastDeltaVal,
     });
@@ -285,9 +302,11 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     }
   }
 
+  /* `sayaId`: memilih nama di Kartu Saya (lapisan di atas Beranda) memuat
+     gilirannya saat itu juga, diam-diam. */
   useEffect(() => {
     load();
-  }, []);
+  }, [sayaId]);
 
   /* Ditinggal lama lalu dibuka lagi → ambil ulang diam-diam. Lihat
      `useKembaliDariLatar` di lib/hooks.ts: tanpa ini halaman memuat datanya
@@ -328,6 +347,11 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      sama persis DI ATAS data lengkap; "Lihat semua" mengantar ke sana.
      Beranda kembali jadi ringkasan: enam baris terakhir, titik. */
   const TRX_LIMIT = 6;
+
+  /* Lima giliran terdekat + giliran warga ini sendiri kalau masih jauh. */
+  const barisJadwal = giliranSaya && giliranSaya.sohibul_bait_id === sayaId && !jadwalList.some((j) => j.id === giliranSaya.id)
+    ? [...jadwalList, giliranSaya]
+    : jadwalList;
   const visibleTrx = trxItems.slice(0, TRX_LIMIT);
 
   // Kelompokkan per tanggal → tanggal ditulis SEKALI sebagai kepala kelompok,
@@ -637,11 +661,14 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             dan 44px lebih lebar dari kartu asli, jadi konten melompat & menyempit.) */}
         <BannerSkeleton vh={vh} vw={vw} />
         {/* Wakil banner Talangan — anatomi & kotak baris PERSIS banner asli. */}
-        <div className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-amber-200/60 bg-amber-50/90 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/[0.08]">
-          <div className="h-5 w-5 shrink-0 rounded-lg skeleton" />
-          <div className="min-w-0 flex-1">
-            <p className="text-body"><span className="inline-block h-3.5 w-40 align-middle rounded-lg skeleton" /></p>
-            <p className="text-caption mt-0.5"><span className="inline-block h-3 w-24 align-middle rounded-lg skeleton" /></p>
+        <div className="flex min-h-[56px] flex-col justify-center rounded-2xl border border-amber-200/60 bg-amber-50/90 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/[0.08]">
+          <div className="flex items-center gap-2">
+            <div className="h-5 w-5 shrink-0 rounded-lg skeleton" />
+            <p className="flex-1 text-body"><span className="inline-block h-3.5 w-40 align-middle rounded-lg skeleton" /></p>
+          </div>
+          <div className="mt-2 text-caption leading-snug">
+            <p><span className="inline-block h-3 w-11/12 align-middle rounded-lg skeleton" /></p>
+            <p><span className="inline-block h-3 w-3/5 align-middle rounded-lg skeleton" /></p>
           </div>
         </div>
         <div>
@@ -848,31 +875,31 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         <a
           href={pathTab('talangan')}
           onClick={(e) => klikTautanSpa(e, () => onNavigate('talangan'))}
-          className="press w-full flex items-center gap-3 min-h-[56px] px-4 py-3 rounded-2xl
+          className="press w-full flex flex-col justify-center min-h-[56px] px-4 py-3 rounded-2xl
                      bg-amber-50/90 dark:bg-amber-400/[0.08]
                      border border-amber-200/60 dark:border-amber-400/20
                      transition-colors hover:border-amber-400 dark:hover:border-amber-600"
         >
-          <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />
-          <div className="flex-1 min-w-0 text-left">
-            <p className="text-body font-semibold text-amber-800 dark:text-amber-300">Talangan belum lunas</p>
-            {/* Sub = ANGKANYA saja. "Total … belum diselesaikan" mengulang judul
-                tepat di atasnya ("Talangan Belum Lunas"), dan panjangnya itu yang
-                memecah kalimat jadi 2 baris di 360px. Bentuk label-lalu-angka juga
-                memberi nominal bobot yang seharusnya — ia satu-satunya informasi
-                baru di kartu ini. */}
-            <p className="font-display text-caption font-semibold tabular-nums text-amber-800 dark:text-amber-300 mt-0.5">
-              {maskRp(formatRupiahPlain(talangan), hidden, 4)}
-            </p>
-            {/* Sebab saldo minus di kartu atasnya diterangkan DI SINI, bukan lewat
-                pemberitahuan baru: ini kartu yang sama yang memegang sebabnya. */}
-            {saldo < 0 && (
-              <p className="text-pretty text-caption leading-snug text-amber-800 dark:text-amber-300 mt-1">
-                {kalimatSaldoTalangan(saldo, talangan, (n) => maskRp(formatRupiahBertanda(n), hidden, 4))}
-              </p>
-            )}
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />
+            {/* Judul & angkanya SEBARIS, kalimatnya selebar kartu (27 Des 2026).
+                Dulu tiga tumpuk teks di kolom 266px: kalimat terakhirnya pecah
+                "saldo" / "jadi Rp1.395.000." dan kartunya setinggi 128px. */}
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2 text-amber-800 dark:text-amber-300">
+              <span className="text-body font-semibold">Talangan belum lunas</span>
+              <span className="font-display text-body font-semibold tabular-nums">
+                {maskRp(formatRupiahPlain(talangan), hidden, 4)}
+              </span>
+            </span>
+            <ChevronRight className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" />
           </div>
-          <ChevronRight className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" />
+          {/* Sebab saldo minus di kartu atasnya diterangkan DI SINI, bukan lewat
+              pemberitahuan baru: ini kartu yang sama yang memegang sebabnya. */}
+          {saldo < 0 && (
+            <p className="mt-2 text-pretty text-caption leading-snug text-amber-800 dark:text-amber-300">
+              {kalimatSaldoTalangan(saldo, talangan, (n) => maskRp(formatRupiahBertanda(n), hidden, 4))}
+            </p>
+          )}
         </a>
       )}
 
@@ -900,14 +927,14 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           {jadwalList.length === 0 ? (
             <EmptyState icon={CalendarDays} title="Belum ada jadwal tarikan" subtitle="Giliran Sohibul Bait berikutnya akan muncul di sini." />
           ) : (
-            jadwalList.map((j, idx) => {
+            barisJadwal.map((j, idx) => {
               // Item pertama = giliran TERDEKAT → sorot "honor": inti sosial arisan
               // adalah giliran siapa. Sohibul Bait berikutnya dapat mahkota + cincin
               // emas songket (selaras motif hero), sisanya tetap baris netral.
               const next = idx === 0;
               const lh = labelHariTarikan(j);
               return (
-              <div key={j.id} className={`rise flex items-center gap-3 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < jadwalList.length - 1 ? 'divide-inset' : ''}`}>
+              <div key={j.id} className={`rise flex items-center gap-3 px-4 py-4 ${next ? 'bg-emerald-50/50 dark:bg-emerald-900/10' : ''} ${idx < barisJadwal.length - 1 ? 'divide-inset' : ''}`}>
                 {/* Avatar + badge nomor */}
                 <div className="relative shrink-0">
                   <AvatarPeci nama={j.sohibul_bait?.nama ?? '?'} sorot={next} ukuran={10} />
@@ -969,6 +996,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   </div>
                   <MetaPisah className="text-caption font-medium angka-prosa text-ink-faint dark:text-gray-400 mt-0.5" bagian={[`Tarikan ke-${j.nomor}`, formatTanggal(j.tanggal), lh && <LabelHari label={lh} />]} />
                 </div>
+                {j.sohibul_bait_id === sayaId && sayaId && <Tag tone="success" className="shrink-0">Anda</Tag>}
               </div>
               );
             })

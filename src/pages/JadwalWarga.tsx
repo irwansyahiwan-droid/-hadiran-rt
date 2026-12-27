@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { FileText, Search, X, Check, Coins, Users, CalendarDays, Clock, RotateCcw, RefreshCw, Loader2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -21,7 +21,9 @@ import AvatarPeci from '../components/AvatarPeci';
 import FilterChips from '../components/FilterChips';
 import StatRow from '../components/StatRow';
 import LabelKelompok from '../components/LabelKelompok';
-import { kelompokJadwal } from '../lib/kelompokJadwal';
+import KepalaBulan from '../components/KepalaBulan';
+import { kelompokBulan, kelompokJadwal } from '../lib/kelompokJadwal';
+import { bacaPilihan, langgananKartuIngat } from '../lib/kartuIngat';
 import PageHeader from '../components/layout/PageHeader';
 import ClearButton from '../components/ClearButton';
 import InfoTip from '../components/InfoTip';
@@ -89,6 +91,8 @@ export default function JadwalWargaPage() {
   const [allTarikan, setAllTarikan] = useState<Tarikan[]>(cached?.allTarikan ?? []);
   const [absensiMap, setAbsensiMap] = useState<Record<string, AbsensiStatus>>(cached?.absensiMap ?? {});
   const [talanganLunasSet, setTalanganLunasSet] = useState<Set<string>>(() => new Set(cached?.talanganLunas ?? []));
+  /* Warga yang dipilih di Kartu Saya (HP ini) → barisnya ditandai "Anda". */
+  const sayaId = useSyncExternalStore(langgananKartuIngat, bacaPilihan, () => null);
   const [search, setSearch] = useState('');
   const [wargaFilter, setWargaFilter] = useState<'semua' | 'hadir' | 'titip' | 'tidak'>('semua');
 
@@ -353,6 +357,16 @@ export default function JadwalWargaPage() {
             ))}
           </div>
         </div>
+        {/* Kartu "Anda" */}
+        {sayaId && (
+          <div className="lift flex items-center gap-3 rounded-3xl border border-line bg-white px-5 py-3 dark:border-gray-800/60 dark:bg-gray-900">
+            <div className="skeleton h-10 w-10 shrink-0 rounded-xl" />
+            <div className="flex-1">
+              <p className="text-caption"><span className="skeleton inline-block h-2.5 w-10 align-middle rounded-full" /></p>
+              <p className="text-body"><span className="skeleton inline-block h-3.5 w-32 align-middle rounded-full" /></p>
+            </div>
+          </div>
+        )}
         {/* Search (.field-search = 46px) */}
         <div className="skeleton h-[46px] rounded-xl" />
         {/* Filter chips */}
@@ -422,6 +436,28 @@ export default function JadwalWargaPage() {
     const statusAbsensi = absensiMap[w.id];
     return statusAbsensi === 'hadir' || statusAbsensi === 'titip' || talanganLunasSet.has(w.id);
   }).length;
+
+  /** Status satu warga di tarikan terakhir — daftar & kartu "Anda".
+   *  Hadir = keadaan NORMAL (56 dari 69): cukup centang, tanpa pil. Pil dipakai
+   *  pengecualian saja supaya tak tenggelam di deretan pil hijau identik (varian
+   *  B dipilih user 1 Okt 2026). `berkata` menulis katanya: di kartu "Anda" tak
+   *  ada baris lain untuk menebak arti centang itu. */
+  const statusWarga = (id: string, berkata = false) => {
+    const st = absensiMap[id];
+    if (!lastTarikan) return <Tag tone="neutral" className="shrink-0">—</Tag>;
+    if (id === sbId) return <Tag tone="neutral" className="shrink-0">Sohibul Bait</Tag>;
+    if (st === 'hadir') {
+      return (
+        <span className={`shrink-0 inline-flex items-center justify-center text-emerald-700 dark:text-emerald-400 ${berkata ? 'gap-1 text-caption font-semibold' : 'w-6 h-6'}`}>
+          <Check className="w-4 h-4" aria-hidden="true" />
+          <span className={berkata ? '' : 'sr-only'}>Hadir</span>
+        </span>
+      );
+    }
+    if (st === 'titip') return <Tag tone="info" className="shrink-0"><Coins className="w-3 h-3" />Titip</Tag>;
+    return <Tag tone="danger" className="shrink-0"><X className="w-3 h-3" />Tidak</Tag>;
+  };
+  const saya = sayaId ? wargaList.find((w) => w.id === sayaId) : undefined;
 
   return (
     <div className="space-y-8 pb-2">
@@ -593,6 +629,19 @@ export default function JadwalWargaPage() {
             ]}
           />
 
+          {/* Baris milik sendiri lebih dulu: nama ke-26 dari 69 dulu harus dicari
+              tiap kali. Hanya kalau warga sudah memilih namanya di Kartu Saya. */}
+          {saya && lastTarikan && (
+            <div className="baris-lentur [--ubin:3.25rem] lift flex items-center gap-3 rounded-3xl border border-line bg-white px-5 py-3 dark:border-gray-800/60 dark:bg-gray-900">
+              <AvatarPeci nama={saya.nama} ukuran={10} sorot={saya.id === sbId} />
+              <div className="min-w-0 flex-1">
+                <p className="text-caption text-ink-faint dark:text-gray-400">Anda</p>
+                <p className="text-body font-semibold text-ink dark:text-gray-100 potong-lentur">{saya.nama}</p>
+              </div>
+              {statusWarga(saya.id, true)}
+            </div>
+          )}
+
           {/* Search */}
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -650,7 +699,6 @@ export default function JadwalWargaPage() {
               )
             ) : (
               filteredWarga.map((w, idx) => {
-                const st = absensiMap[w.id];
                 const isSb = w.id === sbId;
                 return (
                   <div
@@ -692,25 +740,7 @@ export default function JadwalWargaPage() {
                     {/* Nama */}
                     <p className="nama-lentur flex-1 text-body font-semibold text-gray-900 dark:text-gray-100 potong-lentur">{w.nama}</p>
                     {/* Badge — hadir / titip (iuran masuk) / tidak hadir */}
-                    {!lastTarikan ? (
-                      <Tag tone="neutral" className="shrink-0">—</Tag>
-                    ) : isSb ? (
-                      <Tag tone="neutral" className="shrink-0">Sohibul Bait</Tag>
-                    ) : st === 'hadir' ? (
-                      /* Hadir = keadaan NORMAL (56 dari 69): cukup centang, tanpa pil.
-                         Pil dipakai pengecualian saja (Tidak, Titip, Sohibul Bait)
-                         supaya yang perlu dilihat tak tenggelam di deretan pil
-                         hijau identik. Varian B dipilih user 1 Okt 2026. Kata
-                         "Hadir" tetap dibacakan pembaca layar. */
-                      <span className="shrink-0 inline-flex items-center justify-center w-6 h-6 text-emerald-700 dark:text-emerald-400">
-                        <Check className="w-4 h-4" aria-hidden="true" />
-                        <span className="sr-only">Hadir</span>
-                      </span>
-                    ) : st === 'titip' ? (
-                      <Tag tone="info" className="shrink-0"><Coins className="w-3 h-3" />Titip</Tag>
-                    ) : (
-                      <Tag tone="danger" className="shrink-0"><X className="w-3 h-3" />Tidak</Tag>
-                    )}
+                    {statusWarga(w.id)}
                   </div>
                 );
               })
@@ -757,14 +787,18 @@ export default function JadwalWargaPage() {
             <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
             <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
-              {kelompok.isi.map((t, idx) => {
+              {kelompokBulan(kelompok.isi).map((bulan, bi) => (
+              <div key={bulan.kunci}>
+              <KepalaBulan label={bulan.label} pertama={bi === 0} />
+              {bulan.isi.map((t, idx) => {
                 const isSelesai = t.status === 'selesai';
                 const lh = labelHariTarikan(t);
-                const isLast = idx === kelompok.isi.length - 1;
+                const isLast = idx === bulan.isi.length - 1;
+                const saya = !!sayaId && t.sohibul_bait_id === sayaId;
                 return (
                   <div
                     key={t.id}
-                    className={`rise flex items-center gap-2 px-4 py-4 [--di-l:4rem] ${!isLast ? 'divide-inset' : ''}`}
+                    className={`rise flex items-center gap-2 px-4 py-4 [--di-l:4rem] ${saya ? 'bg-brand-tint/50 dark:bg-brand-tint-gelap/40' : ''} ${!isLast ? 'divide-inset' : ''}`}
                   >
                     {/* Badge nomor = IDENTITAS, netral. Statusnya dulu ter-encode
                         tiga kali di baris ini: fill badge (brand vs abu), redupnya
@@ -787,9 +821,12 @@ export default function JadwalWargaPage() {
                         t.sohibul_bait?.status_aktif === false && <span className="text-rose-500 dark:text-rose-400 font-semibold">Sohibul nonaktif</span>,
                       ]} />
                     </div>
+                    {saya && <Tag tone="success" className="shrink-0">Anda</Tag>}
                   </div>
                 );
               })}
+              </div>
+              ))}
             </div>
             </section>
             ))}

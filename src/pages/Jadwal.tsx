@@ -12,7 +12,8 @@ import ErrorState from '../components/ErrorState';
 import FilterChips from '../components/FilterChips';
 import StatRow from '../components/StatRow';
 import LabelKelompok from '../components/LabelKelompok';
-import { kelompokJadwal } from '../lib/kelompokJadwal';
+import KepalaBulan from '../components/KepalaBulan';
+import { kelompokBulan, kelompokJadwal } from '../lib/kelompokJadwal';
 import { HeroStats } from '../components/HeroSaldo';
 import SectionTitle from '../components/SectionTitle';
 import Tag from '../components/Tag';
@@ -1131,7 +1132,6 @@ export default function JadwalPage() {
   const [loading, setLoading] = useState(!cached);
   const [error, setError] = useState(false);
   const [selectedTarikan, setSelectedTarikan] = useState<Tarikan | null>(null);
-  const [navigatingId, setNavigatingId] = useState<string | null>(null);
 
   /* Editor absensi menggantikan daftar di gulungan `window` yang SAMA (25 Des
      2026). Dulu ia terbuka dari atas hanya karena KEBETULAN: kerangka muatnya
@@ -1144,7 +1144,6 @@ export default function JadwalPage() {
   function bukaAbsensi(t: Tarikan) {
     haptic();
     posisiDaftar.current = window.scrollY;
-    setNavigatingId(t.id);
     setSelectedTarikan(t);
   }
   /* `useEffect`, BUKAN `useLayoutEffect`: editor mendaftar ke back-stack
@@ -1415,6 +1414,8 @@ export default function JadwalPage() {
             dari tangga huruf yang sama, jadi kartu tak turun saat data datang. */}
         <p className="text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-20 align-middle rounded-full skeleton" /></p>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          {/* Kepala bulan */}
+          <p className="px-4 pt-5 pb-1 text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-24 align-middle rounded-full skeleton" /></p>
           {[...Array(5)].map((_, i) => (
             <div key={i} className={`flex items-center gap-2 px-4 py-4 [--di-l:3.5rem] [--di-r:1rem] ${i < 4 ? 'divide-inset' : ''}`}>
               <div className="w-8 h-8 skeleton rounded-xl shrink-0" />
@@ -1447,9 +1448,12 @@ export default function JadwalPage() {
         <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
         <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
-          {kelompok.isi.map((t, idx) => {
+          {kelompokBulan(kelompok.isi).map((bulan, bi) => (
+          <div key={bulan.kunci}>
+          <KepalaBulan label={bulan.label} pertama={bi === 0} />
+          {bulan.isi.map((t, idx) => {
             const lh = labelHariTarikan(t);
-            const isLast    = idx === kelompok.isi.length - 1;
+            const isLast    = idx === bulan.isi.length - 1;
             const isSelesai = t.status === 'selesai';
             const isNext    = t.id === nextDijadwal?.id;
 
@@ -1507,7 +1511,6 @@ export default function JadwalPage() {
                         {isSelesai ? (
                           <button
                             onClick={() => bukaAbsensi(t)}
-                            disabled={navigatingId === t.id}
                             /* Nama IKUT NOMOR TARIKAN (30 Agu 2026). Sebelumnya
                                string tetap "Hitung Ulang", dan daftar ini punya
                                18 tarikan selesai — jadi 18 tombol dgn nama yang
@@ -1538,13 +1541,13 @@ export default function JadwalPage() {
                                cuma garisnya. */
                             className="w-11 h-11 rounded-xl text-ink-faint dark:text-gray-300 inline-flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 active:bg-gray-100 dark:active:bg-gray-800 active:scale-[0.97] transition cursor-pointer disabled:opacity-70"
                           >
-                            <RefreshCw className={`w-5 h-5 ${navigatingId === t.id ? 'animate-spin' : ''}`} />
+                            <RefreshCw className="w-5 h-5" />
                           </button>
                         ) : isNext ? (
                           // Giliran berikutnya = satu-satunya baris yang tombolnya BERLABEL.
                           <button
                             onClick={() => bukaAbsensi(t)}
-                            disabled={navigatingId === t.id}
+                            aria-label={`Proses tarikan #${t.nomor}`}
                             /* Di bawah 360px tombol ini jadi kotak 44px & labelnya
                                `sr-only` (26 Sep 2026): pil berlabel + tombol menu
                                menyisakan 53px untuk nama @320, dan "Carduki"
@@ -1559,38 +1562,18 @@ export default function JadwalPage() {
                                buruk daripada di 320px, yang sudah punya katupnya. */
                             className="btn-brand flex items-center justify-center gap-2 min-h-[44px] px-4 max-[389px]:px-3 max-[359px]:w-11 max-[359px]:px-0 text-caption active:scale-[0.97] active:opacity-90 transition duration-ketuk"
                           >
-                            {/* ▶, bukan ⟳: ⟳ milik "Hitung ulang" (tarikan selesai)
-                                dan pil ini dulu memakainya — satu-satunya tempat
-                                aturan "Play ≠ ⟳" di bawah dilanggar. ⟳ tetap muncul
-                                BERPUTAR selagi memproses, sama dgn tombol ikon. */}
-                            {navigatingId === t.id
-                              ? <RefreshCw className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4 animate-spin" />
-                              : <Play className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4" />}
-                            <span className="max-[359px]:sr-only">{navigatingId === t.id ? 'Memproses…' : 'Proses'}</span>
+                            {/* ▶, bukan ⟳: ⟳ milik "Hitung ulang". Tanpa keadaan
+                                "Memproses…" (27 Des 2026): editor menggantikan daftar
+                                di saat yang sama, jadi label itu tak pernah tampil —
+                                kecuali sesudah Kembali, saat penandanya tertinggal dan
+                                tombolnya mati sampai pindah tab. */}
+                            <Play className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4" />
+                            <span className="max-[359px]:sr-only">Proses</span>
                           </button>
-                        ) : (
-                          /* Tarikan terjadwal lain: tombol ikon saja. Pil berlabel di
-                             SETIAP baris memakan ±56px sehingga nama Sohibul tersisa
-                             138px @390 / 108px @360 dan nama panjang ("Nisan Nasrullah
-                             ( Icang )") terpotong — audit 29 Jul. Ikon Play ≠ ikon ⟳
-                             milik "Hitung Ulang" supaya dua aksi ini tak tertukar.
-                             POLOS (1 Okt 2026, varian B dipilih user): 50 ubin mint
-                             berderet bersaing dgn satu-satunya aksi yang relevan —
-                             pil "Proses" tarikan berikutnya. Area sentuh tetap 44px;
-                             isian hanya muncul saat hover. Ikonnya NETRAL sejak 26 Des
-                             2026: hijau di layar ini tinggal milik pil "Proses". */
-                          <button
-                            onClick={() => bukaAbsensi(t)}
-                            disabled={navigatingId === t.id}
-                            title="Proses tarikan"
-                            aria-label={`Proses tarikan #${t.nomor}`}
-                            className="w-11 h-11 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-ink-faint dark:text-gray-300 inline-flex items-center justify-center active:scale-[0.97] transition cursor-pointer disabled:opacity-70"
-                          >
-                            {navigatingId === t.id
-                              ? <RefreshCw className="w-5 h-5 animate-spin" />
-                              : <Play className="w-4 h-4" />}
-                          </button>
-                        )}
+                        ) : null /* Terjadwal lain: "Proses tarikan" ada di balik ⋮
+                             (27 Des 2026). 40 segitiga ▷ identik berderet untuk
+                             pekerjaan yang hanya sesekali dilakukan di luar giliran;
+                             kolom nama ikut bertambah 52px. */}
 
                         {/* Aksi sekunder (WA + Revisi) dilipat ke sheet →
                             baris tetap lega, nama Sohibul tak cepat terpotong.
@@ -1604,8 +1587,7 @@ export default function JadwalPage() {
                             /* Tanpa bingkai — alasan sama dgn "Hitung Ulang" di atas.
                                Di baris terjadwal ini justru paling terasa: dulu ada
                                DUA kotak sederajat bersebelahan (Play + ⋮) sehingga
-                               aksi utama baris tak punya penekanan. Kini hierarkinya
-                               terbaca: satu chip ber-tint (Play) + satu ikon tenang. */
+                               aksi utama baris tak punya penekanan. */
                             className="w-11 h-11 rounded-xl text-ink-faint dark:text-gray-300 inline-flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 active:bg-gray-100 dark:active:bg-gray-800 active:scale-[0.97] transition cursor-pointer"
                           >
                             <MoreVertical className="w-5 h-5" />
@@ -1621,6 +1603,8 @@ export default function JadwalPage() {
               </div>
             );
           })}
+          </div>
+          ))}
         </div>
         </section>
         ))}
@@ -1667,6 +1651,14 @@ export default function JadwalPage() {
             </h2>
             <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(rowTarikan.tanggal)}</p>
             <div className="space-y-2 mt-4">
+              {rowTarikan.status !== 'selesai' && rowTarikan.id !== nextDijadwal?.id && (
+                <button
+                  onClick={() => { setRowTarikan(null); bukaAbsensi(rowTarikan); }}
+                  className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold"
+                >
+                  <Play className="w-4 h-4" /> Proses tarikan
+                </button>
+              )}
               {rowTarikan.status !== 'selesai' && (
                 <button
                   onClick={() => {

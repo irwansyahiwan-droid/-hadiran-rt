@@ -13,12 +13,16 @@ import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
 import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
 import AvatarPeci from '../components/AvatarPeci';
+import BarisTarikanLunas from '../components/BarisTarikanLunas';
+import LabelKelompok from '../components/LabelKelompok';
 import EmptyState from '../components/EmptyState';
 import { useUmumkanHasil } from '../hooks/useUmumkanHasil';
 
 /* Kalimat layar kosong rekap tarikan — SATU sumber untuk `EmptyState` dan
    pengumuman pembaca layar `useUmumkanHasil` ("judul. keterangan"). */
 const KOSONG_FILTER = ['Tidak ada hasil', 'Tidak ada tarikan pada filter ini.'] as const;
+/** Sohibul Bait = 45.000 per pembayar; kas = 5.000 per pembayar → sohibul = kas × 9. */
+const KALI_SOHIBUL = 9;
 import ErrorState from '../components/ErrorState';
 import Odometer from '../components/Odometer';
 import Tag from '../components/Tag';
@@ -592,6 +596,158 @@ export default function KasHadiranPage() {
   // 1 Okt 2026). Syaratnya kembar dgn kartu saldo Beranda.
   const sudahSetor = totalSetor > 0 && saldo === 0;
 
+  const adaTalangan = (t: Tarikan) => (talanganMap[t.id]?.count ?? 0) > 0;
+  const rekapTalangan = displayTarikan.filter(adaTalangan);
+  const rekapLunas = displayTarikan.filter((t) => !adaTalangan(t));
+
+  /** ⋮ per tarikan (bendahara) — dipakai kartu maupun baris lunas. */
+  const tombolAksi = (t: Tarikan, posisi: string) => (
+    <button
+      onClick={() => { haptic(); setAksiTarikan(t); }}
+      disabled={processingId === t.id}
+      title="Aksi lainnya"
+      aria-label={`Aksi lainnya tarikan #${t.nomor}`}
+      className={`press ${posisi} inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors`}
+    >
+      {processingId === t.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <MoreVertical className="w-5 h-5" />}
+    </button>
+  );
+
+  /** Kartu penuh — hanya untuk tarikan yang talangannya belum beres. */
+  const kartuTarikan = (t: Tarikan) => {
+    const kasHadiran = t.total_terkumpul ?? 0;
+    const sohibulTerima = kasHadiran * KALI_SOHIBUL;
+    const talanganInfo = talanganMap[t.id] ?? { count: 0, total: 0 };
+    const pctHadir = Math.round((t.total_hadir / t.total_warga) * 100);
+
+    return (
+      <div
+        key={t.id}
+        className="rise lift bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 overflow-hidden"
+      >
+
+        {/* ── Timeline mini-header ─────────────────────── */}
+        {/* Nomor & tanggal = SATU baris teks (26 Des 2026). Dulu nomor
+            duduk di ubin 28px + titik abu, tepat di atas ubin inisial
+            44px: dua kotak hijau bertumpuk beda ukuran. Namanya kini
+            sama dgn yang dibuka saat diketuk ("Tarikan #30"). */}
+        <div className="kepala-tarikan flex items-center justify-between gap-3 px-5 pt-4 pb-3">
+          <MetaPisah
+            className="min-w-0 text-caption max-[389px]:text-micro angka-prosa text-ink-faint dark:text-gray-400"
+            bagian={[
+              <span className="font-semibold text-ink dark:text-gray-100">Tarikan #{t.nomor}</span>,
+              formatTanggal(t.tanggal),
+            ]}
+          />
+          <span className="inline-flex shrink-0 items-center gap-1">
+          {/* AMBER (27 Des 2026) = talangan di seluruh app: Beranda, halaman
+              Talangan, Alur Kas, PDF. Merah = uang keluar & galat. */}
+          <Tag tone="warning" className="angka-prosa">{talanganInfo.count} belum lunas</Tag>
+          {/* Batalkan & Hapus di balik ⋮ (27 Des 2026), pola baris Jadwal.
+              Dulu pita dua tombol di kaki TIAP kartu: 30 pasang aksi
+              merusak berjejer untuk pekerjaan yang jarang sekali.
+              `-my-3` = tinggi kepala kartu tak ikut 44px tombolnya. */}
+          {isBendahara && tombolAksi(t, '-my-3 -mr-3')}
+          </span>
+        </div>
+
+        {/* ── Focal row: penerima + amount (ketuk → detail) ─ */}
+        <button
+          onClick={() => openDetail(t)}
+          className="w-full flex items-start gap-3 pl-5 pr-4 pb-4 text-left cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50 dark:active:bg-gray-800/50 transition-colors"
+        >
+          <AvatarPeci nama={t.sohibul_bait?.nama ?? '?'} ukuran={11} />
+          <div className="flex-1 min-w-0">
+            {/* items-start + clamp 2 baris: nama panjang ("Saman Suryadi
+                (Mono)") dulu membungkus 2 baris sementara blok nominal
+                tetap center → nominal nyangkut di tengah nama & "Lihat
+                detail" terdorong keluar ritme. Sekarang nama & nominal
+                rata ATAS, apa pun panjang namanya. */}
+            {/* break-words: nama ber-nickname ("Saman Suryadi ( Mono )")
+                pecah per-token panjang di kolom ~115px sehingga butuh
+                3 baris lalu kena clamp — nickname-nya hilang padahal
+                itu yang dikenal warga. */}
+            {/* `data-ringkas` = pernyataan bahwa teks ini RINGKASAN
+                dan ada jalan ke teks utuhnya. Dibaca `audit:jarak-teks`,
+                yang TIDAK percaya begitu saja: penanda hanya berlaku
+                kalau elemennya benar-benar duduk di dalam kontrol yang
+                bisa diaktifkan (di sini tombol pembuka sheet Detail
+                tarikan), dan sapuan itu ikut MENGUKUR sheet tujuannya. */}
+            <p data-ringkas className="text-subtitle font-bold text-ink dark:text-gray-100 leading-tight line-clamp-2 break-words">
+              {t.sohibul_bait ? t.sohibul_bait.nama : <span className="font-medium text-ink-faint dark:text-gray-400">{SOHIBUL_KOSONG}</span>}
+            </p>
+            {/* Nominal di baris KEDUA, rata kanan, di SEMUA lebar
+                (30 Sep 2026) — pola yang sama dgn baris Talangan.
+                Dulu ia kolom kanan di ≥360px & baris keterangan di
+                <360px. Kolom kanan (~115px) menyisakan 113px untuk
+                nama 18px bold TEPAT di 360px (lebar Android umum):
+                16 dari 21 nama terlipat, kartu 170/192px berseling;
+                di 320px dulu 9 nama terbelah di tengah kata. Kini
+                nama dapat 238px @360 (0 terlipat, kartu rata 196px).
+                `flex-wrap`: di 320px (lebar WAJIB §1.4.10) label +
+                nominal + chevron tak muat sebaris di kolom 198px,
+                jadi nominal turun ke baris sendiri — bukan elipsis;
+                kartu tetap tak lebih tinggi dari sebelumnya. */}
+            {/* Baris "Lihat detail ›" DILEBUR ke sini (30 Sep 2026, kata
+                disetujui user): sebagai baris ketiga ia membuat 20 dari
+                21 kartu tumbuh 170 → 196px di 390px begitu nominal
+                pindah ke kolom nama. Kini chevron di ujung nominal
+                yang membawa affordance-nya: kartu 172px di semua lebar
+                (daftar 3.612px, sebelum 3.592 @390 · 3.922 @360).
+                Kalimatnya tetap ada untuk pembaca layar (`sr-only`),
+                jadi nama tombol masih menyebut apa yang dibukanya. */}
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2">
+              <span className="text-caption text-ink-faint dark:text-gray-400">Dapat Arisan</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                {/* Netral (bukan pos/+): uang ini KELUAR ke Sohibul, bukan kas masuk */}
+                <span className="font-display text-amount font-semibold tabular-nums text-ink dark:text-gray-100">
+                  {formatRupiahPlain(sohibulTerima)}
+                </span>
+                <ChevronRight className="w-4 h-4 shrink-0 text-gray-400" />
+              </span>
+            </div>
+            <span className="sr-only">Lihat detail</span>
+          </div>
+        </button>
+
+        {/* ── Progress bar + kas info ───────────────────── */}
+        {/* Garis tipis MENJOROK (`mx-5`, bukan selebar kartu) memisahkan
+            "siapa & berapa" dari "kas & kehadiran" (30 Sep 2026, varian
+            D pilihan user). Begitu "Lihat detail" dilebur ke chevron,
+            kartu 172px terbaca PADAT di HP nyata: nama 18px & nominal
+            17px berjarak 4px lalu langsung disusul baris Kas Hadiran.
+            Kini kepala `pb-3`, nama → nominal `mt-2`, lalu garis ini —
+            kartu 197px. Garis strip aksi bendahara di bawah sengaja
+            tetap selebar kartu: itu memisahkan TOMBOL, bukan isi. */}
+        <div className="mx-5 pt-4 pb-4 border-t border-line dark:border-gray-800">
+          <div className="flex items-center justify-between text-body text-ink-sub dark:text-gray-400 mb-2">
+            <span>
+              Kas Hadiran{' '}
+              <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100">{formatRupiahPlain(kasHadiran)}</span>
+            </span>
+            <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
+          </div>
+          <div
+            className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"
+            role="progressbar"
+            aria-valuenow={Math.round(Math.min(pctHadir, 100))}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Kehadiran tarikan #${t.nomor}`}
+          >
+            {/* emerald-600: fill informatif (role=progressbar) wajib ≥3:1
+                vs track gray-100 (WCAG 1.4.11) — emerald-400 cuma 1,8:1 */}
+            <div
+              className="h-full w-full origin-left batang-progres rounded-full transition-transform duration-rayakan ease-out"
+              style={{ transform: `scaleX(${Math.min(pctHadir, 100) / 100})` }}
+            />
+          </div>
+        </div>
+
+      </div>
+    );
+    };
+
   return (
     <>
       {/* TANPA `overflow-x-hidden` (25 Des 2026): ia memotong bayangan 32
@@ -942,162 +1098,33 @@ export default function KasHadiranPage() {
                   action={{ label: 'Reset filter', icon: RotateCcw, onClick: () => setHadiranFilter('semua') }}
                 />
               ) : (
-                displayTarikan.map((t) => {
-                  const kasHadiran = t.total_terkumpul ?? 0;
-                  // Sohibul Bait = 45.000 per pembayar; kas = 5.000 per pembayar → sohibul = kas × 9
-                  const sohibulTerima = kasHadiran * 9;
-                  const talanganInfo = talanganMap[t.id] ?? { count: 0, total: 0 };
-                  const pctHadir = Math.round((t.total_hadir / t.total_warga) * 100);
-
-                  return (
-                    <div
-                      key={t.id}
-                      className="rise lift bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 overflow-hidden"
-                    >
-
-                      {/* ── Timeline mini-header ─────────────────────── */}
-                      {/* Nomor & tanggal = SATU baris teks (26 Des 2026). Dulu nomor
-                          duduk di ubin 28px + titik abu, tepat di atas ubin inisial
-                          44px: dua kotak hijau bertumpuk beda ukuran. Namanya kini
-                          sama dgn yang dibuka saat diketuk ("Tarikan #30"). */}
-                      <div className="kepala-tarikan flex items-center justify-between gap-3 px-5 pt-4 pb-3">
-                        <MetaPisah
-                          className="min-w-0 text-caption max-[389px]:text-micro angka-prosa text-ink-faint dark:text-gray-400"
-                          bagian={[
-                            <span className="font-semibold text-ink dark:text-gray-100">Tarikan #{t.nomor}</span>,
-                            formatTanggal(t.tanggal),
-                          ]}
-                        />
-                        <span className="inline-flex shrink-0 items-center gap-1">
-                        {talanganInfo.count > 0 ? (
-                          /* AMBER (27 Des 2026) = talangan di seluruh app: Beranda, halaman
-                             Talangan, Alur Kas, PDF. Merah = uang keluar & galat. */
-                          <Tag tone="warning" className="angka-prosa">{talanganInfo.count} belum lunas</Tag>
-                        ) : (
-                          /* Lunas = keadaan BIASA, jadi tenang: teks + centang, tanpa
-                             pil (5 Okt 2026, varian C dipilih user). Pil hijau dulu
-                             muncul di ~19 dari 22 kartu dan bersaing dgn pil
-                             "N belum lunas" — satu-satunya yang perlu menonjol.
-                             Pola yang sama dgn Daftar Anggota: Hadir cukup centang,
-                             pil untuk pengecualian. */
-                          <span className="inline-flex items-center gap-1 text-caption font-semibold text-ink-faint dark:text-gray-400">
-                            <Check className="w-3 h-3" aria-hidden="true" />Lunas
-                          </span>
-                        )}
-                        {/* Batalkan & Hapus di balik ⋮ (27 Des 2026), pola baris Jadwal.
-                            Dulu pita dua tombol di kaki TIAP kartu: 30 pasang aksi
-                            merusak berjejer untuk pekerjaan yang jarang sekali.
-                            `-my-3` = tinggi kepala kartu tak ikut 44px tombolnya. */}
-                        {isBendahara && (
-                          <button
-                            onClick={() => { haptic(); setAksiTarikan(t); }}
-                            disabled={processingId === t.id}
-                            title="Aksi lainnya"
-                            aria-label={`Aksi lainnya tarikan #${t.nomor}`}
-                            className="press -my-3 -mr-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                          >
-                            {processingId === t.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <MoreVertical className="w-5 h-5" />}
-                          </button>
-                        )}
-                        </span>
-                      </div>
-
-                      {/* ── Focal row: penerima + amount (ketuk → detail) ─ */}
-                      <button
-                        onClick={() => openDetail(t)}
-                        className="w-full flex items-start gap-3 pl-5 pr-4 pb-4 text-left cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50 dark:active:bg-gray-800/50 transition-colors"
-                      >
-                        <AvatarPeci nama={t.sohibul_bait?.nama ?? '?'} ukuran={11} />
-                        <div className="flex-1 min-w-0">
-                          {/* items-start + clamp 2 baris: nama panjang ("Saman Suryadi
-                              (Mono)") dulu membungkus 2 baris sementara blok nominal
-                              tetap center → nominal nyangkut di tengah nama & "Lihat
-                              detail" terdorong keluar ritme. Sekarang nama & nominal
-                              rata ATAS, apa pun panjang namanya. */}
-                          {/* break-words: nama ber-nickname ("Saman Suryadi ( Mono )")
-                              pecah per-token panjang di kolom ~115px sehingga butuh
-                              3 baris lalu kena clamp — nickname-nya hilang padahal
-                              itu yang dikenal warga. */}
-                          {/* `data-ringkas` = pernyataan bahwa teks ini RINGKASAN
-                              dan ada jalan ke teks utuhnya. Dibaca `audit:jarak-teks`,
-                              yang TIDAK percaya begitu saja: penanda hanya berlaku
-                              kalau elemennya benar-benar duduk di dalam kontrol yang
-                              bisa diaktifkan (di sini tombol pembuka sheet Detail
-                              tarikan), dan sapuan itu ikut MENGUKUR sheet tujuannya. */}
-                          <p data-ringkas className="text-subtitle font-bold text-ink dark:text-gray-100 leading-tight line-clamp-2 break-words">
-                            {t.sohibul_bait ? t.sohibul_bait.nama : <span className="font-medium text-ink-faint dark:text-gray-400">{SOHIBUL_KOSONG}</span>}
-                          </p>
-                          {/* Nominal di baris KEDUA, rata kanan, di SEMUA lebar
-                              (30 Sep 2026) — pola yang sama dgn baris Talangan.
-                              Dulu ia kolom kanan di ≥360px & baris keterangan di
-                              <360px. Kolom kanan (~115px) menyisakan 113px untuk
-                              nama 18px bold TEPAT di 360px (lebar Android umum):
-                              16 dari 21 nama terlipat, kartu 170/192px berseling;
-                              di 320px dulu 9 nama terbelah di tengah kata. Kini
-                              nama dapat 238px @360 (0 terlipat, kartu rata 196px).
-                              `flex-wrap`: di 320px (lebar WAJIB §1.4.10) label +
-                              nominal + chevron tak muat sebaris di kolom 198px,
-                              jadi nominal turun ke baris sendiri — bukan elipsis;
-                              kartu tetap tak lebih tinggi dari sebelumnya. */}
-                          {/* Baris "Lihat detail ›" DILEBUR ke sini (30 Sep 2026, kata
-                              disetujui user): sebagai baris ketiga ia membuat 20 dari
-                              21 kartu tumbuh 170 → 196px di 390px begitu nominal
-                              pindah ke kolom nama. Kini chevron di ujung nominal
-                              yang membawa affordance-nya: kartu 172px di semua lebar
-                              (daftar 3.612px, sebelum 3.592 @390 · 3.922 @360).
-                              Kalimatnya tetap ada untuk pembaca layar (`sr-only`),
-                              jadi nama tombol masih menyebut apa yang dibukanya. */}
-                          <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2">
-                            <span className="text-caption text-ink-faint dark:text-gray-400">Dapat Arisan</span>
-                            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                              {/* Netral (bukan pos/+): uang ini KELUAR ke Sohibul, bukan kas masuk */}
-                              <span className="font-display text-amount font-semibold tabular-nums text-ink dark:text-gray-100">
-                                {formatRupiahPlain(sohibulTerima)}
-                              </span>
-                              <ChevronRight className="w-4 h-4 shrink-0 text-gray-400" />
-                            </span>
-                          </div>
-                          <span className="sr-only">Lihat detail</span>
-                        </div>
-                      </button>
-
-                      {/* ── Progress bar + kas info ───────────────────── */}
-                      {/* Garis tipis MENJOROK (`mx-5`, bukan selebar kartu) memisahkan
-                          "siapa & berapa" dari "kas & kehadiran" (30 Sep 2026, varian
-                          D pilihan user). Begitu "Lihat detail" dilebur ke chevron,
-                          kartu 172px terbaca PADAT di HP nyata: nama 18px & nominal
-                          17px berjarak 4px lalu langsung disusul baris Kas Hadiran.
-                          Kini kepala `pb-3`, nama → nominal `mt-2`, lalu garis ini —
-                          kartu 197px. Garis strip aksi bendahara di bawah sengaja
-                          tetap selebar kartu: itu memisahkan TOMBOL, bukan isi. */}
-                      <div className="mx-5 pt-4 pb-4 border-t border-line dark:border-gray-800">
-                        <div className="flex items-center justify-between text-body text-ink-sub dark:text-gray-400 mb-2">
-                          <span>
-                            Kas Hadiran{' '}
-                            <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100">{formatRupiahPlain(kasHadiran)}</span>
-                          </span>
-                          <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
-                        </div>
-                        <div
-                          className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"
-                          role="progressbar"
-                          aria-valuenow={Math.round(Math.min(pctHadir, 100))}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                          aria-label={`Kehadiran tarikan #${t.nomor}`}
-                        >
-                          {/* emerald-600: fill informatif (role=progressbar) wajib ≥3:1
-                              vs track gray-100 (WCAG 1.4.11) — emerald-400 cuma 1,8:1 */}
-                          <div
-                            className="h-full w-full origin-left batang-progres rounded-full transition-transform duration-rayakan ease-out"
-                            style={{ transform: `scaleX(${Math.min(pctHadir, 100) / 100})` }}
+                <>
+                  {/* Yang masih ada talangan = kartu penuh; yang sudah lunas = baris
+                      dalam satu kartu (27 Des 2026). Kata labelnya = kata chip filter. */}
+                  {rekapTalangan.length > 0 && (
+                    <section aria-labelledby={rekapLunas.length > 0 ? 'rekap-talangan' : undefined} className={`space-y-3 ${rekapLunas.length > 0 ? 'pt-2' : ''}`}>
+                      {rekapLunas.length > 0 && <LabelKelompok id="rekap-talangan">Ada Talangan</LabelKelompok>}
+                      {rekapTalangan.map(kartuTarikan)}
+                    </section>
+                  )}
+                  {rekapLunas.length > 0 && (
+                    <section aria-labelledby={rekapTalangan.length > 0 ? 'rekap-lunas' : undefined} className={`space-y-3 ${rekapTalangan.length > 0 ? 'pt-3' : ''}`}>
+                      {rekapTalangan.length > 0 && <LabelKelompok id="rekap-lunas">Lunas</LabelKelompok>}
+                      <div className="rise lift overflow-hidden rounded-3xl border border-line bg-white dark:border-gray-800/60 dark:bg-gray-900">
+                        {rekapLunas.map((t, i) => (
+                          <BarisTarikanLunas
+                            key={t.id}
+                            tarikan={t}
+                            diterima={(t.total_terkumpul ?? 0) * KALI_SOHIBUL}
+                            terakhir={i === rekapLunas.length - 1}
+                            onBuka={() => openDetail(t)}
+                            aksi={isBendahara ? tombolAksi(t, 'mr-1') : undefined}
                           />
-                        </div>
+                        ))}
                       </div>
-
-                    </div>
-                  );
-                })
+                    </section>
+                  )}
+                </>
               )}
             </div>
           </div>

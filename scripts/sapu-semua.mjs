@@ -291,7 +291,10 @@ const LANTAI = {
      produksi (satu tarikan baru diproses hari itu), bukan app. Garis dasar
      ini ikut data; lantai ~95%. */
   huruf:            [/populasi daun teks\s*:\s*(\d+)/, 5880],
-  'huruf-besar':    [/: (\d+) unsur/, 9100],
+  /* 9100 → 7970 (27 Des 2026): diukur berdampingan pada data yang sama, build
+     lama 9424 · baru 8388, layar tetap 34. Yang hilang isi 25 kartu tarikan
+     lunas (kini baris ringkas) + 40 ikon ▷ di Jadwal bendahara. */
+  'huruf-besar':    [/: (\d+) unsur/, 7970],
   /* 16 -> 20 layar (12 Sep 2026): sheet TUJUAN `data-ringkas` masuk populasi
      — syarat kedua penanda itu. Lantai ~95%. */
   potong:           [/A\. 390px[^:]*:\s*\d+ temuan \/ (\d+) layar/, 23],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kelompokJadwal } from './kelompokJadwal';
+import { kelompokBulan, kelompokJadwal } from './kelompokJadwal';
 import type { Tarikan } from './types';
 
 const t = (nomor: number, status: Tarikan['status']): Tarikan => ({
@@ -29,4 +29,16 @@ describe('kelompokJadwal', () => {
     expect(kelompokJadwal(asli).flatMap((k) => k.isi)).toHaveLength(asli.length);
     expect(asli).toEqual(salinan);
   });
+});
+
+describe('kelompokBulan', () => {
+  const pada = (nomor: number, tanggal: string): Tarikan => ({ ...t(nomor, 'dijadwalkan'), tanggal });
+
+  it('satu label per bulan, lintas tahun, tanpa mengubah urutan', () => {
+    const k = kelompokBulan([pada(1, '2026-12-26'), pada(2, '2027-01-01'), pada(3, '2027-01-31'), pada(4, '2027-02-06')]);
+    expect(k.map((b) => [b.label, b.isi.map((x) => x.nomor)]))
+      .toEqual([['Desember 2026', [1]], ['Januari 2027', [2, 3]], ['Februari 2027', [4]]]);
+  });
+
+  it('daftar kosong tetap kosong', () => expect(kelompokBulan([])).toEqual([]));
 });
