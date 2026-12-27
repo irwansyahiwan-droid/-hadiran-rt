@@ -10,8 +10,8 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#051911" />
 
-<link rel="icon" href="/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="/icon-192.png" />
+<link rel="icon" href="/logo-rt-46.jpg" type="image/jpeg" />
+<link rel="apple-touch-icon" href="/logo-rt-46.jpg" />
 
 <!-- OpenGraph & WhatsApp Preview Card -->
 <meta property="og:type" content="website" />
@@ -199,12 +199,37 @@
   }
 
   .eyebrow-gold {
-    font-size: 10.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 8px 17px 8px 9px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-size: clamp(12px, 3.4vw, 14px);
     font-weight: 800;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.11em;
+    line-height: 1.25;
     text-transform: uppercase;
-    color: var(--gold-mid);
-    margin-bottom: 8px;
+    color: #FFF9E6;
+    background: linear-gradient(135deg, rgba(232, 189, 91, 0.3) 0%, rgba(12, 58, 39, 0.94) 55%, rgba(232, 189, 91, 0.24) 100%);
+    border: 1.5px solid rgba(255, 245, 209, 0.78);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.48),
+      0 0 22px rgba(232, 189, 91, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+
+  .eyebrow-logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid #FFF5D1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   }
 
   .cover-heading {
@@ -372,14 +397,14 @@
     top: 52%;
     transform: translate(-50%, -50%);
     z-index: 9;
-    width: 68px;
-    height: 68px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 28%, #FFF4CC 0%, #E8BD5B 42%, #B58122 85%, #84590E 100%);
+    background: radial-gradient(circle at 32% 28%, #FFF6D6 0%, #E8BD5B 44%, #B58122 86%, #7C520C 100%);
     box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.6),
-      0 0 0 3px rgba(255, 245, 209, 0.35),
-      0 0 26px rgba(232, 189, 91, 0.55);
+      0 10px 28px rgba(0, 0, 0, 0.65),
+      0 0 0 3.5px rgba(255, 245, 209, 0.45),
+      0 0 30px rgba(232, 189, 91, 0.62);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -388,13 +413,13 @@
   }
 
   .wax-seal img {
-    width: 44px;
-    height: 44px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    object-fit: contain;
-    background: #ffffff;
-    padding: 3px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    object-fit: cover;
+    padding: 0;
+    border: 2.5px solid #FFF7DA;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
   }
 
   @keyframes sealPulse {
@@ -562,12 +587,13 @@
   }
 
   .brand-mini img {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: #fff;
-    padding: 2px;
-    border: 1px solid rgba(232, 189, 91, 0.5);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 0;
+    border: 1.5px solid rgba(255, 245, 209, 0.78);
+    box-shadow: 0 2px 10px rgba(232, 189, 91, 0.3);
   }
 
   .brand-mini-text { line-height: 1.2; }
@@ -662,12 +688,13 @@
   }
 
   .slide-kicker {
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 800;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--gold-mid);
-    margin-bottom: 6px;
+    color: #FFF2C2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    margin-bottom: 7px;
   }
 
   .slide-title {
@@ -973,7 +1000,10 @@
 <div class="app-shell">
   <!-- ══════════ LAYAR PEMBUKA: AMPLOP EMAS BERSEGEL 3D ══════════ -->
   <section id="cover-screen" aria-label="Pembukaan Kilas Balik 2026">
-    <p class="eyebrow-gold">KETUA RT &amp; STAFF MEMPERSEMBAHKAN</p>
+    <div class="eyebrow-gold">
+      <img class="eyebrow-logo" src="/logo-rt-46.jpg" alt="Logo RT 004/006" />
+      <span>KETUA RT &amp; STAFF MEMPERSEMBAHKAN</span>
+    </div>
     <h1 class="cover-heading serif gold-text">Kado Tahun Baru 2027</h1>
     <p class="cover-quote">“Ada kado kecil untuk kita semua: perjalanan dan laporan kas setahun ini.”</p>
 
@@ -989,7 +1019,7 @@
           <div class="envelope-flap-inner"></div>
         </div>
         <div class="wax-seal">
-          <img src="/icon-192.png" alt="Segel Logo RT 004/006" />
+          <img src="/logo-rt-46.jpg" alt="Segel Logo RT 004/006" />
         </div>
       </div>
     </div>
@@ -1022,7 +1052,7 @@
     </div>
     <div class="top-row">
       <div class="brand-mini">
-        <img src="/icon-192.png" alt="" />
+        <img src="/logo-rt-46.jpg" alt="Logo RT 004/006" />
         <div class="brand-mini-text">
           <div class="brand-mini-title">Kilas Balik 2026</div>
           <div class="brand-mini-sub">RT 004/006 · HadiranRT</div>
@@ -1806,36 +1836,66 @@
     g.lineWidth = 1.5;
     g.strokeRect(58, 58, W - 116, H - 116);
 
-    // Teks header
+    // Logo asli RT 46 di bagian atas kartu PNG
+    try {
+      const logoImg = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = '/logo-rt-46.jpg';
+      });
+      const r = 46;
+      const cx = W / 2, cy = 114;
+      g.save();
+      g.beginPath();
+      g.arc(cx, cy, r + 5, 0, Math.PI * 2);
+      g.fillStyle = '#E8BD5B';
+      g.fill();
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.clip();
+      g.drawImage(logoImg, cx - r, cy - r, r * 2, r * 2);
+      g.restore();
+    } catch {}
+
+    // Lencana menonjol: KETUA RT & STAFF MEMPERSEMBAHKAN
+    g.fillStyle = 'rgba(232, 189, 91, 0.22)';
+    g.strokeStyle = 'rgba(255, 245, 209, 0.78)';
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.roundRect(178, 178, W - 356, 54, 27);
+    g.fill();
+    g.stroke();
+
     g.textAlign = 'center';
-    g.fillStyle = '#E8BD5B';
-    g.font = '800 22px "Plus Jakarta Sans", sans-serif';
-    g.fillText('KETUA RT & STAFF MEMPERSEMBAHKAN', W / 2, 148);
+    g.fillStyle = '#FFF9E6';
+    g.font = '800 26px "Plus Jakarta Sans", sans-serif';
+    g.fillText('KETUA RT & STAFF MEMPERSEMBAHKAN', W / 2, 214);
 
     g.fillStyle = '#FFF5D1';
-    g.font = '700 68px "Fraunces", Georgia, serif';
-    g.fillText('Selamat Tahun Baru 2027', W / 2, 232);
+    g.font = '700 66px "Fraunces", Georgia, serif';
+    g.fillText('Selamat Tahun Baru 2027', W / 2, 298);
 
-    g.fillStyle = '#B2C6BA';
+    g.fillStyle = '#C7D8CE';
     g.font = '600 26px "Plus Jakarta Sans", sans-serif';
-    g.fillText('Kilas Balik & Laporan Kas 2026 · RT 004/006 Tanah Baru', W / 2, 286);
+    g.fillText('Kilas Balik & Laporan Kas 2026 · RT 004/006 Tanah Baru', W / 2, 344);
 
     // Kartu Saldo Utama
     g.fillStyle = 'rgba(14, 65, 43, 0.78)';
     g.strokeStyle = 'rgba(232, 189, 91, 0.55)';
     g.lineWidth = 2.5;
     g.beginPath();
-    g.roundRect(96, 350, W - 192, 240, 32);
+    g.roundRect(96, 384, W - 192, 214, 32);
     g.fill();
     g.stroke();
 
-    g.fillStyle = '#E8BD5B';
+    g.fillStyle = '#FFF2C2';
     g.font = '700 24px "Plus Jakarta Sans", sans-serif';
-    g.fillText('SALDO AKHIR KAS RT · PER 31 DESEMBER 2026', W / 2, 424);
+    g.fillText('SALDO AKHIR KAS RT · PER 31 DESEMBER 2026', W / 2, 448);
 
     g.fillStyle = '#FFF5D1';
     g.font = '700 84px "Fraunces", Georgia, serif';
-    g.fillText(rp(state.rtSaldoAkhir), W / 2, 526);
+    g.fillText(rp(state.rtSaldoAkhir), W / 2, 548);
 
     // 4 Baris rincian
     const rows = [
