@@ -792,9 +792,6 @@ export default function KasRTPage() {
         {!loading && (masukBulanIni > 0 || masukBulanLalu > 0) && (
           <SmartInsight label="Kas masuk bulan ini" current={masukBulanIni} previous={masukBulanLalu} />
         )}
-        </div>
-
-        <div className="space-y-3 empty:hidden">
 
         {/* Selama muat, dua blok di bawah (grafik & rekap) dulu bertinggi NOL lalu
             tiba-tiba ada — mendorong seluruh isi halaman 661px sekaligus (CLS
@@ -822,22 +819,18 @@ export default function KasRTPage() {
               <p className={`${TEKS_KERANGKA} text-body font-bold mb-2`}><TeksKerangka teks="Tren Saldo" bar="h-4 w-24" /></p>
               {/* 84px = tinggi default AreaTrend */}
               <div className="skeleton rounded-xl" style={{ height: 84 }} />
-              {/* Kaki dua-ujung: contoh berbentuk "Bln Thn · Rp…" supaya ia MELIPAT
-                  di lebar yang sama dgn aslinya (360px: dua baris). */}
+              {/* Kaki dua-ujung: bulan di atas, nominal di bawah — bentuk isinya. */}
               <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-micro font-semibold angka-prosa">
-                {/* Angka contoh = saldo NYATA buku ini (awal Jan 2026 & 17 Okt 2026),
-                    bukan nol: `angka-prosa` = angka proporsional ("0" jauh lebih
-                    lebar dari "1"), dan baris ini PAS-PASAN satu baris di 390px —
-                    contoh nol melipat di sana, contoh "8.130.000" melipat di WebKit
-                    padahal isinya tidak. Begitu saldo tumbuh satu digit, ia bisa
-                    meleset satu baris (~23px) — diterima, isinya sendiri ikut. */}
-                <span className={TEKS_KERANGKA}><TeksKerangka teks="Jan 2026 · Rp8.134.000" /></span>
-                <span className={TEKS_KERANGKA}><TeksKerangka teks="Okt 2026 · Rp16.352.000" /></span>
+                <span className={TEKS_KERANGKA}><TeksKerangka teks={<><span className="block">Jan 2026</span>Rp8.134.000</>} /></span>
+                <span className={TEKS_KERANGKA}><TeksKerangka teks={<><span className="block">Okt 2026</span>Rp16.352.000</>} /></span>
               </div>
             </div>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
-              <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
-                <p className={`${TEKS_KERANGKA} text-body font-bold`}><TeksKerangka teks="Masuk vs Keluar" bar="h-4 w-28" /></p>
+              <div className="mb-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className={`${TEKS_KERANGKA} text-body font-bold`}><TeksKerangka teks="Masuk vs Keluar" bar="h-4 w-28" /></p>
+                  <div className="text-micro"><span className={`${BAR_KERANGKA} h-3 w-24`} /></div>
+                </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {[3, 6, 12].map((p) => (
                     <span key={p} className="shrink-0 min-h-[44px] px-3 inline-flex items-center justify-center rounded-full text-caption font-semibold whitespace-nowrap bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang">
@@ -846,7 +839,6 @@ export default function KasRTPage() {
                   ))}
                 </div>
               </div>
-              <div className="text-micro mb-2"><span className={`${BAR_KERANGKA} h-3 w-32`} /></div>
               {/* 96px = tinggi area bar MonthlyBars, lalu baris label bulannya */}
               <div className="skeleton rounded-xl" style={{ height: 96 }} />
               <div className="mt-2 text-micro"><span className={`${BAR_KERANGKA} h-3 w-full`} /></div>
@@ -870,18 +862,30 @@ export default function KasRTPage() {
                   sekaligus (wajah angka 100% Sora; angka selalu tabular). Ia
                   lolos bertahun-tahun karena bersembunyi sbg "caption grafik",
                   padahal isinya saldo awal & akhir periode. */}
-              {/* Caption dua-ujung grafik tren (saldo awal & akhir periode).
+              {/* Caption dua-ujung grafik tren (saldo awal & akhir periode):
+                  bulan di atas, nominal di bawah (27 Des 2026). Sebaris "Jan 2026 ·
+                  Rp8.134.000" kurang 1px di 360px, jadi ujung kanan jatuh ke kiri.
                   `flex-wrap` sbg katup: di 200% kedua ujungnya butuh 162px
                   masing-masing dan mendorong halaman geser samping. */}
               <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-micro font-semibold angka-prosa text-ink-faint dark:text-gray-400">
-                <span>{trenAwal.label} · {maskRp(trenAwal.nilai, hidden, 4)}</span>
-                <span className="text-right">{trenAkhir.label} · {maskRp(trenAkhir.nilai, hidden, 4)}</span>
+                <span><span className="block">{trenAwal.label}</span>{maskRp(trenAwal.nilai, hidden, 4)}</span>
+                <span className="ml-auto text-right"><span className="block">{trenAkhir.label}</span>{maskRp(trenAkhir.nilai, hidden, 4)}</span>
               </div>
             </div>
             {monthly.length > 0 && (
               <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
-                <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
-                  <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100">Masuk vs Keluar</h2>
+                {/* Legenda menerangkan judulnya, jadi ia duduk di baris judul; chip
+                    periode di barisnya sendiri (27 Des 2026). Dulu chip melipat di
+                    390px dan legenda terjepit di antara chip & batang.
+                    Dot legenda = token `pos`/`neg`, sama dgn batang MonthlyBars. */}
+                <div className="mb-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100">Masuk vs Keluar</h2>
+                    <div className="flex items-center gap-3 text-micro font-semibold">
+                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-masuk" className="w-2 h-2 rounded-full bg-pos-fill dark:bg-pos-dark-fill" />Masuk</span>
+                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-keluar" className="w-2 h-2 rounded-full bg-neg-fill dark:bg-neg-dark-fill" />Keluar</span>
+                    </div>
+                  </div>
                   {/* `flex-wrap` di GRUP-nya, bukan cuma di induk: ketiga chip
                       `shrink-0`, jadi saat teks 200% grupnya sendiri melebar ke
                       369px (> viewport 360) dan induk yang sudah wrap tak bisa
@@ -910,13 +914,6 @@ export default function KasRTPage() {
                       </button>
                     ))}
                   </div>
-                </div>
-                {/* Dot legend sinkron warna bar MonthlyBars — kini token
-                    `pos`/`neg` (+ pasangan gelapnya), sama persis dgn warna
-                    nominal uang di kartu-kartu halaman ini. */}
-                <div className="flex items-center gap-2 text-micro font-semibold mb-2">
-                  <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-masuk" className="w-2 h-2 rounded-full bg-pos-fill dark:bg-pos-dark-fill" />Masuk</span>
-                  <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-keluar" className="w-2 h-2 rounded-full bg-neg-fill dark:bg-neg-dark-fill" />Keluar</span>
                 </div>
                 <MonthlyBars data={monthly} />
               </div>

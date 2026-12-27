@@ -443,13 +443,13 @@ export default function KelolaAnggota({ open, onClose }: Props) {
         {/* List */}
         {loading ? (
           // Skeleton MENCERMINKAN geometri list asli (satu kartu rounded-3xl +
-          // baris divide-inset, px-4 py-4, --di-l/--di-r sama) → tak ada "lompat"
+          // baris divide-inset, px-4 py-3, --di-l/--di-r sama) → tak ada "lompat"
           // saat skeleton → konten. Sebelumnya: 6 kartu rounded-2xl terpisah
           // (space-y-2) yang menyatu jadi satu kartu saat data datang — melanggar
           // standar anti-jump app (lihat BannerSkeleton di Beranda).
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className={`flex items-center gap-3 px-4 py-4 [--di-l:4.25rem] [--di-r:1rem] ${i < 7 ? 'divide-inset' : ''}`}>
+              <div key={i} className={`flex items-center gap-3 px-4 py-3 [--di-l:4.25rem] [--di-r:1rem] ${i < 7 ? 'divide-inset' : ''}`}>
                 <div className="w-10 h-10 rounded-xl skeleton shrink-0" />
                 <div className="flex-1 space-y-2">
                   <div className="h-4 skeleton rounded-lg w-3/5" />
@@ -485,10 +485,10 @@ export default function KelolaAnggota({ open, onClose }: Props) {
                    duduk di elemen yang SAMA dgn `content-visibility:auto`, persis
                    pola KasRT.tsx: animasi elemen itu sendiri tetap jalan, yang
                    dilewati cuma render ISI baris di luar layar.
-                   Tinggi cadangan = ISI tanpa py-4 (72 − 32 = 40). Nilai lama 76
+                   Tinggi cadangan = ISI tanpa py-3 (64 − 24 = 40). Nilai lama 76
                    menjadi 108px setelah padding → daftar 1.584px terlalu panjang
                    sampai digulir habis (17 Okt 2026). */
-                className={`rise w-full flex items-center gap-3 px-4 py-4 text-left [--di-l:4.25rem] [--di-r:1rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_40px] active:bg-gray-50 dark:active:bg-gray-800/60 transition-colors ${
+                className={`rise w-full flex items-center gap-3 px-4 py-3 text-left [--di-l:4.25rem] [--di-r:1rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_40px] active:bg-gray-50 dark:active:bg-gray-800/60 transition-colors ${
                   idx < filtered.length - 1 ? 'divide-inset' : ''
                 }`}
               >

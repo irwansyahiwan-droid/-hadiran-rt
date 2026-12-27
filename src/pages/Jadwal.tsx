@@ -440,19 +440,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         </button>
       </div>
 
-      {/* Filter — FilterChips bersama (pill), bukan grid kotak berbingkai buatan sendiri */}
-      <FilterChips
-        options={[
-          { id: 'semua', label: 'Semua' },
-          { id: 'hadir', label: 'Hadir' },
-          { id: 'titip', label: 'Titip' },
-          { id: 'belum', label: 'Tidak' },
-        ] as const}
-        value={filter}
-        onChange={setFilter}
-      />
-
-      {/* Search */}
+      {/* Cari dulu, baru filter — urutan yang sama dgn semua daftar lain (27 Des 2026). */}
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input
@@ -468,6 +456,18 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         />
         {search && <ClearButton onClick={() => setSearch('')} />}
       </div>
+
+      {/* Filter — FilterChips bersama (pill), bukan grid kotak berbingkai buatan sendiri */}
+      <FilterChips
+        options={[
+          { id: 'semua', label: 'Semua' },
+          { id: 'hadir', label: 'Hadir' },
+          { id: 'titip', label: 'Titip' },
+          { id: 'belum', label: 'Tidak' },
+        ] as const}
+        value={filter}
+        onChange={setFilter}
+      />
 
       {/* Warga list */}
       <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">

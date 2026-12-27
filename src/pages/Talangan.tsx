@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
-import { AlertTriangle, CheckCircle2, ChevronDown, RefreshCw, RotateCcw, Search, Trash2, MessageCircle, Eye, EyeOff } from 'lucide-react';
+import { AlertTriangle, ArrowLeftRight, CheckCircle2, ChevronDown, RefreshCw, RotateCcw, Search, Trash2, MessageCircle, Eye, EyeOff } from 'lucide-react';
 import ClearButton from '../components/ClearButton';
 import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useKembaliDariLatar, usePerTanggal } from '../lib/hooks';
 import { supabase } from '../lib/supabase';
@@ -576,6 +576,12 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
             Dana yang ditalangi bendahara dari Kas Hadiran untuk anggota yang tidak hadir di tarikan. Harus dilunasi sebelum tarikan berikutnya.
           </InfoTip>
         }
+        /* Satu-satunya tab yang dulu tak punya tombol muat ulang (27 Des 2026). */
+        actions={
+          <button onClick={() => load()} aria-label="Muat ulang" className="press -mr-4 w-11 h-11 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <RefreshCw className={`w-4 h-4 text-gray-500 dark:text-gray-400 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+        }
       />
 
       {/* Header card — di dalam CrossFade: sebelum data siap, totalBelumLunas=0
@@ -611,6 +617,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
            Kas RT. "Rp750.000" TANPA spasi — halaman ini satu-satunya yang dulu
            menulis `Rp ` berspasi, dan justru di nominal sebesar hero. */
         <HeroSaldo
+          icon={ArrowLeftRight}
           label="Total Talangan Belum Lunas"
           minHeight={HERO_MIN_H}
           measure={`Rp${totalBelumLunas.toLocaleString('id-ID')}`}

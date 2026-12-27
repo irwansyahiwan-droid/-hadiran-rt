@@ -440,6 +440,7 @@ export default function JadwalWargaPage() {
               margin `space-y` mengalahkan `mt-auto`. */}
           <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
             <p className="inline-flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
+              <CalendarDays className="h-4 w-4 shrink-0 text-white/80" />
               Tarikan Terakhir
               <InfoTip label="Tarikan" tone="onDark">
                 Satu putaran arisan. Tiap tarikan ada satu Sohibul Bait (penerima) yang menerima Rp45.000 dari tiap anggota lain, dipotong admin Rp60.000.

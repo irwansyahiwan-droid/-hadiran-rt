@@ -118,9 +118,11 @@ export default function TentangApp({ open, onClose }: Props) {
 
         {/* Pengurus */}
         <Section icon={Users} title="Struktur pengurus RT&nbsp;004/006">
-          <div className="space-y-2">
+          {/* Baris bergaris, bukan kotak di dalam kartu (27 Des 2026) — bentuk
+              daftar orang yang sama dgn halaman lain. */}
+          <div className="mt-4 list-inset [--di-l:3.25rem] [--di-r:0px]">
             {PENGURUS.map((p) => (
-              <div key={p.jabatan} className="flex items-center gap-3 rounded-2xl inset-soft p-3">
+              <div key={p.jabatan} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
                 <AvatarPeci nama={p.nama} ukuran={10} />
                 <div className="min-w-0">
                   <p className="text-micro font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">{p.jabatan}</p>
