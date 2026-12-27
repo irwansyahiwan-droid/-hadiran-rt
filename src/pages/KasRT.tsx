@@ -804,7 +804,10 @@ export default function KasRTPage() {
             kedua blok inilah yang tertinggal.
 
             Skeletonnya BERBENTUK isi aslinya (bukan slab abu setinggi tetap):
-            tinggi tetap akan salah begitu `sm:` mengubah grid jadi 2 kolom.
+            tinggi tetap akan salah begitu isinya melipat di layar sempit.
+            SATU kolom di semua layar (27 Des 2026): kolom isi berhenti di
+            512px, jadi `sm:` (lebar LAYAR) dulu menjejerkan dua kartu 234px di
+            laptop — lebih sempit dari HP mana pun, label melipat 5 baris.
             Dengan struktur yang sama, ia reflow persis seperti yang digantikan. */}
         {/* Kerangka grafik — dicetak ulang 17 Okt 2026: terukur @390px 392px
             lawan 459px isinya (judul bar 16px lawan kotak baris 23px, kaki &
@@ -814,7 +817,7 @@ export default function KasRTPage() {
             lebar, pelipatan & tinggi baris lahir dari mesin yang sama dgn isinya,
             jadi ikut lebar layar, font, dan setelan jarak teks. */}
         {loading && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-hidden="true">
+          <div className="space-y-3" aria-hidden="true">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <p className={`${TEKS_KERANGKA} text-body font-bold mb-2`}><TeksKerangka teks="Tren Saldo" bar="h-4 w-24" /></p>
               {/* 84px = tinggi default AreaTrend */}
@@ -853,7 +856,7 @@ export default function KasRTPage() {
 
         {/* Grafik tren saldo & masuk/keluar per bulan (periode 3/6/12) */}
         {!loading && list.length > 1 && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="space-y-3">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-2">Tren Saldo</h2>
               <AreaTrend points={saldoSeries} />
@@ -929,7 +932,7 @@ export default function KasRTPage() {
         {loading && (
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5" aria-hidden="true">
             <p className={`${TEKS_KERANGKA} text-body font-bold mb-3`}><TeksKerangka teks="Rekap per Kategori" bar="h-4 w-36" /></p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               {[REKAP_KERANGKA.masuk, REKAP_KERANGKA.keluar].map((opsi, k) => (
                 <div key={k} className="inset-soft rounded-xl p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -954,7 +957,7 @@ export default function KasRTPage() {
         {!loading && list.length > 0 && (
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
             <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-3">Rekap per Kategori</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               {/* Penerimaan */}
               <div className="inset-soft rounded-xl p-3">
                 {/* `flex-wrap`: katup pengaman yang hanya bekerja saat ruang

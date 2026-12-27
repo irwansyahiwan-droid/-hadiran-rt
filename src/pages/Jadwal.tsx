@@ -560,7 +560,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
           tombol & tepi layar (terlihat di simulator iPhone). Sinyal, kurva & durasi
           = BottomNav, jadi keduanya bergerak sebagai satu benda. */}
       <div
-        className="fixed left-0 right-0 px-4 z-fab"
+        className="fixed left-0 right-0 z-fab"
         style={{
           bottom: 'calc(4.5rem + env(safe-area-inset-bottom) + 1.75rem)',
           transform: navMenyingkir ? 'translate3d(0, 5.25rem, 0)' : 'translate3d(0, 0, 0)',
@@ -580,7 +580,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             maskImage: 'linear-gradient(to bottom, transparent, #000 3.5rem)',
           }}
         />
-        <div className="relative max-w-lg mx-auto space-y-2">
+        <div className="relative max-w-lg mx-auto px-4 space-y-2">
           <button
             onClick={() => { haptic(12); if (hadirCount === 0 && titipCount === 0) setTanyaKosong(true); else simpan(); }}
             disabled={saving || cancelling}
@@ -892,9 +892,9 @@ function EditTarikanModal({ tarikan, tarikanList, wargaList, onClose, onSaved }:
 
   return (
     <>
-    <div className="fixed inset-0 z-overlay flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-overlay flex items-end justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
-      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
+      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
@@ -1024,9 +1024,9 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
 
   return (
     <>
-    <div className="fixed inset-0 z-overlay flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-overlay flex items-end justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
-      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
+      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>

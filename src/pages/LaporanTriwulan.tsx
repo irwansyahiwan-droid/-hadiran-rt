@@ -62,7 +62,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
                 rose-500 jauh lebih terang dari `pos`/`neg` di baris yang sama,
                 jadi satu panel membawa dua hijau + dua merah — dilarang
                 DESIGN.stitch §7. Berkas ini terlewat waktu sweep kemarin. */}
-            <ArrowDownLeft className="w-3.5 h-3.5 text-pos dark:text-pos-dark" /> Masuk
+            <ArrowDownLeft className="shrink-0 w-3.5 h-3.5 text-pos dark:text-pos-dark" /> Masuk
           </span>
           {/* NOL tak punya arah (21 Okt 2026, disetujui user): tinta netral
               untuk Rp0, persis `formatRupiahArah` yang membuang tandanya.
@@ -79,7 +79,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
                 sama dgn panel Alur Kas Hadiran). Layarnya dulu merah tanpa
                 tanda: warga yang membandingkan layar dgn kartu di grup WA
                 melihat dua versi fakta yang sama. */}
-            <ArrowUpRight className={`w-3.5 h-3.5 ${keluarTransfer ? 'text-blue-700 dark:text-blue-400' : 'text-neg dark:text-neg-dark'}`} /> {keluarLabel}
+            <ArrowUpRight className={`shrink-0 w-3.5 h-3.5 ${keluarTransfer ? 'text-blue-700 dark:text-blue-400' : 'text-neg dark:text-neg-dark'}`} /> {keluarLabel}
           </span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${keluarTransfer || keluar === 0 ? NETRAL : 'text-neg dark:text-rose-400'}`}>{formatRupiahArah(keluar, '-')}</span>
         </div>
@@ -92,7 +92,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
         {talangan !== undefined && (
           <div className="flex items-center justify-between text-caption">
             <span className="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
-              <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark" /> Talangan belum lunas
+              <AlertTriangle className="shrink-0 w-3.5 h-3.5 text-warn dark:text-warn-dark" /> Talangan belum lunas
             </span>
             {/* Nominal ledger ini `shrink-0 whitespace-nowrap` (20 Okt 2026), resep
                 panel Alur Kas Hadiran: @320px "-Rp1.400.000" patah SESUDAH tanda
@@ -171,12 +171,12 @@ function LedgerKerangka({ atas, bawah }: { atas: number; bawah: number }) {
 
 function TriwulanKerangka() {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4 space-y-3">
+    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 space-y-3">
       <div>
         <p className="text-body"><span className={`${bar} h-4 w-36`} /></p>
         <p className="text-caption mt-0.5"><span className={`${bar} h-3 w-24`} /></p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className="space-y-2">
         {/* Kas Hadiran: Masuk, Setor → Belum disetor → Talangan. Kas RT: Masuk, Keluar → Saldo akhir. */}
         <LedgerKerangka atas={2} bawah={1} />
         <LedgerKerangka atas={2} bawah={0} />
@@ -386,7 +386,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
              putih 178px ber-DUA kolom — padahal (a) layar termuat dibuka hero
              HIJAU "Tutup Buku Sekarang" (253px @390), jadi kartu putih pertama
              duduk di tempat hero lalu bertukar warna; (b) ledger asli BERTUMPUK
-             di HP (`grid-cols-1 sm:grid-cols-2`) dan kartunya 478px, jadi kartu
+             di HP dan kartunya 478px, jadi kartu
              kedua turun 79px dan ketiga 383px saat data datang. Jaraknya
              `space-y-4`, sama dgn anak-anak `main` di layar termuat (dulu 3).
              Hero hanya tampil bila ada transaksi/tarikan — di RT yang berjalan
@@ -410,7 +410,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
           rows.map((r, idx) => (
             <div
               key={r.key}
-              className="rise bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-4 space-y-3"
+              className="rise bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -422,10 +422,10 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 )}
               </div>
 
-              {/* 1 kolom di HP (bukan 2): di 360px panel cuma 120px dalam, nominal
-                  7 digit + label "Keluar" tak muat → angka terpotong. Pola sama
-                  "Rekap per Kategori" Kas RT: grid-cols-1 sm:grid-cols-2. */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {/* SATU kolom di semua layar, seperti "Rekap per Kategori" Kas RT:
+                  kolom isi berhenti di 512px, jadi dua panel berjejer di laptop
+                  sama sempitnya dgn di HP dan labelnya menabrak nominal. */}
+              <div className="space-y-2">
                 <Ledger judul="Kas Hadiran" masuk={r.hadiranMasuk} keluar={r.hadiranSetor} keluarLabel="Setor ke Kas RT" keluarTransfer saldo={r.hadiranBelumSetor} saldoLabel="Belum disetor" talangan={r.hadiranTalangan} />
                 <Ledger judul="Kas RT" saldoAwal={r.rtSaldoAwal} masuk={r.rtMasuk} keluar={r.rtKeluar} saldo={r.rtSaldoAkhir} />
               </div>

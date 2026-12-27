@@ -137,12 +137,12 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
 
   return (
     <>
-    <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-modal flex items-end justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
       <div
         ref={dlg.panelRef}
         {...dlg.panelProps}
-        className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto"
+        className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto"
         style={drag.style}
       >
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
