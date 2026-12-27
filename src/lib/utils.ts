@@ -232,6 +232,19 @@ export function labelHariTarikan(t: { tanggal: string; status?: string | null },
   return null;
 }
 
+/** Kenapa saldo Kas Hadiran minus, dan jadi berapa kalau talangannya lunas
+ *  (27 Des 2026). Saldo minus DISENGAJA — talangan ditutup penuh dari kas —
+ *  tapi layar dulu cuma berkata "Defisit" tanpa sebab. Menyebut talangan sbg
+ *  sebabnya hanya bila melunasinya memang membuat saldo tak minus lagi.
+ *  `null` = tak ada talangan, tak ada yang perlu diterangkan. */
+export function kalimatSaldoTalangan(saldo: number, talangan: number, tulis: (n: number) => string = formatRupiahBertanda): string | null {
+  if (talangan <= 0) return null;
+  const nanti = saldo + talangan;
+  const jadi = `saldo jadi\u00A0${tulis(nanti)}.`;
+  if (saldo < 0 && nanti >= 0) return `Saldo minus karena talangan belum lunas. Kalau semua lunas, ${jadi}`;
+  return `Kalau semua talangan lunas, ${jadi}`;
+}
+
 export function formatTanggal(dateStr: string): string {
   const date = new Date(dateStr);
   return tanggalUtuh(date.toLocaleDateString('id-ID', {

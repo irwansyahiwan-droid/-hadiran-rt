@@ -43,7 +43,7 @@ export function buildKasHadiranExcel(
   const ringkasan: [string, number, 'pos' | 'neg' | 'warn' | 'ink'][] = [
     ['Kas Hadiran Terkumpul', stats.totalKasTerkumpul, 'ink'],
     ['Talangan Belum Lunas', -stats.totalTalanganBelum || 0, 'warn'],
-    ['Setoran ke Kas Besar RT', -stats.totalSetor || 0, 'ink'],
+    ['Setoran ke Kas RT', -stats.totalSetor || 0, 'ink'],
     ['Saldo Kas Hadiran', stats.saldo, stats.saldo < 0 ? 'neg' : 'pos'],
   ];
   ringkasan.forEach(([label, val, tone], i) => {

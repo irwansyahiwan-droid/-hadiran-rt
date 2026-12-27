@@ -32,6 +32,7 @@
 //               probe tak membaca kartunya (populasi baru wajib terbukti bergigi).
 import { webkit, chromium } from 'playwright';
 import { newCtx, loginWarga, gotoTab, openMenuItem, closeLayer } from './lib/audit-harness.mjs';
+import { lewatiTanyaTanggal } from './lib/tanya-tanggal.mjs';
 import { pilihKartuWarga, tungguDaftarKartu } from './lib/kartu-warga.mjs';
 
 const APP = process.env.CAP_URL || 'http://localhost:5199';
@@ -173,6 +174,7 @@ for (const [mn, mesin] of [['webkit', webkit], ['chromium', chromium]]) {
           await catat('absensi');
           const sebelum = tulisLokal;
           await simpan.click();
+          await lewatiTanyaTanggal(page);
           await page.getByRole('button', { name: /Bagikan PNG/ }).first().waitFor({ timeout: 20000 });
           await page.waitForTimeout(3500);   // animasi perayaan habis
           if (tulisLokal === sebelum) cacat.push(`${mn} ${lebar} ${peran}: simpan absensi tak memicu satu tulis pun`);

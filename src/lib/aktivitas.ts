@@ -112,6 +112,10 @@ export function formatWaktu(dateStr: string): string {
   });
 }
 
+const hariKalender = (dari: Date, ke: Date) => Math.round(
+  (Date.UTC(ke.getFullYear(), ke.getMonth(), ke.getDate()) - Date.UTC(dari.getFullYear(), dari.getMonth(), dari.getDate())) / 86400000,
+);
+
 export function formatWaktuRelatif(dateStr: string): string {
   const diff = Date.now() - new Date(dateStr).getTime();
   const m = Math.floor(diff / 60000);
@@ -119,7 +123,9 @@ export function formatWaktuRelatif(dateStr: string): string {
   if (m < 60) return `${m} menit lalu`;
   const h = Math.floor(m / 60);
   if (h < 24) return `${h} jam lalu`;
-  const hari = Math.floor(h / 24);
+  /* Hari KALENDER, bukan kelipatan 24 jam: kejadian 24 Des malam dibaca 27 Des
+     pagi dulu berbunyi "2 hari lalu" (27 Des 2026). */
+  const hari = hariKalender(new Date(dateStr), new Date());
   if (hari < 7) return `${hari} hari lalu`;
   return formatWaktu(dateStr);
 }

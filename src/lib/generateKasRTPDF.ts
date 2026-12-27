@@ -84,7 +84,7 @@ export function buildKasRTPDF(list: KasRT[], stats: KasRTStats): { doc: jsPDF; f
      judulnya sendiri, salah satunya akan menyimpang tanpa ada yang tahu. */
   const IDENT = {
     title: 'Laporan Pertanggungjawaban Kas RT',
-    subtitle: `Kas Besar RT 004/006 Tanah Baru, Beji, Depok${periode}`,
+    subtitle: `Kas RT 004/006 Tanah Baru, Beji, Depok${periode}`,
   };
   let Y = drawMasthead(doc, { W, M, docCode, tanggalCetak, ...IDENT }, SK);
 

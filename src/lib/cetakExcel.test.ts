@@ -133,7 +133,7 @@ describe('Excel Kas Hadiran — isi workbook', () => {
   it('ARAH UANG dibawa TANDA: talangan & setoran negatif', () => {
     const ws = wbOf().getWorksheet('Ringkasan')!;
     expect(angka(ws, 6, 2), 'Talangan Belum Lunas wajib negatif').toBeLessThan(0);
-    expect(angka(ws, 7, 2), 'Setoran ke Kas Besar RT wajib negatif').toBeLessThan(0);
+    expect(angka(ws, 7, 2), 'Setoran ke Kas RT wajib negatif').toBeLessThan(0);
   });
 
   it('LINTAS-SHEET: kolom Kas Terkumpul menjumlah tepat ke Ringkasan', () => {
@@ -208,7 +208,7 @@ describe('Excel — satuan & arah uang', () => {
     /* Sama dgn PDF & layar: talangan amber (`warn`), setoran NETRAL (`ink`).
        Uji ini dulu mengunci kebalikannya — ikut tertinggal saat PDF diperbaiki. */
     expect(tinta(sum, 6, 2), 'Talangan Belum Lunas = warn').toBe('75320B');
-    expect(tinta(sum, 7, 2), 'Setoran ke Kas Besar RT = netral').toBe('07160D');
+    expect(tinta(sum, 7, 2), 'Setoran ke Kas RT = netral').toBe('07160D');
   });
 
   it('KONTROL: kolom bukan-uang TIDAK diwarnai', () => {

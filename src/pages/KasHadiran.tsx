@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
-import { FileText, RefreshCw, RotateCcw, ArrowUpRight, Trash2, TrendingUp, AlertTriangle, Check, Coins, Download, ChevronRight, X, Wallet, Share2, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { FileText, RefreshCw, RotateCcw, ArrowUpRight, Trash2, TrendingUp, AlertTriangle, Check, Coins, Download, ChevronRight, X, Wallet, Share2, Eye, EyeOff, Loader2, MoreVertical } from 'lucide-react';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import FilterChips from '../components/FilterChips';
 import InfoTip from '../components/InfoTip';
@@ -30,7 +30,7 @@ import { supabase } from '../lib/supabase';
 import { bacaSemuaRes } from '../lib/bacaSemua';
 import { getPageCache, setPageCache } from '../lib/pageCache';
 import { useAuthContext } from '../context/AuthContext';
-import { formatRupiahPlain, formatTanggal, haptic, hitungSaldoHadiran, maskRp, tanggalHariIni, formatRupiahBertanda, formatRupiahArah, namaSohibul, SOHIBUL_KOSONG } from '../lib/utils';
+import { formatRupiahPlain, formatTanggal, haptic, hitungSaldoHadiran, maskRp, tanggalHariIni, formatRupiahBertanda, formatRupiahArah, kalimatSaldoTalangan, namaSohibul, SOHIBUL_KOSONG } from '../lib/utils';
 import CrossFade from '../components/CrossFade';
 import HeroSaldo, { HeroAction } from '../components/HeroSaldo';
 import PageHeader from '../components/layout/PageHeader';
@@ -68,7 +68,7 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
   const drag = useDragDismiss(onClose, { cegahTutup: jaga.cegahTutup });
   // Semua jalur tutup (backdrop, Batal, Escape, Back HP) lewat jaga.mintaTutup → tanya/meluncur.
   useBackDismiss(jaga.backAktif, jaga.mintaTutup);
-  const dlg = useDialog(true, { onClose: jaga.mintaTutup, label: 'Setor ke Kas Besar RT' });
+  const dlg = useDialog(true, { onClose: jaga.mintaTutup, label: 'Setor ke Kas RT' });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -95,7 +95,7 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
         <div>
-          <h2 className="text-balance text-subtitle font-bold text-ink dark:text-gray-100">Setor ke Kas Besar RT</h2>
+          <h2 className="text-balance text-subtitle font-bold text-ink dark:text-gray-100">Setor ke Kas RT</h2>
           <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">
             {/* Saldo BERTANDA & berwarna sesuai tandanya (19 Okt 2026): dulu
                 `formatRupiahPlain` (Math.abs) + hijau tetap → "Rp450.000" hijau
@@ -186,11 +186,11 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
 const HERO_H_CLS = 'min-h-[173px]';
 
 /* Lantai tinggi kartu "Alur Kas Hadiran" — SATU sumber utk kerangka & kartu asli,
-   pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 270px @390, dan tumbuh sendiri
-   ke 317px @<=360 saat baris melipat. Karena `min-height`, angka terkecil yang benar.
+   pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 314px @390, dan tumbuh sendiri
+   ke 337px @360 & 378px @320 saat baris melipat. Karena `min-height`, angka terkecil yang benar.
    WAJIB diukur ulang tiap baris kartu ini bertambah/berkurang — selisihnya langsung
    jadi CLS (`audit:lompat`). */
-const ALUR_MIN_H = 270;
+const ALUR_MIN_H = 314;
 
 interface KasHadiranCache {
   transaksi: TransaksiKas[];
@@ -231,6 +231,11 @@ export default function KasHadiranPage() {
   const [detailHadir, setDetailHadir] = useState<{ id: string; nama: string }[]>([]);
   const [detailTitip, setDetailTitip] = useState<{ id: string; nama: string }[]>([]);
   const [detailTidak, setDetailTidak] = useState<{ id: string; nama: string; lunas: boolean }[]>([]);
+  /** Tarikan yang menu ⋮-nya terbuka (Batalkan / Hapus, khusus bendahara). */
+  const [aksiTarikan, setAksiTarikan] = useState<Tarikan | null>(null);
+  const aksiDrag = useDragDismiss(() => setAksiTarikan(null));
+  useBackDismiss(aksiTarikan !== null, aksiDrag.dismiss);
+  const aksiDlg = useDialog(aksiTarikan !== null, { onClose: aksiDrag.dismiss, label: 'Aksi tarikan' });
   const detailDrag = useDragDismiss(() => setDetailTarikan(null));
   useBackDismiss(detailTarikan !== null, detailDrag.dismiss);
   const detailDlg = useDialog(detailTarikan !== null, { onClose: detailDrag.dismiss, label: 'Detail tarikan' });
@@ -558,6 +563,7 @@ export default function KasHadiranPage() {
   }
 
   const hidden = useHideAmount();
+  const penjelasanSaldo = kalimatSaldoTalangan(saldo, totalTalanganBelum, (n) => maskRp(formatRupiahBertanda(n), hidden, 4));
 
   // Rincian pendapatan tarikan yang sedang dibuka — rumus WAJIB sinkron dgn
   // generatePendapatanPDF.ts (Rp45.000/pembayar → Sohibul, potongan admin Rp60.000;
@@ -765,6 +771,11 @@ export default function KasHadiranPage() {
                 <div className="skeleton h-4 w-24 rounded-full" />
                 <div className="skeleton h-5 w-28 rounded-full" />
               </div>
+              {/* Kalimat "Kalau semua lunas…" — dua baris di 320–390px. */}
+              <div className="mt-2 h-[36px] space-y-2 pt-1">
+                <div className="skeleton h-2.5 w-full rounded-full" />
+                <div className="skeleton h-2.5 w-2/3 rounded-full" />
+              </div>
             </div>
           }
         >
@@ -800,7 +811,7 @@ export default function KasHadiranPage() {
                 ini mencetak "-" sendirian di satu baris dan "Rp6.195.000" di
                 baris bawahnya — uang yang terbaca tanpa tandanya. Dgn data
                 ×100 (`EKSTREM=1`) patahnya sudah terjadi di 360px. Yang kini
-                mengalah LABELNYA ("Setoran ke Kas / Besar"), bukan angkanya —
+                mengalah LABELNYA ("Setoran ke / Kas RT"), bukan angkanya —
                 aturan yang sama dgn `truncate` nominal: angka yang membungkus
                 lebih buruk daripada kata yang membungkus. */}
             <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
@@ -839,7 +850,7 @@ export default function KasHadiranPage() {
                     dipakai pil "WARGA") + pasangan blue-400 di gelap, supaya ia
                     tak lagi jadi titik paling menyala di panel. */}
                 <ArrowUpRight className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                <span className="text-body text-balance text-ink-sub dark:text-gray-400">Setoran ke Kas Besar</span>
+                <span className="text-body text-balance text-ink-sub dark:text-gray-400">Setoran ke Kas RT</span>
               </div>
               {/* Nominal NETRAL, bukan biru: DESIGN.stitch §2 mengunci Setor Blue
                   sebagai sinyal STATUS (hero Kas Hadiran) — biru tak boleh
@@ -862,6 +873,9 @@ export default function KasHadiranPage() {
                 {maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 4)}
               </span>
             </div>
+            {penjelasanSaldo && (
+              <p className="text-pretty text-caption leading-snug text-ink-sub dark:text-gray-400">{penjelasanSaldo}</p>
+            )}
           </div>
         </div>
         </CrossFade>
@@ -946,7 +960,7 @@ export default function KasHadiranPage() {
                           duduk di ubin 28px + titik abu, tepat di atas ubin inisial
                           44px: dua kotak hijau bertumpuk beda ukuran. Namanya kini
                           sama dgn yang dibuka saat diketuk ("Tarikan #30"). */}
-                      <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
+                      <div className="kepala-tarikan flex items-center justify-between gap-3 px-5 pt-4 pb-3">
                         <MetaPisah
                           className="min-w-0 text-caption max-[389px]:text-micro angka-prosa text-ink-faint dark:text-gray-400"
                           bagian={[
@@ -954,6 +968,7 @@ export default function KasHadiranPage() {
                             formatTanggal(t.tanggal),
                           ]}
                         />
+                        <span className="inline-flex shrink-0 items-center gap-1">
                         {talanganInfo.count > 0 ? (
                           /* AMBER (27 Des 2026) = talangan di seluruh app: Beranda, halaman
                              Talangan, Alur Kas, PDF. Merah = uang keluar & galat. */
@@ -969,6 +984,22 @@ export default function KasHadiranPage() {
                             <Check className="w-3 h-3" aria-hidden="true" />Lunas
                           </span>
                         )}
+                        {/* Batalkan & Hapus di balik ⋮ (27 Des 2026), pola baris Jadwal.
+                            Dulu pita dua tombol di kaki TIAP kartu: 30 pasang aksi
+                            merusak berjejer untuk pekerjaan yang jarang sekali.
+                            `-my-3` = tinggi kepala kartu tak ikut 44px tombolnya. */}
+                        {isBendahara && (
+                          <button
+                            onClick={() => { haptic(); setAksiTarikan(t); }}
+                            disabled={processingId === t.id}
+                            title="Aksi lainnya"
+                            aria-label={`Aksi lainnya tarikan #${t.nomor}`}
+                            className="press -my-3 -mr-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                          >
+                            {processingId === t.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <MoreVertical className="w-5 h-5" />}
+                          </button>
+                        )}
+                        </span>
                       </div>
 
                       {/* ── Focal row: penerima + amount (ketuk → detail) ─ */}
@@ -1064,79 +1095,6 @@ export default function KasHadiranPage() {
                         </div>
                       </div>
 
-                      {/* ── Actions ──────────────────────────────────
-                          PDF pendapatan tersedia untuk semua (termasuk warga);
-                          Absensi, Batalkan & Hapus khusus bendahara. */}
-                      {/* Aksi kartu dulu tak punya WAJAH tombol: `text-caption`
-                          `text-ink-sub` `font-medium` + ikon 14px = seberat teks
-                          caption, tanpa `.press`, tanpa haptic. Padahal ini
-                          berulang di 13 kartu, jadi tiap kartu berakhir dgn
-                          strip yang terbaca sebagai label, bukan aksi. Kini:
-                          aksi bersama (PDF, dipakai warga juga) memakai kosakata
-                          tautan app — `text-brand-link font-semibold`, sama dgn
-                          footer "Lihat semua" Beranda; aksi bendahara tetap
-                          netral (hierarki) tapi ikut dapat .press + ukuran ramp
-                          `text-caption` biar terbaca warga lansia. */}
-                      {/* Ketiga label WAJIB `whitespace-nowrap`. Terukur di 360px:
-                          strip ini butuh 324px sedangkan ruang isinya cuma 286px
-                          (lebar kartu 326 − padding px-5), jadi flexbox menyusutkan
-                          tombol sampai labelnya PECAH DUA BARIS ("PDF /
-                          Pendapatan"). Cacat itu tak pernah terlihat dari ukuran
-                          karena `min-h-[44px]` menahan tinggi tombol tetap 44px —
-                          hanya screenshot elemen yang sezaman dgn rect yang
-                          menunjukkannya. Label dipendekkan ke "PDF" (ikon dokumen +
-                          konteks kartu tarikan sudah membawa sisa maknanya; kalimat
-                          penuh pindah ke aria-label supaya pembaca layar tak ikut
-                          kehilangan) → butuh turun ke 245px: muat, sisa 41px. */}
-                      {/* Pita aksi kartu — kini HANYA bendahara (Batalkan + Hapus).
-                          "PDF" pendapatan pindah ke kaki sheet detail tarikan
-                          (28 Sep 2026, keputusan user dari laporan kritik 21 Sep):
-                          di tab warga pita ini dulu cuma berisi SATU tombol "PDF",
-                          jadi daftar berjejer ±20 tombol identik — derau & salah
-                          ketuk. Sheet detail memang sudah memuat kartu "Pendapatan
-                          Sohibul Bait", jadi di sanalah PDF-nya berkumpul. Tinggi
-                          tombol tetap 44px (§2.5.8). */}
-                      {isBendahara && (
-                      <div className="flex items-center gap-x-3 px-5 pb-2 pt-2 border-t border-line dark:border-gray-800">
-                        {isBendahara && (
-                          <button
-                            onClick={() => { haptic(); handleBatalkanClick(t); }}
-                            disabled={processingId === t.id}
-                            /* Nama IKUT NOMOR (30 Agu 2026). Teks terlihatnya
-                               "Batalkan" saja, dan daftar ini punya 18 tarikan
-                               selesai — jadi 18 aksi MERUSAK dgn nama identik
-                               bagi yang memakai pembaca layar atau Voice Control.
-                               Kedua tetangganya di baris yang SAMA sudah bernomor
-                               (`Unduh PDF pendapatan tarikan #N`, `Hapus tarikan
-                               #N`); yang di TENGAH terlewat — pengulangan persis
-                               kasus "Hitung Ulang" di Jadwal (308559a).
-                               Kata-katanya bukan karangan baru: dialog
-                               konfirmasinya sendiri sudah berbunyi "Batalkan
-                               hasil Tarikan #N". Teks terlihat tak berubah, dan
-                               nama barunya MEMUAT teks itu → §2.5.3 aman. */
-                            aria-label={`Batalkan hasil tarikan #${t.nomor}`}
-                            className="press flex items-center gap-2 min-h-[44px] -ml-2 px-2 rounded-lg text-caption font-semibold whitespace-nowrap transition-colors mati-teks text-ink-sub dark:text-gray-400 hover:bg-gray-50 hover:text-warn dark:hover:bg-gray-800/60"
-                          >
-                            <RotateCcw className={`w-4 h-4 ${processingId === t.id ? 'animate-spin' : ''}`} />
-                            Batalkan
-                          </button>
-                        )}
-                        {isBendahara && (
-                          <button
-                            onClick={() => handleHapusClick(t)}
-                            disabled={processingId === t.id}
-                            aria-label={`Hapus tarikan #${t.nomor}`}
-                            /* dark:text-gray-400, BUKAN gray-500: gray-500 di atas
-                               gray-900 cuma 3,67:1 — ketangkap audit kontras deep
-                               sbg satu-satunya cacat fill nyata dari 1842 sampel. */
-                            className="press flex items-center gap-2 min-h-[44px] -mr-2 px-2 rounded-lg text-caption font-semibold whitespace-nowrap ml-auto transition-colors mati-teks text-ink-faint dark:text-gray-400 hover:bg-gray-50 hover:text-neg dark:hover:bg-gray-800/60"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                            Hapus
-                          </button>
-                        )}
-                      </div>
-                      )}
                     </div>
                   );
                 })
@@ -1169,6 +1127,43 @@ export default function KasHadiranPage() {
           onSave={handleSetor}
           onClose={() => setShowModal(false)}
         />
+      )}
+
+      {/* Menu ⋮ kartu tarikan — kembaran sheet "Aksi tarikan" di Jadwal. Kedua
+          aksinya tetap berhenti di dialog ketik-ulang di bawah. */}
+      {aksiTarikan && (
+        <div className="fixed inset-0 z-overlay flex items-end" onClick={aksiDrag.dismiss}>
+          <div className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${aksiDrag.dismissing ? 'sheet-backdrop-out' : ''}`} />
+          <div
+            ref={aksiDlg.panelRef}
+            {...aksiDlg.panelProps}
+            className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet"
+            onClick={(e) => e.stopPropagation()}
+            style={aksiDrag.style}
+          >
+            <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...aksiDrag.handlers}>
+              <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
+            </div>
+            <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug">
+              Tarikan #{aksiTarikan.nomor} · {namaSohibul(aksiTarikan)}
+            </h2>
+            <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(aksiTarikan.tanggal)}</p>
+            <div className="space-y-2 mt-4">
+              <button
+                onClick={() => { haptic(); setAksiTarikan(null); handleBatalkanClick(aksiTarikan); }}
+                className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold pilihan-hover"
+              >
+                <RotateCcw className="w-4 h-4" /> Batalkan hasil
+              </button>
+              <button
+                onClick={() => { haptic(); setAksiTarikan(null); handleHapusClick(aksiTarikan); }}
+                className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-neg dark:text-rose-400 text-body font-semibold hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors"
+              >
+                <Trash2 className="w-4 h-4" /> Hapus tarikan
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       <ConfirmDestruktif

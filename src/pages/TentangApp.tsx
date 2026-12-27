@@ -97,7 +97,7 @@ export default function TentangApp({ open, onClose }: Props) {
         <Section icon={BookOpen} title="Tentang aplikasi">
           <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
             Aplikasi Hadiran RT&nbsp;004/006 adalah sistem digital untuk mengelola iuran tarikan bergilir antar warga
-            (sistem <b>Sohibul Bait</b>), kas hadiran, talangan anggota, serta sinkronisasi setoran ke Kas Besar RT&nbsp;004/006.
+            (sistem <b>Sohibul Bait</b>), kas hadiran, talangan anggota, serta sinkronisasi setoran ke Kas RT&nbsp;004/006.
             Tujuannya: <b>transparansi penuh</b> bagi seluruh warga &amp; <b>kemudahan kerja Bendahara</b>.
           </p>
         </Section>

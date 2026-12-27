@@ -45,6 +45,7 @@
 //   TUNDA_DATA_MS=4000 → tombol VALIDASI: perlambat rest/v1 (penantian kerangka)
 import { chromium } from 'playwright';
 import { newCtx, loginWarga, gotoTab, openMenuItem, closeLayer } from './lib/audit-harness.mjs';
+import { lewatiTanyaTanggal } from './lib/tanya-tanggal.mjs';
 import { jelajahKartuWarga } from './lib/kartu-warga.mjs';
 
 const APP = process.env.CAP_URL || 'http://localhost:5199';
@@ -223,10 +224,12 @@ for (const L of LEBAR) {
          ternyata berplaceholder jawabannya sendiri (`851858e`). Tombolnya baru
          ada sesudah baris Rekap Per Tarikan dibuka; konfirmasi TAK diketuk. */
       await gotoTab(page, 'Hadiran');
-      for (const [nama, re] of [['konfirmasi-batalkan-hasil', /^Batalkan hasil tarikan #/], ['konfirmasi-hapus-tarikan', /^Hapus tarikan #/]]) {
-        if (!(await page.getByRole('button', { name: re }).first().isVisible().catch(() => false))) {
-          const lipat = page.locator('main button[aria-expanded="false"]').filter({ hasText: /Tarikan/ }).first();
-          if (await lipat.count()) { await lipat.click().catch(() => {}); await page.waitForTimeout(700); }
+      for (const [nama, re] of [['konfirmasi-batalkan-hasil', /^Batalkan hasil$/], ['konfirmasi-hapus-tarikan', /^Hapus tarikan$/]]) {
+        // Sejak 27 Des 2026 keduanya di balik ⋮ kartu tarikan.
+        const menu = page.getByRole('button', { name: /^Aksi lainnya tarikan #/ }).first();
+        if (await menu.count()) {
+          await menu.scrollIntoViewIfNeeded().catch(() => {}); await menu.click().catch(() => {}); await page.waitForTimeout(1100);
+          if (nama === 'konfirmasi-batalkan-hasil') await ukur('menu-aksi-kartu-tarikan', 5);
         }
         const b = page.getByRole('button', { name: re }).first();
         if (!(await b.count())) { console.log(`  PROBE CACAT [${L} ${peran}/${nama}]: pemicu tak ada`); cacat++; continue; }
@@ -296,6 +299,7 @@ for (const L of LEBAR) {
              hadir?" (gerbang nol hadir, 20 Okt) — dialog ketiga yang tak pernah
              dibuka sapuan mana pun. Dibatalkan lewat "Kembali menandai". */
           await page.getByRole('button', { name: /^Simpan & Hitung Iuran$/ }).click();
+          await lewatiTanyaTanggal(page, () => ukur('konfirmasi-tanggal-belum-tiba', 5));
           await page.waitForTimeout(900);
           if (await page.locator('[role="dialog"]').count()) {
             await ukur('konfirmasi-semua-tidak-hadir', 5);
@@ -312,6 +316,7 @@ for (const L of LEBAR) {
             }
           }
           await page.getByRole('button', { name: /^Simpan & Hitung Iuran$/ }).click();
+          await lewatiTanyaTanggal(page);
           await page.getByRole('button', { name: /Bagikan PNG/ }).first().waitFor({ timeout: 20000 });
           await page.waitForTimeout(3500);   // animasi perayaan habis
           if (tulisLokal === sebelum) { console.log(`  PROBE CACAT [${L} ${peran}/hasil-tarikan]: simpan tak memicu satu tulis pun`); cacat++; }

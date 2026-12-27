@@ -1553,6 +1553,12 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   [role="dialog"] .flex:has(> button.flex-1) { flex-wrap: wrap; }
   [role="dialog"] .flex > button.flex-1 { flex: 1 1 auto; }
 
+  /* Kepala kartu tarikan (Kas Hadiran): tag + ⋮ turun ke baris sendiri, dan ⋮
+     berhenti membesar — di 200% ia keluar 7px dari tepi kartu (27 Des 2026). */
+  .kepala-tarikan { flex-wrap: wrap; padding-inline: 16px; }
+  .kepala-tarikan > :last-child { flex-shrink: 1; min-width: 0; }
+  .kepala-tarikan button { width: 48px; height: 48px; margin: 0; }
+
   /* Kepala overlay: tanpa ikon hias, judul mendapat sisa lebarnya. Dulu judul
      Riwayat turun satu huruf per baris dan kepalanya memenuhi layar. */
   .kepala-overlay { padding-inline: 16px; }

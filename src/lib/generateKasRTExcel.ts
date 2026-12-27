@@ -25,7 +25,7 @@ export function buildKasRTExcel(list: KasRT[], stats: Stats): { wb: ExcelJS.Work
   const sum = wb.addWorksheet('Ringkasan');
   sum.columns = [{ width: 24 }, { width: 20 }];
   siapCetak(sum);
-  titleBlock(sum, 'Kas Besar RT 004/006', `Ringkasan · ${tgl}`, 2);
+  titleBlock(sum, 'Kas RT 004/006', `Ringkasan · ${tgl}`, 2);
   /* Satuan di HEADER kolom, angkanya polos — aturan app sejak 11 Jun 2026,
      yang sampai 5 Sep cuma ditegakkan di PDF. Di Excel `Talangan` (cacah) dan
      `Kas Terkumpul` (rupiah) karena itu cuma bisa dibedakan dari besarnya. */
@@ -68,7 +68,7 @@ export function buildKasRTExcel(list: KasRT[], stats: Stats): { wb: ExcelJS.Work
      — dipaksa tegak hurufnya menyusut ke ±64% (7pt), di bawah tangga LANSIA
      yang dipakai PDF Kas RT. Lanskap memuatnya di ±95%. */
   siapCetak(ws, { lanskap: true, barisKepala: 4 });
-  titleBlock(ws, 'Kas Besar RT 004/006', `Mutasi · ${tgl}`, 7);
+  titleBlock(ws, 'Kas RT 004/006', `Mutasi · ${tgl}`, 7);
   headerRow(ws, 4, ['Tanggal', 'Tipe', 'Kategori', 'Keterangan', 'Masuk (Rp)', 'Keluar (Rp)', 'Saldo (Rp)']);
   /* Baris kepala jadi filter — kolom kategori tak ada gunanya kalau harus
      disaring manual. Rentangnya baris kepala saja; Excel meluaskan sendiri ke

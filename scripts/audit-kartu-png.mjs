@@ -48,6 +48,7 @@
 
 import { chromium } from 'playwright';
 import { newCtx, openMenuItem, closeLayer } from './lib/audit-harness.mjs';
+import { lewatiTanyaTanggal } from './lib/tanya-tanggal.mjs';
 import { pilihKartuWarga } from './lib/kartu-warga.mjs';
 
 const URL = process.env.CAP_URL || 'http://localhost:5199';
@@ -155,6 +156,7 @@ const KARTU = [
     await p.waitForTimeout(400);
     const sebelum = tulisLokal;
     await simpan.click();
+    await lewatiTanyaTanggal(p);
     const bagi = p.getByRole('button', { name: /Bagikan PNG/ }).first();
     await bagi.waitFor({ timeout: 20000 });
     if (tulisLokal === sebelum) return null;   // simpan tak pernah terjadi

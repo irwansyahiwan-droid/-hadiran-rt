@@ -58,6 +58,7 @@
 //   Mutasi wajib MENDARAT (gaya terhitung dibaca balik), kalau tidak PROBE CACAT.
 import { chromium } from 'playwright';
 import { newCtx, loginWarga, gotoTab, openMenuItem, ratio, parseColor, blend, modusBg, samplePixels } from './lib/audit-harness.mjs';
+import { lewatiTanyaTanggal } from './lib/tanya-tanggal.mjs';
 
 const APP = process.env.CAP_URL || 'http://localhost:5199';
 const MUTASI = process.env.MUTASI || '';
@@ -300,6 +301,7 @@ try {
           await ukurToast(page, `${tag} bendahara] toast-urungkan`, w);
           const sebelum = tulis;
           await page.getByRole('button', { name: /^Simpan & Hitung Iuran$/ }).click();
+          await lewatiTanyaTanggal(page);
           const ov = page.locator('.z-modal[role="status"]');
           if (!(await ov.waitFor({ timeout: 15000 }).then(() => true, () => false))) { console.log(`  PROBE CACAT ${tag}]: overlay sukses tak muncul (tulis lokal: ${tulis - sebelum})`); cacat++; }
           else {

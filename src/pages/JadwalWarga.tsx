@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
-import { FileText, Search, X, Check, Coins, Users, CalendarDays, RotateCcw, RefreshCw, Loader2 } from 'lucide-react';
+import { FileText, Search, X, Check, Coins, Users, CalendarDays, Clock, RotateCcw, RefreshCw, Loader2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { getPageCache, setPageCache } from '../lib/pageCache';
-import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, SOHIBUL_KOSONG } from '../lib/utils';
+import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, selisihHari, SOHIBUL_KOSONG } from '../lib/utils';
 import LabelHari from '../components/LabelHari';
 import { showToast } from '../lib/toast';
 import { useAksiBerat, useKembaliDariLatar } from '../lib/hooks';
@@ -308,7 +308,7 @@ export default function JadwalWargaPage() {
             <div className="skeleton skeleton-hero h-4 w-3/4 rounded-full" />
             <div className="skeleton skeleton-hero h-3 w-2/3 rounded-full" />
           </div>
-          {/* SATU chip sekarang (Rp terkumpul) — diukur 109×23px, dan ia tak
+          {/* SATU chip ("6 hari lagi"), dan ia tak
               melipat di lebar mana pun (390/360/320 sama). Sebelum 29 Agu 2026
               di sini ada TIGA chip (82/107/99px) yang sengaja diberi
               `flex-wrap` karena hero asli MELIPAT dua baris di 360px; dua chip
@@ -316,7 +316,7 @@ export default function JadwalWargaPage() {
               `flex-wrap` ikut dibuang — membungkus yang tak pernah membungkus
               cuma menyisakan aturan yang tak bisa dibuktikan lagi. */}
           <div className="flex gap-2">
-            <div className="skeleton skeleton-hero h-[23px] w-[109px] rounded-full" />
+            <div className="skeleton skeleton-hero h-[23px] w-[95px] rounded-full" />
           </div>
           </div>
           </div>
@@ -335,6 +335,11 @@ export default function JadwalWargaPage() {
           ))}
         </div>
         <div className="space-y-3">
+        {/* Judul "Kehadiran tarikan ke-N" + tanggal & terkumpul */}
+        <div>
+          <p className="text-body"><span className="skeleton inline-block h-3.5 w-44 align-middle rounded-full" /></p>
+          <p className="text-caption"><span className="skeleton inline-block h-2.5 w-56 align-middle rounded-full" /></p>
+        </div>
         {/* StatRow 4 kolom — cermin markup StatRow (tight: px-3 py-4) */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift px-3 py-4">
           {/* h-7 = 28px, setara tinggi baris judul; h-[15px] = text-caption leading-tight
@@ -397,6 +402,14 @@ export default function JadwalWargaPage() {
     ? statusPembayar.filter(v => v === 'tidak_hadir').length
     : 0;
   const iuranTerkumpul = lastTarikan?.total_terkumpul ?? 0;
+  /** Terdekat yang belum selesai — urutan yang sama dgn "Jadwal Berikutnya" Beranda. */
+  const tarikanBerikut = allTarikan
+    .filter(t => t.status !== 'selesai')
+    .sort((a, b) => a.tanggal.localeCompare(b.tanggal))[0] ?? null;
+  const tarikanHero = tarikanBerikut ?? lastTarikan;
+  const hitungMundur = tarikanBerikut
+    ? labelHariTarikan(tarikanBerikut)?.teks ?? `${selisihHari(tarikanBerikut.tanggal)} hari lagi`
+    : '';
 
   const selesaiCount = allTarikan.filter(t => t.status === 'selesai').length;
   const terjadwalCount = allTarikan.filter(t => t.status === 'dijadwalkan' || t.status === 'berlangsung').length;
@@ -427,7 +440,7 @@ export default function JadwalWargaPage() {
           `hero-emerald` 150deg terang→gelap + scrim AA pojok kiri-atas).
           Label & keterangan ikut kelas HeroSaldo PERSIS (`text-white/90`,
           `tracking-[0.12em]`, clamp ukuran) supaya ini tak jadi dialek ketiga. */}
-      {lastTarikan ? (
+      {tarikanHero ? (
         <div
           className="relative flex flex-col overflow-hidden rounded-3xl hero-emerald"
           style={{ minHeight: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }}
@@ -441,7 +454,7 @@ export default function JadwalWargaPage() {
           <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
             <p className="inline-flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
               <CalendarDays className="h-4 w-4 shrink-0 text-white/80" />
-              Tarikan Terakhir
+              {tarikanBerikut ? 'Tarikan Berikutnya' : 'Tarikan Terakhir'}
               <InfoTip label="Tarikan" tone="onDark">
                 Satu putaran arisan. Tiap tarikan ada satu Sohibul Bait (penerima) yang menerima Rp45.000 dari tiap anggota lain, dipotong admin Rp60.000.
               </InfoTip>
@@ -454,7 +467,7 @@ export default function JadwalWargaPage() {
                     berbunyi "…Min, 13 Sep" lalu "2026" sendirian. */}
                 {/* `MetaPisah`: kalau melipat (360px), "·" tak menggantung di
                     ujung baris pertama (28 Sep 2026). */}
-                <MetaPisah as="span" bagian={[`Tarikan ke-${lastTarikan.nomor}`, formatTanggal(lastTarikan.tanggal)]} />
+                <MetaPisah as="span" bagian={[`Tarikan ke-${tarikanHero.nomor}`, formatTanggal(tarikanHero.tanggal)]} />
               </p>
               {/* TANPA titik dua (26 Sep 2026, kata disetujui user). Dulu
                   "Sohibul Bait ⓘ : Nisan" — titik dua melayang SESUDAH ikon,
@@ -466,30 +479,20 @@ export default function JadwalWargaPage() {
                 <InfoTip label="Sohibul Bait" tone="onDark" className="mx-1">
                   Anggota penerima arisan pada giliran ini: Rp45.000 dari tiap anggota lain (pendapatan kotor), dipotong admin Rp60.000 (diterima bersih).
                 </InfoTip>
-                <span className="font-semibold text-white">{namaSohibul(lastTarikan)}</span>
+                <span className="font-semibold text-white">{namaSohibul(tarikanHero)}</span>
               </p>
             </div>
 
-            {/* Kartu ini SENGAJA berhenti melaporkan kehadiran (29 Agu 2026).
-                Sebelumnya ia menyatakannya TIGA kali — bar "Kehadiran 56/69
-                (81%)", pil "56 Hadir", pil "14 Tidak Hadir" — lalu baris
-                statistik tepat di bawahnya menyatakannya LAGI. Terukur di
-                671px chrome sebelum nama pertama: angka "56" muncul 4×, "14"
-                2×. Halaman ini seluruhnya tentang kehadiran tarikan terakhir,
-                jadi dua ringkasan yang sama bukan penekanan, cuma kebisingan.
-
-                Sekarang tiap blok punya SATU pekerjaan: kartu ini = tarikan
-                yang MANA (nomor, tanggal, sohibul, uang terkumpul); baris
-                statistik = ringkasan daftar, dan ia duduk tepat di atas daftar
-                yang diringkasnya.
-
-                Yang dihemat cuma ~35px, dan itu memang bukan intinya —
-                jarak hero ke nama pertama tetap ~636px. Yang diperbaiki
-                KEJELASAN, bukan ruang; ukur dulu sebelum mengharapkan
-                halaman ini jadi pendek. */}
+            {/* Kartu ini = tarikan BERIKUTNYA (27 Des 2026). Dulu tarikan TERAKHIR,
+                jadi warga yang membuka "Jadwal" untuk tahu giliran siapa mendapat
+                yang sudah lewat. Kehadiran & uang tarikan terakhir pindah ke
+                kepala Daftar Anggota, tepat di atas daftar yang diterangkannya.
+                Semua tarikan sudah selesai → kartu kembali ke yang terakhir. */}
             <div className="flex gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/15 text-white text-micro font-bold">
-                <Coins className="w-3 h-3" /> <span className="font-display tabular-nums">{formatRupiahPlain(iuranTerkumpul)}</span>
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/15 text-white text-micro font-bold angka-prosa">
+                {tarikanBerikut
+                  ? <><Clock className="w-3 h-3" /> {hitungMundur}</>
+                  : <><Coins className="w-3 h-3" /> <span className="font-display tabular-nums">{formatRupiahPlain(iuranTerkumpul)}</span></>}
               </span>
             </div>
             </div>
@@ -567,6 +570,16 @@ export default function JadwalWargaPage() {
       {/* Sub-tab: Daftar Anggota */}
       {subTab === 'anggota' && (
         <div className="space-y-3" role="tabpanel" id="panel-anggota" aria-labelledby="subtab-anggota">
+          {/* Kehadiran TARIKAN MANA — kartu di atas kini tarikan berikutnya. */}
+          {lastTarikan && (
+            <div>
+              <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 angka-prosa">Kehadiran tarikan ke-{lastTarikan.nomor}</h2>
+              <MetaPisah
+                className="text-caption angka-prosa text-ink-faint dark:text-gray-400"
+                bagian={[formatTanggal(lastTarikan.tanggal), <>Terkumpul <span className="font-display tabular-nums">{formatRupiahPlain(iuranTerkumpul)}</span></>]}
+              />
+            </div>
+          )}
           {/* Stat bar — StatRow bersama (satu kartu berkolom, sama dgn Beranda/Jadwal) */}
           <StatRow
             items={[

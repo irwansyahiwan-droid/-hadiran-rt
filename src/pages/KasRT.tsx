@@ -8,6 +8,7 @@ import InfoTip from '../components/InfoTip';
 import SectionTitle from '../components/SectionTitle';
 import { supabase } from '../lib/supabase';
 import { getPageCache, setPageCache } from '../lib/pageCache';
+import { bacaSemuaRes } from '../lib/bacaSemua';
 import { useAuthContext } from '../context/AuthContext';
 import { formatRupiahArah, formatRupiahPlain, formatTanggal, formatTanggalRingkas, haptic, ikatFrasa, maskRp, pesanError, tanggalUtuh, tanggalHariIni } from '../lib/utils';
 import HeroSaldo, { HeroAction } from '../components/HeroSaldo';
@@ -339,6 +340,8 @@ export default function KasRTPage() {
   // SWR: render dari snapshot terakhir, revalidate diam-diam (lihat lib/pageCache).
   const [cached] = useState(() => getPageCache<KasRT[]>('kas-rt'));
   const [list, setList] = useState<KasRT[]>(cached ?? []);
+  /** Total setoran menurut buku Kas Hadiran; `null` = belum/gagal terbaca. */
+  const [setorHadiran, setSetorHadiran] = useState<number | null>(() => getPageCache<number | null>('kas-rt-setor') ?? null);
   const [loading, setLoading] = useState(!cached);
   const [error, setError] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -360,17 +363,25 @@ export default function KasRTPage() {
     if (!silent) setLoading(true);
     setError(false);
     try {
-      const { data, error: eLoad } = await supabase
-        .from('kas_rt')
-        .select('*')
-        .order('tanggal', { ascending: true })
-        .order('created_at', { ascending: true });
+      const [{ data, error: eLoad }, setorRes] = await Promise.all([
+        supabase
+          .from('kas_rt')
+          .select('*')
+          .order('tanggal', { ascending: true })
+          .order('created_at', { ascending: true }),
+        bacaSemuaRes<{ nominal: number }>('transaksi_kas', 'nominal', { saring: (q) => q.eq('tipe', 'setor_kas_rt') }),
+      ]);
       // Supabase tak melempar — tanpa cek ini fetch gagal jadi mutasi kosong
       // palsu + cache tertimpa.
       if (eLoad) throw eLoad;
       const urut = urutKasRT((data as KasRT[]) ?? []); // Saldo Awal membuka buku walau seri tanggal
       setList(urut);
       setPageCache('kas-rt', urut);
+      /* Hanya bahan catatan di Rekap per Kategori: gagal = catatannya tak tampil,
+         bukan seluruh halaman yang gagal. */
+      const setor = setorRes.data ? setorRes.data.reduce((a, t) => a + t.nominal, 0) : null;
+      setSetorHadiran(setor);
+      setPageCache('kas-rt-setor', setor);
       tandaiSegar();   // penyegaran berhasil → strip basi hilang
     } catch {
       if (silent) {
@@ -464,7 +475,7 @@ export default function KasRTPage() {
     rows.push({ label: 'Saldo Bersih', value: fmtSaldo, kind: 'total' });
 
     return {
-      title: 'Ringkasan Kas Besar RT 004 / RW 006',
+      title: 'Ringkasan Kas RT 004 / RW 006',
       amountLabel: 'Saldo Bersih Kas RT',
       amount: fmtSaldo,
       rows,
@@ -542,6 +553,11 @@ export default function KasRTPage() {
     }
     return { masuk, keluar };
   }, [list]);
+  /* "Dari Kas Hadiran" di sini lebih besar daripada "Setoran ke Kas RT" di tab
+     Hadiran: ada setoran yang hanya tercatat di buku Kas RT. Selisihnya dihitung
+     dari kedua buku dan diterangkan, supaya dua angka itu tak terbaca salah catat
+     (27 Des 2026). */
+  const setorHanyaKasRT = setorHadiran === null ? 0 : (rekapKategori.masuk.hadiran ?? 0) - setorHadiran;
 
 
   const perTanggal = usePerTanggal(loading, error);
@@ -943,6 +959,10 @@ export default function KasRTPage() {
                         <span className={`${TEKS_KERANGKA} font-display font-semibold tabular-nums shrink-0`}><TeksKerangka teks="-Rp0.000.000" redup /></span>
                       </div>
                     ))}
+                    {/* Catatan "Rp… dari Kas Hadiran hanya tercatat di sini" */}
+                    {k === 0 && (
+                      <p className={`${TEKS_KERANGKA} border-t border-line dark:border-white/10 pt-2 text-pretty text-caption leading-snug`}><TeksKerangka teks="Rp0.000.000 dari Kas Hadiran hanya tercatat di sini, tidak di tab Hadiran." bar="h-3 w-3/4" redup /></p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -981,6 +1001,11 @@ export default function KasRTPage() {
                       <span className="font-display font-semibold text-ink dark:text-gray-100 tabular-nums shrink-0">{maskRp(`+${formatRupiahPlain(rekapKategori.masuk[o.key])}`, hidden, 4)}</span>
                     </div>
                   ))}
+                  {setorHanyaKasRT > 0 && (
+                    <p className="border-t border-line dark:border-white/10 pt-2 text-pretty text-caption leading-snug text-ink-faint dark:text-gray-400">
+                      {maskRp(formatRupiahPlain(setorHanyaKasRT), hidden, 4)} dari Kas Hadiran hanya tercatat di sini, tidak di tab Hadiran.
+                    </p>
+                  )}
                   {totalMasuk === 0 && <p className="text-caption text-ink-faint dark:text-gray-400">Belum ada penerimaan.</p>}
                 </div>
               </div>
@@ -1008,12 +1033,12 @@ export default function KasRTPage() {
 
         {/* Mutasi list — terbaru di atas (cross-fade skeleton → konten).
             Judul seksi ikut gerbang gagal-total yang sama dgn hero & target
-            (29 Sep 2026): tanpa itu "Mutasi Kas Besar RT" jadi satu-satunya
+            (29 Sep 2026): tanpa itu "Mutasi Kas RT" jadi satu-satunya
             judul seksi di app yang berdiri di atas "Gagal memuat data", seolah
             yang gagal cuma daftarnya — padahal seluruh halaman kosong. */}
         <div>
         {!(error && list.length === 0) && (
-          <SectionTitle count={list.length}>Mutasi Kas Besar RT</SectionTitle>
+          <SectionTitle count={list.length}>Mutasi Kas RT</SectionTitle>
         )}
 
         <CrossFade loading={loading} skeleton={(

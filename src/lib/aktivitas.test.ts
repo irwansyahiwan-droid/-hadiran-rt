@@ -358,6 +358,12 @@ describe('formatWaktuRelatif — batas-batasnya', () => {
     expect(formatWaktuRelatif(lalu(3 * 3_600_000))).toBe('3 jam lalu');
     expect(formatWaktuRelatif(lalu(2 * 86_400_000))).toBe('2 hari lalu');
   });
+  it('hari dihitung per TANGGAL, bukan kelipatan 24 jam', () => {
+    vi.setSystemTime(new Date(2026, 11, 27, 9, 0));
+    expect(formatWaktuRelatif(new Date(2026, 11, 24, 21, 0).toISOString())).toBe('3 hari lalu');
+    expect(formatWaktuRelatif(new Date(2026, 11, 26, 21, 0).toISOString())).toBe('12 jam lalu');
+    expect(formatWaktuRelatif(new Date(2026, 11, 26, 7, 0).toISOString())).toBe('1 hari lalu');
+  });
   it('≥7 hari berhenti jadi relatif dan memakai tanggal penuh', () => {
     const t = formatWaktuRelatif(lalu(9 * 86_400_000));
     expect(t).not.toContain('hari lalu');

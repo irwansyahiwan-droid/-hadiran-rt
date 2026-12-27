@@ -14,7 +14,7 @@ import { useDialog } from '../hooks/useDialog';
 import { useCountUp, useHideAmount, toggleHideAmount, useFirstPlay, heroRingkas, useUkuranLayar, useKembaliDariLatar } from '../lib/hooks';
 import { supabase } from '../lib/supabase';
 import { getPageCache, setPageCache } from '../lib/pageCache';
-import { formatRupiah, formatRupiahPlain, formatTanggal, haptic, ikatFrasa, labelHariTarikan, labelTanggalRelatif, maskRp, SOHIBUL_KOSONG } from '../lib/utils';
+import { formatRupiah, formatRupiahBertanda, formatRupiahPlain, formatTanggal, haptic, ikatFrasa, kalimatSaldoTalangan, labelHariTarikan, labelTanggalRelatif, maskRp, SOHIBUL_KOSONG } from '../lib/utils';
 import LabelHari from '../components/LabelHari';
 import { fetchDashboardSummary } from '../lib/dashboard';
 import BannerCarousel, { BannerSkeleton } from '../components/BannerCarousel';
@@ -864,6 +864,13 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             <p className="font-display text-caption font-semibold tabular-nums text-amber-800 dark:text-amber-300 mt-0.5">
               {maskRp(formatRupiahPlain(talangan), hidden, 4)}
             </p>
+            {/* Sebab saldo minus di kartu atasnya diterangkan DI SINI, bukan lewat
+                pemberitahuan baru: ini kartu yang sama yang memegang sebabnya. */}
+            {saldo < 0 && (
+              <p className="text-pretty text-caption leading-snug text-amber-800 dark:text-amber-300 mt-1">
+                {kalimatSaldoTalangan(saldo, talangan, (n) => maskRp(formatRupiahBertanda(n), hidden, 4))}
+              </p>
+            )}
           </div>
           <ChevronRight className="w-4 h-4 shrink-0 text-amber-700 dark:text-amber-400" />
         </a>
@@ -872,7 +879,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
       {/* Jadwal Berikutnya */}
       <div>
         <SectionTitle
-          count={jadwalList.length}
+          count={summary?.jumlah_dijadwalkan ?? jadwalList.length} /* semua yang terjadwal; daftarnya sendiri dibatasi 5 baris */
           action={
             /* `aria-label` menyebut TUJUANNYA (30 Agu 2026): Beranda punya DUA
                 tombol "Lihat semua" — satu ke Jadwal, satu ke Transaksi — dan

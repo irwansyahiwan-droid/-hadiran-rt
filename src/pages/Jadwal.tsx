@@ -23,7 +23,7 @@ import PageHeader from '../components/layout/PageHeader';
 import TombolBuat from '../components/layout/TombolBuat';
 import { supabase } from '../lib/supabase';
 import { useAuthContext } from '../context/AuthContext';
-import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, SOHIBUL_KOSONG } from '../lib/utils';
+import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, selisihHari, SOHIBUL_KOSONG } from '../lib/utils';
 import LabelHari from '../components/LabelHari';
 import { ringkasAbsensi } from '../lib/absensiHitung';
 import { simpanTarikanSelesai } from '../lib/simpanTarikan';
@@ -135,6 +135,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
      mencatat talangan ke seluruh anggota (69 × Rp50.000) di 4 tabel. Jalur
      gagal-muat di bawah sudah dijaga dari akibat yang SAMA; jalur normal belum. */
   const [tanyaKosong, setTanyaKosong] = useState(false);
+  const [tanyaTanggal, setTanyaTanggal] = useState(false);
   const navMenyingkir = useScrollHide({ threshold: 80 });
   const [loadingAbsensi, setLoadingAbsensi] = useState(true);
   const [absensiError, setAbsensiError] = useState(false);
@@ -235,6 +236,14 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
      mengubah `filtered` (lewat `map`), tapi itu bukan pencarian — tombolnya
      sendiri sudah membacakan status barunya lewat aria-label. */
   useUmumkanHasil(filtered.length, 'anggota', [search, filter], KOSONG_CARI.join('. '));
+
+  /* Dua pertanyaan sebelum menyimpan, berurutan: tanggalnya belum tiba (27 Des
+     2026 — tarikan Juni 2027 dulu bisa disimpan sekarang tanpa satu tanya pun),
+     lalu belum ada yang ditandai hadir. */
+  function cekKosongLaluSimpan() {
+    if (hadirCount === 0 && titipCount === 0) setTanyaKosong(true);
+    else simpan();
+  }
 
   async function simpan() {
     if (sedangSimpan()) return;               // latch sinkron — lihat useSaving()
@@ -582,7 +591,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         />
         <div className="relative max-w-lg mx-auto px-4 space-y-2">
           <button
-            onClick={() => { haptic(12); if (hadirCount === 0 && titipCount === 0) setTanyaKosong(true); else simpan(); }}
+            onClick={() => { haptic(12); if (selisihHari(tarikan.tanggal) > 0) setTanyaTanggal(true); else cekKosongLaluSimpan(); }}
             disabled={saving || cancelling}
             className="btn-brand w-full py-4 text-body flex items-center justify-center gap-2"
           >
@@ -626,6 +635,15 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         loading={cancelling}
         onClose={() => setConfirmCancel(false)}
         onConfirm={batalkan}
+      />
+      <ConfirmDestruktif
+        open={tanyaTanggal}
+        title={`Simpan tarikan #${tarikan.nomor} sekarang?`}
+        description={`Jadwalnya ${formatTanggal(tarikan.tanggal)}, belum tiba. Kalau disimpan, tarikan ini tercatat selesai dan yang tidak hadir kena talangan.`}
+        confirmLabel="Tetap simpan"
+        batalLabel="Kembali"
+        onClose={() => setTanyaTanggal(false)}
+        onConfirm={() => { setTanyaTanggal(false); cekKosongLaluSimpan(); }}
       />
       <ConfirmDestruktif
         open={tanyaKosong}
