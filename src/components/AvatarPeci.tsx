@@ -74,7 +74,7 @@ export default function AvatarPeci({ nama, className = '', sorot = false, ukuran
   // MATERIAL-FLAT: inset top-light dihapus (sheen icon-tile sudah dipensiunkan
   // app-wide 2 Jul — tile ini sempat luput). Tint + ring hairline saja.
   return (
-    <div className={`bg-brand-tint dark:bg-brand-tint-gelap ${ring} ${BENTUK[ukuran]} ${className} flex items-center justify-center shrink-0`}>
+    <div className={`ubin-avatar bg-brand-tint dark:bg-brand-tint-gelap ${ring} ${BENTUK[ukuran]} ${className} flex items-center justify-center shrink-0`}>
       <span className={`${INISIAL[ukuran]} font-bold text-gray-600 dark:text-gray-200`}>{initial}</span>
     </div>
   );

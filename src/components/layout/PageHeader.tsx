@@ -46,7 +46,7 @@ export default function PageHeader({
        yang bisa mengalah lagi. Di lebar normal keduanya muat sebaris, jadi
        tampilan tak bergerak. */
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex min-w-0 flex-1 items-center gap-1">
+      <div className="judul-lentur flex min-w-0 flex-1 items-center gap-1">
         {onBack && (
           <button
             onClick={() => { haptic(); onBack(); }}

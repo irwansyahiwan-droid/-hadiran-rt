@@ -110,7 +110,7 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
   return (
     <div
       ref={rowRef}
-      className={`relative grid border-t ${pinjamBantalan ? '-mx-3 border-transparent' : 'border-white/15'} ${className}`}
+      className={`kaki-hero relative grid border-t ${pinjamBantalan ? '-mx-3 border-transparent' : 'border-white/15'} ${className}`}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {pinjamBantalan && (
@@ -274,7 +274,7 @@ export default function HeroSaldo({
         {/* Label & aksi satu baris: label `min-w-0` mengalah, tombol `shrink-0`
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
-        <div className="flex items-center justify-between gap-3">
+        <div className="hero-kepala flex items-center justify-between gap-3">
           {/* Ukuran label ikut lebar layar — spek yang SAMA dgn eyebrow hero
               Beranda. Label terpanjang ("Total Talangan Belum Lunas", 26 huruf)
               butuh 206px pada 11px sementara ruang sisa cuma 196px di 360px →

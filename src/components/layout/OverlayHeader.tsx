@@ -50,7 +50,7 @@ export default function OverlayHeader({
         backfaceVisibility: 'hidden',
       }}
     >
-      <div className="flex items-center gap-2 max-w-lg mx-auto px-4 py-3">
+      <div className="kepala-overlay flex items-center gap-2 max-w-lg mx-auto px-4 py-3">
         <button
           onClick={() => { haptic(); onBack(); }}
           className="press w-11 h-11 flex items-center justify-center -ml-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"

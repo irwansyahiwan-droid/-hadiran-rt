@@ -53,6 +53,15 @@ export function heroRingkas(vh: number, vw = Number.POSITIVE_INFINITY): boolean 
   return vh < VH_RINGKAS || vw < VW_RINGKAS;
 }
 
+/** Layar selebar <=18em = huruf browser DIPERBESAR (lihat blok 18em di
+ *  index.css): isinya merasa sempit walau pikselnya 360, jadi dilaporkan 288px
+ *  (18 x 16) dan hero Beranda ikut mode ringkas. */
+export const LEBAR_HURUF_BESAR = 288;
+function lebarTerasa(): number {
+  const besar = window.matchMedia?.('(max-width: 18em)').matches;
+  return besar ? Math.min(window.innerWidth, LEBAR_HURUF_BESAR) : window.innerWidth;
+}
+
 /** Ukuran layar yang ikut resize/rotasi. Satu implementasi untuk semua pembaca:
  *  dua listener terpisah pernah jadi sumber drift geometri hero — itu sebabnya
  *  LEBAR ikut dititipkan ke hook ini alih-alih diberi hook & listener sendiri.
@@ -66,13 +75,13 @@ export function heroRingkas(vh: number, vw = Number.POSITIVE_INFINITY): boolean 
 export function useUkuranLayar(): { vh: number; vw: number } {
   const [uk, setUk] = useState(() => ({
     vh: typeof window !== 'undefined' ? window.innerHeight : 800,
-    vw: typeof window !== 'undefined' ? window.innerWidth : 390,
+    vw: typeof window !== 'undefined' ? lebarTerasa() : 390,
   }));
   useEffect(() => {
     const onResize = () =>
-      setUk((p) => (p.vh === window.innerHeight && p.vw === window.innerWidth
+      setUk((p) => (p.vh === window.innerHeight && p.vw === lebarTerasa()
         ? p
-        : { vh: window.innerHeight, vw: window.innerWidth }));
+        : { vh: window.innerHeight, vw: lebarTerasa() }));
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);

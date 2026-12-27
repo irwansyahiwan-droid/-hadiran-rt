@@ -169,12 +169,12 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
           → wordmark tampak "gemetar" sekejap. Sekarang logo menyusut lewat transform
           (dikomposit GPU, nol reflow) & wordmark tetap satu ukuran. */}
       <div
-        className={`flex items-center justify-between max-w-lg mx-auto px-4 transition-[padding] duration-masuk ${
+        className={`kepala-app flex items-center justify-between max-w-lg mx-auto px-4 transition-[padding] duration-masuk ${
           scrolled ? 'py-2' : 'py-3'
         }`}
         style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="kepala-merek flex items-center gap-3 min-w-0">
           <img
             src={logoRT}
             /* Brandmark dekoratif: wordmark "Hadiran RT" di sebelahnya sudah
@@ -185,7 +185,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
             /* Kotak layout tetap 36px (h-9); penyusutan ke 32px dilakukan transform
                scale 8/9. origin-left → tepi kiri logo diam, jarak ke wordmark tak
                bergeser. */
-            className={`h-9 w-9 shrink-0 object-contain rounded-full rest ring-1 ring-black/[0.08] dark:ring-white/10 origin-left transition-transform duration-masuk ${
+            className={`h-9 w-9 max-w-none shrink-0 object-contain rounded-full rest ring-1 ring-black/[0.08] dark:ring-white/10 origin-left transition-transform duration-masuk ${
               scrolled ? 'scale-[0.889]' : 'scale-100'
             }`}
             style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
@@ -209,13 +209,13 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
             melebar — `elementFromPoint` mengembalikan Menu, bukan InfoTip.
             Dua target yang sama-sama dilebarkan WAJIB dijarakkan minimal
             sejauh pelebarannya, kalau tidak yang satu memakan yang lain. */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="kepala-aksi flex items-center gap-3 shrink-0">
           {/* Pil peran + penjelasannya. Banner "Mode Warga" di bawah bisa ditutup
               PERMANEN (localStorage) — sebelum ini, sekali ditutup keterangan
               "hanya bisa melihat" hilang selamanya dan tak ada tempat lain yang
               menjelaskan kenapa tak ada tombol ubah. Pil peran selalu tampak,
               jadi di sinilah keterangan itu seharusnya tinggal. */}
-          <span className="inline-flex items-center gap-1">
+          <span className="kepala-peran inline-flex items-center gap-1">
             {/* WARGA: tone `info` (BIRU) → `neutral`. Biru di app ini punya satu
                 pekerjaan yang sudah ditetapkan kanon warna: token `setor`, sinyal
                 status "sudah disetor" yang sengaja dikurung di hero Kas Hadiran —

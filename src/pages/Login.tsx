@@ -319,7 +319,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
         ref={isiRef}
         /* Panel terbuka = irama layar pendek di SEMUA tinggi: isinya jadi
            699px, pas dengan layar Safari iPhone 390 — kartu utuh tanpa gulir. */
-        className={`relative z-10 flex-1 flex flex-col justify-center w-full max-w-sm mx-auto px-6
+        className={`isi-masuk relative z-10 flex-1 flex flex-col justify-center w-full max-w-sm mx-auto px-6
                    transition-[padding] duration-masuk ease-out
                    [@media(max-height:640px)]:pt-[calc(env(safe-area-inset-top)+1.25rem)]
                    [@media(max-height:640px)]:pb-[calc(env(safe-area-inset-bottom)+1.25rem)]

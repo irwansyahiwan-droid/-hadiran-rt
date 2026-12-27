@@ -308,8 +308,10 @@ export default function App() {
       <Login
         onLogin={auth.signIn}
         /* Tab tujuan = ALAMAT saat tombol ditekan, bukan Beranda paksa: warga
-           yang membuka tautan `/jadwal` dari WA mendarat di Jadwal sesudah masuk. */
-        onWargaMode={() => { simpanWarga(true); setWargaMode(true); setActiveTab(tabDariAlamat()); }}
+           yang membuka tautan `/jadwal` dari WA mendarat di Jadwal sesudah masuk.
+           Gulir ke puncak: di huruf besar Login lebih tinggi dari layar, dan posisi
+           gulirnya dulu terbawa ke tengah Beranda. */
+        onWargaMode={() => { window.scrollTo(0, 0); simpanWarga(true); setWargaMode(true); setActiveTab(tabDariAlamat()); }}
       />
     );
   }

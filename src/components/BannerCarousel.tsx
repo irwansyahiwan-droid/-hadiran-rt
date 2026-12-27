@@ -7,7 +7,7 @@ import {
 import { haptic } from '../lib/utils';
 import { pathTab, klikTautanSpa } from '../lib/tautanTab';
 import type { TabName } from './layout/tabs';
-import { heroRingkas, useUkuranLayar } from '../lib/hooks';
+import { heroRingkas, useUkuranLayar, LEBAR_HURUF_BESAR } from '../lib/hooks';
 import rtBendahara from '../assets/rt-bendahara.jpg';
 import dashboardPhone from '../assets/dashboard-phone.jpg';
 
@@ -76,6 +76,7 @@ const NAPAS_BAYANG = 28;
  *  pil "Defisit" terpotong dasar kartu. */
 const CARD_H_RINGKAS = 184;
 const CARD_H_LANTAI = 176;
+const CARD_H_HURUF_BESAR = 240;
 
 /* `vw` ikut ditimbang sejak 24 Agu 2026 — ringkas bisa dipicu sumbu LEBAR
    juga (lihat `heroRingkas`). Urutan cabangnya sengaja tak berubah kecuali
@@ -83,6 +84,8 @@ const CARD_H_LANTAI = 176;
    layar 320x800 memenuhi syarat itu sementara kaki statnya justru dilepas —
    memberi kartu 300px penuh untuk isi yang tinggal ~180px akan menganga. */
 function cardHeight(vh: number, vw: number): number {
+  /* Huruf diperbesar: label dua baris + nominal + pil butuh ruang lebih. */
+  if (vw <= LEBAR_HURUF_BESAR) return CARD_H_HURUF_BESAR;
   if (heroRingkas(vh, vw)) return Math.min(CARD_H_RINGKAS, Math.max(CARD_H_LANTAI, Math.round(vh * 0.32)));
   if (vh >= 740) return CARD_H;
   return Math.max(264, Math.round(vh * 0.41));
@@ -819,7 +822,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                   </div>
 
                   {/* Judul + deskripsi — lebar di-clamp per kartu agar tak tertimpa dekorasi kanan. */}
-                  <div className={`mt-4 text-balance font-bold ${promoRingkas ? 'text-subtitle' : 'text-title'} ${tw}`}>{judul}</div>
+                  <div className={`judul-slide mt-4 text-balance font-bold ${promoRingkas ? 'text-subtitle' : 'text-title'} ${tw}`}>{judul}</div>
                   {promo!.desc && !promoRingkas && (
                     <div className={`mt-3 text-pretty text-body font-medium leading-relaxed text-white ${tw}`}>{promo!.desc}</div>
                   )}

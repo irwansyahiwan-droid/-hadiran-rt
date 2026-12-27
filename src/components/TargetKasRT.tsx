@@ -152,7 +152,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
     <>
       <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="judul-lentur judul-target flex items-center gap-2 min-w-0">
             <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${tercapai ? 'bg-emerald-500/15 dark:bg-emerald-400/15' : 'bg-emerald-100 dark:bg-emerald-900/30'}`}>
               {tercapai
                 ? <Trophy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />

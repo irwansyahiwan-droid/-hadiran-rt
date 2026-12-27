@@ -27,6 +27,7 @@
     "audit:kontras-nonteks": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-kontras-nonteks.mjs",
     "audit:mati": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-mati.mjs",
     "audit:huruf": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-huruf.mjs",
+    "audit:huruf-besar": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-huruf-besar.mjs",
     "audit:kata-patah": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-kata-patah.mjs",
     "audit:mesin": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-mesin.mjs",
     "audit:tepi-aman": "CAP_URL=${CAP_URL:-http://localhost:5199} node scripts/audit-tepi-aman.mjs",

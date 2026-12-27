@@ -127,7 +127,7 @@ function HeroKerangka() {
         <p className="text-micro"><span className={`${barHero} h-2.5 w-36`} /></p>
       </div>
       <p className="relative text-micro mb-2"><span className={`${barHero} h-2.5 w-48`} /></p>
-      <span className="relative block text-[clamp(1.625rem,8.4vw,2.375rem)] leading-none mb-4">
+      <span className="relative block text-[clamp(min(1.625rem,8.4vw),8.4vw,2.375rem)] leading-none mb-4">
         <span className="inline-block h-[1em] w-3/5 align-top rounded-xl skeleton skeleton-hero" />
       </span>
       <div className="relative flex items-baseline justify-between gap-x-3 border-t border-white/15 pt-3 mb-4">
@@ -343,7 +343,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
               </p>
             </div>
             <p className="relative text-micro text-white mb-2">Total Kas RT · {snap.tanggal}</p>
-            <span className="relative block font-display text-white text-[clamp(1.625rem,8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-4">
+            <span className="relative block font-display text-white text-[clamp(min(1.625rem,8.4vw),8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-4">
               {`${snap.rtSaldoAkhir < 0 ? '-' : ''}${formatRupiahPlain(snap.rtSaldoAkhir)}`}
             </span>
 

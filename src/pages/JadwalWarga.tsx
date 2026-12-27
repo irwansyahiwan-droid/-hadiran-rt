@@ -676,7 +676,7 @@ export default function JadwalWargaPage() {
                         `sorot` — penanda "penerima" yang sama dgn Beranda. */}
                     <AvatarPeci nama={w.nama} ukuran={8} sorot={isSb} />
                     {/* Nama */}
-                    <p className="flex-1 text-body font-semibold text-gray-900 dark:text-gray-100 potong-lentur">{w.nama}</p>
+                    <p className="nama-lentur flex-1 text-body font-semibold text-gray-900 dark:text-gray-100 potong-lentur">{w.nama}</p>
                     {/* Badge — hadir / titip (iuran masuk) / tidak hadir */}
                     {!lastTarikan ? (
                       <Tag tone="neutral" className="shrink-0">—</Tag>

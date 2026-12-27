@@ -116,6 +116,7 @@ const VISUAL = [
      yang pernah membuat app blank. Masuk rantai di hari lahirnya (14 Sep 2026). */
   ['tautan', 'node scripts/audit-tautan.mjs'],
   ['huruf', 'node scripts/audit-huruf.mjs'],
+  ['huruf-besar', 'node scripts/audit-huruf-besar.mjs'],
   ['potong', 'node scripts/audit-potong.mjs'],
   /* Kata TERBELAH di tengah & awal teks terklip kiri. Lahir & masuk rantai
      5 Okt 2026, sesudah tiga cacat (label hero, judul Riwayat, MetaPisah)
@@ -290,6 +291,7 @@ const LANTAI = {
      produksi (satu tarikan baru diproses hari itu), bukan app. Garis dasar
      ini ikut data; lantai ~95%. */
   huruf:            [/populasi daun teks\s*:\s*(\d+)/, 5880],
+  'huruf-besar':    [/: (\d+) unsur/, 9100],
   /* 16 -> 20 layar (12 Sep 2026): sheet TUJUAN `data-ringkas` masuk populasi
      — syarat kedua penanda itu. Lantai ~95%. */
   potong:           [/A\. 390px[^:]*:\s*\d+ temuan \/ (\d+) layar/, 23],

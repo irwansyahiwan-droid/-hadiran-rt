@@ -1491,6 +1491,102 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   .baris-lentur > .flex-1 { flex-basis: calc(100% - var(--ubin, 0px)); }
   .baris-lentur > :last-child:not(.flex-1) { margin-left: var(--sisa, auto); max-width: 100%; }
   .aksi-lentur { flex-wrap: wrap; justify-content: flex-end; }
+
+  /* HURUF membesar, RUANG tidak (27 Des 2026). Bantalan, jarak & ubin ditulis
+     dalam rem, jadi pada 200% kartu 296px menyisakan 124px untuk isinya dan
+     tanggal patah "15 Jan 20 / 27". Yang perlu besar hurufnya; sisanya kembali
+     ke ukuran biasa supaya huruf itu punya tempat. */
+  :is(main, [role="dialog"]) :is(.p-5, .px-5):not(input, select, textarea) { padding-inline: 16px; }
+  :is(main, [role="dialog"]) :is(.p-4, .px-4, .p-3, .px-3):not(input, select, textarea) { padding-inline: 12px; }
+  main.px-4.px-4, .z-fab > .px-4.px-4 { padding-inline: 16px; }
+  :is(main, [role="dialog"]) :is(.gap-2, .gap-3, .gap-4) { column-gap: 8px; }
+  .ubin-avatar, .icon-tile { width: 40px; height: 40px; }
+  .ubin-avatar > span { font-size: 18px; }
+  .icon-tile > svg { width: 20px; height: 20px; }
+  .ubin-avatar, .icon-tile, .rounded-xl { border-radius: 12px; }
+  .rounded-3xl { border-radius: 24px; }
+  .sheet-panel { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+  .carousel-lebar { margin-inline: -16px; }
+  main .-mr-4 { margin-right: -12px; }
+  main .-mr-2, main .aksi-lentur { margin-right: -8px; }
+  .judul-slide { font-size: min(1.125rem, 24px); max-width: 75%; }
+  .sheet-panel.flex-col > .overflow-y-auto { flex: none; overflow: visible; }
+  /* Login: nama app & tombol muat satu baris. */
+  .isi-masuk { padding-inline: 20px; }
+  .isi-masuk h1 { font-size: min(2.375rem, 44px); }
+  .isi-masuk button { padding-inline: 12px; font-size: min(1rem, 20px); }
+  .divide-inset::after, .list-inset > * + *::before { left: 60px; right: 12px; }
+  [role="tab"] > svg { display: none; }
+
+  /* Kata tak dibelah: `anywhere` membuat lebar minimum judul = satu huruf, jadi
+     ia digencet tombol di sampingnya ("Ka / s / Ha / dir / an"). Dgn kata utuh
+     sbg minimum, `flex-wrap` menurunkan tombolnya. */
+  .potong-lentur { overflow-wrap: break-word; }
+  .judul-lentur { min-width: min-content; }
+  .judul-lentur + *, .judul-seksi > h2 + * { margin-left: auto; }
+  .hero-kepala { flex-wrap: wrap; }
+  .hero-kepala > :first-child { flex: 1 1 0; min-width: min-content; letter-spacing: 0.04em; }
+  .hero-kepala > :last-child:not(:first-child) { margin-left: auto; }
+
+  .hero-kepala > :last-child:not(:first-child) { margin-right: -8px; column-gap: 0; }
+
+  /* Pasangan label ↔ nominal: tak muat sebaris = nominalnya TURUN, bukan
+     menimpa labelnya ("Terkumpul" di bawah "+Rp10.350.000"). */
+  :is(main, [role="dialog"]) .justify-between:not(.flex-col) { flex-wrap: wrap; row-gap: 4px; }
+  :is(main, [role="dialog"]) .justify-between:not(.flex-col) > :last-child:not(:first-child) { margin-left: auto; }
+  .nama-lentur { flex: 1 1 auto; max-width: calc(100% - 96px); }
+  .nama-lentur + * { margin-left: auto; }
+  .nominal-apung { float: none; justify-content: flex-end; margin: 0; height: auto; }
+  main .divide-x > div > span:last-child { font-size: min(0.8125rem, 20px); }
+  .judul-lentur .line-clamp-2 { display: block; }
+  .judul-target { flex: 1 1 0%; }
+  .judul-lentur > span.w-8 { display: none; }
+  .sheet-panel { max-height: 92dvh; overflow-y: auto; }
+
+  /* Tombol & kolom isian: ikon tetap seukuran jari (44px), hurufnya naik
+     secukupnya supaya labelnya tetap satu baris. */
+  :is(main, [role="dialog"], .kepala-app) button.w-11 { width: 44px; height: 44px; }
+  :is(main, [role="dialog"], .kepala-app) button.w-11 > svg { width: 22px; height: 22px; }
+  :is(main, [role="dialog"]) button.font-semibold, button.btn-brand, button.btn-secondary { font-size: min(1rem, 20px); }
+  input[class], select[class], textarea[class] { font-size: min(0.875rem, 22px); }
+  [role="dialog"] .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+  [role="dialog"] .flex:has(> button.flex-1) { flex-wrap: wrap; }
+  [role="dialog"] .flex > button.flex-1 { flex: 1 1 auto; }
+
+  /* Kepala overlay: tanpa ikon hias, judul mendapat sisa lebarnya. Dulu judul
+     Riwayat turun satu huruf per baris dan kepalanya memenuhi layar. */
+  .kepala-overlay { padding-inline: 16px; }
+  .kepala-overlay > button { margin-left: -12px; }
+  .kepala-overlay > div:last-child:not(:nth-child(2)), .kepala-app button.w-11 { margin-right: -12px; }
+  .kepala-overlay > div > svg { display: none; }
+  .kepala-overlay h1 { font-size: min(1.125rem, 28px); line-height: 1.2; }
+
+  [role="menu"] { width: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 120px); overflow-y: auto; }
+  [role="menu"] button { padding: 10px 16px; gap: 12px; font-size: min(1rem, 20px); white-space: nowrap; }
+  [role="menu"] button svg { width: 20px; height: 20px; }
+
+  /* Header: peran turun ke bawah nama — dulu nama app 0px & logo gepeng. */
+  .kepala-app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; padding-inline: 16px; }
+  .kepala-merek, .kepala-aksi { display: contents; }
+  .kepala-merek > img { grid-row: 1 / 3; width: 44px; height: 44px; align-self: center; }
+  .kepala-merek > p { grid-column: 2; font-size: min(1.125rem, 26px); line-height: 1.2; }
+  .kepala-peran { grid-column: 2; grid-row: 2; justify-self: start; }
+  .kepala-peran > :first-child { font-size: min(0.6875rem, 15px); }
+  .kepala-aksi > :last-child { grid-column: 3; grid-row: 1 / 3; }
+
+  /* Menu bawah: slot tetap selebar layar ÷ jumlah tab. Dulu pilnya (4rem)
+     memaksa slot melebar dan tab Kas RT keluar layar. */
+  .nav-dock button { min-width: 0; padding-block: 8px; }
+  .nav-dock .nav-pil { width: 56px; height: 32px; }
+  .nav-dock .nav-pil.absolute { top: 12px; }
+  .nav-dock svg { width: 24px; height: 24px; }
+  .nav-dock button > :last-child { font-size: min(0.6875rem, 13px); margin-top: 4px; }
+
+  /* Kaki hero: tiga kolom → satu baris per angka, ukuran huruf penuh. */
+  .kaki-hero { grid-template-columns: minmax(0, 1fr) !important; row-gap: 8px; margin-inline: 0; }
+  .kaki-hero > [data-kaki-kolom] { flex-direction: row; flex-wrap: wrap; border-right: 0; column-gap: 8px; text-align: left; }
+  .kaki-hero > [data-kaki-kolom] > span:first-of-type { align-self: auto; margin: 0; text-align: left; }
+  .kaki-hero [data-susut] { margin: 0 0 0 auto; font-size: 0.875rem !important; }
 }
 
 /* ── Icon tile — chip ikon tonal DATAR (Material 3) ────────────────────────

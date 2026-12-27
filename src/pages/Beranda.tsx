@@ -694,7 +694,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 lebih panjang MENABRAK tombol mata (terukur 15px tumpang tindih,
                 audit 30 Jul). Kini satu baris flex: eyebrow `min-w-0` mengalah,
                 tombol `shrink-0` — lebar layar apa pun, tak bisa saling timpa. */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="hero-kepala flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_8px_2px_rgba(110,231,183,0.55)]" />
                 {/* Label ikut lebar layar: di 360px ruang sisa cuma 121px sedang
@@ -759,7 +759,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   "Perlu Perhatian" di header. Chip di baris nominal (bukan eyebrow) supaya
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
               <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
-                <span className="font-display text-[clamp(1.9rem,9vw,2.6rem)] font-extrabold leading-none tracking-tighter tabular-nums text-white">
+                <span className="font-display text-[clamp(min(1.9rem,9.5vw),9vw,2.6rem)] font-extrabold leading-none tracking-tighter tabular-nums text-white">
                   {hidden
                     ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
                     : <Odometer value={animatedSaldo} />}

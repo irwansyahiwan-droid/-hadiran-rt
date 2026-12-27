@@ -411,7 +411,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                               dari titik-TENGAH JUDUL memberi TIGA posisi semu (-2 / +17,8 /
                               +28,1) — judul yang membungkus dua baris menggeser acuannya
                               sendiri. Acuan yang sah tepi atas isi baris. */}
-                          <div className="float-right ml-3 -mb-2 max-[359px]:mb-0 max-[359px]:h-5 flex items-center gap-2">
+                          <div className="nominal-apung float-right ml-3 -mb-2 max-[359px]:mb-0 max-[359px]:h-5 flex items-center gap-2">
                             {punyaNominal && (
                               /* Nominal NETRAL (27 Sep 2026). Warnanya dulu diturunkan dari
                                  JENIS AKSI (tambah = hijau, hapus = merah), padahal di seluruh
