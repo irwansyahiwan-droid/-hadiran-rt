@@ -1715,10 +1715,39 @@
   }
   requestAnimationFrame(storyLoop);
 
+  const bgMusic = new Audio('/musik-tahun-baru-2027.mp3');
+  bgMusic.loop = true;
+  bgMusic.preload = 'auto';
+  bgMusic.volume = 0.52;
+
+  function startBgMusic() {
+    if (!soundEnabled) return;
+    bgMusic.volume = 0.08;
+    const p = bgMusic.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    const fade = setInterval(() => {
+      if (!soundEnabled || bgMusic.paused) { clearInterval(fade); return; }
+      if (bgMusic.volume < 0.52) {
+        bgMusic.volume = Math.min(0.52, bgMusic.volume + 0.04);
+      } else {
+        clearInterval(fade);
+      }
+    }, 110);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (!bgMusic.paused) bgMusic.pause();
+    } else if (envelopeOpening && soundEnabled) {
+      bgMusic.play().catch(() => {});
+    }
+  });
+
   function openEnvelopeSequence() {
     if (envelopeOpening) return;
     envelopeOpening = true;
     ensureAudio();
+    startBgMusic();
     playChime([523.25, 659.25, 783.99], 0.08);
     document.getElementById('envelope-stage').classList.add('opening');
     launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.44, 42);
@@ -1783,7 +1812,12 @@
     soundEnabled = !soundEnabled;
     document.getElementById('icon-sound-on').style.display = soundEnabled ? 'block' : 'none';
     document.getElementById('icon-sound-off').style.display = soundEnabled ? 'none' : 'block';
-    if (soundEnabled) playChime([659.25, 880], 0.07);
+    if (soundEnabled) {
+      bgMusic.play().catch(() => {});
+      playChime([659.25, 880], 0.07);
+    } else {
+      bgMusic.pause();
+    }
   });
 
   document.getElementById('btn-pause').addEventListener('click', () => {
