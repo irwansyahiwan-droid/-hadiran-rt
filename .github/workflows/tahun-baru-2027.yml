@@ -1,9 +1,7 @@
 name: Share Kilas Balik Tahun Baru 2027 ke Grup WA
 
 on:
-  schedule:
-    # 17:00 UTC tanggal 31 Desember = 00:00 WIB tanggal 1 Januari 2027
-    - cron: '0 17 31 12 *'
+  # Jadwal otomatis dimatikan (31 Des 2026) — hanya bisa dijalankan manual lewat workflow_dispatch
   workflow_dispatch:
     inputs:
       mode:
