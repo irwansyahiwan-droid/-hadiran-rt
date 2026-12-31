@@ -159,12 +159,16 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
           {/* Kategori — untuk laporan pertanggungjawaban (opsi ikut tipe) */}
           <div>
             <label htmlFor="kasrt-kategori" className="label-field">Kategori</label>
-            <select id="kasrt-kategori" name="kategori" value={kategori} onChange={(e) => setKategori(e.target.value)}
-              className="field">
-              {kategoriOpsi(tipe).map((o) => (
-                <option key={o.key} value={o.key}>{o.label}</option>
-              ))}
-            </select>
+            <div className="pilih-kategori">
+              <select id="kasrt-kategori" name="kategori" value={kategori} onChange={(e) => setKategori(e.target.value)}
+                className="field">
+                {kategoriOpsi(tipe).map((o) => (
+                  <option key={o.key} value={o.key}>{o.label}</option>
+                ))}
+              </select>
+              {/* Salinan visual dapat membungkus teks. Pilihan dan fokus tetap pada select asli. */}
+              <span aria-hidden="true">{kategoriOpsi(tipe).find((o) => o.key === kategori)?.label}</span>
+            </div>
           </div>
 
           <div>
@@ -183,7 +187,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
             <GalatKolom id="kasrt-keterangan-galat" pesan={galat.pesan('kasrt-keterangan')} />
           </div>
 
-          <div className="grid grid-cols-2 max-[359px]:grid-cols-1 gap-3">
+          <div className="grid grid-cols-2 max-[389px]:grid-cols-1 gap-3">
             <div>
               <label htmlFor="kasrt-nominal" className="label-field">Nominal</label>
               <div className="relative">
@@ -616,7 +620,7 @@ export default function KasRTPage() {
 
   return (
     <>
-      <div className="halaman-kas-rt space-y-8 pb-2">
+      <div className="halaman-kas-rt space-y-5 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP;
             tumpukan dua baris dulu menambah ±56px chrome sebelum hero. */}
         <PageHeader
@@ -697,7 +701,7 @@ export default function KasRTPage() {
                permukaan hero (`hero-emerald`), bukan kartu putih: anatominya
                sudah cermin, warnanya yang dulu tidak, jadi CrossFade memudarkan
                putih → hijau tua di elemen terbesar layar. */
-            <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald px-5 py-6">
+            <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden saldo-card px-5 py-4">
               <div className="flex items-center justify-between">
                 <div className="skeleton skeleton-hero h-3 w-36 rounded-full" />
                 <div className="flex gap-2">
@@ -709,7 +713,7 @@ export default function KasRTPage() {
               {/* Kaki kolom bergaris (bukan lagi 2 kotak) — cermin HeroStats.
                   Garisnya ikut hero (`border-white/15`, sama dgn HeroSaldo),
                   bukan token `line` yang lahir untuk tepi kartu putih. */}
-              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/15 pt-5">
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-line pt-2">
                 <div className="skeleton skeleton-hero h-8 rounded-xl" />
                 <div className="skeleton skeleton-hero h-8 rounded-xl" />
               </div>
@@ -792,7 +796,7 @@ export default function KasRTPage() {
                 kalah tinggi dari tile 36px): baris pertama teks contoh `invisible`
                 supaya melipat di 320px persis seperti aslinya. */}
             <div className="min-w-0 flex-1">
-              <p className={`${TEKS_KERANGKA} text-caption font-bold leading-tight`}><TeksKerangka teks={<>Kas masuk bulan ini <span className="font-display tabular-nums">Rp0.000.000</span></>} bar="h-3 w-2/5" /></p>
+              <p className={`${TEKS_KERANGKA} text-body font-bold leading-tight`}><TeksKerangka teks={<>Kas masuk bulan ini <span className="font-display tabular-nums">Rp0.000.000</span></>} bar="h-3 w-2/5" /></p>
               <p className="text-caption mt-0.5"><span className={`${BAR_KERANGKA} h-3 w-3/5`} /></p>
             </div>
           </div>
@@ -890,8 +894,8 @@ export default function KasRTPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100">Masuk vs Keluar</h2>
                     <div className="flex items-center gap-3 text-xs font-semibold">
-                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-masuk" className="w-2 h-2 rounded-full bg-pos-fill dark:bg-pos-dark-fill" />Masuk</span>
-                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-keluar" className="w-2 h-2 rounded-full bg-neg-fill dark:bg-neg-dark-fill" />Keluar</span>
+                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-masuk" className="w-3 h-3 rounded-full bg-pos-fill dark:bg-pos-dark-fill" />Masuk</span>
+                      <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-keluar" className="w-3 h-3 rounded-sm bg-neg-fill dark:bg-neg-dark-fill" />Keluar</span>
                     </div>
                   </div>
                   {/* `flex-wrap` di GRUP-nya, bukan cuma di induk: ketiga chip
@@ -942,11 +946,11 @@ export default function KasRTPage() {
                 <div key={k} className="inset-soft rounded-xl p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-micro"><span className={`${BAR_KERANGKA_REDUP} h-3 w-20`} /></span>
-                    <span className={`${TEKS_KERANGKA} text-caption font-display font-semibold tabular-nums shrink-0`}><TeksKerangka teks="+Rp00.000.000" redup /></span>
+                    <span className={`${TEKS_KERANGKA} text-body font-display font-semibold tabular-nums shrink-0`}><TeksKerangka teks="+Rp00.000.000" redup /></span>
                   </div>
                   <div className="space-y-2">
                     {opsi.map((o) => (
-                      <div key={o.key} className="flex items-start justify-between gap-2 text-caption">
+                      <div key={o.key} className="rekap-kategori flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-body">
                         <span className={`${TEKS_KERANGKA} min-w-0 flex-1 angka-prosa text-balance leading-snug`}><TeksKerangka teks={o.label} bar="h-3 w-3/4" redup /></span>
                         <span className={`${TEKS_KERANGKA} font-display font-semibold tabular-nums shrink-0`}><TeksKerangka teks="-Rp0.000.000" redup /></span>
                       </div>
@@ -977,7 +981,7 @@ export default function KasRTPage() {
                     geser samping 117px halaman Kas RT. */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="text-micro font-semibold uppercase tracking-wide text-ink-faint dark:text-gray-400">Penerimaan</span>
-                  <span className="text-caption font-display font-semibold text-pos dark:text-emerald-400 tabular-nums shrink-0">{maskRp(formatRupiahArah(totalMasuk, '+'), hidden, 4)}</span>
+                  <span className="text-body font-display font-semibold text-pos dark:text-emerald-400 tabular-nums shrink-0">{maskRp(formatRupiahArah(totalMasuk, '+'), hidden, 4)}</span>
                 </div>
                 {/* Label BOLEH membungkus (`min-w-0 flex-1`), nominalnya TIDAK ikut
                     turun. `flex-wrap` sempat dipasang di baris ini 17 Agu untuk
@@ -988,7 +992,7 @@ export default function KasRTPage() {
                     adalah LABEL-nya, bukan seluruh baris. */}
                 <div className="space-y-2">
                   {KATEGORI_MASUK.filter((o) => (rekapKategori.masuk[o.key] ?? 0) > 0).map((o) => (
-                    <div key={o.key} className="flex items-start justify-between gap-2 text-caption">
+                    <div key={o.key} className="rekap-kategori flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-body">
                       <span className="min-w-0 flex-1 angka-prosa text-balance text-ink-sub dark:text-gray-300 leading-snug">{o.label}</span>
                       <span className="font-display font-semibold text-ink dark:text-gray-100 tabular-nums shrink-0">{maskRp(`+${formatRupiahPlain(rekapKategori.masuk[o.key])}`, hidden, 4)}</span>
                     </div>
@@ -1005,11 +1009,11 @@ export default function KasRTPage() {
               <div className="inset-soft rounded-xl p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="text-micro font-semibold uppercase tracking-wide text-ink-faint dark:text-gray-400">Pengeluaran</span>
-                  <span className="text-caption font-display font-semibold text-neg dark:text-rose-400 tabular-nums shrink-0">{maskRp(formatRupiahArah(totalKeluar, '-'), hidden, 4)}</span>
+                  <span className="text-body font-display font-semibold text-neg dark:text-rose-400 tabular-nums shrink-0">{maskRp(formatRupiahArah(totalKeluar, '-'), hidden, 4)}</span>
                 </div>
                 <div className="space-y-2">
                   {KATEGORI_KELUAR.filter((o) => (rekapKategori.keluar[o.key] ?? 0) > 0).map((o) => (
-                    <div key={o.key} className="flex items-start justify-between gap-2 text-caption">
+                    <div key={o.key} className="rekap-kategori flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-body">
                       <span className="min-w-0 flex-1 angka-prosa text-balance text-ink-sub dark:text-gray-300 leading-snug">{o.label}</span>
                       <span className="font-display font-semibold text-ink dark:text-gray-100 tabular-nums shrink-0">{maskRp(`-${formatRupiahPlain(rekapKategori.keluar[o.key])}`, hidden, 4)}</span>
                     </div>

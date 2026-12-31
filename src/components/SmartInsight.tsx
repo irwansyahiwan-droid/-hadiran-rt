@@ -76,10 +76,10 @@ export default function SmartInsight({ label, current, previous, className = '' 
         <Sparkles className={`w-5 h-5 ${tone.c}`} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-caption font-bold text-gray-800 dark:text-gray-100 leading-tight">
+        <p className="text-body font-bold text-gray-800 dark:text-gray-100 leading-tight">
           {label} <span className="font-display tabular-nums">{rp(current)}</span>
         </p>
-        <p className="text-caption angka-prosa text-gray-500 dark:text-gray-400 mt-0.5 flex items-center gap-1">
+        <p className="text-sm angka-prosa text-gray-500 dark:text-gray-400 mt-1 flex flex-wrap items-center gap-1">
           {pct === null ? (
             kalimatTanpaPersen(alasan!, rp(previous))
           ) : (

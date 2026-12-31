@@ -66,7 +66,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
               <div className="skeleton h-[22px] w-3/5 rounded-full" />
             </div>
           </div>
-          {isBendahara && <div className="skeleton w-9 h-9 -mr-2 rounded-xl shrink-0" />}
+          {isBendahara && <div className="skeleton w-11 h-11 shrink-0 -mr-2 rounded-xl" />}
         </div>
         <div className="skeleton h-3 rounded-full" />
         {/* Kaki: struktur & kelas susun-sempit yang SAMA dgn kartu asli
@@ -193,7 +193,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
                     termakan tepi tak menjatuhkannya lagi. Tetangganya blok teks,
                     bukan target lain, jadi aturan "dua target yang dilebarkan wajib
                     dijarakkan ≥ pelebarannya" tetap aman. */
-              className="press relative w-9 h-9 -mr-2 inline-flex items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors before:absolute before:-inset-1.5 before:content-['']"
+              className="press relative w-11 h-11 shrink-0 -mr-2 inline-flex items-center justify-center rounded-xl text-ink-faint dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               <Pencil className="w-4 h-4" />
             </button>
@@ -222,15 +222,15 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
             sebagai satuan nominal saat ukuran teks diperbesar. */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <div className="basis-full flex flex-wrap items-center justify-between gap-2 max-[419px]:contents">
-            <span className="inline-flex items-center gap-1 text-caption font-bold angka-prosa text-emerald-700 dark:text-emerald-400 max-[419px]:order-1">
+            <span className="inline-flex items-center gap-1 text-sm font-bold angka-prosa text-emerald-700 dark:text-emerald-400 max-[419px]:order-1">
               {tercapai ? <><PartyPopper className="w-3.5 h-3.5" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}
             </span>
-            <span className="font-display text-caption font-semibold text-gray-500 dark:text-gray-400 tabular-nums max-[419px]:order-3 max-[419px]:basis-full">
+            <span className="font-display text-body font-semibold text-ink tabular-nums max-[419px]:order-3 max-[419px]:basis-full">
               {formatRupiahPlain(Math.max(0, nilai))} / {formatRupiahPlain(target.nominal)}
             </span>
           </div>
 
-          <div className="basis-full flex flex-wrap items-center justify-between gap-2 text-caption font-semibold text-gray-500 dark:text-gray-400 max-[419px]:contents">
+          <div className="basis-full flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-gray-500 dark:text-gray-400 max-[419px]:contents">
             <span className="max-[419px]:order-2">
               {tercapai ? 'Lebih ' : 'Kurang '}
               <span className="font-display tabular-nums">
@@ -360,7 +360,7 @@ function EditSheet({ initial, bawaan, onClose, onSaved }: { initial?: Target_; b
               className="field"
             />
           </div>
-          <div className="grid grid-cols-2 max-[359px]:grid-cols-1 gap-3">
+          <div className="grid grid-cols-2 max-[389px]:grid-cols-1 gap-3">
             <div>
               <label htmlFor="target-nominal" className="label-field">Nominal Target</label>
               <div className="relative">
