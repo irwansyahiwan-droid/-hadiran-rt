@@ -22,7 +22,7 @@ import { resolve } from 'node:path';
 const akar = resolve(__dirname, '../..');
 const baca = (p: string) => readFileSync(resolve(akar, p), 'utf8');
 
-const FONT = ['src/fonts/inter-latin.woff2', 'src/fonts/sora-latin.woff2'];
+const FONT = ['src/fonts/inter-latin.woff2'];
 
 describe('font app', () => {
   it('berkas hasil gen-font.mjs ada & ukurannya masuk akal', () => {
@@ -44,7 +44,7 @@ describe('font app', () => {
       expect(css, `@font-face tak menunjuk ${nama}`).toContain(`./fonts/${nama}`);
     }
     const faces = css.match(/@font-face\s*\{[^}]*\}/g) ?? [];
-    expect(faces.length, 'jumlah @font-face berubah').toBe(2);
+    expect(faces.length, 'jumlah @font-face berubah').toBe(1);
     for (const blok of faces) {
       /* Tangga `fontWeight` di tailwind.config.js: 400..800. Kalau deklarasi
          di sini mengaku 100..900 sementara berkasnya cuma memuat 400..800,
@@ -59,11 +59,10 @@ describe('font app', () => {
     expect(main).not.toMatch(/@fontsource/);
   });
 
-  it('Sora dipasang optional — kalau kembali ke swap, kedip 1.898 ms ikut kembali', () => {
-    const css = baca('src/index.css');
-    const sora = (css.match(/@font-face\s*\{[^}]*\}/g) ?? []).find((b) => b.includes('sora-latin'));
-    expect(sora, 'blok @font-face Sora tak ketemu').toBeTruthy();
-    expect(sora!, 'Sora bukan `optional` lagi').toMatch(/font-display:\s*optional/);
+  it('Inter lokal melayani isi dan judul tanpa unduhan kedua', () => {
+    expect(baca('src/index.css')).toMatch(/font-family: 'Inter Variable';[\s\S]*font-display: swap;/);
+    expect(baca('src/tokens.css')).toContain("--font-display: 'Inter Variable'");
+    expect(baca('vite.config.ts')).not.toContain('pola: /sora-latin');
   });
 
   it('vite.config.ts masih memasang plugin preload font body', () => {
@@ -84,6 +83,6 @@ describe('font app', () => {
        sapuan piksel bisa lihat, karena ia cuma muncul untuk data tertentu. */
     const css = baca('src/index.css');
     const wajib = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
-    expect(css.split(wajib).length - 1, 'rentang unicode latin berubah').toBe(2);
+    expect(css.split(wajib).length - 1, 'rentang unicode latin berubah').toBe(1);
   });
 });

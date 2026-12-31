@@ -26,7 +26,12 @@
     <meta name="robots" content="noindex, nofollow" />
     <!-- Status bar mengikuti tema PILIHAN warga, bukan OS (di-override dinamis
          oleh useTheme saat toggle, dan oleh inline script di bawah saat load). -->
-    <meta name="theme-color" content="#EEF3F0" />
+    <meta name="theme-color" content="#FAF9F5" />
+    <style>
+      /* Sudah tersedia ketika skrip tema berjalan sebelum CSS utama tiba. */
+      :root { --status-bar: #FAF9F5; --login-top: #102542; --splash-ink: #101F36; --splash-line: #D9DFE6; --splash-glint: rgb(11 99 92 / .55); --splash-shadow: rgb(11 23 42 / .10); }
+      .dark { --status-bar: #0B172A; --login-top: #0B172A; --splash-ink: #F6F8FC; --splash-line: #203753; --splash-glint: rgb(130 227 206 / .4); }
+    </style>
     <!-- Pasang tema SEBELUM paint pertama: tanpa ini pengguna yang memilih gelap
          melihat kilatan putih tiap buka app (class .dark baru dipasang React
          setelah bundle). Logika harus sama dgn useTheme: TERANG kecuali warga
@@ -37,7 +42,7 @@
           document.documentElement.classList.add('dark');
           document
             .querySelectorAll('meta[name="theme-color"]')
-            .forEach(function (m) { m.setAttribute('content', '#0A1711'); });
+            .forEach(function (m) { m.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--status-bar').trim()); });
         }
       } catch (e) { /* abaikan (mis. storage diblokir) */ }
     </script>
@@ -52,35 +57,29 @@
       #app-splash {
         position: fixed; inset: 0; z-index: 60;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 18px; background: #EEF3F0;
-        opacity: 1; transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 18px; background: var(--status-bar);
+        opacity: 1; transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .dark #app-splash { background: #0A1711; }
       #app-splash.as-hide { opacity: 0; pointer-events: none; }
       .as-logo {
         width: 64px; height: 64px; border-radius: 16px; overflow: hidden;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
-        animation: asPop 0.5s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+        box-shadow: 0 1px 2px var(--splash-shadow);
+        animation: asPop 0.24s cubic-bezier(0.34, 1.4, 0.5, 1) both;
       }
       .as-logo svg { width: 100%; height: 100%; display: block; }
       .as-name {
         margin: 0; font-weight: 700; font-size: 17px; letter-spacing: -0.018em;
-        color: #07160D;
-        font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--splash-ink);
+        font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
-      .dark .as-name { color: #F2F5F3; }
       .as-bar {
         position: relative; width: 128px; height: 4px; border-radius: 999px;
-        background: #E2E9E5; overflow: hidden;
+        background: var(--splash-line); overflow: hidden;
       }
-      .dark .as-bar { background: #26362D; }
       .as-bar::after {
         content: ''; position: absolute; inset: 0; transform: translateX(-100%);
-        background: linear-gradient(90deg, transparent 0%, rgba(20, 122, 70, 0.55) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, var(--splash-glint) 50%, transparent 100%);
         animation: asShimmer 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-      }
-      .dark .as-bar::after {
-        background: linear-gradient(90deg, transparent 0%, rgba(45, 212, 150, 0.35) 50%, transparent 100%);
       }
       @keyframes asPop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
       @keyframes asShimmer { to { transform: translateX(100%); } }

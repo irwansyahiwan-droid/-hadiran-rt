@@ -1,30 +1,10 @@
-/* CATATAN PALET (24 Agu 2026): skala abu app pindah dari abu-kebiruan
-   Tailwind ke rona HUTAN (lihat tailwind.config.js). Hex abu/kanvas yang
-   masih tertulis di KOMENTAR berkas ini (#ECF1F7, #030712, #1D2D23, …)
-   adalah catatan pengukuran terhadap palet LAMA — sengaja tidak ditulis
-   ulang, karena rasio yang tercatat di sana diukur terhadap nilai itu.
-   Nilai yang BERLAKU selalu yang ada di deklarasi, bukan di komentar. */
+/* Hadiran RT · tampilan layar. Palet ekspor dikelola terpisah. */
+@import './tokens.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Berkas font: DIBANGKITKAN, bukan diimpor mentah ───────────────────
-   Sampai 5 Sep 2026 dua baris `import '@fontsource-variable/…'` di main.tsx
-   mengirimkan sumbu bobot PENUH 100..900 ke tiap HP warga — termasuk
-   thin/extralight/light/black yang `tailwind.config.js` sudah putuskan tak
-   boleh dipakai ("tersedia tanpa pernah dipilih"). Tangganya ditegakkan di
-   CSS tapi tidak di berkasnya. `scripts/gen-font.mjs` menjepit sumbunya ke
-   400..800 — 81.908 -> 62.448 B, hemat 19,0 kB DI KABEL (woff2 sudah
-   terkompres di dalam, jadi brotli tak menyentuhnya: 48.256 -> 48.254).
-   Glyph terverifikasi identik, 0 hilang; generator MENOLAK kalau tidak.
-
-   `unicode-range` disalin PERSIS dari fontsource `latin` supaya tak ada satu
-   pun karakter yang hari ini dirender Inter/Sora berpindah ke font sistem.
-   Enam subset lain (cyrillic/greek/vietnamese/latin-ext) sengaja TIDAK
-   dideklarasikan lagi: terukur nol byte diunduh di kunjungan pertama, dan
-   latin-ext sendirian adalah ranjau 85 kB yang bisa meledak karena satu
-   karakter tunggal. Di luar rentang ini → font sistem, bukan unduhan. */
 @font-face {
   font-family: 'Inter Variable';
   font-style: normal;
@@ -33,37 +13,6 @@
   src: url('./fonts/inter-latin.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-@font-face {
-  font-family: 'Sora Variable';
-  font-style: normal;
-  /* `optional`, BUKAN `swap` — dan ini keputusan yang diukur, bukan kerapian.
-     Dgn `swap` Sora tiba 1.898 ms SESUDAH layar bisa dipakai, jadi tiap judul
-     & wordmark berganti rupa di bawah jempol warga. Menutupnya lewat preload
-     memundurkan tombol Masuk 471 ms — mahal untuk typeface yang cuma menyentuh
-     JUDUL. `optional` menutupnya tanpa membayar apa pun: peramban memberi
-     jendela blok ~100 ms lalu TIDAK PERNAH menukar, jadi tak ada yang bergeser.
-     Di kunjungan pertama judul karena itu dirender Inter — pasangan fallback
-     yang memang sudah ditulis di `--font-display`, bukan font sistem asing.
-     Mulai kunjungan kedua Sora langsung dipakai, dan itu dijamin `swManifest`:
-     Sora ikut DIPRACACHE saat install, jadi ia sudah ada walau peramban
-     memutuskan tak mengunduhnya di kunjungan pertama (yang memang boleh
-     dilakukan untuk `optional` di jaringan lambat). */
-  font-display: optional;
-  font-weight: 400 800;
-  src: url('./fonts/sora-latin.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
-/* ── Typeface system ──────────────────────────────────────────────────
-   Body = Inter (readability maksimal). Display = Sora (grotesk geometrik
-   berkarakter) untuk judul & nominal hero → app punya "suara" visual sendiri,
-   bukan Inter polos di mana-mana. SATU sumber di sini; util `.font-display`
-   & base-layer (h1/h2) di bawah memetik token ini. */
-:root {
-  --font-display: 'Sora Variable', 'Sora', 'Inter Variable', system-ui, sans-serif;
-}
-/* Judul section/halaman naik kelas: Sora + tracking sedikit rapat (display besar
-   terasa lebih solid). Body & teks kecil TETAP Inter (di-set di `body`). */
 @layer base {
   h1, h2 { font-family: var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
   /* Judul SHEET = `<h2>` (30 Sep 2026, keputusan rasa disetujui user). Dulu
@@ -178,9 +127,9 @@ html {
   color-scheme: light;
   /* Checkbox/radio/date/native control jadi on-brand (brand-500), bukan biru
      iOS/Android generik. Satu baris, konsisten di seluruh app. */
-  accent-color: #1B7249;
+  accent-color: rgb(var(--action));
 }
-html.dark { color-scheme: dark; accent-color: #34D399; } /* brand-linkDark */
+html.dark { color-scheme: dark; accent-color: rgb(var(--aqua)); } /* brand-linkDark */
 
 body {
   /* Kanvas abu netral sejuk (Apple/Linear clean): rata & tenang agar kartu
@@ -227,12 +176,12 @@ body {
   /* RINGAN (25 Des 2026, brief user): #CFE6D8 → #EEF3F0, TERANG saja. Token
      `sunken`, splash, manifest, landing & warnaCetak ikut. Excel sengaja tidak
      (`CETAK.zebra`). */
-  background-color: #EEF3F0;
+  background-color: rgb(var(--canvas));
   /* 'Inter Variable' = self-hosted; @font-face-nya di ATAS berkas ini, menunjuk
      `src/fonts/inter-latin.woff2` (hasil `npm run gen:font`). Sampai 5 Sep 2026
      baris ini menunjuk `import '@fontsource-variable/inter'` di main.tsx —
      mekanisme yang sudah tidak ada. */
-  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 500; /* prosa = medium (tangga tebal). Dulu 400 "redup" membuat teks tanpa kelas tampak pucat — 43 teks di Hadiran & Kas RT. 30 Sep 2026 */
   /* Tabular figures app-wide: tiap digit selebar sama → angka rupiah tidak
      "goyang/loncat" saat count-up atau saat disusun kolom (terasa seperti
@@ -293,8 +242,8 @@ input[class], select[class], textarea[class] { font-size: 16px; }
 
 /* ── Detail tuntas: seleksi, caret, fokus keyboard (semua on-brand) ───
    Hal kecil yang bikin app terasa "satu produk", bukan kumpulan default. */
-::selection      { background: rgba(27, 114, 73, 0.18); }            /* brand-500 tint */
-.dark ::selection{ background: rgba(52, 211, 153, 0.30); }           /* brand-linkDark */
+::selection      { background: rgb(var(--action) / 0.18); }            /* brand-500 tint */
+.dark ::selection{ background: rgb(var(--aqua) / 0.30); }           /* brand-linkDark */
 
 /* ── Ikon kalender input tanggal — lucide, bukan glyph bawaan browser ──────
    `<input type="date">` menggambar sendiri tombol pemanggil pickernya, dan
@@ -335,7 +284,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin-inline-end: -0.375rem;
   opacity: 1;
   cursor: pointer;
-  background-color: #3E4F44;
+  background-color: rgb(var(--secondary));
   background-image: none;
   -webkit-mask-image: var(--ikon-kalender);
           mask-image: var(--ikon-kalender);
@@ -351,7 +300,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   -webkit-mask-repeat: no-repeat;
           mask-repeat: no-repeat;
 }
-.dark input[type="date"]::-webkit-calendar-picker-indicator { background-color: #B4C9BB; }
+.dark input[type="date"]::-webkit-calendar-picker-indicator { background-color: rgb(var(--secondary)); }
 /* Ruang TEKS kolom tanggal (21 Okt 2026). Indikator di atas memakan ±26px
    isi kolom, dan di grid dua kolom @360px (nominal + tanggal: tambah Kas RT,
    setor Kas Hadiran, target) kolomnya 154px — "31/12/2026" terpotong jadi
@@ -425,8 +374,8 @@ select.field, input[type="date"].field {
   --ikon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233E4F44' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --ikon-chevron-gelap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4C9BB' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
-input, textarea  { caret-color: #1B7249; }
-.dark input, .dark textarea { caret-color: #1A9B86; }
+input, textarea  { caret-color: rgb(var(--action)); }
+.dark input, .dark textarea { caret-color: rgb(var(--aqua)); }
 /* Isi-otomatis peramban TIDAK boleh mengecat ulang kolom. Chrome memasang
    `background-color: #E8F0FE !important; color: fieldtext !important` dari
    stylesheet UA — `!important` UA menang atas `!important` author, jadi tak
@@ -448,7 +397,7 @@ textarea:-webkit-autofill {
    (input sudah punya focus:ring sendiri). :is(...) → specificity rendah, tak
    menabrak utility Tailwind. Hanya muncul saat navigasi keyboard, bukan tap. */
 :is(button, a, summary, [role="button"], [tabindex]):focus-visible {
-  outline: 2px solid #1B7249;
+  outline: 2px solid rgb(var(--action));
   outline-offset: 2px;
   /* Cincin pemisah di celah outline-offset — WAJIB, bukan hiasan.
      Ring hijau polos di atas permukaan HIJAU (kartu di dalam hero saldo,
@@ -459,12 +408,12 @@ textarea:-webkit-autofill {
      PUTIH untuk KEDUA tema — bukan kelalaian. Cincin gelap sempat dipakai di
      mode gelap dan tetap gagal (hitam #030712 lawan hero hijau gelap = 2,4:1);
      permukaan mode gelap semuanya gelap, jadi putih justru yang selalu aman. */
-  box-shadow: 0 0 0 2px #FFFFFF;
+  box-shadow: 0 0 0 2px rgb(var(--white));
 }
 .dark :is(button, a, summary, [role="button"], [tabindex]):focus-visible {
   /* #1A9B86 → #34D399 (pass kontras maksimal 4 Agu): sama dgn brand-linkDark
      baru & cincin fokus `.field` gelap — SATU mint untuk seluruh aksen gelap. */
-  outline-color: #34D399;
+  outline-color: rgb(var(--aqua));
 }
 /* Judul yang menerima fokus lewat KODE (App: fokus yatim sesudah pindah tab;
    Kartu Saya) bukan kontrol: tak ada yang bisa ditekan di sana. Safari iPhone
@@ -531,18 +480,18 @@ textarea:-webkit-autofill {
    dulu ditulis mentah di dalam className (`shadow-[0_16px_38px_-12px_...]`),
    satu-satunya bayangan di app yang nilainya hidup di call-site. Nilai di
    className tak bisa dijaga alat mana pun & tak punya pasangan gelap. */
-.login-lift-logo { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 16px 38px -12px rgba(0, 0, 0, 0.60); }
-.login-lift-cta  { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 12px 32px -12px rgba(0, 0, 0, 0.65); }
+.login-lift-logo { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 16px 38px -12px rgb(var(--black) / 0.60); }
+.login-lift-cta  { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 12px 32px -12px rgb(var(--black) / 0.65); }
 /* Foto pengurus Login di layar lebar: tepi kanannya tak lagi tepi layar,
    jadi dipudarkan (Login.tsx `MASK_FOTO_KANAN`). Di HP tetap 0%. */
 @media (min-width: 433px) { .login-foto { --tepi-kanan: 38%; } }
 /* Kursor laptop: bayangan menguat, sepasang dgn panah yang bergeser (Login). */
 @media (hover: hover) and (pointer: fine) {
-  .login-lift-cta:hover { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), 0 18px 40px -12px rgba(0, 0, 0, 0.80); }
+  .login-lift-cta:hover { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 18px 40px -12px rgb(var(--black) / 0.80); }
 }
 
 /* Dark: body terlihat saat overscroll/safe-area → samakan dgn `.dark .app-bg` */
-.dark body { background-color: #0A1711; }
+.dark body { background-color: rgb(var(--canvas)); }
 
 /* (Konsolidasi 10 Jul) Blok `*:focus-visible` kedua dihapus — dobel dgn aturan
    :is(button,a,...) di atas memakai DUA hijau berbeda (#0F6039 vs #1B7249) dan
@@ -577,16 +526,16 @@ textarea:-webkit-autofill {
      atas NAIK (sub 11,00 → 12,75). Gelap sengaja tetap rata.
      SATU SUMBER: `--kanvas-cahaya` dipakai juga oleh `.kanvas-cahaya` di lima
      overlay layar penuh — ubah gradasinya di sini, keduanya ikut. */
-  background-color: #EEF3F0;
+  background-color: rgb(var(--canvas));
   background-image: var(--kanvas-cahaya);
   background-repeat: no-repeat;
 }
-:root { --kanvas-cahaya: linear-gradient(180deg, #F7F9F8 0px, #EEF3F0 560px); }
+:root { --kanvas-cahaya: none; }
 /* GELAP DIRINGANKAN (26 Des 2026, permintaan user "biar enteng"): #001709 nyaris
    hitam membuat tiap kartu terbaca lempeng berat. Kanvas & kartu (gray-900) naik
    bersama, jadi langkah nadanya tetap (1,22 → 1,25:1). Titik sinkron: body,
    .kanvas-cahaya, .app-bg, index.html ×2, useTheme. */
-.dark { --kanvas-cahaya: linear-gradient(180deg, #10211A 0px, #0A1711 560px); }
+.dark { --kanvas-cahaya: none; }
 /* Overlay layar penuh (Tentang, Kelola Anggota, Riwayat Aktivitas, Laporan
    Triwulan, Backup) menggulir DIRINYA SENDIRI (`fixed` + `overflow-y-auto`),
    jadi latar biasa akan diam di tempat sementara isi bergulir. `local`
@@ -599,7 +548,7 @@ textarea:-webkit-autofill {
 /* Gelap: warna KANVAS, bukan `gray-950` (25 Des 2026). Keenam overlay menulis
    `dark:bg-gray-950` (#010A04) sendiri-sendiri, jadi membuka Menu → Kartu Saya
    menjatuhkan latar dari hijau tua ke nyaris hitam. SATU nilai dgn `.dark .app-bg`. */
-.dark .kanvas-cahaya { background-color: #0A1711; }
+.dark .kanvas-cahaya { background-color: rgb(var(--canvas)); }
 /* MATERIAL-FLAT DARK (12 Jul 2026) — menuntaskan keputusan 2 Jul ke sisi gelap.
    Aura radial (emerald .30 + teal .22 + sky .15) DIHAPUS. Kanvas light sudah
    diratakan 2 Jul dgn alasan tercatat ("hijau di atas abu = zona transisi muddy"),
@@ -609,7 +558,7 @@ textarea:-webkit-autofill {
    Kini kanvas gelap RATA (#030712), separasi datang dari step tonal (kartu
    gray-900) + ring cahaya + geometri — sama persis dgn logika sisi light. */
 .dark .app-bg {
-  background-color: #0A1711;
+  background-color: rgb(var(--canvas));
   background-image: var(--kanvas-cahaya);
 }
 
@@ -630,8 +579,8 @@ textarea:-webkit-autofill {
    #41505F: 8,28:1 di putih, 7,30:1 di kanvas. Tangga tetap utuh & terbaca
    berjenjang: ink #07160D > sub #1D2D23 > faint #34453B (9,14 kanvas) >
    gray-400-remap #41505F (7,30 kanvas). */
-html:not(.dark) .text-gray-400 { color: #3E4F44; }  /* gray-400→slate-ink: 8,73:1 di kartu putih, 6,63:1 di kanvas #CFE6D8 (angka lama ≈7,3 dihitung lawan kanvas sebelum 30 Agu). Aman: kini dipakai HANYA utk ikon di kartu/kolom isian (diukur audit:kontras-nonteks); TEKS di kanvas telanjang wajib naik ke ink-faint (#34453B, 7,75:1) — 8 Okt 2026 */
-html:not(.dark) .text-gray-500 { color: #1D2D23; }  /* gray-500→slate-700: tegas (≈10.4:1) */
+html:not(.dark) .text-gray-400 { color: rgb(var(--secondary)); }  /* gray-400→slate-ink: 8,73:1 di kartu putih, 6,63:1 di kanvas #CFE6D8 (angka lama ≈7,3 dihitung lawan kanvas sebelum 30 Agu). Aman: kini dipakai HANYA utk ikon di kartu/kolom isian (diukur audit:kontras-nonteks); TEKS di kanvas telanjang wajib naik ke ink-faint (#34453B, 7,75:1) — 8 Okt 2026 */
+html:not(.dark) .text-gray-500 { color: rgb(var(--secondary)); }  /* gray-500→slate-700: tegas (≈10.4:1) */
 /* `.text-gray-600` TAK PERNAH punya remap, dan akibatnya tangga ini TERBALIK
    persis di anak tangga yang namanya paling gelap: gray-400 dirender #3E4F44,
    gray-500 dirender #34453B, sedangkan gray-600 jatuh ke palet mentah #48594E
@@ -646,15 +595,15 @@ html:not(.dark) .text-gray-500 { color: #1D2D23; }  /* gray-500→slate-700: teg
    bukan diberi nilai keempat: tangga TEKS light mode app ini memang tiga rung
    (ink > sub > faint), bukan seluruh ramp abu Tailwind — `.text-slate-600`
    sudah dilipat ke sini lebih dulu dgn alasan yang sama. */
-html:not(.dark) .text-gray-600 { color: #1D2D23; }  /* gray-600→faint: buang tangga terbalik (7,68:1 di kanvas) */
+html:not(.dark) .text-gray-600 { color: rgb(var(--secondary)); }  /* gray-600→faint: buang tangga terbalik (7,68:1 di kanvas) */
 /* DUA RUNG SAJA (26 Des 2026): `ink` untuk nama/judul/nominal, `ink-sub` untuk
    keterangan. Sejak keterangan dipekatkan ke #1D2D23 (30 Sep), gray-900 #1B2C23
    & gray-800 #26362D mentah jadi SETARA dgn keterangan di bawahnya, dan gray-700
    #34453B lebih PUDAR darinya — baris total Tutup Buku terbaca lebih lemah
    daripada rinciannya. 239+64 teks utama kini satu tinta dgn Beranda. */
 html:not(.dark) .text-gray-900,
-html:not(.dark) .text-gray-800 { color: #07160D; }
-html:not(.dark) .text-gray-700 { color: #1D2D23; }
+html:not(.dark) .text-gray-800 { color: rgb(var(--ink)); }
+html:not(.dark) .text-gray-700 { color: rgb(var(--secondary)); }
 
 /* ── Kontras teks (DARK MODE) — cermin aturan light di atas ──────────────────
    Pass KONTRAS MAKSIMAL (4 Agu 2026). Sisi TERANG punya remap tangga teks sejak
@@ -676,9 +625,9 @@ html:not(.dark) .text-gray-700 { color: #1D2D23; }
    tetap melaporkan 213 sampel #9CA3AF setelah remap "terpasang"). Sisi terang
    tak kena jebakan ini karena kelasnya memang telanjang. */
 html.dark .text-gray-400,
-html.dark .dark\:text-gray-400 { color: #B4C9BB; }
+html.dark .dark\:text-gray-400 { color: rgb(var(--secondary)); }
 html.dark .text-rose-400,
-html.dark .dark\:text-rose-400 { color: #FFAEB8; }
+html.dark .dark\:text-rose-400 { color: rgb(var(--rose)); }
 /* Biru status 'titip' — satu-satunya nada StatRow yang belum punya pasangan
    gelap ≥7:1: blue-400 #60A5FA cuma 6,98:1 di kartu gray-900, 6,13:1 di tile
    blue-900/30, dan 5,77:1 di sheet gray-800. Nilainya = blue-300 #93C5FD yang
@@ -686,7 +635,7 @@ html.dark .dark\:text-rose-400 { color: #FFAEB8; }
    biru jadi satu — pola persis rose-400→rose-300 di atas, bukan hex baru.
    9,84 / 8,65 / 8,14:1. */
 html.dark .text-blue-400,
-html.dark .dark\:text-blue-400 { color: #95C8FF; }
+html.dark .dark\:text-blue-400 { color: rgb(var(--sky)); }
 /* emerald-400 — TIDAK pernah diremap karena pass 4 Agu mengukurnya 9,23:1 dan
    menyimpulkan "sudah aman, tak disentuh". Angka itu dihitung lawan kartu gelap
    LAMA #111827. Waktu palet pindah ke rona Hutan kartu gelap naik ke #22342A,
@@ -698,7 +647,7 @@ html.dark .dark\:text-blue-400 { color: #95C8FF; }
    Semua dinaikkan dengan rona & kroma DIKUNCI (OKLab), cuma L yang bergerak,
    sampai >= 7,25:1 di sheet — jadi di kartu & kanvas otomatis lebih lega. */
 html.dark .text-emerald-400,
-html.dark .dark\:text-emerald-400 { color: #41DCA1; }
+html.dark .dark\:text-emerald-400 { color: rgb(var(--aqua)); }
 /* ::placeholder — teks tanpa text node, jadi pemungut teks kedua sapuan kontras
    BUTA terhadapnya sampai 6 Agu. gray-500 cuma 4,63:1 di `.field` terang dan
    gray-400 5,78:1 di `.field` gelap: lolos AA, jatuh dari ambang AAA app —
@@ -708,9 +657,9 @@ html.dark .dark\:text-emerald-400 { color: #41DCA1; }
    (= nilai remap `gray-400` gelap yang sudah dipakai app, bukan hex baru).
    7,23–7,56 terang / 7,25–8,76 gelap. Kelas ber-prefix WAJIB ikut disebut —
    jebakan yang sama dgn remap gray & blue di atas. */
-html:not(.dark) .placeholder-gray-500::placeholder { color: #48594E; }
+html:not(.dark) .placeholder-gray-500::placeholder { color: rgb(var(--secondary)); }
 html.dark .placeholder-gray-400::placeholder,
-html.dark .dark\:placeholder-gray-400::placeholder { color: #B4C9BB; }
+html.dark .dark\:placeholder-gray-400::placeholder { color: rgb(var(--secondary)); }
 
 /* ── Literal warna semantik di LIGHT MODE — satu lever, bukan 40 call-site ───
    Pass KONTRAS MAKSIMAL (4 Agu). Kelas Tailwind mentah (emerald-700/800,
@@ -722,28 +671,28 @@ html.dark .dark\:placeholder-gray-400::placeholder { color: #B4C9BB; }
    diff dan tetap tak menutup pemakai berikutnya).
    Tangga emerald tetap berjenjang: 600 #065F46 > 700 #064E3B > 800 #053D2E.
    Sisi GELAP tidak ikut — di sana pasangannya (*-300/-400) sudah ≥7:1. */
-html:not(.dark) .text-emerald-600 { color: #065F46; }  /* 7,69:1 putih */
-html:not(.dark) .text-emerald-700 { color: #064E3B; }  /* 8,57:1 di emerald-100 */
-html:not(.dark) .text-emerald-800 { color: #053D2E; }  /* 8,39:1 di kanvas mint Login */
-html:not(.dark) .text-rose-700    { color: #881337; }  /* 8,93:1 di rose-50 */
-html:not(.dark) .text-amber-800   { color: #75320B; }  /* = token `warn`; 8,50:1 di amber-100, 7,14:1 di kanvas */
-html:not(.dark) .text-slate-600   { color: #1D2D23; }  /* 8,49:1 di tile abu (inisial AvatarPeci) */
-html:not(.dark) .text-blue-700    { color: #1E3A8A; }  /* 8,38:1 di pil "WARGA" */
+html:not(.dark) .text-emerald-600 { color: rgb(var(--action)); }  /* 7,69:1 putih */
+html:not(.dark) .text-emerald-700 { color: rgb(var(--action)); }  /* 8,57:1 di emerald-100 */
+html:not(.dark) .text-emerald-800 { color: rgb(var(--action)); }  /* 8,39:1 di kanvas mint Login */
+html:not(.dark) .text-rose-700    { color: rgb(var(--loss)); }  /* 8,93:1 di rose-50 */
+html:not(.dark) .text-amber-800   { color: rgb(var(--amber)); }  /* = token `warn`; 8,50:1 di amber-100, 7,14:1 di kanvas */
+html:not(.dark) .text-slate-600   { color: rgb(var(--secondary)); }  /* 8,49:1 di tile abu (inisial AvatarPeci) */
+html:not(.dark) .text-blue-700    { color: rgb(var(--blue)); }  /* 8,38:1 di pil "WARGA" */
 /* blue-600 terlewat di pass 4 Agu — satu-satunya literal biru yang tak ikut,
    dan justru yang dipakai StatRow tone `info` (angka "Titip" di Jadwal) plus
    ikon panah transaksi setor. #2563EB cuma 5,17:1 di kartu putih, 4,55:1 di
    kanvas, dan 4,24:1 di tile blue-100 tempat ikonnya duduk — nyaris menyentuh
    batas AA, apalagi AAA. Tangga biru tetap berjenjang: 600 #1E40AF > 700
    #1E3A8A. 8,72 putih / 7,68 kanvas / 7,15 tile blue-100. */
-html:not(.dark) .text-blue-600    { color: #1E40AF; }
+html:not(.dark) .text-blue-600    { color: rgb(var(--blue)); }
 /* Dua fill pekat yang membawa label PUTIH (pil "Akses Cepat", pil "Defisit").
    Ini SATU-SATUNYA dua baris yang tidak digerbang `:not(.dark)`: fill-nya sama
    di kedua tema (kelasnya dipakai tanpa pasangan `dark:`), jadi menggerbangnya
    berarti mode gelap ditinggalkan di 5,48:1 — persis yang terjadi di putaran
    audit pertama pass ini. Selektor `html .bg-*` (0,1,1) menang atas utility
    Tailwind (0,1,0) tanpa !important. */
-html .bg-emerald-700   { background-color: #065F46; }  /* putih 5,48 → 7,69:1 */
-html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 */
+html .bg-emerald-700   { background-color: rgb(var(--action)); }  /* putih 5,48 → 7,69:1 */
+html .bg-rose-700      { background-color: rgb(var(--loss)); }  /* putih 6,29 → 8,78:1 */
 
 /* ── Hero card design tokens ─────────────────────────────── */
 :root {
@@ -771,24 +720,24 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      pernah menyembuhkan titik glow — pelajaran yang sama persis dgn 13 Jul,
      kali ini dituntaskan di dua lever sekaligus. Hijau yang lebih dalam juga
      yang dimau: "money green" Amex/Wise, bukan hijau daun terang. */
-  --hero-gradient: linear-gradient(135deg, #063A21 0%, #094B2C 50%, #0A5230 100%);
-  --hero-glow: radial-gradient(120% 90% at 100% 0%, rgba(45, 212, 150, 0.10) 0%, rgba(45, 212, 150, 0) 55%);
+  --hero-gradient: linear-gradient(135deg, var(--login-top), var(--login-bottom));
+  --hero-glow: radial-gradient(ellipse at top right, rgb(var(--aqua) / .07), transparent 60%);
   /* MATERIAL-FLAT (2 Jul): resep glass 4-lapis (inset highlight + ambient .55)
      dibuang — hero sub-page kini pakai bayangan yang SAMA dgn kartu saldo aktif
      di BannerCarousel (flat-BYOND, sudah "nyatu" duluan menurut user): dua drop
      terkontain nada netral+green-ink. Hero se-app = satu keluarga bayangan. */
   /* RINGAN (25 Des 2026): satu lapis bertinta hijau hero. Resep lama hidup di `.dark`. */
-  --hero-shadow: 0 18px 32px -20px rgba(16, 102, 72, 0.38);
+  --hero-shadow: 0 18px 32px -20px rgb(var(--shadow-ink) / 0.38);
   /* Permukaan slide carousel per tema (BannerCarousel membacanya inline).
      Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
   --slide-shadow: var(--hero-shadow);
-  --slide-kartu: linear-gradient(180deg, #8C6217 0%, #775112 44%, #63430E 100%);
-  --slide-target-pudar: linear-gradient(90deg, #0e6e63 36%, rgba(14, 110, 99, .42) 62%, rgba(14, 110, 99, 0) 86%);
+  --slide-kartu: linear-gradient(125deg, rgb(var(--slate-900)), rgb(var(--slate-800)));
+  --slide-target-pudar: linear-gradient(90deg, #0e6e63 36%, rgb(var(--action) / .42) 62%, rgb(var(--action) / 0) 86%);
   /* Foto slide Target: satu warna teal. Langit biru aslinya bertabrakan dgn kartu. */
   --foto-target-saring: grayscale(1) contrast(1.12) brightness(1.3);
   --foto-target-tinta: linear-gradient(180deg, #4DB3A3, #1F8375);
-  --slide-target-dasar: linear-gradient(to top, rgba(11, 94, 85, .82), rgba(11, 94, 85, .34) 46%, transparent);
-  --hero-divider: rgba(255, 255, 255, 0.16);
+  --slide-target-dasar: linear-gradient(to top, rgb(var(--action) / .82), rgb(var(--action) / .34) 46%, transparent);
+  --hero-divider: rgb(var(--white) / 0.16);
 }
 
 /* Pasangan GELAP untuk token `--hero-gradient` / `--hero-glow`. Ramp diturunkan
@@ -804,17 +753,17 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
 .dark {
   /* Pass kontras maksimal: stop terang #147044 (6,12:1) → #094B2C (8,68:1),
      glow .18 → .05 — paritas dgn sisi terang yang juga turun dua lever. */
-  --hero-gradient: linear-gradient(135deg, #042716 0%, #073B22 50%, #094B2C 100%);
-  --hero-glow: radial-gradient(120% 90% at 100% 0%, rgba(45, 212, 150, 0.05) 0%, rgba(45, 212, 150, 0) 55%);
+  --hero-gradient: linear-gradient(135deg, var(--login-top), var(--login-bottom));
+  --hero-glow: radial-gradient(ellipse at top right, rgb(var(--aqua) / .07), transparent 60%);
   --hero-shadow:
-    0 6px 16px -12px rgba(0, 0, 0, 0.28),
-    0 18px 40px -22px rgba(6, 34, 21, 0.42);
-  --slide-shadow: 0 18px 40px -22px rgba(15,40,30,.40), 0 6px 16px -12px rgba(0,0,0,.28);
-  --slide-kartu: linear-gradient(180deg, #7A5615 0%, #6A4A11 44%, #573C0C 100%);
+    0 6px 16px -12px rgb(var(--black) / 0.28),
+    0 18px 40px -22px rgb(var(--shadow-ink) / 0.42);
+  --slide-shadow: 0 18px 40px -22px rgb(var(--shadow-ink) / .40), 0 6px 16px -12px rgb(var(--black) / .28);
+  --slide-kartu: linear-gradient(125deg, rgb(var(--slate-900)), rgb(var(--slate-800)));
   --foto-target-saring: grayscale(1) contrast(1.12) brightness(1.3) brightness(.88);
   --foto-target-tinta: linear-gradient(180deg, #4DB3A3, #1F8375);
-  --slide-target-pudar: linear-gradient(90deg, #0d655b 36%, rgba(13, 101, 91, .42) 62%, rgba(13, 101, 91, 0) 86%);
-  --slide-target-dasar: linear-gradient(to top, rgba(9,78,70,.82), rgba(9,78,70,.34) 46%, transparent);
+  --slide-target-pudar: linear-gradient(90deg, #0d655b 36%, rgb(var(--action) / .42) 62%, rgb(var(--action) / 0) 86%);
+  --slide-target-dasar: linear-gradient(to top, rgb(var(--action) / .82), rgb(var(--action) / .34) 46%, transparent);
 }
 
 /* Grain/noise overlay — keeps the gradient from looking flat */
@@ -848,8 +797,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
   /* Memudar RATA dari atas, setangkup kiri-kanan (26 Des 2026); dulu hanya di
      sudut kanan-atas. Login menimpa mask-nya sendiri. */
   background-position: center top;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.5) 30%, transparent 62%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.5) 30%, transparent 62%);
+  -webkit-mask-image: linear-gradient(180deg, rgb(var(--black)) 0%, rgb(var(--black) / 0.5) 30%, transparent 62%);
+  mask-image: linear-gradient(180deg, rgb(var(--black)) 0%, rgb(var(--black) / 0.5) 30%, transparent 62%);
 }
 
 
@@ -881,11 +830,11 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
 
      Lima anak tangga. Aturannya: KELUAR selalu satu anak tangga di bawah
      MASUK — benda yang pergi tak boleh menahan jempol. */
-  --dur-kilat:   0.12s;  /* keluar kecil, cincin fokus, umpan balik ikon    */
+  --dur-kilat:   0.15s;  /* keluar kecil, cincin fokus, umpan balik ikon    */
   --dur-ketuk:   0.16s;  /* tekan, warna, singkap berjenjang, keluar sedang */
   --dur-masuk:   0.24s;  /* elemen masuk: baris, halaman, popover, backdrop */
-  --dur-lapisan: 0.40s;  /* lapisan besar: sheet naik, silang-pudar konten  */
-  --dur-rayakan: 0.60s;  /* perayaan: sukses, pop                           */
+  --dur-lapisan: 0.24s;  /* lapisan besar: sheet naik, silang-pudar konten  */
+  --dur-rayakan: 0.25s;  /* perayaan: sukses, pop                           */
   /* Ganti tab: pil indikator + pudar halaman, satu durasi & satu kurva
      (permintaan user 27 Des 2026). Tanpa pantulan, hanya transform/opacity. */
   --dur-nav:  0.22s;
@@ -999,7 +948,7 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      Kelas ini tak akan pernah dilaporkan sapuan kontras mana pun — rasionya
      sempurna, ronanya yang salah (pelajaran ke-30). */
   --shadow-rest:
-    0 1px 2px 0 rgba(8, 30, 19, 0.06);                       /* was shadow-sm rgba(0,0,0,.05) — alpha naik tipis krn tinta tak sehitam hitam */
+    0 1px 2px 0 rgb(var(--shadow-ink) / 0.06);                       /* was shadow-sm rgba(0,0,0,.05) — alpha naik tipis krn tinta tak sehitam hitam */
   /* Pass "Bayangan Dipertegas" (30 Agu 2026): user minta kartu putih
      "diterangin lagi biar nendang". Diukur dulu lewat pembanding visual:
      #F8FCF9 → #FFFFFF cuma menaikkan kontras thd kanvas 1,271→1,316:1
@@ -1053,9 +1002,9 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      ambient tetap dalam (28px) — kedalaman jangan dibuang, itu yang bikin
      kartu terbaca "redup" (2 Sep). */
   --shadow-card:
-    0 0 0 1px rgba(16, 72, 50, 0.03),
-    0 2px 4px -2px rgba(16, 72, 50, 0.16),
-    0 14px 28px -12px rgba(16, 72, 50, 0.26);
+    0 0 0 1px rgb(var(--shadow-ink) / 0.03),
+    0 2px 4px -2px rgb(var(--shadow-ink) / 0.16),
+    0 14px 28px -12px rgb(var(--shadow-ink) / 0.26);
   /* ALPHA DINAIKKAN (30 Agu 2026) — konsekuensi dari "Bayangan Dipertegas"
      di atas. Diukur pakai canvas shadow rig (sample piksel di bawah tepi
      kartu, delta dari kanvas #CFE6D8): `.lift` yg baru punya PUNCAK 106,8
@@ -1073,12 +1022,12 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      ini ikut jadi kekencangan — keduanya satu pasangan, jangan digeser
      sendiri-sendiri. */
   --shadow-float:
-    0 0 0 1px rgba(8, 30, 19, 0.06),
-    0 4px 12px -2px rgba(8, 30, 19, 0.21),
-    0 16px 32px -8px rgba(8, 30, 19, 0.25);
+    0 0 0 1px rgb(var(--shadow-ink) / 0.06),
+    0 4px 12px -2px rgb(var(--shadow-ink) / 0.21),
+    0 16px 32px -8px rgb(var(--shadow-ink) / 0.25);
   --shadow-high:
-    0 8px 10px -6px rgba(8, 30, 19, 0.22),
-    0 20px 25px -5px rgba(8, 30, 19, 0.28);
+    0 8px 10px -6px rgb(var(--shadow-ink) / 0.22),
+    0 20px 25px -5px rgb(var(--shadow-ink) / 0.28);
 }
 
 /* Soft layered elevation for surfaces.
@@ -1091,12 +1040,12 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
    kontras teks tak berubah, tak ada yang terpotong. Yang menangkapnya cuma
    diff piksel sebelum/sesudah (2.104 piksel identik di TIGA layar = chrome
    bersama, bukan isi halaman). Fallback `0 0 #0000` = perilaku Tailwind. */
-.rest       { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-rest); }
+.rest       { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), var(--shadow-rest); }
 /* `.rest` yang hanya hidup di TERANG: pemisah chip putih dari kanvas muda. Di gelap tepinya `pilihan` sendiri, tanpa cincin kedua. */
 html:not(.dark) .rest-terang { box-shadow: var(--shadow-rest); }
-.lift       { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-card); }
-.float      { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-float); }
-.float-high { box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--shadow-high); }
+.lift       { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), var(--shadow-card); }
+.float      { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), var(--shadow-float); }
+.float-high { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), var(--shadow-high); }
 
 /* ── Hero "momen warna" — Refined Emerald (29 Jun 2026) ─────────────────────
    SATU sumber gradient kartu saldo hero se-app: Beranda carousel (saldo slide) +
@@ -1157,49 +1106,49 @@ html:not(.dark) .rest-terang { box-shadow: var(--shadow-rest); }
      Label 11px duduk ±17% dari atas: putih 5,09 → 5,70:1. Sengaja berhenti di
      sini — AAA 7:1 butuh puncak setua dasarnya, dan itu membuang kartu ringan
      yang dipilih user 25 Des. */
-  background-image: linear-gradient(180deg, #1A7956 0%, #146B4E 44%, #0F5F43 100%);
+  background: rgb(var(--slate-900));
 }
 /* Putih 90/95% di atas #1C845D = 4,10/4,37:1 → gagal AA. Terang saja. */
-html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: #FFFFFF; }
+html:not(.dark) .hero-emerald :is(.text-white\/90, .text-white\/95) { color: rgb(var(--white)); }
 /* Kapsul di hero ("Bukan saya?" Kartu Saya): putih 10% di atas ramp baru = 4,44:1
    → panel gelap tipis, bahasa yang sama dgn chip lain di hero. Terang saja. */
-html:not(.dark) .hero-emerald .bg-white\/10 { background-color: rgba(0, 0, 0, 0.12); }
+html:not(.dark) .hero-emerald .bg-white\/10 { background-color: rgb(var(--black) / 0.12); }
 @media (hover: hover) and (pointer: fine) {
-  html:not(.dark) .hero-emerald .bg-white\/10:hover { background-color: rgba(0, 0, 0, 0.20); }
+  html:not(.dark) .hero-emerald .bg-white\/10:hover { background-color: rgb(var(--black) / 0.20); }
 }
 /* Isian brand DATAR (chip aktif, sub-tab, titik carousel) sekeluarga hero —
    #0F4C2E terbaca hitam di sebelah hero baru. Putih 7,41:1. Token `brand` tetap:
    ia juga tinta teks & kunci warnaCetak. */
-html:not(.dark) .bg-brand { background-color: #11614A; }
-.dark .bg-brand { background-color: #166349; } /* putih 7,20:1 */
+html:not(.dark) .bg-brand { background-color: rgb(var(--action)); }
+.dark .bg-brand { background-color: rgb(var(--action)); } /* putih 7,20:1 */
 /* Tile status hijau: emerald-100 stok (#D1FAE5) terbaca mint neon di kanvas pucat. */
-html:not(.dark) .bg-emerald-100 { background-color: #DAF1E5; }
+html:not(.dark) .bg-emerald-100 { background-color: rgb(var(--mint)); }
 /* Tint lain ikut (26 Des 2026): mint & kuning stok Tailwind → sage & krem yang
    sekeluarga kanvas. `:where()` supaya `hover:`/`active:` di call-site tetap menang. */
-:where(html:not(.dark)) .bg-emerald-50 { background-color: #EDF7F1; }
-:where(html:not(.dark)) :is(.bg-emerald-50\/50, .bg-emerald-50\/40, .bg-emerald-50\/70) { background-color: rgba(237, 247, 241, 0.7); }
-:where(html:not(.dark)) .border-emerald-100 { border-color: #D5EADF; }
-:where(html:not(.dark)) :is(.border-emerald-200, .border-emerald-200\/70) { border-color: #BCDDCB; }
-:where(html:not(.dark)) :is(.ring-emerald-200, .ring-emerald-200\/60) { --tw-ring-color: #BCDDCB; }
-:where(html:not(.dark)) :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-50\/60) { background-color: #FDF9EE; }
-:where(html:not(.dark)) .bg-amber-100 { background-color: #FAEFD4; }
-:where(html:not(.dark)) :is(.border-amber-100, .border-amber-200, .border-amber-200\/60, .border-amber-200\/70) { border-color: #EFDDB2; }
+:where(html:not(.dark)) .bg-emerald-50 { background-color: rgb(var(--accent-soft)); }
+:where(html:not(.dark)) :is(.bg-emerald-50\/50, .bg-emerald-50\/40, .bg-emerald-50\/70) { background-color: rgb(var(--shadow-ink) / 0.7); }
+:where(html:not(.dark)) .border-emerald-100 { border-color: rgb(var(--line)); }
+:where(html:not(.dark)) :is(.border-emerald-200, .border-emerald-200\/70) { border-color: rgb(var(--line)); }
+:where(html:not(.dark)) :is(.ring-emerald-200, .ring-emerald-200\/60) { --tw-ring-color: rgb(var(--line)); }
+:where(html:not(.dark)) :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-50\/60) { background-color: rgb(var(--notice-soft)); }
+:where(html:not(.dark)) .bg-amber-100 { background-color: rgb(var(--notice-soft)); }
+:where(html:not(.dark)) :is(.border-amber-100, .border-amber-200, .border-amber-200\/60, .border-amber-200\/70) { border-color: rgb(var(--line)); }
 /* Latar sheet & dialog: hijau-gelap, bukan abu. Kepekatannya setara black/40 & /50. */
-html:not(.dark) .sheet-backdrop.bg-black\/40 { background-color: rgba(8, 24, 18, 0.44); }
-html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgba(8, 24, 18, 0.54); }
+html:not(.dark) .sheet-backdrop.bg-black\/40 { background-color: rgb(var(--shadow-ink) / 0.44); }
+html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgb(var(--shadow-ink) / 0.54); }
 /* Carousel Beranda: di HP tetangga dipotong tepi layar; di layar lebar ia
    melebur, karena tepi kolom di sana bukan tepi apa pun.
    `clip`: `hidden` masih bisa digeser scrollIntoView sehingga kartu melenceng. */
 .carousel-lebar { overflow: clip; }
 @media (min-width: 513px) {
   .carousel-lebar {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgb(var(--black)) 16px, rgb(var(--black)) calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, rgb(var(--black)) 16px, rgb(var(--black)) calc(100% - 16px), transparent 100%);
   }
 }
 /* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap: merah muda pucat, 6,55:1. */
-html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
-.dark .pil-defisit { background-color: #FBE6E8; color: #9F1D2B; }
+html:not(.dark) .pil-defisit { background-color: rgb(var(--white)); color: rgb(var(--loss)); }
+.dark .pil-defisit { background-color: rgb(var(--blush)); color: rgb(var(--loss)); }
 
 /* ── Permukaan brand di DARK — diredupkan (12 Jul 2026) ────────────────────
    Gradient hero dirancang untuk kanvas TERANG; dipasang apa adanya di atas
@@ -1230,7 +1179,7 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    satu keluarga & satu arah cahaya (kanan-atas) dgn hero terang, dua langkah
    lebih dalam. Putih 7,20 di stop paling terang → 10,41; white/80 5,3. */
 .dark .hero-emerald {
-  background-image: linear-gradient(180deg, #166349 0%, #115A3F 44%, #0C4934 100%);
+  background: rgb(var(--slate-900));
 }
 
 /* (.hero-setor biru & .hero-slate abu DIHAPUS 30 Jul — dua ramp itu memakai
@@ -1262,17 +1211,17 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    menyalin nilai tak punya cara tahu kalau sumbernya berubah. */
 .nav-dock {
   box-shadow:
-    0 -1px 0 0 #D3E0D8,                           /* hairline atas = token `line` — DULU #B7C8BD, satu generasi
+    0 -1px 0 0 rgb(var(--line)),                           /* hairline atas = token `line` — DULU #B7C8BD, satu generasi
                                                      lebih gelap: token mundur ke whisper waktu app pindah ke
                                                      mazhab tonal (pelajaran ke-26) tapi salinan di sini tidak
                                                      ikut, sementara komentarnya tetap mengklaim "= token line".
                                                      Garis atas bar dok jadi lebih gelap dari SETIAP tepi kartu. */
-    0 -8px 24px -12px rgba(8, 30, 19, 0.14);      /* ambient naik tipis — tinta biru 266° → hijau 159° */
+    0 -8px 24px -12px rgb(var(--shadow-ink) / 0.14);      /* ambient naik tipis — tinta biru 266° → hijau 159° */
 }
 .dark .nav-dock {
   box-shadow:
-    0 -1px 0 0 rgba(255, 255, 255, 0.08),
-    0 -8px 24px -12px rgba(0, 0, 0, 0.6);
+    0 -1px 0 0 rgb(var(--white) / 0.08),
+    0 -8px 24px -12px rgb(var(--black) / 0.6);
 }
 
 /* MATERIAL-FLAT (2 Jul): top-light gradient kartu (light & dark) DIHAPUS.
@@ -1293,12 +1242,12 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
    panel lamanya jadi bidang TERGELAP di layar (Rekap Kas RT, Tutup Buku); kini
    batasnya dari garis, bukan dari menggelapkan isi. */
 .inset-soft {
-  background-color: #F5F9F7;
-  box-shadow: inset 0 0 0 1px #E1E9E4;
+  background-color: rgb(var(--raised));
+  box-shadow: inset 0 0 0 1px rgb(var(--line));
 }
 .dark .inset-soft {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgb(var(--white) / 0.06);
+  background-color: rgb(var(--white) / 0.03);
 }
 
 /* ── Inset row divider (30 Jun 2026 v2, /design-critique) ──────────────────
@@ -1330,17 +1279,17 @@ html:not(.dark) .pil-defisit { background-color: #FFFFFF; color: #B4232F; }
   left: var(--di-l, 4.25rem);
   right: var(--di-r, 1rem);
   height: 1px;
-  background: #DFE8E2;          /* rona Hutan (24 Agu 2026). Lebih terang dari line #C5CFDB (pass Etched Premium 26 Jul: #DCE2EA→#D1DAE5, ikut naik serempak edge-family) — hierarki boundary-kartu-memimpin tetap terjaga */
+  background: rgb(var(--line));          /* rona Hutan (24 Agu 2026). Lebih terang dari line #C5CFDB (pass Etched Premium 26 Jul: #DCE2EA→#D1DAE5, ikut naik serempak edge-family) — hierarki boundary-kartu-memimpin tetap terjaga */
 }
 .divide-inset::after { bottom: 0; }
 .list-inset > * + *::before { top: 0; }
 .dark .divide-inset::after,
-.dark .list-inset > * + *::before { background: rgba(255, 255, 255, 0.07); }
+.dark .list-inset > * + *::before { background: rgb(var(--white) / 0.07); }
 
 /* Batang progres (kehadiran, target Kas RT): satu hijau dgn kartu hero, bukan
    emerald terang. Ujung terpudar #1C845D 4,2:1 lawan treknya (§1.4.11 ≥3:1). */
-html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C845D, #106648); }
-.dark .batang-progres { background-image: linear-gradient(90deg, #1FA97A, #34D399); }
+html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, rgb(var(--action)), rgb(var(--action))); }
+.dark .batang-progres { background-image: linear-gradient(90deg, rgb(var(--aqua)), rgb(var(--aqua))); }
 
 /* ── Teks baris: memotong, tapi mengalah saat ruangnya benar-benar habis ───
    `.potong-lentur` = pengganti `truncate` untuk teks yang isinya BERMAKNA
@@ -1681,16 +1630,16 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
      kartu tak disentuh, jadi teks di atasnya juga tidak. */
   /* 26 Des 2026: .12/.16/.19/.22 → .08/.10/.14/.18. Kanvas yang naik mengecilkan
      jarak tepi; ring lama terbaca bingkai. Urutannya tetap menaik. */
-  --shadow-rest: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-rest: 0 0 0 1px rgb(var(--white) / 0.08);
   --shadow-card:
-    0 0 0 1px rgba(255, 255, 255, 0.10),                      /* ring cahaya → separasi tenang di gelap */
-    0 2px 4px -1px rgba(0, 0, 0, 0.3);                        /* contact whisper */
+    0 0 0 1px rgb(var(--white) / 0.10),                      /* ring cahaya → separasi tenang di gelap */
+    0 2px 4px -1px rgb(var(--black) / 0.3);                        /* contact whisper */
   --shadow-float:
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 16px 40px -10px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgb(var(--white) / 0.14),
+    0 16px 40px -10px rgb(var(--black) / 0.7);
   --shadow-high:
-    0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 20px 25px -5px rgba(0, 0, 0, 0.65);
+    0 0 0 1px rgb(var(--white) / 0.18),
+    0 20px 25px -5px rgb(var(--black) / 0.65);
 }
 
 /* ── Overlay layar-penuh kebal jarak induknya (5 Agu 2026) ──────────────────
@@ -1770,14 +1719,14 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
     /* SEKELUARGA HERO (25 Des 2026): sesudah hero dimudakan, tombol #0C6238→#094A2B
        tertinggal di hijau lama yang nyaris hitam — dua hijau dalam satu layar.
        Label di tengah tetap >= 7:1. Nilai lama hidup di `.dark .btn-brand`. */
-    background-image: linear-gradient(180deg, #14694F 0%, #105D45 58%, #0E543F 100%);
-    color: #fff;
+    background: rgb(var(--action));
+    color: rgb(var(--white));
     /* MATERIAL-FLAT (2 Jul): glow emerald besar 12/28 dibuang — di dunia kartu
        flat, CTA cukup menonjol dari warna brand + contact tipis (ala myBCA/
        BYOND). Glossy top edge tetap (satu-satunya kilap, khusus CTA primer). */
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),       /* glossy top edge */
-      0 2px 6px -1px rgba(13, 80, 50, 0.30);
+      inset 0 1px 0 0 rgb(var(--white) / 0.22),       /* glossy top edge */
+      0 2px 6px -1px rgb(var(--shadow-ink) / 0.30);
     /* Kurva press disamakan dgn `.press` (expo 0,16s), BUKAN spring. Dulu app
        punya DUA rasa tekan untuk gestur yang sama: kartu/baris ber-`.press`
        bergerak instan ala ease-out, sementara CTA `.btn-*` overshoot ala pegas
@@ -1791,7 +1740,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
     transition-duration: var(--dur-press);
     transition-timing-function: var(--ease-out-expo);
   }
-  .dark .btn-brand { background-image: linear-gradient(180deg, #17694B 0%, #125A41 100%); }
+  .dark .btn-brand { background: rgb(var(--action)); }
   /* Hover CTA = filter, BUKAN font-weight. `font-weight: 800` melebarkan label
      1,75px & menggeser ikon panah 0,88px (ukur Playwright) — itu properti
      LAYOUT, jadi tiap frame transisi memicu reflow, bukan komposit. Di iOS
@@ -1801,7 +1750,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   @media (hover: hover) and (pointer: fine) {
     .btn-brand:hover, .btn-danger:hover { filter: brightness(1.07); }
   }
-  .btn-brand:active { transform: scale(0.97); box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.18), 0 1px 3px -1px rgba(13,80,50,0.3); }
+  .btn-brand:active { transform: scale(0.97); box-shadow: inset 0 1px 0 0 rgb(var(--white) / 0.18), 0 1px 3px -1px rgb(var(--shadow-ink) / 0.3); }
 
   /* ── Danger CTA — pasangan destruktif .btn-brand ─────────────────────
      SATU sumber tombol merah destruktif (Pulihkan/Batalkan tarikan) yang
@@ -1817,17 +1766,17 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
        padahal ini tombol HAPUS/BATALKAN yang paling tak boleh salah baca.
        Diturunkan mengikuti token `neg` yang juga turun ke rose-800: tepi atas
        4,70:1, tengah 6,17:1, dasar 8,78:1. Anatomi tetap kembar .btn-brand. */
-    background-image: linear-gradient(180deg, #E11D48 0%, #C01340 58%, #941136 100%);
-    color: #fff;
+    background: rgb(var(--loss));
+    color: rgb(var(--white));
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-      0 2px 6px -1px rgba(136, 19, 55, 0.30);
+      inset 0 1px 0 0 rgb(var(--white) / 0.22),
+      0 2px 6px -1px rgb(var(--loss) / 0.30);
     /* Anatomi kembar .btn-brand — kurva & durasi press ikut serempak. */
     transition-property: transform, box-shadow, opacity, filter;
     transition-duration: var(--dur-press);
     transition-timing-function: var(--ease-out-expo);
   }
-  .btn-danger:active { transform: scale(0.97); box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.18), 0 1px 3px -1px rgba(136,19,55,0.3); }
+  .btn-danger:active { transform: scale(0.97); box-shadow: inset 0 1px 0 0 rgb(var(--white) / 0.18), 0 1px 3px -1px rgb(var(--loss) / 0.3); }
 
   /* ── CTA NONAKTIF = kontrol inaktif, bukan brand ber-opacity ───────────
      Call-site dulu memakai `disabled:opacity-50/60/70`: gradient emerald jadi
@@ -1844,8 +1793,8 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
      .btn-brand sehingga aturan di bawah tak pernah menjangkaunya). */
   .btn-brand:disabled, .btn-danger:disabled, .btn-lembut:disabled, .btn-mati:disabled {
     background-image: none;
-    background-color: #EAEFEC;
-    color: #34453B;
+    background-color: rgb(var(--raised));
+    color: rgb(var(--slate-700));
     box-shadow: none;
     filter: none;
     opacity: 1;              /* menang atas `disabled:opacity-*` sisa di call-site */
@@ -1854,12 +1803,12 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   /* Press mati saat nonaktif — tombol tak boleh "menjawab" tekanan. */
   .btn-brand:disabled:active, .btn-danger:disabled:active, .btn-mati:disabled:active { transform: none; box-shadow: none; }
   .dark .btn-brand:disabled, .dark .btn-danger:disabled, .dark .btn-lembut:disabled, .dark .btn-mati:disabled {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgb(var(--white) / 0.08);
     /* #9CA3AF (gray-400) diukur 4,32:1 di atas fill ini — LOLOS di terang, gagal
        di GELAP. Perbaikan aslinya cuma dihitung untuk mode terang, dan tak ada
        yang menangkapnya karena keadaan nonaktif tak pernah disampel sama sekali
        sampai `npm run audit:mati` ada. Dinaikkan ke #B4BCC8. */
-    color: #B7C8BD;
+    color: rgb(var(--secondary));
   }
 
   /* ── `.mati-teks` = keadaan nonaktif untuk tombol TEKS/hantu ──────────────
@@ -1880,10 +1829,10 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
     /* Pass KONTRAS MAKSIMAL (4 Agu): #66786D (4,76:1) → #475569 (7,58:1 kartu
        putih / 6,68:1 kanvas). Nonaktif tetap terbaca "abu netral", tapi kini
        ikut ambang AAA app — bukan cuma "lebih baik dari opacity". */
-    color: #47594E;  /* rona Hutan — L dikunci, rasio 7,58:1 tak bergerak */
+    color: rgb(var(--secondary));  /* rona Hutan — L dikunci, rasio 7,58:1 tak bergerak */
     cursor: not-allowed;
   }
-  .dark .mati-teks:disabled { color: #B4C9BB; }  /* #94A3B8 6,92:1 → 8,66:1, sama dgn remap gray-400 gelap */
+  .dark .mati-teks:disabled { color: rgb(var(--secondary)); }  /* #94A3B8 6,92:1 → 8,66:1, sama dgn remap gray-400 gelap */
 
   /* ── Secondary button (aksi netral: Batal/Tutup di footer modal) ───────
      SATU sumber untuk tombol sekunder berbingkai yang sebelumnya disalin
@@ -1918,16 +1867,16 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   .btn-lembut {
     border-radius: 0.75rem;
     font-weight: 600;
-    background-color: #E6F4EB;   /* = brand-tint */
-    color: #0B4A37;
+    background-color: rgb(var(--mint));   /* = brand-tint */
+    color: rgb(var(--action));
     transition-property: transform, background-color;
     transition-duration: var(--dur-press);
     transition-timing-function: var(--ease-out-expo);
   }
-  .dark .btn-lembut { background-color: #17452D; color: #D1FAE5; }
+  .dark .btn-lembut { background-color: rgb(var(--pine)); color: rgb(var(--aqua)); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-lembut:hover { background-color: #D8EDE0; }
-    .dark .btn-lembut:hover { background-color: #1D5537; }
+    .btn-lembut:hover { background-color: rgb(var(--mint)); }
+    .dark .btn-lembut:hover { background-color: rgb(var(--pine)); }
   }
   .btn-lembut:active { transform: scale(0.97); }
 
@@ -2011,12 +1960,12 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
      Warna ikut token semantik `pos`/emerald-400 supaya tetap satu bahasa. */
   .field:focus, .field-search:focus {
     outline: none;
-    border-color: #047857;
-    box-shadow: 0 0 0 2px #047857;
+    border-color: rgb(var(--action));
+    box-shadow: 0 0 0 2px rgb(var(--action));
   }
   .dark .field:focus, .dark .field-search:focus {
-    border-color: #34D399;
-    box-shadow: 0 0 0 2px #34D399;
+    border-color: rgb(var(--aqua));
+    box-shadow: 0 0 0 2px rgb(var(--aqua));
   }
 }
 
@@ -2031,14 +1980,14 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
    kontras, bukan mengurangi) → arah cahaya kartu tetap terbaca. */
 .hero-sheen {
   /* Rata selebar kartu & habis sebelum label: sorot pojok membuat kartu terbaca miring. */
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 12%);
+  background: linear-gradient(180deg, rgb(var(--white) / 0.06), transparent 12%);
 }
 
 /* Shimmer skeleton — replaces flat pulse for a premium loading feel */
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: #E8EDEA;
+  background: rgb(var(--raised));
 }
 /* Bar placeholder yang duduk DI ATAS permukaan `.skeleton` (hero Beranda).
    Di seluruh app relasinya selalu sama: bar = SATU langkah dari permukaannya
@@ -2054,19 +2003,19 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
 
    Sisi GELAP tak berubah nilainya (#374151 memang sudah satu langkah di atas
    #1D2D23); ia cuma ikut pindah ke nama ini agar kedua tema satu sumber. */
-.skeleton-bar { background-color: #D2DDD6; }
-.dark .skeleton-bar { background-color: #34453B; }
-.dark .skeleton { background: #26362D; }
+.skeleton-bar { background-color: rgb(var(--line)); }
+.dark .skeleton-bar { background-color: rgb(var(--slate-700)); }
+.dark .skeleton { background: rgb(var(--raised)); }
 .skeleton::after {
   content: '';
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--white) / 0.55) 50%, transparent 100%);
   animation: shimmer 1.5s var(--ease-out-expo) infinite;
 }
 .dark .skeleton::after {
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--white) / 0.07) 50%, transparent 100%);
 }
 @keyframes shimmer { to { transform: translateX(100%); } }
 
@@ -2085,10 +2034,10 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
    Kilaunya ikut diredam .55 → .20: .55 disetel untuk melintas di atas abu
    terang; di atas emerald ia jadi sapuan putih menyala. */
 .skeleton.skeleton-hero,
-.dark .skeleton.skeleton-hero { background: rgba(255, 255, 255, 0.16); }
+.dark .skeleton.skeleton-hero { background: rgb(var(--white) / 0.16); }
 .skeleton.skeleton-hero::after,
 .dark .skeleton.skeleton-hero::after {
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--white) / 0.20) 50%, transparent 100%);
 }
 
 /* Baris daftar masuk — serentak, TANPA animation-delay per baris */
@@ -2344,7 +2293,7 @@ html.tab-berganti .kepala-app img { transition: none; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 55%;
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0.14) 52%, transparent 100%);
+  background: linear-gradient(105deg, transparent 0%, rgb(var(--white) / 0.14) 48%, rgb(var(--white) / 0.14) 52%, transparent 100%);
   transform: translateX(-180%) skewX(-14deg);
   animation: heroSheen 1.7s var(--ease-out-expo) 0.3s both;
   pointer-events: none;
@@ -2365,8 +2314,8 @@ html.tab-berganti .kepala-app img { transition: none; }
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .backdrop-blur-xl, .backdrop-blur-md { background-color: #FFFFFF !important; }
-  .dark .backdrop-blur-xl, .dark .backdrop-blur-md { background-color: #1B2C23 !important; }
+  .backdrop-blur-xl, .backdrop-blur-md { background-color: rgb(var(--white)) !important; }
+  .dark .backdrop-blur-xl, .dark .backdrop-blur-md { background-color: rgb(var(--surface)) !important; }
 }
 
 /* ── A11y: separasi kartu saat high-contrast / forced-colors ─────────────────
@@ -2384,19 +2333,19 @@ html.tab-berganti .kepala-app img { transition: none; }
 @media (prefers-contrast: more) {
   :root {
     --shadow-card:
-      inset 0 1px 0 0 rgba(255, 255, 255, 1),
-      0 0 0 1px rgba(10, 14, 26, 0.45),
-      0 1px 2px 0 rgba(10, 14, 26, 0.18),
-      0 8px 16px -6px rgba(10, 14, 26, 0.18),
-      0 24px 48px -18px rgba(10, 14, 26, 0.24);
+      inset 0 1px 0 0 rgb(var(--white) / 1),
+      0 0 0 1px rgb(var(--shadow-ink) / 0.45),
+      0 1px 2px 0 rgb(var(--shadow-ink) / 0.18),
+      0 8px 16px -6px rgb(var(--shadow-ink) / 0.18),
+      0 24px 48px -18px rgb(var(--shadow-ink) / 0.24);
   }
   .dark {
     --shadow-card:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      0 0 0 1px rgba(255, 255, 255, 0.32),
-      0 1px 2px rgba(0, 0, 0, 0.55),
-      0 8px 16px -6px rgba(0, 0, 0, 0.5),
-      0 24px 48px -18px rgba(0, 0, 0, 0.65);
+      inset 0 1px 0 0 rgb(var(--white) / 0.14),
+      0 0 0 1px rgb(var(--white) / 0.32),
+      0 1px 2px rgb(var(--black) / 0.55),
+      0 8px 16px -6px rgb(var(--black) / 0.5),
+      0 24px 48px -18px rgb(var(--black) / 0.65);
   }
 }
 
@@ -2478,5 +2427,5 @@ html.tema-berganti *::after { transition: none !important; }
 
 /* Gelap: tangga elevasi dipertegas satu langkah — kartu naik lepas dari
    kanvas, tepi diringankan sepadan sisi terang. */
-.dark .bg-gray-900 { background-color: #22342A; }
-.dark .border-gray-800\/60 { border-color: rgba(48, 66, 55, 0.6); }
+.dark .bg-gray-900 { background-color: rgb(var(--surface)); }
+.dark .border-gray-800\/60 { border-color: rgb(var(--shadow-ink) / 0.6); }

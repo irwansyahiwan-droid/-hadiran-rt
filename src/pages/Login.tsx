@@ -17,11 +17,6 @@ import { haptic } from '../lib/utils';
 import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
 
-/* Warna TEPI ATAS Login = henti PERTAMA `--hero-gradient` di index.css (terang
-   & `.dark`). Dikunci `statusBar.test.ts` — kalau gradiennya digeser, uji itu
-   merah, bukan bar status yang diam-diam belang lagi. */
-const TEPI_LOGIN = { terang: '#063A21', gelap: '#042716' } as const;
-
 const MASK_FOTO_LINGKAR ='radial-gradient(74% 64% at 66% 42%, #000 28%, rgba(0,0,0,0.5) 56%, transparent 90%)';
 const MASK_FOTO_TEGAK = 'linear-gradient(180deg, transparent 0%, #000 24%, #000 55%, transparent 88%)';
 /* Tepi KANAN baru terlihat sesudah foto dibingkai di layar lebar (lihat
@@ -123,7 +118,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
      tampak di layar ini. Android memakai `theme-color` — di sana barnya PUTIH
      di atas hijau. Keduanya disetel ke tepi atas Login selama layar ini hidup,
      lalu DIKEMBALIKAN apa adanya (nilai `useTheme`) begitu warga masuk. */
-  const tepi = () => (document.documentElement.classList.contains('dark') ? TEPI_LOGIN.gelap : TEPI_LOGIN.terang);
+  const tepi = () => getComputedStyle(document.documentElement).getPropertyValue('--login-top').trim();
   useLayoutEffect(() => {
     const html = document.documentElement, body = document.body;
     const semula = { html: html.style.backgroundColor, body: body.style.backgroundColor };

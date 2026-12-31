@@ -172,16 +172,7 @@ function swManifest(): Plugin {
  * memulai unduhannya saat HTML masih di-parse: Inter tiba 209 ms SEBELUM
  * tombolnya muncul, nol geseran.
  *
- * HANYA Inter. Sora (judul & wordmark) sengaja TIDAK di-preload — diukur, ia
- * memundurkan tombol Masuk 3291 -> 3762 ms, dan 471 ms itu dibayar untuk
- * typeface yang cuma menyentuh judul. Sora dipasang `font-display: optional`
- * di index.css: ia tak pernah menukar glyph, jadi ketiadaannya di kunjungan
- * pertama BUKAN kedip melainkan pilihan — judul dirender Inter (pasangan
- * fallback yang memang sudah ditulis di `--font-display`), dan mulai kunjungan
- * kedua Sora langsung dipakai. Yang membuat itu aman adalah `swManifest`:
- * Sora ikut dipracache saat install, jadi ia SUDAH ADA di kunjungan kedua
- * sekalipun peramban memutuskan tak mengunduhnya di kunjungan pertama (yang
- * memang boleh dilakukan untuk `optional` di jaringan lambat).
+ * Inter melayani judul, nominal, dan isi.
  */
 function preloadFontBody(): Plugin {
   return {
@@ -191,56 +182,8 @@ function preloadFontBody(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        /* KEDUA font dipreload, dan yang kedua baru ditambahkan 12 Sep 2026.
-           Inter (`swap`, badan teks) ada di sini sejak awal. Sora (`optional`,
-           SELURUH h1/h2 lewat `--font-display`) tidak — dan `optional` itulah
-           yang membuat kelalaian ini MAHAL: ia memberi jendela blok ~100 ms
-           lalu, kalau fontnya belum tiba, TIDAK PERNAH menukar sepanjang
-           kunjungan itu. Terukur di `audit:unduh` (400 kbps · CPU 4x) SEBELUM
-           perubahan ini: Sora tiba di 5369 ms sementara layar sudah dipakai di
-           3541 ms — telat ~5,3 dtk dari deadline-nya sendiri, jadi tiap judul
-           dirender Inter untuk SELURUH kunjungan pertama.
-
-           Akibatnya bukan geometri melainkan BOBOT TINTA: diukur pada string
-           app yang sebenarnya, Inter menaruh 8,3-8,8% LEBIH SEDIKIT tinta di
-           layar (`Hadiran RT` 800/28 · `Kas Hadiran` 700/32 · `Riwayat
-           Transaksi` 700/18). Itu sebabnya keluhannya berbunyi "redup SEDIKIT"
-           dan datang-hilang: ia bergantung pada siapa yang menang balapan,
-           bukan pada satu warna yang berubah. Nol token warna disentuh untuk
-           memperbaikinya.
-
-           `font-display: optional` SENGAJA tidak diubah — ia yang menutup kedip
-           1.898 ms (pelajaran ke-38), dan menukarnya ke `swap` membayar cacat
-           lama untuk membeli yang ini. Yang salah bukan kebijakan tukarnya,
-           melainkan Sora tak pernah diberi kesempatan tiba tepat waktu.
-
-           URUTAN DI DAFTAR INI TIDAK MENENTUKAN APA-APA — dan kalimat di
-           tempat ini dulu menyatakan sebaliknya ("URUTAN PENTING: Inter dulu…
-           pipa 400 kbps melayani berurutan"). Itu KELIRU, dan diukur 12 Sep
-           2026 di KEDUA protokol, bukan disimpulkan:
-
-             lokal  HTTP/1.1   sora@3286..3374  →  inter@3750..3780
-             produksi HTTP/2   sora@2904..3253  →  inter@3430..3810
-
-           Sora SELALU selesai lebih dulu, padahal Inter ditulis di atasnya —
-           dan tetap begitu saat Sora sengaja diturunkan ke `fetchpriority=low`
-           (hint terbukti terpasang: `initialPriority: Low`). Pipanya DIBAGI,
-           bukan dilayani berurutan; yang menentukan siapa selesai duluan adalah
-           UKURAN (Sora 25 kB, Inter 37 kB), bukan urutan tag.
-
-           Jadi JANGAN menukar urutan dua baris di bawah lalu mengira dapat
-           sesuatu: diukur, memindahkan preload Sora ke belakang skrip modul
-           hemat 38 ms dan `fetchpriority=low` hemat 9 ms — keduanya di dalam
-           derau. Di 400 kbps yang mahal BYTE-nya, bukan antreannya. Lever
-           satu-satunya yang nyata adalah MENGECILKAN fontnya (subset karakter
-           hemat 231 ms) — ditolak user karena ia melemahkan penjaga "nol glyph
-           hilang" di `gen-font.mjs` secara permanen; lihat `audit:muat`.
-
-           Yang TETAP benar dari catatan lama: kedua font memang wajib ada di
-           sini, masing-masing menjaga satu tenggat. Itu tak berubah. */
         const wajib = [
           { pola: /inter-latin-[^/]*\.woff2$/, nama: 'inter-latin-*.woff2' },
-          { pola: /sora-latin-[^/]*\.woff2$/, nama: 'sora-latin-*.woff2' },
         ];
         const berkas = Object.keys(ctx.bundle ?? {});
         const tag = wajib.map(({ pola, nama }) => {

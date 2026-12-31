@@ -1,0 +1,62 @@
+/* Kanal RGB untuk utilitas Tailwind dengan pengubah opasitas. */
+:root {
+  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --white: 255 255 255;
+  --black: 0 0 0;
+  --slate-50: 248 250 252;
+  --slate-100: 246 248 252;
+  --slate-200: 225 232 242;
+  --slate-300: 202 214 231;
+  --slate-400: 191 206 226;
+  --slate-500: 99 116 138;
+  --slate-600: 72 89 114;
+  --slate-700: 53 76 104;
+  --slate-800: 32 55 83;
+  --slate-900: 20 37 61;
+  --slate-950: 11 23 42;
+
+  --canvas: 250 249 245;
+  --surface: var(--white);
+  --raised: 237 241 246;
+  --ink: 16 31 54;
+  --secondary: var(--slate-600);
+  --line: 217 223 230;
+  --control: 103 121 145;
+  --action: 11 99 92;
+  --aqua: 130 227 206;
+  --mint: 221 242 235;
+  --pine: 22 64 63;
+  --amber: 121 64 2;
+  --honey: 255 218 146;
+  --blush: 255 235 238;
+  --loss: 148 17 54;
+  --rose: 255 174 184;
+  --blue: 30 64 175;
+  --sky: 149 200 255;
+  --accent: var(--action);
+  --accent-soft: var(--mint);
+  --notice: var(--amber);
+  --notice-soft: 255 241 212;
+  --shadow-ink: var(--slate-950);
+  --card-radius: 20px;
+  --field-radius: 12px;
+  --login-bottom: #16403f;
+  --gold-ink: #855100;
+  --gold-edge: #efc471;
+}
+.dark {
+  --canvas: var(--slate-950);
+  --surface: var(--slate-900);
+  --raised: var(--slate-800);
+  --ink: var(--slate-100);
+  --secondary: var(--slate-400);
+  --line: var(--slate-700);
+  --control: 140 162 189;
+  --accent: var(--aqua);
+  --accent-soft: var(--pine);
+  --notice: var(--honey);
+  --notice-soft: 56 44 30;
+  --shadow-ink: var(--black);
+  --login-bottom: #14253d;
+  --gold-ink: var(--gold-edge);
+}

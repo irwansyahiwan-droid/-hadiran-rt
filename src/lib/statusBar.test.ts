@@ -34,45 +34,32 @@ const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../../public/manifest.webmanifest', import.meta.url), 'utf8'));
 const useTheme = readFileSync(new URL('../hooks/useTheme.ts', import.meta.url), 'utf8');
 
-/** Nilai `isDark ? 'X' : 'Y'` di useTheme — SATU sumber untuk kedua tema. */
-const pasangan = useTheme.match(/isDark \? '(#[0-9A-Fa-f]{6})' : '(#[0-9A-Fa-f]{6})'/);
+function pasanganWarna(token: string) {
+  const nilai = [...html.matchAll(new RegExp(token + ': (#[0-9A-F]{6})', 'g'))].map(m => m[1]);
+  expect(nilai).toHaveLength(2);
+  return nilai;
+}
 
 describe('bar status OS', () => {
-  it('nilai runtime `useTheme` bisa dibaca — kalau kaitnya hilang, uji ini MELEDAK, bukan lolos diam-diam', () => {
-    expect(pasangan, 'pola `isDark ? gelap : terang` di useTheme.ts tak ketemu').not.toBeNull();
+  it('tema runtime dan splash memakai token yang sama', () => {
+    expect(useTheme).toContain("getPropertyValue('--status-bar')");
+    expect(html).toContain('background: var(--status-bar)');
   });
 
-  it('mode TERANG mengirim warna terang → OS memilih ikon GELAP', () => {
-    const statis = html.match(/<meta name="theme-color" content="(#[0-9A-Fa-f]{6})"/)?.[1];
-    expect(statis, 'meta theme-color statis tak ketemu di index.html').toBeTruthy();
-    // Tiga salinan yang sampai ke OS sebelum & sesudah React hidup.
-    for (const [nama, warna] of [
-      ['meta statis (sebelum React)', statis!],
-      ['manifest.theme_color', manifest.theme_color as string],
-      ['useTheme (terang)', pasangan![2]],
-    ] as const) {
-      expect(luminansi(warna), `${nama} = ${warna} terlalu gelap; OS akan memakai ikon PUTIH di atas layar terang`).toBeGreaterThan(0.5);
-    }
+  it('warna status mengikuti tema sebelum dan sesudah React', () => {
+    const [terang, gelap] = pasanganWarna('--status-bar');
+    expect(html).toContain(`name="theme-color" content="${terang}"`);
+    expect(luminansi(terang)).toBeGreaterThan(0.5);
+    expect(luminansi(manifest.theme_color)).toBeGreaterThan(0.5);
+    expect(luminansi(gelap)).toBeLessThan(0.5);
   });
 
-  it('mode GELAP mengirim warna gelap → OS memilih ikon terang', () => {
-    expect(luminansi(pasangan![1]), `useTheme (gelap) = ${pasangan![1]} terlalu terang`).toBeLessThan(0.5);
-  });
-
-  /* Login satu-satunya layar BERLATAR GELAP di mode terang, dan ia menimpa
-     latar halaman + `theme-color` selama hidup (iOS mewarnai bar status dari
-     latar halaman — potret iPhone 17 Okt 2026: pita mint di atas hijau tua).
-     Nilainya WAJIB = henti pertama `--hero-gradient` di kedua tema; begitu
-     gradiennya digeser tanpa nilai ini, pitanya kembali belang. */
-  it('Login: tepi atas = henti pertama `--hero-gradient`, dan cukup gelap untuk ikon terang', () => {
+  it('Login memakai warna status di awal gradien dan cukup gelap bagi ikon terang', () => {
     const login = readFileSync(new URL('../pages/Login.tsx', import.meta.url), 'utf8');
     const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
-    const tepi = login.match(/TEPI_LOGIN = \{ terang: '(#[0-9A-Fa-f]{6})', gelap: '(#[0-9A-Fa-f]{6})' \}/);
-    expect(tepi, 'konstanta TEPI_LOGIN di Login.tsx tak ketemu').not.toBeNull();
-    const henti = [...css.matchAll(/--hero-gradient: linear-gradient\(\d+deg, (#[0-9A-Fa-f]{6}) 0%/g)].map((m) => m[1].toUpperCase());
-    expect(henti, 'dua deklarasi --hero-gradient (terang & .dark) di index.css').toHaveLength(2);
-    expect([tepi![1].toUpperCase(), tepi![2].toUpperCase()]).toEqual(henti);
-    for (const w of [tepi![1], tepi![2]]) expect(luminansi(w), `${w} terlalu terang untuk bar status Login`).toBeLessThan(0.5);
+    expect(login).toContain("getPropertyValue('--login-top')");
+    expect(css).toContain('--hero-gradient: linear-gradient(135deg, var(--login-top)');
+    for (const warna of pasanganWarna('--login-top')) expect(luminansi(warna)).toBeLessThan(0.5);
   });
 
   it('iOS diminta memakai ikon gelap (`default`), BUKAN `black-translucent`', () => {
