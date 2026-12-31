@@ -452,11 +452,9 @@ const PROMOS: PromoSlide[] = [
       /* Jalan masuk Kartu Warga di Beranda (19 Okt 2026, keputusan user —
          anggaran unduh dinaikkan untuk ini). Dulu kartu itu cuma di menu ⋮,
          padahal isinya yang paling PRIBADI di app. Kalau HP ini sudah
-         memilih nama, judulnya = nama itu (lihat render). Gradien coklat-emas
-         songket: beda dari saldo (hijau) & target (teal); nilainya per tema di
-         `--slide-kartu` (index.css) — ujung terangnya lolos AA lawan putih
-         tanpa bersandar pada scrim. Deskripsi PENDEK (19 Okt 2026, disetujui user): versi
-         "…dalam satu kartu." membuat nama terpanjang ("Saman Suryadi ( Mono )",
+         memilih nama, judulnya = nama itu (lihat render). Palet hijau mengikuti
+         kartu saldo lewat `--slide-kartu` di surfaces.css. Deskripsi pendek:
+         versi "…dalam satu kartu." membuat nama terpanjang ("Saman Suryadi ( Mono )",
          3 baris @360px) mendorong teks sampai tepi bawah kartu — 1 dari 70
          nama; versi ini 0 dari 70 di 320/360/390. Kartu bertinggi TETAP:
          judulnya nama warga dari DB, jadi panjangnya bukan milik kita. */
@@ -699,7 +697,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
           const contentOpacity = Number(Math.max(0, 1 - c1 * 1.35).toFixed(3));
           const x = (d * spacing).toFixed(2);
           const z = Math.round(50 - ad * 10);
-          // Saldo: gradient dari util .hero-emerald (satu sumber, index.css) → background inline kosong.
+          // Gradien saldo berasal dari .saldo-card di surfaces.css.
           const grad = isSaldo ? '' : promo!.grad;
           const Icon = promo?.icon;
           // Lebar kolom teks (judul+desc) per kartu → selalu bersih dari dekorasi kanan.

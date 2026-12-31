@@ -33,7 +33,14 @@
 }
 .field::placeholder, .field-search::placeholder { color: rgb(var(--secondary)); }
 .saldo-card {
-  background: rgb(var(--surface));
+  --ink: var(--hero-green-foreground);
+  --secondary: var(--hero-green-muted);
+  --accent: var(--hero-green-accent);
+  --raised: var(--hero-green-raised);
+  --line: var(--hero-green-separator);
+  --hero-shadow: 0 0 0 1px rgb(var(--hero-green-edge)), var(--shadow-card);
+  --slide-shadow: var(--hero-shadow);
+  background: linear-gradient(155deg, rgb(var(--hero-green-top)), rgb(var(--hero-green-bottom)));
   color: rgb(var(--ink));
   border-radius: var(--card-radius);
   box-shadow: var(--hero-shadow);
@@ -47,7 +54,23 @@
   letter-spacing: .065em;
   font-weight: 650;
 }
-.saldo-card .hero-kepala button:hover { background: rgb(var(--raised)); }
+.saldo-card .hero-kepala button:hover,
+.saldo-card .hero-kepala button:active { background-color: rgb(var(--raised)); }
+
+/* Atur tinta kontrol untuk permukaan hijau. */
+.saldo-card :is(.text-brand-link, .dark\:text-brand-linkDark):not(.bg-brand-tint) {
+  color: rgb(var(--accent));
+}
+.saldo-card .bg-brand-tint {
+  background-color: rgb(var(--raised));
+  color: rgb(var(--ink));
+}
+.saldo-card .btn-brand {
+  background: rgb(var(--accent));
+  color: rgb(var(--hero-green-bottom));
+}
+.saldo-card .btn-brand:hover { background: rgb(var(--ink)); }
+.saldo-card :focus-visible { outline-color: rgb(var(--accent)); }
 .saldo-card .skeleton-hero { background: rgb(var(--raised)); }
 .saldo-card .kaki-hero {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -100,7 +123,10 @@
 
 /* Beranda: kartu pertama menentukan tinggi minimum tanpa memotong angka. */
 .beranda > h1:first-child { margin-block: -4px 0; font-size: 1.375rem; letter-spacing: -.023em; }
-.beranda .carousel-lebar { margin-top: -4px; }
+.beranda .carousel-lebar {
+  --slide-kartu: linear-gradient(145deg, rgb(var(--hero-green-top)), rgb(var(--hero-green-bottom)));
+  margin-top: -4px;
+}
 .beranda .saldo-card .kaki-hero { padding-top: 8px; }
 .beranda .saldo-card.sheen-sweep::before { display: none; }
 .saldo-utama { font-size: clamp(30px, 12vw, 44px); }

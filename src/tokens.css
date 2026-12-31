@@ -38,6 +38,16 @@
   --notice: var(--amber);
   --notice-soft: 255 241 212;
   --shadow-ink: var(--slate-950);
+
+  --hero-green-top: 13 86 72;
+  --hero-green-bottom: 7 63 53;
+  --hero-green-edge: 10 71 60;
+  --hero-green-separator: 74 124 111;
+  --hero-green-foreground: 249 253 251;
+  --hero-green-muted: 209 231 222;
+  --hero-green-accent: 157 237 211;
+  --hero-green-raised: 31 101 86;
+
   --card-radius: 20px;
   --field-radius: 12px;
   --login-bottom: #16403f;
@@ -58,5 +68,11 @@
   --notice-soft: 56 44 30;
   --shadow-ink: var(--black);
   --login-bottom: #14253d;
+
+  --hero-green-top: 23 73 63;
+  --hero-green-bottom: 14 52 46;
+  --hero-green-edge: 66 114 102;
+  --hero-green-separator: 65 110 98;
+  --hero-green-raised: 32 91 77;
   --gold-ink: var(--gold-edge);
 }

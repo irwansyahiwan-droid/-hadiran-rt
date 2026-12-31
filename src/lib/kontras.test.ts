@@ -34,6 +34,13 @@ for (const [tema, sumber] of [['terang', terang], ['gelap', terang + gelap]]) {
       ['control', 'raised', 3], ['control', 'surface', 3],
       ['control', 'canvas', 3], ['ink', 'canvas', 12],
       ['accent', 'canvas', 4.5], ['loss', 'blush', 4.5],
+      ['hero-green-foreground', 'hero-green-top', 7],
+      ['hero-green-foreground', 'hero-green-bottom', 7],
+      ['hero-green-muted', 'hero-green-top', 4.5],
+      ['hero-green-muted', 'hero-green-bottom', 4.5],
+      ['hero-green-foreground', 'hero-green-raised', 4.5],
+      ['hero-green-accent', 'hero-green-top', 3],
+      ['hero-green-accent', 'hero-green-raised', 3],
     ] as const) {
       it(`${teks} pada ${latar}`, () => {
         const a = luminansi(teks);
