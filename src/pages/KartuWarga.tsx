@@ -267,10 +267,10 @@ const LEBAR_NAMA = ['w-2/5', 'w-1/2', 'w-1/3', 'w-3/5', 'w-2/5', 'w-1/2', 'w-1/3
  *  (eyebrow, label kaki) tetap teks supaya tingginya identik. */
 function IdentitasKerangka() {
   return (
-    <div aria-hidden="true" className="relative overflow-hidden rounded-3xl hero-emerald" style={{ boxShadow: 'var(--hero-shadow)' }}>
+    <div aria-hidden="true" className="relative overflow-hidden saldo-card" style={{ boxShadow: 'var(--hero-shadow)' }}>
       <div className="relative px-5 py-6">
-        <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
-          <Contact className="h-4 w-4 shrink-0 text-white/80" />
+        <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-ink-sub">
+          <Contact className="h-4 w-4 shrink-0 text-brand-link dark:text-brand-linkDark" />
           <span className="potong-lentur">{'Anggota Hadiran · RT\u00A0004/006'}</span>
         </p>
         <div className="mt-4 flex items-center gap-3">
@@ -280,7 +280,7 @@ function IdentitasKerangka() {
             <p className="mt-0.5 text-caption"><span className={`${bar} skeleton-hero h-3 w-20`} /></p>
           </div>
         </div>
-        <HeroStats className="mt-5 pt-5" items={[
+        <HeroStats className="mt-4 pt-2" items={[
           { icon: CheckCircle2, label: 'Hadir', value: '—' },
           { icon: AlertTriangle, label: 'Talangan', value: '—' },
           { icon: CalendarDays, label: 'Giliran', value: '—' },
@@ -360,7 +360,7 @@ function KartuKerangka({ perkiraan, bentuk }: { perkiraan: DataKartu | null; ben
             <p className="text-body"><span className={`${bar} h-4 w-32`} /></p>
             <p className="text-caption"><span className={`${bar} h-3 w-16`} /></p>
           </div>
-          <ol className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-2">
+          <ol className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
             {Array.from({ length: nJejak }, (_, i) => (
               <li key={i} className="flex justify-center"><span className="w-9 h-9 rounded-full skeleton" /></li>
             ))}
@@ -422,11 +422,10 @@ function KartuKerangka({ perkiraan, bentuk }: { perkiraan: DataKartu | null; ben
 function KepalaKartu({ warga, kartu, onGanti }: { warga: Warga; kartu: DataKartu | null; onGanti: () => void }) {
   const tercatat = kartu ? kartu.hadir + kartu.titip + kartu.tidakHadir : 0;
   return (
-    <div className="relative overflow-hidden rounded-3xl hero-emerald" style={{ boxShadow: 'var(--hero-shadow)' }}>
-      <div className="hero-sheen pointer-events-none absolute inset-0" />
+    <div className="relative overflow-hidden saldo-card" style={{ boxShadow: 'var(--hero-shadow)' }}>
       <div className="relative px-5 py-6">
-        <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
-          <Contact className="h-4 w-4 shrink-0 text-white/80" />
+        <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-ink-sub">
+          <Contact className="h-4 w-4 shrink-0 text-brand-link dark:text-brand-linkDark" />
           <span className="potong-lentur">{'Anggota Hadiran · RT\u00A0004/006'}</span>
         </p>
         {/* "Bukan saya?" di BAWAH nama (26 Des 2026). Dulu tombol di kanannya, dan
@@ -436,12 +435,12 @@ function KepalaKartu({ warga, kartu, onGanti }: { warga: Warga; kartu: DataKartu
         <div className="mt-4 flex items-center gap-3">
           <AvatarPeci nama={warga.nama} ukuran={12} sorot />
           <div className="min-w-0 flex-1">
-            <h2 id="kartu-saya-nama" tabIndex={-1} className="text-title font-bold leading-tight text-white break-words">{warga.nama}</h2>
-            <p className="mt-0.5 flex flex-wrap gap-x-3 text-caption text-white/90">
+            <h2 id="kartu-saya-nama" tabIndex={-1} className="text-title font-bold leading-tight text-ink break-words">{warga.nama}</h2>
+            <p className="mt-0.5 flex flex-wrap gap-x-3 text-caption text-ink-sub">
               {warga.no_rumah && <span>Rumah {warga.no_rumah}</span>}
               <button
                 onClick={onGanti}
-                className="press relative font-semibold text-white underline decoration-white/50 underline-offset-4 before:rounded-xl hover:before:bg-white/10 before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
+                className="press relative font-semibold text-brand-link dark:text-brand-linkDark underline underline-offset-4 before:rounded-xl hover:before:bg-white/10 before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-['']"
               >
                 Bukan saya?
               </button>
@@ -449,7 +448,7 @@ function KepalaKartu({ warga, kartu, onGanti }: { warga: Warga; kartu: DataKartu
           </div>
         </div>
         <HeroStats
-          className="mt-5 pt-5"
+          className="mt-4 pt-2"
           items={[
             { icon: CheckCircle2, label: 'Hadir', value: kartu ? `${kartu.hadir}/${tercatat}` : '—' },
             { icon: AlertTriangle, label: 'Talangan', value: kartu ? (kartu.totalTunggakan > 0 ? formatRupiahPlain(kartu.totalTunggakan) : 'Lunas') : '—' },
@@ -513,7 +512,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
                   <MetaPisah className="text-caption text-ink-sub dark:text-gray-400" bagian={[formatTanggal(t.tanggal), t.penarik]} />
                 </div>
                 {/* Angka biasa, bukan pil (16 Okt 2026) — warnanya cukup di total kepala. */}
-                <span className="text-caption font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">
+                <span className="text-body font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">
                   {formatRupiahPlain(t.nominal)}
                 </span>
               </li>
@@ -534,7 +533,7 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
                   <p className="text-body font-medium text-ink dark:text-gray-100">Tarikan #{t.nomor}</p>
                   <MetaPisah className="text-caption text-ink-sub dark:text-gray-400" bagian={[formatTanggal(t.tanggal), t.penarik]} />
                 </div>
-                <span className="text-caption font-semibold text-pos dark:text-emerald-400 whitespace-nowrap">
+                <span className="text-body font-semibold text-pos dark:text-emerald-400 whitespace-nowrap">
                   {t.tanggalLunas ? `Lunas ${formatTanggalRingkas(t.tanggalLunas)}` : 'Lunas'}
                 </span>
               </li>
@@ -564,10 +563,10 @@ function KartuTalangan({ kartu }: { kartu: DataKartu }) {
    emas songket (sorot dekoratif, artinya ditulis di legenda); tanpa catatan =
    abu putus-putus. */
 const GAYA_JEJAK: Record<StatusJejak, string> = {
-  hadir: 'bg-pos-fill text-white dark:bg-[#34B98A] dark:text-gray-950',
+  hadir: 'bg-pos-fill text-white dark:bg-pos-dark-fill dark:text-gray-950',
   titip: 'bg-white text-blue-600 ring-2 ring-inset ring-blue-600 dark:bg-gray-900 dark:text-blue-400 dark:ring-blue-400',
   tidak_hadir: 'bg-rose-50 text-neg ring-1 ring-inset ring-neg-fill/60 dark:bg-rose-400/10 dark:text-rose-200 dark:ring-rose-400/60',
-  sohibul: 'bg-white text-ink ring-2 ring-inset ring-[var(--gold-songket)] dark:bg-gray-900 dark:text-gray-100',
+  sohibul: 'bg-white text-ink ring-2 ring-inset ring-[color:var(--gold-ink)] dark:bg-gray-900 dark:text-gray-100',
   kosong: 'bg-gray-50 text-ink-faint ring-1 ring-inset ring-line dark:bg-gray-800 dark:text-gray-400 dark:ring-gray-700',
 };
 const LABEL_JEJAK: Record<StatusJejak, string> = {
@@ -607,15 +606,16 @@ function JejakKehadiran({ kartu }: { kartu: DataKartu }) {
         <h2 className={JUDUL_KARTU}>Jejak Kehadiran</h2>
         <p className="text-caption text-ink-sub dark:text-gray-400 whitespace-nowrap">{kartu.jejak.length} tarikan</p>
       </div>
-      <ol className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-2">
+      <ol className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
         {kartu.jejak.map((j) => (
           <li key={j.nomor} className="flex justify-center">
             <button
               type="button"
               onClick={() => ketuk(j.nomor)}
               aria-pressed={pilih === j.nomor}
+              data-jejak={j.status}
               aria-label={`Tarikan #${j.nomor}: ${LABEL_JEJAK[j.status]}`}
-              className={`press pilihan-isi-hover relative w-9 h-9 rounded-full inline-flex items-center justify-center text-micro font-bold tabular-nums before:absolute before:-inset-1 before:content-[''] ${GAYA_JEJAK[j.status]} ${pilih === j.nomor ? 'outline outline-2 outline-offset-2 outline-ink dark:outline-gray-100' : ''}`}
+              className={`press pilihan-isi-hover relative w-11 h-11 rounded-full inline-flex items-center justify-center text-micro font-bold tabular-nums ${GAYA_JEJAK[j.status]} ${pilih === j.nomor ? 'outline outline-2 outline-offset-2 outline-ink dark:outline-gray-100' : ''}`}
             >
               {j.nomor}
             </button>
@@ -631,7 +631,7 @@ function JejakKehadiran({ kartu }: { kartu: DataKartu }) {
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Keterangan warna">
         {URUT_LEGENDA.filter((st) => jumlah(st) > 0 || st === 'hadir' || st === 'tidak_hadir').map((st) => (
           <li key={st} className="flex items-center gap-2 text-caption text-ink-sub dark:text-gray-400">
-            <span aria-hidden="true" className={`w-3 h-3 rounded-full ${GAYA_JEJAK[st]}`} />
+            <span aria-hidden="true" data-jejak={st} className={`w-4 h-4 rounded-full ${GAYA_JEJAK[st]}`} />
             {LABEL_JEJAK[st]} <span className="font-semibold tabular-nums text-ink dark:text-gray-100">{jumlah(st)}</span>
             {/* Hero menghitung "Hadir" dari absensi, bulatan Sohibul Bait menimpa
                 statusnya — tanpa keterangan ini layar yang sama menulis "Hadir

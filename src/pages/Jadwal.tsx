@@ -438,7 +438,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
           onClick={() => setAll('titip')}
           className="btn-secondary press bg-white dark:bg-gray-900 flex items-center justify-center gap-2 min-h-[44px] py-2 text-caption"
         >
-          <Coins className="w-3.5 h-3.5 shrink-0 text-setor-500 dark:text-blue-300 max-[389px]:hidden" />
+          <Coins className="w-3.5 h-3.5 shrink-0 text-setor dark:text-blue-300 max-[389px]:hidden" />
           Semua Titip
         </button>
         <button
@@ -552,11 +552,11 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
                   <Check className="w-4 h-4 text-white" />
                 </div>
               ) : st === 'titip' ? (
-                <div className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 bg-setor-500 border-setor-500">
-                  <Coins className="w-3.5 h-3.5 text-white" />
+                <div className="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 bg-setor border-setor dark:bg-setor-500 dark:border-setor-500">
+                  <Coins className="w-3.5 h-3.5 text-white dark:text-gray-950" />
                 </div>
               ) : (
-                <div className="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 shrink-0" />
+                <div className="w-6 h-6 rounded-full border-2 border-control shrink-0" />
               )}
             </button>
           );

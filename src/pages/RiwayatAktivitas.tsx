@@ -205,7 +205,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
      lahir dari elemen yang sama. */
   const petunjuk = (
     <div className="flex items-center gap-2 text-micro text-ink-faint dark:text-gray-400">
-      <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+      <Lightbulb className="w-4 h-4 text-warn dark:text-warn-dark shrink-0" />
       <span>Ketuk aktivitas untuk melihat rinciannya.</span>
     </div>
   );
@@ -463,7 +463,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                             ("Ahmad / Iqbal (Tarikan #20)"); tanpa itu frasa terikat pindah
                             utuh ke baris sendiri. */}
                         {v.detail && (
-                          <p id={`riw-${row.id}-ket`} className="text-caption angka-prosa text-gray-500 dark:text-gray-400 mt-0.5 break-words">{ikatFrasa(v.detail)}</p>
+                          <p id={`riw-${row.id}-ket`} className="text-body angka-prosa text-gray-500 dark:text-gray-400 mt-0.5 break-words">{ikatFrasa(v.detail)}</p>
                         )}
                         <p id={`riw-${row.id}-meta`} className="text-micro text-ink-faint dark:text-gray-400 mt-1">
                           {v.actor} · {formatWaktuRelatif(row.created_at)}
@@ -477,7 +477,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
                                 <Route className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                                 <div className="min-w-0">
                                   <p className="text-micro font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 mb-0.5">Alur &amp; pencatatan</p>
-                                  <p className="text-caption leading-relaxed text-gray-600 dark:text-gray-300 text-pretty">{ikatFrasa(v.penjelasan)}</p>
+                                  <p className="text-body leading-relaxed text-gray-600 dark:text-gray-300 text-pretty">{ikatFrasa(v.penjelasan)}</p>
                                 </div>
                               </div>
                             )}

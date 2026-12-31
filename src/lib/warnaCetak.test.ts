@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { CETAK, rgb, argb } from './warnaCetak';
 import { HERO_SUDUT, HERO_TENGAH } from './shareReceipt';
-// @ts-expect-error — config Tailwind JS polos, tanpa deklarasi tipe.
 
 // Palet ekspor sebelum UI 2027. Warna layar boleh berganti tanpa mengubah dokumen.
 describe('warnaCetak', () => {

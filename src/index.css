@@ -1126,7 +1126,7 @@ html:not(.dark) .bg-emerald-100 { background-color: rgb(var(--mint)); }
 /* Tint lain ikut (26 Des 2026): mint & kuning stok Tailwind → sage & krem yang
    sekeluarga kanvas. `:where()` supaya `hover:`/`active:` di call-site tetap menang. */
 :where(html:not(.dark)) .bg-emerald-50 { background-color: rgb(var(--accent-soft)); }
-:where(html:not(.dark)) :is(.bg-emerald-50\/50, .bg-emerald-50\/40, .bg-emerald-50\/70) { background-color: rgb(var(--shadow-ink) / 0.7); }
+:where(html:not(.dark)) :is(.bg-emerald-50\/50, .bg-emerald-50\/40, .bg-emerald-50\/70) { background-color: rgb(var(--mint) / 0.7); }
 :where(html:not(.dark)) .border-emerald-100 { border-color: rgb(var(--line)); }
 :where(html:not(.dark)) :is(.border-emerald-200, .border-emerald-200\/70) { border-color: rgb(var(--line)); }
 :where(html:not(.dark)) :is(.ring-emerald-200, .ring-emerald-200\/60) { --tw-ring-color: rgb(var(--line)); }
@@ -2428,4 +2428,4 @@ html.tema-berganti *::after { transition: none !important; }
 /* Gelap: tangga elevasi dipertegas satu langkah — kartu naik lepas dari
    kanvas, tepi diringankan sepadan sisi terang. */
 .dark .bg-gray-900 { background-color: rgb(var(--surface)); }
-.dark .border-gray-800\/60 { border-color: rgb(var(--shadow-ink) / 0.6); }
+.dark .border-gray-800\/60 { border-color: rgb(var(--line) / 0.6); }

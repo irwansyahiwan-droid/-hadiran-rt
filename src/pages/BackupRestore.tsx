@@ -93,7 +93,7 @@ export default function BackupRestore({ open, onClose }: Props) {
             </span>
             <h2 className="text-body font-bold text-gray-900 dark:text-gray-100">Backup Data</h2>
           </div>
-          <p className="text-pretty text-caption text-gray-500 dark:text-gray-400 mb-4">
+          <p className="text-pretty text-body text-gray-500 dark:text-gray-400 mb-4">
             Unduh seluruh data (anggota, tarikan, absensi, talangan, kas) sebagai satu file JSON. Simpan baik-baik sebagai cadangan.
           </p>
           <button
@@ -124,7 +124,7 @@ export default function BackupRestore({ open, onClose }: Props) {
           </div>
           <div className="flex items-start gap-2 bg-rose-50 dark:bg-rose-900/20 border border-rose-200/60 dark:border-rose-800/40 rounded-xl p-3 mb-4">
             <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-            <p className="text-pretty text-caption text-rose-700 dark:text-rose-300 leading-relaxed">
+            <p className="text-pretty text-body text-rose-700 dark:text-rose-300 leading-relaxed">
               Memulihkan akan <b>mengganti seluruh data saat ini</b> dengan isi file backup. Tindakan ini tidak bisa dibatalkan — pastikan Anda sudah membuat backup terbaru lebih dulu.
             </p>
           </div>

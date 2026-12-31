@@ -154,7 +154,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
           <h2 className="text-subtitle font-bold text-gray-900 dark:text-gray-100">
             {mode === 'add' ? 'Tambah Anggota' : 'Edit Anggota'}
           </h2>
-          <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">
+          <p className="text-sm text-ink-faint dark:text-gray-400 mt-0.5">
             {mode === 'add' ? 'Data warga baru RT' : initial?.nama}
           </p>
         </div>
@@ -231,7 +231,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
 
             {susulan && (
               <div className="px-4 pb-4 space-y-2">
-                <p className="text-pretty text-micro text-ink-faint dark:text-gray-300 leading-relaxed">
+                <p className="text-pretty text-body text-ink-faint dark:text-gray-300 leading-relaxed">
                   Ditandai <b>hadir</b> di tarikan terpilih lalu kas dihitung ulang. Talangan warga lain tidak terpengaruh.
                 </p>
                 <div className="rounded-xl bg-white dark:bg-gray-900 border border-line dark:border-gray-700 list-inset [--di-l:2.75rem] [--di-r:0.75rem] max-h-52 overflow-y-auto">
@@ -244,7 +244,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
                         className="w-full flex items-center gap-3 px-3 py-3 text-left"
                       >
                         <span className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 ${
-                          on ? 'bg-brand-500 border-brand-500' : 'border-gray-300 dark:border-gray-600'
+                          on ? 'bg-brand-500 border-brand-500' : 'border-control'
                         }`}>
                           {on && <Check className="w-3.5 h-3.5 text-white" />}
                         </span>
@@ -274,7 +274,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
             <p className="flex items-center gap-2 text-body font-bold text-rose-700 dark:text-rose-300">
               <AlertTriangle className="w-4 h-4 shrink-0" /> Masih punya jadwal ke depan
             </p>
-            <p className="text-pretty text-caption text-neg dark:text-rose-400/90 mt-1 leading-relaxed">
+            <p className="text-pretty text-body text-neg dark:text-rose-400/90 mt-1 leading-relaxed">
               {initial?.nama} masih jadi Sohibul Bait di {jadwalNonaktif.length} tarikan:{' '}
               <b>#{jadwalNonaktif.join(', #')}</b>. Setelah dinonaktifkan, jangan lupa ganti Sohibul Bait tarikan tersebut lewat <b>Revisi jadwal</b>.
             </p>
@@ -405,7 +405,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
             "+ Tarikan" · "Setor" · "Tambah" di tab. FAB-nya dulu menutupi pensil
             baris terakhir. */}
         <div className="flex items-center justify-between gap-3">
-          <p className="text-caption text-ink-faint dark:text-gray-400">
+          <p className="text-sm text-ink-faint dark:text-gray-400">
             {loading || error ? '—' : aktifCount} aktif · {loading || error ? '—' : list.length} total
           </p>
           <TombolBuat
@@ -517,7 +517,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
                   <p className={`text-body font-semibold potong-lentur ${w.status_aktif ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}`}>
                     {w.nama}
                   </p>
-                  <p className="text-micro text-ink-faint dark:text-gray-400 flex items-center gap-2 mt-0.5">
+                  <p className="text-sm text-ink-faint dark:text-gray-400 flex flex-wrap items-center gap-2 mt-0.5">
                     {w.no_rumah && <span className="inline-flex items-center gap-0.5"><Home className="w-3 h-3" />{w.no_rumah}</span>}
                     {w.no_hp && <span className="inline-flex items-center gap-0.5"><Phone className="w-3 h-3" />{w.no_hp}</span>}
                   </p>

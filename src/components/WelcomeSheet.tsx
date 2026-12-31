@@ -70,7 +70,7 @@ export default function WelcomeSheet() {
         </div>
         <img src={logoRt} alt="" width={56} height={56} className="w-14 h-14 rounded-2xl object-contain mx-auto mb-3 ring-1 ring-black/5 dark:ring-white/10" />
         <h2 className="text-title font-bold text-ink dark:text-gray-100 text-center">Selamat datang</h2>
-        <p className="text-pretty text-caption text-ink-sub dark:text-gray-400 text-center mt-1 mb-5">
+        <p className="text-pretty text-body text-ink-sub dark:text-gray-400 text-center mt-1 mb-5">
           Aplikasi Kas &amp; Hadiran RT&nbsp;004/006. Di sini <span className="whitespace-nowrap">Bapak-Bapak</span> / Warga bisa:
         </p>
 
@@ -82,7 +82,7 @@ export default function WelcomeSheet() {
               </span>
               <div className="min-w-0">
                 <p className="text-body font-semibold text-ink dark:text-gray-100 leading-tight">{title}</p>
-                <p className="text-balance text-caption angka-prosa text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
+                <p className="text-balance text-body angka-prosa text-ink-sub dark:text-gray-400 leading-relaxed mt-0.5">{desc}</p>
               </div>
             </div>
           ))}
@@ -90,7 +90,7 @@ export default function WelcomeSheet() {
 
         <div className="flex items-center gap-3 mb-5 rounded-xl inset-soft px-4 py-3">
           <Eye className="w-4 h-4 text-ink-faint dark:text-gray-400 shrink-0" />
-          <p className="text-balance text-caption text-ink-sub dark:text-gray-400 leading-snug">
+          <p className="text-balance text-body text-ink-sub dark:text-gray-400 leading-snug">
             Ketuk ikon mata di kartu saldo untuk menyembunyikan nominal.
           </p>
         </div>

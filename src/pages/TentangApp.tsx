@@ -95,7 +95,7 @@ export default function TentangApp({ open, onClose }: Props) {
 
         {/* Tentang */}
         <Section icon={BookOpen} title="Tentang aplikasi">
-          <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
+          <p className="text-pretty text-body leading-relaxed text-gray-600 dark:text-gray-300">
             Aplikasi Hadiran RT&nbsp;004/006 adalah sistem digital untuk mengelola iuran tarikan bergilir antar warga
             (sistem <b>Sohibul Bait</b>), kas hadiran, talangan anggota, serta sinkronisasi setoran ke Kas RT&nbsp;004/006.
             Tujuannya: <b>transparansi penuh</b> bagi seluruh warga &amp; <b>kemudahan kerja Bendahara</b>.
@@ -108,7 +108,7 @@ export default function TentangApp({ open, onClose }: Props) {
             {IURAN.map((i) => (
               <li key={i.b} className="flex gap-3">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
-                <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
+                <p className="text-pretty text-body leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{i.b}:</b> {ikatFrasa(i.t)}
                 </p>
               </li>
@@ -139,7 +139,7 @@ export default function TentangApp({ open, onClose }: Props) {
             {sumber(jumlahAktif).map((s) => (
               <li key={s.b} className="flex gap-3">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
-                <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
+                <p className="text-pretty text-body leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{s.b}:</b> {ikatFrasa(s.t)}
                 </p>
               </li>
@@ -149,14 +149,14 @@ export default function TentangApp({ open, onClose }: Props) {
 
         {/* Model Keamanan & Data */}
         <Section icon={ShieldCheck} title="Model keamanan & data">
-          <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300 mb-3">
+          <p className="text-pretty text-body leading-relaxed text-gray-600 dark:text-gray-300 mb-3">
             Keamanan data dirancang sejak awal, bukan tambalan:
           </p>
           <ul className="space-y-3">
             {KEAMANAN.map((k) => (
               <li key={k.b} className="flex gap-3">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-link dark:bg-emerald-500 shrink-0" />
-                <p className="text-pretty text-caption leading-relaxed text-gray-600 dark:text-gray-300">
+                <p className="text-pretty text-body leading-relaxed text-gray-600 dark:text-gray-300">
                   <b className="text-gray-900 dark:text-gray-100">{k.b}:</b> {ikatFrasa(k.t)}
                 </p>
               </li>

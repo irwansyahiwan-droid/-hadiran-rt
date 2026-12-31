@@ -50,12 +50,12 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
       <p className="text-micro font-semibold uppercase tracking-wide text-ink-faint dark:text-gray-400 mb-2">{judul}</p>
       <div className="space-y-2">
         {!!saldoAwal && (
-          <div className="flex items-center justify-between text-caption">
+          <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body">
             <span className="text-gray-500 dark:text-gray-400">Saldo Awal</span>
             <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldoAwal < 0 ? 'text-neg dark:text-rose-400' : NETRAL}`}>{formatRupiahBertanda(saldoAwal)}</span>
           </div>
         )}
-        <div className="flex items-center justify-between text-caption">
+        <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body">
           <span className="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
             {/* Ikon = token yang SAMA dgn nominal di kanannya (5 Agu 2026).
                 Sama persis dgn panel "Alur Kas Hadiran" kemarin: emerald-500 &
@@ -70,7 +70,7 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
               Kembarannya di kartu PNG (`shareLaporanKas`) & PDF triwulan. */}
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${masuk === 0 ? NETRAL : 'text-pos dark:text-emerald-400'}`}>{formatRupiahPlain(masuk)}</span>
         </div>
-        <div className="flex items-center justify-between text-caption">
+        <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body">
           <span className="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
             {/* Satu pernyataan dgn DOKUMEN yang layar ini hasilkan (26 Sep
                 2026). Kartu PNG (`shareLaporanKas`) & PDF triwulan menulis
@@ -83,14 +83,14 @@ function Ledger({ judul, saldoAwal, masuk, keluar, keluarLabel = 'Keluar', kelua
           </span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${keluarTransfer || keluar === 0 ? NETRAL : 'text-neg dark:text-rose-400'}`}>{formatRupiahArah(keluar, '-')}</span>
         </div>
-        <div className="flex items-center justify-between text-caption pt-2 border-t border-line dark:border-white/10">
+        <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body pt-2 border-t border-line dark:border-white/10">
           <span className="font-semibold text-ink dark:text-gray-100">{saldoLabel}</span>
           <span className={`shrink-0 whitespace-nowrap font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-gray-900 dark:text-gray-100'}`}>
             {saldo < 0 ? '-' : ''}{formatRupiahPlain(saldo)}
           </span>
         </div>
         {talangan !== undefined && (
-          <div className="flex items-center justify-between text-caption">
+          <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body">
             <span className="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
               <AlertTriangle className="shrink-0 w-3.5 h-3.5 text-warn dark:text-warn-dark" /> Talangan belum lunas
             </span>
@@ -121,7 +121,7 @@ const barRedup = 'inline-block align-middle rounded-full skeleton-bar';
 
 function HeroKerangka() {
   return (
-    <div className="relative overflow-hidden rounded-3xl hero-emerald px-5 py-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
+    <div className="relative overflow-hidden saldo-card px-5 py-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
       <div className="relative flex items-center gap-2 mb-3">
         <span className="h-4 w-4 shrink-0 rounded-lg skeleton skeleton-hero" />
         <p className="text-micro"><span className={`${barHero} h-2.5 w-36`} /></p>
@@ -130,7 +130,7 @@ function HeroKerangka() {
       <span className="relative block text-[clamp(min(1.625rem,8.4vw),8.4vw,2.375rem)] leading-none mb-4">
         <span className="inline-block h-[1em] w-3/5 align-top rounded-xl skeleton skeleton-hero" />
       </span>
-      <div className="relative flex items-baseline justify-between gap-x-3 border-t border-white/15 pt-3 mb-4">
+      <div className="relative flex items-baseline justify-between gap-x-3 border-t border-line pt-3 mb-4">
         <span className="text-caption"><span className={`${barHero} h-3 w-32`} /></span>
         <span className="text-body"><span className={`${barHero} h-3 w-24`} /></span>
       </div>
@@ -148,7 +148,7 @@ function BarisKerangka({ kiri = 'w-24', kanan = 'w-20', className = '' }: { kiri
   /* `<span>` pembungkus WAJIB: sebagai anak flex ia jadi blok berisi SATU kotak
      baris `text-caption`, jadi tingginya = line-height, bukan tinggi bar 12px. */
   return (
-    <div className={`flex items-center justify-between text-caption ${className}`}>
+    <div className={`flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-body ${className}`}>
       <span><span className={`${barRedup} h-3 ${kiri}`} /></span>
       <span><span className={`${barRedup} h-3 ${kanan}`} /></span>
     </div>
@@ -321,29 +321,28 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
       />
 
       <main className="max-w-lg mx-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 2rem)' }}>
-        <p className="text-pretty text-caption text-gray-500 dark:text-gray-400">
+        <p className="text-pretty text-body text-gray-500 dark:text-gray-400">
           Tutup buku <span className="font-semibold">sekarang</span> untuk posisi kas terkini, atau pilih per triwulan atau per bulan. Bagikan sebagai gambar (PNG) langsung ke grup WhatsApp, atau unduh PDF.
         </p>
 
         {/* Tutup Buku Sekarang — snapshot posisi kas s/d hari ini. Kerangkanya
             duduk di tempat yang sama, jadi pilihan di bawahnya tak bergeser. */}
         {loading ? <HeroKerangka /> : snap && (snap.jumlahTransaksi > 0 || snap.tarikanSelesai > 0) && (
-          <div className="rise relative overflow-hidden rounded-3xl hero-emerald px-5 py-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
+          <div className="rise relative overflow-hidden saldo-card px-5 py-5" style={{ boxShadow: 'var(--hero-shadow)' }}>
             {/* Permukaan `hero-emerald` (30 Agu 2026) — sebelumnya `.hero-card
                 hero-noise`, gradient BERBEDA dari hero se-app lainnya. Bersama
                 JadwalWarga ini dua sisa terakhir yang memakainya; Beranda —
                 alasan asal keduanya memilih `.hero-card` — sudah pindah lebih
                 dulu. Yang disamakan MATERIALnya saja; tata letak kartu ini
                 (tombol di kaki) memang komposisi tersendiri. */}
-            <div className="hero-sheen pointer-events-none absolute inset-0" />
             <div className="relative flex items-center gap-2 mb-3">
-              <CalendarCheck className="w-4 h-4 text-emerald-200" />
-              <p className="text-micro font-semibold uppercase text-white" style={{ letterSpacing: '0.14em' }}>
+              <CalendarCheck className="w-4 h-4 text-brand-link dark:text-brand-linkDark" />
+              <p className="text-micro font-semibold uppercase text-ink-sub" style={{ letterSpacing: '0.08em' }}>
                 Tutup Buku Sekarang
               </p>
             </div>
-            <p className="relative text-micro text-white mb-2">Total Kas RT · {snap.tanggal}</p>
-            <span className="relative block font-display text-white text-[clamp(min(1.625rem,8.4vw),8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-4">
+            <p className="relative text-sm text-ink-sub mb-2">Total Kas RT · {snap.tanggal}</p>
+            <span className="relative block font-display text-ink text-[clamp(min(1.625rem,8.4vw),8.4vw,2.375rem)] font-extrabold tracking-tighter leading-none tabular-nums mb-4">
               {`${snap.rtSaldoAkhir < 0 ? '-' : ''}${formatRupiahPlain(snap.rtSaldoAkhir)}`}
             </span>
 
@@ -352,15 +351,15 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
                 besar tepat di atasnya, yang kanan berlabel dua baris, jadi tingginya
                 timpang. `flex-wrap` + `ml-auto`: nominal turun ke barisnya sendiri,
                 tetap rata kanan, begitu angkanya kepanjangan (320px, `EKSTREM=1`). */}
-            <div className="relative flex flex-wrap items-baseline justify-between gap-x-3 border-t border-white/15 pt-3 mb-4">
-              <span className="text-caption text-white">Hadiran belum disetor</span>
-              <span className="ml-auto whitespace-nowrap font-display text-body font-semibold text-white tabular-nums">{rpBertanda(snap.hadiranBelumSetor)}</span>
+            <div className="relative flex flex-wrap items-baseline justify-between gap-x-3 border-t border-line pt-3 mb-4">
+              <span className="text-body text-ink-sub">Hadiran belum disetor</span>
+              <span className="ml-auto whitespace-nowrap font-display text-body font-semibold text-ink tabular-nums">{rpBertanda(snap.hadiranBelumSetor)}</span>
             </div>
 
             <button
               onClick={() => bagikan('snap', snapToCard(snap))}
               disabled={sharingKey !== null}
-              className="press relative w-full min-h-[44px] py-3 rounded-xl bg-white text-brand font-semibold text-body hover:bg-emerald-50 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="press relative w-full min-h-[44px] py-3 rounded-xl btn-brand font-semibold text-body transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {sharingKey === 'snap' ? (
                 <><RefreshCw className="w-4 h-4 animate-spin" /> Menyiapkan gambar…</>

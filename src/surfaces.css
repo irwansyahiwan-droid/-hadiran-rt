@@ -143,3 +143,21 @@
 [data-grafik="bar-keluar"], [data-grafik="legenda-keluar"] {
   background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(var(--surface) / .38) 3px 5px);
 }
+
+/* Bentuk identik antara nomor tarikan dan legenda, termasuk tanpa warna. */
+[data-jejak="titip"] { border-radius: 28%; }
+[data-jejak="tidak_hadir"] {
+  border: 2px dashed currentColor;
+  border-radius: 20%;
+  box-shadow: none;
+}
+[data-jejak="sohibul"] {
+  border: 4px double var(--gold-ink);
+  box-shadow: none;
+}
+[data-jejak="kosong"] {
+  border: 1px dotted currentColor;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-jejak][aria-pressed="true"] { outline-offset: 2px; }
