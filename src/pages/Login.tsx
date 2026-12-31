@@ -22,8 +22,8 @@ import GalatKolom from '../components/GalatKolom';
    merah, bukan bar status yang diam-diam belang lagi. */
 const TEPI_LOGIN = { terang: '#063A21', gelap: '#042716' } as const;
 
-const MASK_FOTO_LINGKAR ='radial-gradient(75% 70% at 66% 42%, #000 35%, rgba(0,0,0,0.5) 62%, transparent 92%)';
-const MASK_FOTO_TEGAK = 'linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%)';
+const MASK_FOTO_LINGKAR ='radial-gradient(74% 64% at 66% 42%, #000 28%, rgba(0,0,0,0.5) 56%, transparent 90%)';
+const MASK_FOTO_TEGAK = 'linear-gradient(180deg, transparent 0%, #000 24%, #000 55%, transparent 88%)';
 /* Tepi KANAN baru terlihat sesudah foto dibingkai di layar lebar (lihat
    `right` di bawah): di HP tepi itu = tepi layar. `--tepi-kanan` 0% di HP
    (pudaran ini tak melakukan apa pun), dinyalakan `.login-foto` ≥433px. */
@@ -221,7 +221,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
      sudah jatuh ke 6,97. Titik-titik "••••••••" di kolom password dibuang:
      itu persis rupa password yang TERSIMPAN. */
   const field =
-    'w-full pl-11 pr-4 py-4 rounded-xl bg-black/25 backdrop-blur-sm ' +
+    'w-full pl-11 py-3 rounded-xl bg-black/25 backdrop-blur-sm ' +
     'border border-white/45 text-body text-white placeholder-white/70 ' +
     'focus:outline-none focus:ring-2 focus:ring-[var(--gold-songket)] ' +
     'focus:border-[var(--gold-songket)] transition';
@@ -269,9 +269,9 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
              (tepi kanan foto = tengah + 216px); ≤432px tak berubah satu piksel. */
           width: 'min(calc(min(100%, 432px) * 0.7), calc((min(50%, 216px) - 48px) * 1.72))',
           right: 'max(0px, calc(50% - 216px))',
-          opacity: 0.34,
+          opacity: 0.25,
           mixBlendMode: 'luminosity',
-          filter: 'contrast(1.15)',
+          filter: 'contrast(1.08)',
           /* Dua pudaran DIIRIS (intersect): melingkar untuk tepi kiri, tegak
              untuk tepi atas & bawah. Waktu foto masih `top-0` tepi atasnya
              tersembunyi di atas layar; sejak ditambatkan ke logo ia jatuh di
@@ -317,8 +317,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
 
       <div
         ref={isiRef}
-        /* Panel terbuka = irama layar pendek di SEMUA tinggi: isinya jadi
-           699px, pas dengan layar Safari iPhone 390 — kartu utuh tanpa gulir. */
+        /* Jarak lebih rapat saat panel dibuka agar tombol masuk tetap terjangkau. */
         className={`isi-masuk relative z-10 flex-1 flex flex-col justify-center w-full max-w-sm mx-auto px-6
                    transition-[padding] duration-masuk ease-out
                    [@media(max-height:640px)]:pt-[calc(env(safe-area-inset-top)+1.25rem)]
@@ -327,12 +326,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                      ? 'pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+1.25rem)]'
                      : 'pt-[calc(env(safe-area-inset-top)+2rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]'}`}
       >
-        {/* LAYAR PENDEK (19 Okt 2026): isi Login tertutup 609px, jadi tiap
-            layar yang lebih pendek menggulir dan pemicu Bendahara terpotong
-            di tepi bawah — iPhone SE di Safari (375×553) 56px, Android 360px
-            di Chrome (~560) 49px, 320×568 41px. Di bawah 640px lima jarak
-            irama 32px turun ke 20px (anak tangga 5) dan bantalan atas-bawah
-            ikut — hemat 84px, isi utuh di ketiganya. Layar normal tak berubah. */}
+        {/* Layar pendek mempertahankan kedua pilihan masuk di layar pertama. */}
         {/* ── Identitas ────────────────────────────────────────────── */}
         <div className="rise text-center">
           <Lipat tutup={bendaharaOpen}>
@@ -358,7 +352,13 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
           </div>
           </Lipat>
 
-          <div ref={logoRef} className="pop relative mx-auto w-[5.5rem] h-[5.5rem]">
+          <div ref={logoRef} className="pop relative isolate mx-auto w-[5.5rem] h-[5.5rem]">
+            {/* Cahaya mengikuti logo saat panel dibuka, tanpa menerangi judul dan tombol. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-20 -z-10"
+              style={{ background: 'radial-gradient(closest-side, rgba(232,182,81,0.22) 15%, rgba(45,212,150,0.10) 52%, transparent)' }}
+            />
             <img
               src={logoRt}
               alt="Logo RT 004/006"
@@ -373,18 +373,18 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             />
           </div>
 
-          <h1 className={`font-display text-display font-extrabold text-white transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'mt-4' : 'mt-6'}`}>
+          <h1 className={`font-display text-display font-extrabold text-white transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'mt-4' : 'mt-5'}`}>
             Hadiran RT
           </h1>
           <Lipat tutup={bendaharaOpen}>
-          <p className="pt-3 text-body font-medium text-[#A7F3D0]">
+          <p className="pt-2 text-body font-medium text-balance text-[#A7F3D0]">
             Transparansi kas &amp; kehadiran warga
           </p>
 
           {/* Benang emas + satu belah-ketupat — motif songket yang sama dgn latar,
               dikecilkan jadi satu detail. Justru detail sekecil ini yang terbaca
               "dikerjakan orang", bukan "keluaran generator". */}
-          <span aria-hidden="true" className="pt-8 [@media(max-height:640px)]:pt-5 pb-0.5 flex items-center justify-center gap-3">
+          <span aria-hidden="true" className="pt-6 [@media(max-height:640px)]:pt-5 pb-0.5 flex items-center justify-center gap-3">
             <span
               className="h-px w-14"
               style={{ background: 'linear-gradient(90deg, transparent, var(--gold-songket))' }}
@@ -402,7 +402,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
         </div>
 
         {/* ── Aksi utama — SATU ketukan, tanpa gerbang ─────────────── */}
-        <div className={`rise transition-[margin] duration-masuk ease-out [@media(max-height:640px)]:mt-5 ${bendaharaOpen ? 'mt-5' : 'mt-8'}`}>
+        <div className={`rise transition-[margin] duration-masuk ease-out [@media(max-height:640px)]:mt-5 ${bendaharaOpen ? 'mt-5' : 'mt-6'}`}>
           <button
             type="button"
             /* `id` ini KONTRAK, bukan hiasan: seluruh sapuan audit masuk lewat
@@ -416,30 +416,30 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                tiga dari empat kontrol Login tak berubah sama sekali saat
                ditunjuk). Latar SENGAJA tetap putih: hover wajib menaikkan
                kontras, dan mewarnai putih ini justru menurunkannya. */
-            className="press group w-full min-h-[56px] px-6 rounded-2xl bg-white text-[#063A21]
-                       font-bold text-subtitle flex items-center justify-center gap-3
+            className="press group w-full min-h-[56px] px-4 rounded-2xl bg-white text-[#063A21]
+                       font-bold text-subtitle flex items-center justify-center gap-3 max-[359px]:gap-2
                        login-lift-cta"
           >
             Masuk sebagai Warga
-            <ArrowRight className="w-5 h-5 transition-transform duration-ketuk group-hover:translate-x-1" />
+            <ArrowRight className="w-5 h-5 shrink-0 transition-transform duration-ketuk group-hover:translate-x-1" />
           </button>
           <Lipat tutup={bendaharaOpen}>
-            <p className="pt-3 text-center text-caption text-white/80">
+            <p className="pt-3 text-center text-sm text-balance text-white/85">
               Lihat saldo, jadwal, absensi &amp; talangan
             </p>
           </Lipat>
         </div>
 
         {/* ── Pemisah ──────────────────────────────────────────────── */}
-        <div className={`flex items-center gap-3 transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'my-4' : 'my-8 [@media(max-height:640px)]:my-5'}`}>
-          <span className="h-px flex-1 bg-white/20" />
+        <div className={`flex items-center gap-3 transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'my-4' : 'my-6 [@media(max-height:640px)]:my-5'}`}>
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/25" />
           {/* /55 → /75: `audit:kontras` mengukur 4,13:1 di atas hijau hero —
               di bawah AA 4,5 untuk teks 11px/600. Nilai /55 warisan pass
               pertama layar ini, tak pernah diukur di permukaan HIJAU. */}
           <span className="text-overline font-semibold uppercase text-white/85">
             atau
           </span>
-          <span className="h-px flex-1 bg-white/20" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/25" />
         </div>
 
         {/* ── Bendahara — SATU kartu: kepalanya pemicu, badannya form ──
@@ -494,10 +494,10 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             {...(!bendaharaOpen ? ({ inert: '' } as Record<string, string>) : {})}
           >
             <div className="overflow-hidden">
-              <div className="mx-4 max-[359px]:mx-3 border-t border-white/15 py-4">
+              <div className="mx-4 max-[359px]:mx-3 border-t border-white/10 py-4">
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div>
-                    <label htmlFor="login-email" className="block mb-2 text-caption font-semibold text-white/85">
+                    <label htmlFor="login-email" className="block mb-2 text-sm font-semibold text-white/90">
                       Email
                     </label>
                     <div className="relative">
@@ -517,7 +517,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                         onChange={(e) => { setEmail(e.target.value); galat.hapus('login-email'); }}
                         placeholder="contoh@email.com"
                         required={bendaharaOpen}
-                        className={field}
+                        className={`${field} pr-4`}
                         {...galat.aria('login-email')}
                       />
                     </div>
@@ -525,7 +525,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                   </div>
 
                   <div>
-                    <label htmlFor="login-password" className="block mb-2 text-caption font-semibold text-white/85">
+                    <label htmlFor="login-password" className="block mb-2 text-sm font-semibold text-white/90">
                       Password
                     </label>
                     <div className="relative">
@@ -609,7 +609,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                   </button>
                   {/* `text-balance`: di dalam kartu kalimat ini patah dua baris di
                       semua lebar HP, dan tanpa penyeimbang "RT" tertinggal sendirian. */}
-                  <p className="text-center text-caption text-white/80 text-balance">
+                  <p className="text-center text-sm text-white/85 text-balance">
                     Bendahara lupa password? Hubungi pengurus RT
                   </p>
                 </form>
