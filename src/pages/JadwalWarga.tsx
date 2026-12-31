@@ -253,7 +253,7 @@ export default function JadwalWargaPage() {
 
   if (loading) {
     return (
-      <div className="space-y-5 pb-2">
+      <div className="space-y-6 pb-2">
         {kepalaHalaman}
         {/* Hero — bentuk kartu + ANATOMI asli (eyebrow, judul, sub Sohibul Bait,
             baris kehadiran, progress, chip), tinggi via HERO_MIN_H. Versi lama:
@@ -337,7 +337,7 @@ export default function JadwalWargaPage() {
             </div>
           ))}
         </div>
-        <div className="space-y-3">
+        <div className="space-y-4">
         {/* Judul "Kehadiran tarikan ke-N" + tanggal & terkumpul */}
         <div>
           <p className="text-body"><span className="skeleton inline-block h-3.5 w-44 align-middle rounded-full" /></p>
@@ -397,7 +397,7 @@ export default function JadwalWargaPage() {
      seperti tab lain. */
   if (error) {
     return (
-      <div className="space-y-5 pb-2">
+      <div className="space-y-6 pb-2">
         {kepalaHalaman}
         <ErrorState onRetry={() => load()} retrying={loading} />
       </div>
@@ -459,7 +459,7 @@ export default function JadwalWargaPage() {
   const saya = sayaId ? wargaList.find((w) => w.id === sayaId) : undefined;
 
   return (
-    <div className="space-y-5 pb-2">
+    <div className="space-y-6 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Halaman ini dulu SATU-
           SATUNYA tab tanpa judul — langsung hero, tanpa nama & tanpa muat-ulang,
           padahal tab-nya bernama "Jadwal" dan isinya dua tampilan berbeda.
@@ -603,13 +603,13 @@ export default function JadwalWargaPage() {
 
       {/* Sub-tab: Daftar Anggota */}
       {subTab === 'anggota' && (
-        <div className="space-y-3" role="tabpanel" id="panel-anggota" aria-labelledby="subtab-anggota">
+        <div className="space-y-4" role="tabpanel" id="panel-anggota" aria-labelledby="subtab-anggota">
           {/* Kehadiran TARIKAN MANA — kartu di atas kini tarikan berikutnya. */}
           {lastTarikan && (
             <div>
               <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 angka-prosa">Kehadiran tarikan ke-{lastTarikan.nomor}</h2>
               <MetaPisah
-                className="text-caption angka-prosa text-ink-faint dark:text-gray-400"
+                className="mt-2 text-caption angka-prosa text-ink-faint dark:text-gray-400"
                 bagian={[formatTanggal(lastTarikan.tanggal), <>Terkumpul <span className="font-display tabular-nums">{formatRupiahPlain(iuranTerkumpul)}</span></>]}
               />
             </div>
@@ -749,7 +749,7 @@ export default function JadwalWargaPage() {
 
       {/* Sub-tab: Jadwal Hadiran */}
       {subTab === 'jadwal' && (
-        <div className="space-y-3" role="tabpanel" id="panel-jadwal" aria-labelledby="subtab-jadwal">
+        <div className="space-y-4" role="tabpanel" id="panel-jadwal" aria-labelledby="subtab-jadwal">
           {/* Header with PDF button */}
           <SectionTitle
             action={

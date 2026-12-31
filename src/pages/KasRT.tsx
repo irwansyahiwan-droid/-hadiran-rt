@@ -297,7 +297,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
 // Tinggi dasar hero (px) — SATU sumber utk skeleton (height) & hero asli
 // (min-height), pola HERO_MIN_H KasHadiran. Baris "Saldo Awal" kondisional
 // menambah tinggi natural — itu data-driven, bukan drift.
-const HERO_MIN_H = 276;
+const HERO_MIN_H = 296;
 
 /* Kerangka bertinggi KOTAK BARIS, bukan px: bar `inline-block` di dalam teks
    (preseden Kartu Warga), dan untuk label yang bisa MELIPAT, teks aslinya dicetak
@@ -620,7 +620,7 @@ export default function KasRTPage() {
 
   return (
     <>
-      <div className="halaman-kas-rt space-y-5 pb-2">
+      <div className="halaman-kas-rt space-y-6 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP;
             tumpukan dua baris dulu menambah ±56px chrome sebelum hero. */}
         <PageHeader
@@ -713,7 +713,7 @@ export default function KasRTPage() {
               {/* Kaki kolom bergaris (bukan lagi 2 kotak) — cermin HeroStats.
                   Garisnya ikut hero (`border-white/15`, sama dgn HeroSaldo),
                   bukan token `line` yang lahir untuk tepi kartu putih. */}
-              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-line pt-2">
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-line pt-3">
                 <div className="skeleton skeleton-hero h-8 rounded-xl" />
                 <div className="skeleton skeleton-hero h-8 rounded-xl" />
               </div>
@@ -776,7 +776,7 @@ export default function KasRTPage() {
             kelompok 12px, antar kelompok 32px. `mt-4` lama di grafik & rekap tak
             pernah berlaku — `space-y-8` induknya menang — sehingga Tren → Masuk vs
             Keluar 12px tapi tetangganya 32px. */}
-        <div className="space-y-3 empty:hidden">
+        <div className="space-y-4 empty:hidden">
         {/* Target & progres Kas RT — syaratnya CERMIN hero: gagal tanpa cache =
             tak dirender; masih memuat = kerangka (saldo `null`), bukan "0%". */}
         {!(error && list.length === 0) && <TargetKasRT saldo={loading ? null : saldo} saldoPada={saldoPada} />}
@@ -826,7 +826,7 @@ export default function KasRTPage() {
             lebar, pelipatan & tinggi baris lahir dari mesin yang sama dgn isinya,
             jadi ikut lebar layar, font, dan setelan jarak teks. */}
         {loading && (
-          <div className="space-y-3" aria-hidden="true">
+          <div className="space-y-4" aria-hidden="true">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <p className={`${TEKS_KERANGKA} text-body font-bold mb-2`}><TeksKerangka teks="Tren Saldo" bar="h-4 w-24" /></p>
               {/* 84px = tinggi default AreaTrend */}
@@ -860,7 +860,7 @@ export default function KasRTPage() {
 
         {/* Grafik tren saldo & masuk/keluar per bulan (periode 3/6/12) */}
         {!loading && list.length > 1 && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-2">Tren Saldo</h2>
               <AreaTrend points={saldoSeries} />

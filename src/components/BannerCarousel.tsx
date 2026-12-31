@@ -22,7 +22,7 @@ import dashboardPhone from '../assets/dashboard-phone.jpg';
    Tinggi: maksimum tetap (300) agar tumpukan kartu konsisten di HP normal, TAPI
    menyusut di layar pendek (mis. iPhone SE 667px) supaya hero tak menelan >½ layar
    pertama & seksi di bawahnya tetap mengintip (lihat cardHeight()). */
-const CARD_H = 280;     // tinggi kartu maksimum (px)
+const CARD_H = 296;     // tinggi kartu maksimum (px)
 const TEPI_KARTU = 16;  // = padding halaman (px-4), supaya sejajar kartu di bawahnya
 const SKALA_SAMPING = 0.92;
 const TOP = 8;          // offset atas kartu di dalam viewport
@@ -161,7 +161,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
           height: cardHeight(vh, vw),
           marginTop: TOP,
           borderRadius: 'var(--hero-radius)',
-          padding: '24px 20px',
+          padding: '12px 20px 16px',
           boxSizing: 'border-box',
           boxShadow: 'var(--hero-shadow)',
         }}
@@ -187,7 +187,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
             lebih tegas dari isi yang diwakilinya) dan bukan lagi nada skeleton
             abu, yang lahir untuk permukaan putih. */}
         {!heroRingkas(vh, vw) && (
-          <div className="grid grid-cols-1 gap-0 border-t border-line pt-2">
+          <div className="grid grid-cols-1 gap-1 border-t border-line pt-2">
             {[0, 1, 2].map((i) => (
               <div key={i} className="flex min-h-[44px] items-center gap-2">
                 <span className="h-3.5 w-3.5 rounded-lg skeleton skeleton-hero" />
@@ -729,7 +729,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    §7 melarang radius kartu di atas 24px. Enam lapis kartu ini
                    (kartu, dua scrim, ring dalam, songket, skeleton) HARUS memakai
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
-                borderRadius: 'var(--hero-radius)', padding: isSaldo ? '8px 16px 12px' : '20px', boxSizing: 'border-box', background: grad,
+                borderRadius: 'var(--hero-radius)', padding: isSaldo ? '12px 20px 16px' : '20px', boxSizing: 'border-box', background: grad,
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
                 opacity, zIndex: z, willChange: 'transform, opacity',
                 transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,

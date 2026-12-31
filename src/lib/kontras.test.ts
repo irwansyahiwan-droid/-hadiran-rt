@@ -31,6 +31,8 @@ for (const [tema, sumber] of [['terang', terang], ['gelap', terang + gelap]]) {
       ['secondary', 'raised', 4.5], ['accent', 'surface', 4.5],
       ['notice', 'notice-soft', 4.5], ['white', 'action', 4.5],
       ['control', 'raised', 3], ['control', 'surface', 3],
+      ['control', 'canvas', 3], ['ink', 'canvas', 4.5],
+      ['accent', 'canvas', 4.5], ['loss', 'blush', 4.5],
     ] as const) {
       it(`${teks} pada ${latar}`, () => {
         const a = luminansi(teks);

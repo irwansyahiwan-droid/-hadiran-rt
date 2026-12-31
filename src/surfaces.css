@@ -1,7 +1,12 @@
 /* Komponen bersama. Kelas ini juga dipakai pada kerangka saat memuat. */
+/* Bayangan pendek menandai batas bawah kartu pada kanvas terang. */
+:root {
+  --shadow-card: 0 2px 4px -2px rgb(var(--shadow-ink) / .12),
+                 0 8px 16px -8px rgb(var(--shadow-ink) / .12);
+}
+.dark { --shadow-card: 0 4px 12px rgb(var(--shadow-ink) / .045); }
 :root, .dark {
   --hero-radius: var(--card-radius);
-  --shadow-card: 0 4px 12px rgb(var(--shadow-ink) / .045);
   --hero-shadow: 0 0 0 1px rgb(var(--line)), var(--shadow-card);
   --slide-shadow: var(--hero-shadow);
 }
@@ -34,9 +39,9 @@
 .saldo-card .skeleton-hero { background: rgb(var(--raised)); }
 .saldo-card .kaki-hero {
   grid-template-columns: minmax(0, 1fr) !important;
-  row-gap: 0;
+  row-gap: 4px;
   margin-inline: 0;
-  padding-top: 8px;
+  padding-top: 12px;
   border-color: rgb(var(--line));
 }
 .saldo-card .kaki-hero::before {
@@ -81,26 +86,31 @@
 }
 
 /* Beranda: kartu pertama menentukan tinggi minimum tanpa memotong angka. */
-.beranda > h1:first-child { margin-block: -8px 0; }
-.beranda .carousel-lebar { margin-top: -8px; }
+.beranda > h1:first-child { margin-block: -4px 0; }
+.beranda .carousel-lebar { margin-top: -4px; }
+.beranda .saldo-card .kaki-hero { padding-top: 8px; }
 .beranda .saldo-card.sheen-sweep::before { display: none; }
 .saldo-utama { font-size: clamp(30px, 12vw, 44px); }
+.saldo-utama:has(+ .pil-defisit) { font-size: clamp(34px, 10.4vw, 42px); }
 .saldo-utama .awalan-nominal {
   font-size: .56em;
   color: rgb(var(--accent));
-  margin-right: 8px;
+  margin-right: 4px;
+  margin-bottom: 2px;
   vertical-align: baseline !important;
 }
 .saldo-utama [role="text"] > span { display: flex; align-items: baseline; }
 .saldo-utama [role="text"] > span > span { align-self: flex-end; }
+.saldo-utama [role="text"] > span > .tanda-minus { font-size: .76em; align-self: center; }
 .saldo-utama:has([data-odo]:nth-last-child(n+10)) { font-size: clamp(26px, 9.4vw, 40px); }
 .saldo-utama:has([data-odo]:nth-last-child(n+13)) { font-size: clamp(20px, 7.6vw, 32px); }
 .beranda .peringatan-talangan {
   color: rgb(var(--notice));
   background: rgb(var(--notice-soft));
 }
-.beranda .judul-seksi { gap: 4px; margin-bottom: 0; }
-.beranda .judul-seksi h2 { letter-spacing: -.035em; gap: 4px; }
+.beranda .judul-seksi { gap: 8px; margin-bottom: 4px; }
+.beranda .judul-seksi h2 { letter-spacing: -.02em; gap: 8px; }
+.beranda .judul-seksi h2 > span { background-color: rgb(var(--raised)); }
 .jadwal-ringkas .ubin-avatar {
   border-radius: 50%;
   width: 44px;

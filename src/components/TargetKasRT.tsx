@@ -73,7 +73,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
             (`contents` + `order` di <420px), supaya kerangka melipat di titik
             yang sama. Batang yang pindah baris dibungkus span `basis-full`
             agar lebarnya sendiri tetap lebar teks, bukan selebar kartu. */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
           <div className="basis-full flex items-center justify-between gap-2 max-[419px]:contents">
             <div className="skeleton h-[19px] w-28 rounded-full max-[419px]:order-1" />
             <span className="max-[419px]:order-3 max-[419px]:basis-full"><span className="skeleton block h-[19px] w-32 rounded-full" /></span>
@@ -220,7 +220,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
         {/* Di HP, bandingkan persentase dan sisa dana di baris pertama.
             Pecahan dan tenggat punya baris sendiri. Angka boleh melipat
             sebagai satuan nominal saat ukuran teks diperbesar. */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
           <div className="basis-full flex flex-wrap items-center justify-between gap-2 max-[419px]:contents">
             <span className="inline-flex items-center gap-1 text-sm font-bold angka-prosa text-emerald-700 dark:text-emerald-400 max-[419px]:order-1">
               {tercapai ? <><PartyPopper className="w-3.5 h-3.5" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}

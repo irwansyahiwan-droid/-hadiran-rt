@@ -298,7 +298,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
   // di layar ini terlihat sah ("semua tidak hadir") dan bisa disimpan.
   if (absensiError) {
     return (
-      <div className="space-y-5 pb-2">
+      <div className="space-y-6 pb-2">
         <div className="flex items-center gap-3">
           <button
             onClick={() => { haptic(); jaga.mintaTutup(); }}
@@ -1255,7 +1255,7 @@ export default function JadwalPage() {
   }
 
   return (
-    <div className="space-y-5 pb-2">
+    <div className="space-y-6 pb-2">
       <SuccessOverlay
         show={showSuccess}
         variant="honor"

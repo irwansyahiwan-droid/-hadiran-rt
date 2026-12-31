@@ -63,7 +63,7 @@ function Odometer({ value, prefix = 'Rp', className = '', duration = 220 }: Odom
           Pita ini murni visual (nilainya dibacakan `aria-label` pembungkus),
           jadi ia tak pernah berhak menangkap ketukan. */}
       <span aria-hidden="true" className="pointer-events-none">
-      {negative && <span style={cell}>-</span>}
+      {negative && <span className="tanda-minus" style={cell}>-</span>}
       {prefix && <span className="awalan-nominal" style={cell}>{prefix}</span>}
       {grouped.split('').map((c, i) => {
         const rightIndex = len - 1 - i;

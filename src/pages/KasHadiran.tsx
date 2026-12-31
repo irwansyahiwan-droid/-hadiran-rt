@@ -187,14 +187,14 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
    keterangan, jadi tak ada lagi tumpukan yang hanya terjadi di <=390px. Tinggi
    alami terukur 165 @320 · 172 @360 · 173 @390/430. Isi hero berubah = ukur
    ulang keempat lebar itu. */
-const HERO_H_CLS = 'min-h-[168px]';
+const HERO_H_CLS = 'min-h-[176px]';
 
 /* Lantai tinggi kartu "Alur Kas Hadiran" — SATU sumber utk kerangka & kartu asli,
    pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 314px @390, dan tumbuh sendiri
    ke 337px @360 & 378px @320 saat baris melipat. Karena `min-height`, angka terkecil yang benar.
    WAJIB diukur ulang tiap baris kartu ini bertambah/berkurang — selisihnya langsung
    jadi CLS (`audit:lompat`). */
-const ALUR_MIN_H = 316;
+const ALUR_MIN_H = 340;
 
 interface KasHadiranCache {
   transaksi: TransaksiKas[];
@@ -696,7 +696,7 @@ export default function KasHadiranPage() {
                 (daftar 3.612px, sebelum 3.592 @390 · 3.922 @360).
                 Kalimatnya tetap ada untuk pembaca layar (`sr-only`),
                 jadi nama tombol masih menyebut apa yang dibukanya. */}
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2">
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span className="text-caption text-ink-faint dark:text-gray-400">Dapat Arisan</span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 {/* Netral (bukan pos/+): uang ini KELUAR ke Sohibul, bukan kas masuk */}
@@ -720,7 +720,7 @@ export default function KasHadiranPage() {
             kartu 197px. Garis strip aksi bendahara di bawah sengaja
             tetap selebar kartu: itu memisahkan TOMBOL, bukan isi. */}
         <div className="mx-5 pt-4 pb-4 border-t border-line dark:border-gray-800">
-          <div className="flex items-center justify-between text-body text-ink-sub dark:text-gray-400 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-body text-ink-sub dark:text-gray-400 mb-3">
             <span>
               Kas Hadiran{' '}
               <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100">{formatRupiahPlain(kasHadiran)}</span>
@@ -754,7 +754,7 @@ export default function KasHadiranPage() {
           kartu di halaman ini tepat di tepi kartu — satu-satunya tab yang kartunya
           terbaca datar bertepi tajam. Dipasang dulu untuk menahan luapan baris Alur
           Kas, yang sudah ditangani di kartunya sendiri. */}
-      <div className="space-y-5 pb-2">
+      <div className="space-y-6 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP:
             judul + toolbar (ikon 44px + Ekspor ±130px) muat di 358px; tumpukan
             dua baris dulu menambah ±56px chrome di atas hero. */}
@@ -857,7 +857,7 @@ export default function KasHadiranPage() {
              putih premium; negatif ditandai chip KATA "Defisit" — rona salmon
              (text-rose-200) dulu = sinyal lemah utk mata yg sulit bedakan warna. */
           status={saldo < 0 ? (
-            <span className="pil-defisit shrink-0 rounded-full bg-rose-700 px-2 py-0.5 text-micro font-bold uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/20">
+            <span className="pil-defisit shrink-0 rounded-full px-2 py-1 text-micro font-bold uppercase tracking-[0.08em]">
               Defisit
             </span>
           ) : undefined}
@@ -915,7 +915,7 @@ export default function KasHadiranPage() {
                 <div className="skeleton h-[26px] w-20 rounded-full" />
               </div>
               {[0, 1, 2].map((i) => (
-                <div key={i} className="flex items-center justify-between py-2 h-[39px]">
+                <div key={i} className="flex items-center justify-between py-3 h-[47px]">
                   <div className="flex items-center gap-2">
                     <div className="skeleton h-3.5 w-3.5 rounded-full" />
                     <div className="skeleton h-3.5 w-32 rounded-full" />
@@ -970,7 +970,7 @@ export default function KasHadiranPage() {
                 mengalah LABELNYA ("Setoran ke / Kas RT"), bukan angkanya —
                 aturan yang sama dgn `truncate` nominal: angka yang membungkus
                 lebih buruk daripada kata yang membungkus. */}
-            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
+            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-3">
               <div className="flex items-center gap-2 min-w-0">
                 {/* Ikon baris = token yang SAMA dgn nominalnya (4 Agu 2026).
                     Dulu ketiganya `-500` mentah: emerald-500/amber-500/blue-500
@@ -990,14 +990,14 @@ export default function KasHadiranPage() {
                   di `handleShareReceipt`. Total Bersih tak ikut: warnanya STATUS ≥0/<0. */}
               <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalKasTerkumpul === 0 ? 'text-ink dark:text-gray-100' : 'text-pos dark:text-pos-dark'}`}>{maskRp(formatRupiahArah(totalKasTerkumpul, '+'), hidden, 4)}</span>
             </div>
-            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
+            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-3">
               <div className="flex items-center gap-2 min-w-0">
                 <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark" />
                 <span className="text-body text-balance text-ink-sub dark:text-gray-400">Talangan Belum Lunas</span>
               </div>
               <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalTalanganBelum === 0 ? 'text-ink dark:text-gray-100' : 'text-warn dark:text-amber-400'}`}>{maskRp(formatRupiahArah(totalTalanganBelum, '-'), hidden, 4)}</span>
             </div>
-            <div className="flex items-center justify-between gap-3 py-2">
+            <div className="flex items-center justify-between gap-3 py-3">
               <div className="flex items-center gap-2 min-w-0">
                 {/* Biru DIPERTAHANKAN sbg penanda kategori "transfer" (lihat
                     catatan nominal di bawah — Setor Blue tak boleh menyentuh

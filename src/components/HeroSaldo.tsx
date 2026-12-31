@@ -302,13 +302,13 @@ export default function HeroSaldo({
         </FitAmount>
 
         {(status || caption) && (
-          <div className={`${status ? 'mt-2' : 'mt-1'} flex flex-wrap items-center gap-x-2 gap-y-1`}>
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
             {status}
             {caption && <p className="min-w-0 text-caption angka-prosa text-white/90">{caption}</p>}
           </div>
         )}
         {children}
-        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-2" />}
+        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-5 pt-3" />}
         </div>
       </div>
     </div>

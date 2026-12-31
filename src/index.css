@@ -1146,9 +1146,8 @@ html:not(.dark) .sheet-backdrop.bg-black\/50 { background-color: rgb(var(--shado
     mask-image: linear-gradient(to right, transparent 0, rgb(var(--black)) 16px, rgb(var(--black)) calc(100% - 16px), transparent 100%);
   }
 }
-/* Pil "Defisit" di hero: putih bertinta merah (6,52:1). Gelap: merah muda pucat, 6,55:1. */
-html:not(.dark) .pil-defisit { background-color: rgb(var(--white)); color: rgb(var(--loss)); }
-.dark .pil-defisit { background-color: rgb(var(--blush)); color: rgb(var(--loss)); }
+/* Latar label tetap terlihat di kartu putih. */
+.pil-defisit { background-color: rgb(var(--blush)); color: rgb(var(--loss)); }
 
 /* ── Permukaan brand di DARK — diredupkan (12 Jul 2026) ────────────────────
    Gradient hero dirancang untuk kanvas TERANG; dipasang apa adanya di atas

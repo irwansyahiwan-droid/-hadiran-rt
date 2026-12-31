@@ -45,7 +45,7 @@ interface WargaGroup {
    angka tertinggi membuat hero sama tinggi di semua lebar DAN kerangka persis
    setinggi isinya. Tinggi hero yang berbeda-beda antar-lebar memang bukan
    keuntungan yang hilang. WAJIB diukur ulang tiap anatomi hero berubah. */
-const HERO_MIN_H = 244;
+const HERO_MIN_H = 256;
 
 export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   const { isBendahara } = useAuthContext();
@@ -559,7 +559,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   }
 
   return (
-    <div className="space-y-5 pb-2">
+    <div className="space-y-6 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Dulu halaman ini cuma
           menampilkan baris "← Kembali" TANPA nama halaman — warga yang masuk
           lewat pintasan Beranda mendarat di layar tanpa identitas. Panah kembali

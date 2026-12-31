@@ -612,7 +612,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      @390px), satu-satunya tab tanpa kepala. Sapaan tak bergantung data
      apa pun, jadi tak ada alasan ikut hilang. */
   const sapaan = (
-    <h1 className="ml-1 text-title font-medium leading-8 text-ink break-words">
+    <h1 className="text-title font-medium leading-8 text-ink break-words">
       {greeting}, <strong className="font-bold">{namaKartu ?? roleLabel}</strong>
     </h1>
   );
@@ -765,7 +765,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 bukan isi: blok nominal DIPUSATKAN di sisa ruang (flex-1 + justify-center)
                 → celah terbagi rata atas-bawah dan terbaca sebagai napas yang disengaja,
                 bukan lubang. Anatomi jadi: eyebrow di atas, angka di tengah, stat di dasar. */}
-            <div className="flex flex-1 flex-col justify-center">
+            <div className="flex flex-1 flex-col justify-center pt-1 pb-3">
               {/* Saldo minus disengaja (talangan ditutup penuh dari kas). Dulu ditandai
                   dgn mewarnai SELURUH nominal jadi salmon (text-rose-200) — rona pastel =
                   sinyal lemah & sumbang di atas jewel-green. Ganti: nominal tetap putih
@@ -773,14 +773,14 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   terbaca utk lansia/mata yg sulit bedakan warna) + tanda minus + badge
                   "Perlu Perhatian" di header. Chip di baris nominal (bukan eyebrow) supaya
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
-              <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="saldo-utama font-display font-bold leading-none tracking-tighter tabular-nums text-ink">
                   {hidden
                     ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
                     : <Odometer value={animatedSaldo} />}
                 </span>
                 {saldo < 0 && (
-                  <span className="pil-defisit mb-1 rounded-full bg-rose-700 px-2 py-0.5 text-micro font-bold uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/20">
+                  <span className="pil-defisit rounded-full px-2 py-1 text-micro font-bold uppercase tracking-[0.08em]">
                     Defisit
                   </span>
                 )}
@@ -863,25 +863,25 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         <a
           href={pathTab('talangan')}
           onClick={(e) => klikTautanSpa(e, () => onNavigate('talangan'))}
-          className="press peringatan-talangan w-full flex flex-col justify-center min-h-[56px] px-3 py-3 rounded-2xl"
+          className="press peringatan-talangan w-full flex flex-col justify-center min-h-[56px] px-4 py-3 min-[380px]:px-3 min-[380px]:py-4 rounded-2xl"
         >
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 shrink-0" />
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
             {/* Judul & angkanya SEBARIS, kalimatnya selebar kartu (27 Des 2026).
                 Dulu tiga tumpuk teks di kolom 266px: kalimat terakhirnya pecah
                 "saldo" / "jadi Rp1.395.000." dan kartunya setinggi 128px. */}
-            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-1 tracking-tight">
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2 gap-y-1 tracking-tight">
               <span className="text-body font-semibold">Talangan belum lunas</span>
-              <span className="font-display text-body font-semibold tabular-nums">
+              <span className="font-display text-body font-bold tabular-nums">
                 {maskRp(formatRupiahPlain(talangan), hidden, 4)}
               </span>
             </span>
-            <ChevronRight className="w-4 h-4 shrink-0" />
+            <ChevronRight className="w-4 h-4 shrink-0 mt-1" />
           </div>
           {/* Sebab saldo minus di kartu atasnya diterangkan DI SINI, bukan lewat
               pemberitahuan baru: ini kartu yang sama yang memegang sebabnya. */}
           {saldo < 0 && (
-            <p className="mt-2 text-pretty text-caption leading-snug text-amber-800 dark:text-amber-300">
+            <p className="mt-2 text-pretty text-sm leading-normal text-amber-800 dark:text-amber-300">
               {kalimatSaldoTalangan(saldo, talangan, (n) => maskRp(formatRupiahBertanda(n), hidden, 4))}
             </p>
           )}
@@ -908,7 +908,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         >
           Jadwal Berikutnya
         </SectionTitle>
-        <div className="jadwal-ringkas">
+        <div className="jadwal-ringkas lift rounded-3xl bg-surface border border-line px-3">
           {jadwalList.length === 0 ? (
             <EmptyState icon={CalendarDays} title="Belum ada jadwal tarikan" subtitle="Giliran Sohibul Bait berikutnya akan muncul di sini." />
           ) : (
