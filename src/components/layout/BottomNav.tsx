@@ -46,12 +46,6 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
       ref={navRef}
       onFocus={() => setFokus(true)}
       onBlur={() => setFokus(false)}
-      // Bar DOK bawah — permintaan user (4 Agu 2026): "kembalikan seperti awal,
-      // bukan kapsul, seperti di app Google". Kapsul melayang ala GitHub Mobile
-      // (3 Agu) DIBATALKAN; ini kembali ke bentuk 2 Jul: bar penuh NEMPEL tepi
-      // bawah layar dgn indikator pil Material 3 di belakang ikon. Latar bar
-      // mengisi sampai belakang home indicator (safe-area = padding DI DALAM
-      // bar, bukan jarak di bawahnya).
       className="fixed inset-x-0 bottom-0 z-nav"
       style={{
         // Geser 100% + buffer 8px (sisa hairline/bayangan atas) → nav bersih
@@ -68,7 +62,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
         /* `opacity` ikut kurva yang sama dgn `transform`. Tanpa timing function
            ia jatuh ke `ease` bawaan browser, jadi bar ini menyingkir dengan DUA
            kurva sekaligus — geser dan pudarnya tak sinkron (kanon §6). */
-        transition: 'transform 0.32s var(--ease-out-expo), opacity 0.26s var(--ease-out-expo)',
+        transition: 'transform var(--dur-nav) var(--ease-out-expo), opacity var(--dur-nav) var(--ease-out-expo)',
         willChange: 'transform',
         WebkitBackfaceVisibility: 'hidden',
         backfaceVisibility: 'hidden',
@@ -93,8 +87,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
         }}
       >
       <div className="relative max-w-lg mx-auto flex items-stretch h-[70px]">
-        {/* Indikator pil meluncur — slot selebar tombol, pil di area ikon.
-            Row TANPA padding horizontal agar slot = lebar tombol persis. */}
+        {/* Garis mengikuti lebar slot tab, termasuk saat tab Talangan disembunyikan. */}
         {activeIndex >= 0 && (
           <div
             aria-hidden
@@ -104,19 +97,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
               transform: `translateX(${activeIndex * 100}%)`,
             }}
           >
-            {/* Pil aktif ala Google (Material 3): tonal DATAR — satu fill tint
-                brand, tanpa gradient/ring/glow. Bentuk stadium (rounded-full)
-                w-16 h-8 mengikuti spec indikator M3 (64×32, ikon 24). Yang
-                bergerak hanya pil-nya (`.nav-indikator`, transform saja).
-
-                Tint diambil dari `brand` (#0F4C2E), BUKAN `brand-link`, dan di
-                GELAP sengaja MENGGELAPKAN (brand/40 di atas gray-900), bukan
-                menerangkan. Alasannya kontras, bukan rupa: tint terang di gelap
-                menaikkan luminansi latar tepat di bawah label aktif dan
-                menjatuhkannya ke ±4,1:1 (terukur saat kapsul 3 Agu). Tonal
-                container gelap justru menaikkannya ke 7,7:1 — sejalan pula dgn
-                aturan panel di permukaan gelap app ini yang memang `bg-black/xx`. */}
-            <span className="nav-pil absolute left-1/2 -translate-x-1/2 top-3 w-[60px] max-[359px]:w-14 h-8 rounded-full bg-brand-tint dark:bg-brand-tint-gelap" />
+            <span className="block mx-auto h-[3px] w-9 rounded-b bg-brand dark:bg-brand-linkDark" />
           </div>
         )}
         {visibleTabs.map(({ id, label, icon: Icon }) => {
@@ -149,13 +130,9 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
               className="group relative flex flex-col items-center justify-center flex-1 w-full h-full py-2 select-none"
               aria-current={isActive ? 'page' : undefined}
             >
-              {/* UKURAN TAB SAMA, aktif maupun tidak (27 Des 2026). Ikon 24px &
-                  garisnya tetap 2, label tetap semibold. Dulu tab aktif bergaris
-                  2,2 & bold: label melebar 0,5px dan bergeser tiap ganti tab.
-                  Yang membedakan: warna, isian ikon, dan pil di belakangnya. */}
               <span className="nav-pil flex items-center justify-center w-[60px] max-[359px]:w-14 h-8 rounded-full group-hover:bg-ink/[0.06] group-active:bg-ink/[0.06] dark:group-hover:bg-white/10 dark:group-active:bg-white/10">
                 <span className={`relative block w-6 h-6 ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}>
-                  <Icon className="w-6 h-6" strokeWidth={2} />
+                  <Icon className="w-6 h-6" strokeWidth={isActive ? 2.2 : 1.8} />
                   {/* Isian ikon aktif = lapisan sendiri yang memudar lewat
                       `opacity`, bukan `fill-opacity` di ikonnya. */}
                   <Icon
@@ -166,11 +143,8 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                   />
                 </span>
               </span>
-              {/* Warna berganti SEKETIKA (tanpa transisi) — yang bergerak cukup pil.
-                  Tab TAK AKTIF pun bertinta pekat (ink-sub / gray-300, ≥12:1),
-                  bukan abu pudar. */}
               <span
-                className={`text-xs leading-none mt-1 font-semibold ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
+                className={`text-xs leading-none mt-1 font-semibold tracking-[-0.01em] ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
               >
                 {label}
               </span>

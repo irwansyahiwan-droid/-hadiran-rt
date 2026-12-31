@@ -51,7 +51,16 @@ describe('bar status OS', () => {
     expect(html).toContain(`name="theme-color" content="${terang}"`);
     expect(luminansi(terang)).toBeGreaterThan(0.5);
     expect(luminansi(manifest.theme_color)).toBeGreaterThan(0.5);
+    expect(manifest.theme_color).toBe(terang);
+    expect(manifest.background_color).toBe(terang);
     expect(luminansi(gelap)).toBeLessThan(0.5);
+  });
+
+  it('warna awal PWA sama dengan kanvas terang', () => {
+    const tokens = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+    const rgb = tokens.match(/--canvas:\s*([\d ]+);/)?.[1].split(' ').map(Number);
+    const hex = rgb?.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+    expect(manifest.background_color).toBe(`#${hex}`);
   });
 
   it('Login memakai warna status di awal gradien dan cukup gelap bagi ikon terang', () => {

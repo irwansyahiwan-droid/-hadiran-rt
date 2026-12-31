@@ -27,11 +27,12 @@ for (const [tema, sumber] of [['terang', terang], ['gelap', terang + gelap]]) {
 
   describe(`kontras layar ${tema}`, () => {
     for (const [teks, latar, batas] of [
-      ['ink', 'surface', 4.5], ['secondary', 'canvas', 4.5],
+      ['ink', 'surface', 12], ['secondary', 'canvas', 7],
+      ['secondary', 'surface', 7], ['accent', 'accent-soft', 4.5],
       ['secondary', 'raised', 4.5], ['accent', 'surface', 4.5],
       ['notice', 'notice-soft', 4.5], ['white', 'action', 4.5],
       ['control', 'raised', 3], ['control', 'surface', 3],
-      ['control', 'canvas', 3], ['ink', 'canvas', 4.5],
+      ['control', 'canvas', 3], ['ink', 'canvas', 12],
       ['accent', 'canvas', 4.5], ['loss', 'blush', 4.5],
     ] as const) {
       it(`${teks} pada ${latar}`, () => {

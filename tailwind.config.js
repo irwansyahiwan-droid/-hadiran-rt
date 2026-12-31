@@ -140,7 +140,7 @@ export default {
         subtitle: ['1.125rem', { lineHeight: '1.35', letterSpacing: '-0.008em' }], // 18px — judul kartu / seksi / sheet
         amount:   ['1.0625rem',{ lineHeight: '1.3',  letterSpacing: '-0.005em' }], // 17px — nominal menonjol
         body:     ['1rem',{ lineHeight: '1.55', letterSpacing: '0'        }], // 16px — isi list/baris
-        caption:  ['0.8125rem',{ lineHeight: '1.45', letterSpacing: '0.005em'  }], // 13px — tanggal, teks sekunder
+        caption:  ['0.875rem', { lineHeight: '1.45', letterSpacing: '0'        }], // 14px — tanggal, teks sekunder
         micro:    ['0.75rem',{ lineHeight: '1.35', letterSpacing: '0.02em', fontWeight: '600' }], // 12px — badge, nomor. Spasi .06 → .02em (25 Des 2026): .06 itu irama label KAPITAL, sedangkan kelas ini dipakai kalimat & tanggal. Bobot BAWAAN 600 (1 Okt 2026): di 12px "medium" terbaca memudar — varian C dipilih user. Kelas font-* eksplisit tetap menang.
         overline: ['0.75rem',{ lineHeight: '1.2',  letterSpacing: '0.09em'   }], // 12px kapital — label eyebrow
       },

@@ -189,6 +189,21 @@ export function HeroStats({ items, className = '', largeStats = false }: { items
   );
 }
 
+/** Terapkan tipografi Odometer juga pada rupiah statis dan nominal tersamarkan.
+ *  Baca hanya teks yang sudah siap tampil, termasuk ketika nominal disembunyikan. */
+export function NominalHero({ children }: { children: ReactNode }) {
+  if (typeof children !== 'string') return children;
+  const bagian = children.match(/^([+-]?)Rp(.+)$/);
+  if (!bagian) return children;
+  return (
+    <span className="inline-flex items-baseline whitespace-nowrap">
+      {bagian[1] && <span className="tanda-minus">{bagian[1]}</span>}
+      <span className="awalan-nominal">Rp</span>
+      <span>{bagian[2]}</span>
+    </span>
+  );
+}
+
 interface HeroSaldoProps {
   /** Ikon kecil di kiri label (opsional). */
   icon?: LucideIcon;
@@ -269,12 +284,8 @@ export default function HeroSaldo({
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
         <div className="hero-kepala flex items-center justify-between gap-3">
-          {/* Ukuran label ikut lebar layar — spek yang SAMA dgn eyebrow hero
-              Beranda. Label terpanjang ("Total Talangan Belum Lunas", 26 huruf)
-              butuh 206px pada 11px sementara ruang sisa cuma 196px di 360px →
-              tanpa clamp, kata terakhir hilang ditelan ellipsis. */}
-          <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
-            {Icon && <Icon className="h-4 w-4 shrink-0 text-white/80" />}
+          <p className="flex min-w-0 items-center gap-2 label-saldo uppercase text-ink-sub">
+            {Icon && <Icon className="h-4 w-4 shrink-0 text-ink-sub" />}
             {/* `text-balance`: saat label melipat (320px), dua baris sama rata —
                 bukan "TOTAL TALANGAN BELUM" + "LUNAS" sendirian (26 Sep 2026). */}
             <span className="potong-lentur text-balance">{ikatFrasa(label)}</span>
@@ -296,9 +307,9 @@ export default function HeroSaldo({
           measure={measure}
           maxPx={44}
           minPx={30}
-          className="mt-1 font-display font-bold tracking-tight tabular-nums text-ink"
+          className="nominal-hero mt-1 font-display tabular-nums text-ink"
         >
-          {amount}
+          <NominalHero>{amount}</NominalHero>
         </FitAmount>
 
         {(status || caption) && (

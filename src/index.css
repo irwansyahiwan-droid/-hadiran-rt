@@ -449,8 +449,6 @@ textarea:-webkit-autofill {
   .sumbu-bulan, .batang-bulan { gap: 4px; }
 }
 
-.halaman-kas-rt h1 { font-size: clamp(1.25rem, 4.9vw, 1.375rem); }
-
 /* Di HP keterangan memakai kedua kolom, nominal sejajar metadata di kanan.
    Saat teks diperbesar, beri tiap bagian satu baris agar uang tetap utuh. */
 .mutasi-rt { grid-template-columns: auto minmax(0, 1fr) auto; }
@@ -1548,7 +1546,6 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, rgb(v
      memaksa slot melebar dan tab Kas RT keluar layar. */
   .nav-dock button { min-width: 0; padding-block: 8px; }
   .nav-dock .nav-pil { width: 56px; height: 32px; }
-  .nav-dock .nav-pil.absolute { top: 12px; }
   .nav-dock svg { width: 24px; height: 24px; }
   .nav-dock button > :last-child { font-size: min(0.6875rem, 13px); margin-top: 4px; }
 

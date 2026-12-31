@@ -7,7 +7,7 @@ import ErrorState from '../components/ErrorState';
 import { showToast } from '../lib/toast';
 import Odometer from '../components/Odometer';
 import CrossFade from '../components/CrossFade';
-import { HeroStats } from '../components/HeroSaldo';
+import { HeroStats, NominalHero } from '../components/HeroSaldo';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import { useBackDismiss } from '../hooks/useBackDismiss';
 import { useDialog } from '../hooks/useDialog';
@@ -775,9 +775,11 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="saldo-utama font-display font-bold leading-none tracking-tighter tabular-nums text-ink">
-                  {hidden
-                    ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
-                    : <Odometer value={animatedSaldo} />}
+                  <NominalHero>
+                    {hidden
+                      ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
+                      : <Odometer value={animatedSaldo} />}
+                  </NominalHero>
                 </span>
                 {saldo < 0 && (
                   <span className="pil-defisit rounded-full px-2 py-1 text-micro font-bold uppercase tracking-[0.08em]">

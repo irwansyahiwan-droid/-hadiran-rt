@@ -139,18 +139,8 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
       }`}
       style={{
         paddingTop: 'env(safe-area-inset-top)',
-        /* MATERIAL-FLAT (2 Jul): glow lebar 20px saat scroll diganti elevasi
-           on-scroll ala Material — hairline (sudah dari border-b) + drop kecil
-           terkontain. Saat di puncak: tanpa bayangan (flat, nyatu kanvas). */
-        boxShadow: scrolled
-          ? '0 1px 2px rgba(16,24,40,0.05), 0 4px 12px -8px rgba(16,24,40,0.12)'
-          : 'none',
-        /* KEDUA properti memakai kurva yang sama. `background-color 0.3s` tanpa
-           timing function jatuh ke `ease` bawaan browser, jadi satu deklarasi
-           ini dulu menjalankan DUA kurva sekaligus — persis "satu gestur, dua
-           kurva" yang kanon §6 sebut sebagai tanda UI yang tak dirancang, dan
-           ia berjalan di elemen yang paling sering bergerak di app. */
-        transition: 'box-shadow 0.3s var(--ease-out-expo), background-color 0.3s var(--ease-out-expo)',
+        boxShadow: scrolled ? 'var(--shadow-card)' : 'none',
+        transition: 'box-shadow 0.2s var(--ease-out-expo), background-color 0.2s var(--ease-out-expo)',
         /* Paksa layer GPU stabil — sticky ber-backdrop-filter bisa "melompat"
            di iOS Safari saat address bar muncul/sembunyi (fix sama dgn BottomNav).
            Transform ini membuat containing block utk descendant fixed → scrim
@@ -191,14 +181,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
             style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
           />
           {/* Brandmark, bukan judul halaman — h1 milik konten tiap page (hindari h1 dobel). */}
-          {/* `font-display` (Sora) ditambahkan: Sora sudah jadi SUARA app — semua
-              h1/h2 dan setiap nominal memakainya — dan satu-satunya tempat yang
-              masih Inter justru namanya sendiri, elemen yang paling sering
-              dilihat & paling identitas. Wordmark ber-font body = logo yang
-              "diketik", bukan diset. Sora ~9% lebih lebar di 16px; baris ini
-              `truncate` di dalam `min-w-0` dan sisa ruangnya masih lega di
-              360px (diukur, lihat sapuan sesudah pass ini). */}
-          <p className="font-display text-subtitle font-semibold tracking-tight text-gray-900 dark:text-gray-100 truncate">
+          <p className="font-display text-subtitle font-bold tracking-tight text-ink truncate">
             Hadiran RT
           </p>
         </div>
@@ -226,7 +209,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
                 bawaan semua orang, bukan peringatan atau capaian — ia tak perlu
                 warna, cukup nama. BENDAHARA tetap `success`: ia jarang, dan
                 hijaunya memang menandai "sesi ini bisa menulis". */}
-            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca className="role-label tracking-wide">
+            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca className="role-label tracking-[.06em]">
               {isBendahara ? 'BENDAHARA' : 'WARGA'}
             </Tag>
             {!isBendahara && (
