@@ -79,3 +79,34 @@
 @media (prefers-contrast: more) {
   .saldo-card, .lift, .nav-dock { outline: 1px solid rgb(var(--control)); }
 }
+
+/* Beranda: kartu pertama menentukan tinggi minimum tanpa memotong angka. */
+.beranda > h1:first-child { margin-block: -8px 0; }
+.beranda .carousel-lebar { margin-top: -8px; }
+.beranda .saldo-card.sheen-sweep::before { display: none; }
+.saldo-utama { font-size: clamp(30px, 12vw, 44px); }
+.saldo-utama .awalan-nominal {
+  font-size: .56em;
+  color: rgb(var(--accent));
+  margin-right: 8px;
+  vertical-align: baseline !important;
+}
+.saldo-utama [role="text"] > span { display: flex; align-items: baseline; }
+.saldo-utama [role="text"] > span > span { align-self: flex-end; }
+.saldo-utama:has([data-odo]:nth-last-child(n+10)) { font-size: clamp(26px, 9.4vw, 40px); }
+.saldo-utama:has([data-odo]:nth-last-child(n+13)) { font-size: clamp(20px, 7.6vw, 32px); }
+.beranda .peringatan-talangan {
+  color: rgb(var(--notice));
+  background: rgb(var(--notice-soft));
+}
+.beranda .judul-seksi { gap: 4px; margin-bottom: 0; }
+.beranda .judul-seksi h2 { letter-spacing: -.035em; gap: 4px; }
+.jadwal-ringkas .ubin-avatar {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: rgb(var(--raised));
+  box-shadow: none;
+}
+.jadwal-ringkas > :first-child .ubin-avatar { background: rgb(var(--accent-soft)); }
+.jadwal-ringkas > :first-child .ubin-avatar span { color: rgb(var(--accent)); }

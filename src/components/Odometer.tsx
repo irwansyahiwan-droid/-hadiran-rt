@@ -64,7 +64,7 @@ function Odometer({ value, prefix = 'Rp', className = '', duration = 220 }: Odom
           jadi ia tak pernah berhak menangkap ketukan. */}
       <span aria-hidden="true" className="pointer-events-none">
       {negative && <span style={cell}>-</span>}
-      {prefix && <span style={cell}>{prefix}</span>}
+      {prefix && <span className="awalan-nominal" style={cell}>{prefix}</span>}
       {grouped.split('').map((c, i) => {
         const rightIndex = len - 1 - i;
         const colIn = animatedKeys.current.has(rightIndex) ? 'odo-col-in' : '';

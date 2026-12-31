@@ -22,11 +22,11 @@ import dashboardPhone from '../assets/dashboard-phone.jpg';
    Tinggi: maksimum tetap (300) agar tumpukan kartu konsisten di HP normal, TAPI
    menyusut di layar pendek (mis. iPhone SE 667px) supaya hero tak menelan >½ layar
    pertama & seksi di bawahnya tetap mengintip (lihat cardHeight()). */
-const CARD_H = 300;     // tinggi kartu maksimum (px)
+const CARD_H = 280;     // tinggi kartu maksimum (px)
 const TEPI_KARTU = 16;  // = padding halaman (px-4), supaya sejajar kartu di bawahnya
 const SKALA_SAMPING = 0.92;
 const TOP = 8;          // offset atas kartu di dalam viewport
-const CARD_GAP = 18;    // sisa tinggi viewport di luar kartu (TOP + napas bawah)
+const CARD_GAP = 16;    // sisa tinggi viewport di luar kartu (TOP + napas bawah)
 /* Ruang PUDAR bayangan di bawah kartu aktif. `--hero-shadow` menjangkau
    18 − 22 + 40 = 36px di bawah kartu, sedangkan viewport (overflow-hidden,
    dan mask-nya ikut memotong di border-box) cuma menyisakan CARD_GAP − TOP =
@@ -88,7 +88,7 @@ function cardHeight(vh: number, vw: number): number {
   if (vw <= LEBAR_HURUF_BESAR) return CARD_H_HURUF_BESAR;
   if (heroRingkas(vh, vw)) return Math.min(CARD_H_RINGKAS, Math.max(CARD_H_LANTAI, Math.round(vh * 0.32)));
   if (vh >= 740) return CARD_H;
-  return Math.max(264, Math.round(vh * 0.41));
+  return CARD_H;
 }
 
 /** Tinggi viewport carousel (kartu + napas bawah), TANPA baris indikator. */
@@ -97,7 +97,7 @@ function bannerViewportHeight(vh: number, vw: number): number {
 }
 
 /** Tinggi baris indikator story: tombol minHeight 44 + pt-0.5 (2). */
-const INDICATOR_H = 46;
+const INDICATOR_H = 44;
 
 /* Area sentuh indikator (44px, untuk titik setinggi 4px) MENUMPANG ruang
    kosong di sekitarnya, bukan menambah ruang (30 Sep 2026). Dulu baris 46px
@@ -108,8 +108,8 @@ const INDICATOR_H = 46;
    banner 28px, total 52px (varian B dari tiga yang dirender & dipilih
    user). Area sentuhnya tetap 44px, tepat bersentuhan dgn tepi kartu dan
    sisa 8px ke banner. */
-const INDICATOR_NAIK = 12;
-const INDICATOR_TURUN = 24;
+const INDICATOR_NAIK = 8;
+const INDICATOR_TURUN = 16;
 
 /** Tinggi TOTAL blok (viewport kartu + baris indikator). `bannerViewportHeight`
  *  saja TIDAK cukup untuk skeleton — indikator ada di luar viewport, jadi memakai
@@ -154,7 +154,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
            justru karena drift geometri bikin layar meloncat; satu-satunya
            yang tak ikut adalah WARNA, sehingga layar pertama tiap warga
            memudar dari abu ke hijau tua. */
-        className="mx-auto hero-emerald relative overflow-hidden flex flex-col"
+        className="mx-auto saldo-card relative overflow-hidden flex flex-col"
         style={{
           // Selebar kolom isi (layar − 2×16) = cardW.
           width: '100%',
@@ -187,12 +187,12 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
             lebih tegas dari isi yang diwakilinya) dan bukan lagi nada skeleton
             abu, yang lahir untuk permukaan putih. */}
         {!heroRingkas(vh, vw) && (
-          <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+          <div className="grid grid-cols-1 gap-0 border-t border-line pt-2">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="flex flex-col items-center gap-2">
+              <div key={i} className="flex min-h-[44px] items-center gap-2">
                 <span className="h-3.5 w-3.5 rounded-lg skeleton skeleton-hero" />
                 <span className={`h-2 w-11 ${bar}`} />
-                <span className={`h-2.5 w-14 ${bar}`} />
+                <span className={`ml-auto h-3 w-20 ${bar}`} />
               </div>
             ))}
           </div>
@@ -206,7 +206,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
           viewport ber-napas), jadi ia dimundurkan sebanyak napas bawah kartu
           aslinya lalu dinaikkan INDICATOR_NAIK — titik kerangka duduk tepat
           di tempat titik asli (kartu + 20px). */}
-      <div className="flex items-center justify-center pt-0.5" style={{ height: INDICATOR_H, marginTop: CARD_GAP - TOP - INDICATOR_NAIK }}>
+      <div className="flex items-center justify-center " style={{ height: INDICATOR_H, marginTop: CARD_GAP - TOP - INDICATOR_NAIK }}>
         {Array.from({ length: PROMOS.length + 1 }).map((_, i) => (
           <span
             key={i}
@@ -224,7 +224,7 @@ const EASE = 'cubic-bezier(.32,.72,0,1)';
 /** SATU durasi juga: dulu kartu 0,62 · pudar 0,45 · isi 0,42 — tak pernah tiba bersama. */
 const DUR = 'var(--dur-lapisan)';
 /** Drop-shadow gelap halus untuk teks putih di atas gradient/foto — jaga kontras AA tanpa glow berwarna. */
-const TEXT_SHADOW = '0 1px 3px rgba(2,12,8,.34)';
+const TEXT_SHADOW = '0 1px 3px rgb(var(--black) / .34)';
 
 /** Slide promo/panduan (kartu non-saldo). Kartu saldo masuk lewat prop `heroSlide`. */
 interface PromoSlide {
@@ -263,7 +263,7 @@ function TargetPhoto() {
       />
       {/* Duotone teal — selaraskan cast biru foto dgn gradient slide. */}
       <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'var(--foto-target-tinta)', mixBlendMode: 'multiply' }} />
-      <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgba(190,240,214,.12), transparent 42%)', mixBlendMode: 'soft-light' }} />
+      <div className="absolute right-0 top-0 h-full w-[68%]" style={{ background: 'linear-gradient(180deg, rgb(var(--mint) / .12), transparent 42%)', mixBlendMode: 'soft-light' }} />
       {/* Fade kiri → lebur ke gradient kartu (judul tetap terbaca). */}
       <div className="absolute inset-0" style={{ background: 'var(--slide-target-pudar)' }} />
       {/* Scrim bawah → progress & tanggal tetap legibel di atas foto.
@@ -280,8 +280,8 @@ function AppPhone() {
   return (
     <div
       aria-hidden
-      className="banner-art-float absolute right-[-6px] top-[20px] h-[196px] w-[96px] rotate-[6deg] rounded-[26px] bg-[#0a0e0c] p-[3px]"
-      style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.24), 0 26px 44px -16px rgba(0,0,0,.72)' }}
+      className="banner-art-float absolute right-[-6px] top-[20px] h-[196px] w-[96px] rotate-[6deg] rounded-[26px] bg-gray-950 p-[3px]"
+      style={{ boxShadow: 'inset 0 0 0 1px rgb(var(--white) / .24), 0 26px 44px -16px rgb(var(--black) / .72)' }}
     >
       <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-black">
         <img
@@ -298,7 +298,7 @@ function AppPhone() {
         {/* Sheen kaca diagonal tipis di layar. */}
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(132deg, rgba(255,255,255,.18), rgba(255,255,255,0) 36%)' }}
+          style={{ background: 'linear-gradient(132deg, rgb(var(--white) / .18), rgb(var(--white) / 0) 36%)' }}
         />
       </div>
     </div>
@@ -353,7 +353,7 @@ function TarikanArt() {
     <>
       <div
         className="absolute right-[14px] top-[18px] h-[60px] w-[60px] rounded-full p-[3px]"
-        style={{ background: 'linear-gradient(135deg,#ffe27a,#e9a900)', boxShadow: '0 12px 22px -8px rgba(0,0,0,.55)' }}
+        style={{ background: 'linear-gradient(135deg,var(--gold-edge),var(--gold-songket))', boxShadow: '0 12px 22px -8px rgb(var(--black) / .55)' }}
       >
         <div className="grid h-[54px] w-[54px] place-items-center rounded-full bg-white/15 ring-1 ring-inset ring-white/40">
           <Coins className="h-6 w-6 text-white" strokeWidth={1.8} />
@@ -361,7 +361,7 @@ function TarikanArt() {
         <Crown
           className="absolute left-1/2 top-[-9px] h-5 w-5 -translate-x-1/2 -rotate-[8deg] text-amber-200"
           fill="currentColor" strokeWidth={0}
-          style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.4))' }}
+          style={{ filter: 'drop-shadow(0 2px 3px rgb(var(--black) / .4))' }}
         />
       </div>
       <div className="pointer-events-none absolute bottom-[28px] right-[10px] flex flex-col gap-[5px]">
@@ -369,7 +369,7 @@ function TarikanArt() {
           <div
             key={i}
             className="h-[16px] w-[78px] rounded-full"
-            style={{ background: i === 2 ? 'linear-gradient(180deg,#ffe27a,#f0b520)' : 'linear-gradient(180deg,#ffd84d,#e9a900)', boxShadow: '0 4px 10px -3px rgba(0,0,0,.4)' }}
+            style={{ background: i === 2 ? 'linear-gradient(180deg,var(--gold-edge),var(--gold-songket))' : 'linear-gradient(180deg,var(--gold-edge),var(--gold-songket))', boxShadow: '0 4px 10px -3px rgb(var(--black) / .4)' }}
           />
         ))}
       </div>
@@ -382,11 +382,11 @@ function TalanganArt() {
   return (
     <div className="pointer-events-none absolute bottom-[22px] right-[-18px] rotate-[8deg]">
       <div
-        className="rounded-[14px] px-[16px] py-[11px] text-[#6e3700]"
-        style={{ background: 'linear-gradient(135deg,#fff5e0,#ffe2a8)', boxShadow: '0 12px 24px -10px rgba(0,0,0,.5)' }}
+        className="rounded-[14px] px-[16px] py-[11px] text-warn"
+        style={{ background: 'linear-gradient(135deg,rgb(var(--white)),rgb(var(--honey)))', boxShadow: '0 12px 24px -10px rgb(var(--black) / .5)' }}
       >
         <div className="flex items-center gap-[5px] text-[9px] font-extrabold uppercase tracking-[0.12em]">
-          <span className="h-[6px] w-[6px] rounded-full bg-[#e9a900]" />Talangan
+          <span className="h-[6px] w-[6px] rounded-full bg-[var(--gold-edge)]" />Talangan
         </div>
         <div className="font-display text-[23px] font-extrabold tracking-[-.02em]">Rp50.000</div>
       </div>
@@ -400,7 +400,7 @@ function KasrtArt() {
   return (
     <div className="pointer-events-none absolute bottom-[30px] right-0 flex items-end gap-[7px] opacity-85">
       {bars.map((h, i) => (
-        <div key={i} className="w-[11px] rounded-[5px]" style={{ height: h, background: i === bars.length - 1 ? '#fff' : `rgba(255,255,255,${0.35 + i * 0.05})` }} />
+        <div key={i} className="w-[11px] rounded-[5px]" style={{ height: h, background: i === bars.length - 1 ? 'rgb(var(--white))' : `rgb(var(--white) / ${0.35 + i * 0.05})` }} />
       ))}
     </div>
   );
@@ -436,7 +436,7 @@ const PROMOS: PromoSlide[] = [
          begitu diubah, kartu ini diam-diam mempromosikan angka lama. */
       id: 'target-kas-rt', kind: 'target', eyebrow: 'TARGET KAS RT',
       judul: 'Bersama menabung untuk warga', desc: 'Lihat progres target kas RT tahun ini.', icon: Target,
-      grad: 'linear-gradient(180deg,#2cb8a5 0%,#0a564e 100%)', glow: 'rgba(45,212,191,0.55)',
+      grad: 'linear-gradient(180deg,rgb(var(--pine)) 0%,rgb(var(--action)) 100%)', glow: 'rgb(var(--aqua) / 0.55)',
       cta: { label: 'Lihat Kas RT', tab: 'kas-rt' },
     },
     /* LIMA slide promo DIBUANG (24 Agu 2026) — 7 titik jadi 2.
@@ -462,7 +462,7 @@ const PROMOS: PromoSlide[] = [
          judulnya nama warga dari DB, jadi panjangnya bukan milik kita. */
       id: 'kartu-warga', kind: 'kartu', eyebrow: 'KARTU SAYA',
       judul: 'Cek status Anda', desc: 'Talangan, kehadiran & giliran Anda.', icon: UserRound,
-      grad: 'var(--slide-kartu)', glow: 'rgba(232,182,81,0.5)',
+      grad: 'var(--slide-kartu)', glow: 'rgb(var(--honey) / 0.5)',
       cta: { label: 'Buka Kartu Saya', kartu: true },
     },
 ];
@@ -670,7 +670,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
            tanpa konteks sendiri kartu tercat DI ATAS Header saat digulir. */
         className="carousel-lebar relative isolate -mx-4 overflow-hidden"
         style={{
-          height: viewportH + NAPAS_BAYANG, marginBottom: -(NAPAS_BAYANG + INDICATOR_NAIK), touchAction: 'pan-y',
+          minHeight: viewportH + NAPAS_BAYANG, paddingBottom: NAPAS_BAYANG + CARD_GAP, marginBottom: -(NAPAS_BAYANG + INDICATOR_NAIK), touchAction: 'pan-y',
         }}
         onMouseEnter={() => { hoverRef.current = true; }}
         onMouseLeave={() => { hoverRef.current = false; }}
@@ -720,31 +720,31 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 if (movedRef.current) { movedRef.current = false; return; }
                 if (!active) goTo(i);
               }}
-              className={`absolute left-1/2 overflow-hidden text-white${isSaldo ? ' hero-emerald' : ''}${isSaldo && heroSweep ? ' sheen-sweep' : ''}`}
+              className={`${isSaldo ? 'relative saldo-card flex flex-col' : 'absolute text-white'} left-1/2 overflow-hidden${isSaldo && heroSweep ? ' sheen-sweep' : ''}`}
               style={{
-                top: TOP, width: cardW, height: cardH, marginLeft: -cardW / 2,
+                top: TOP, width: cardW, minHeight: cardH, height: isSaldo ? 'auto' : cardH, marginLeft: -cardW / 2,
                 /* --hero-radius (24px), BUKAN 30 tulis-tangan: hero saldo di
                    Jadwal/Hadiran/Kas RT semuanya 24px, jadi kartu paling terlihat
                    di app justru satu-satunya yang menyimpang — dan DESIGN.stitch
                    §7 melarang radius kartu di atas 24px. Enam lapis kartu ini
                    (kartu, dua scrim, ring dalam, songket, skeleton) HARUS memakai
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
-                borderRadius: 'var(--hero-radius)', padding: '24px 20px', boxSizing: 'border-box', background: grad, color: '#fff',
+                borderRadius: 'var(--hero-radius)', padding: isSaldo ? '8px 16px 12px' : '20px', boxSizing: 'border-box', background: grad,
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
                 opacity, zIndex: z, willChange: 'transform, opacity',
                 transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,
                 boxShadow: active
                   ? 'var(--slide-shadow)'
-                  : '0 10px 24px -18px rgba(0,0,0,.32)',
+                  : '0 10px 24px -18px rgb(var(--black) / .32)',
                 cursor: dragging ? 'grabbing' : 'grab', WebkitFontSmoothing: 'antialiased',
               }}
             >
               {/* Cahaya rata dari ATAS, sama dgn `.hero-sheen` hero lain (26 Des 2026).
                   Dulu sorot bundar di pojok kanan: satu sisi terang & satu sisi gelap
                   membuat kartu yang lurus terbaca miring. */}
-              <div aria-hidden className="hero-sheen pointer-events-none absolute inset-0" />
+              <div aria-hidden className="hero-sheen pointer-events-none absolute inset-0" hidden={isSaldo} />
               {promo?.kind === 'app' && (
-                <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.2px)', backgroundSize: '17px 17px', opacity: 0.6 }} />
+                <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgb(var(--white) / .10) 1.2px, transparent 1.2px)', backgroundSize: '17px 17px', opacity: 0.6 }} />
               )}
 
               {/* Foto Pak RT & Bendahara — kartu target. Di bawah overlay & teks. */}
@@ -752,7 +752,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
 
               {/* Permukaan bersih & tegas: hanya hairline tepi tipis + scrim bawah ringan
                   agar teks legibel. Tanpa gloss/noise/vignette berat. */}
-              <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(0,0,0,.18)' }} />
+              <div hidden={isSaldo} className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgb(var(--white) / .26), inset 0 1px 0 rgb(var(--white) / .36), inset 0 -1px 0 rgb(var(--black) / .18)' }} />
               {/* Tanpa scrim hitam di kedua tema (terang 25 Des, gelap 26 Des 2026):
                   permukaannya sendiri yang menanggung kontras (.hero-emerald & --slide-*). */}
 
@@ -760,7 +760,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                   (26 Des 2026). Di layar pendek slide Kartu Saya kehilangan KartuArt dan
                   tinggal bidang coklat polos; warnanya memang diambil dari songket.
                   Di bawah konten z-[3]; memudar dari atas → nominal bersih. */}
-              {(isSaldo || promo?.kind === 'kartu') && <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)' }} />}
+              {(promo?.kind === 'kartu') && <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)' }} />}
 
               {/* ---------- KONTEN ---------- */}
               {isSaldo ? (
@@ -769,7 +769,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    saat kartu tak aktif agar fokus & a11y-tree-nya benar-benar mati,
                    selaras dgn aria-hidden kartu (tak ada focusable di dalam aria-hidden). */
                 <div
-                  className="relative z-[3] flex h-full flex-col"
+                  className="relative z-[3] flex flex-1 flex-col"
                   style={{ opacity: contentOpacity, transition: dragging ? 'none' : `opacity ${DUR} ${EASE}` }}
                   {...(!active ? ({ inert: '' } as Record<string, string>) : {})}
                 >
@@ -814,7 +814,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                   <div className="flex items-center gap-2">
                     <div
                       className="grid h-[44px] w-[44px] place-items-center rounded-2xl bg-white/15"
-                      style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.22)' }}
+                      style={{ boxShadow: 'inset 0 0 0 1px rgb(var(--white) / .22)' }}
                     >
                       {Icon && <Icon className="h-[22px] w-[22px]" strokeWidth={1.8} />}
                     </div>
@@ -879,7 +879,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
         /* `pointer-events-none` di baris, `-auto` di tombol: baris ini naik 12px
            (INDICATOR_NAIK) sehingga strip `pt-0.5`-nya menumpuk 2px di tepi
            bawah kartu — tanpa ini strip kosong itu menelan ketukan kartu. */
-        <div className="pointer-events-none relative z-10 flex items-center justify-center pt-0.5" style={{ marginBottom: -INDICATOR_TURUN }}>
+        <div className="pointer-events-none relative z-10 flex items-center justify-center " style={{ marginBottom: -INDICATOR_TURUN }}>
           {/* Dot inaktif 7px + 2×19 = 45px (lolos ambang app 44). Di atas 3
               slide, deretannya jadi terlalu lebar → balik ke 9px & pengecualian
               §2.5.8-nya yang lama (lihat catatan panjang di bawah). */}
@@ -914,8 +914,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 // kembali sendiri kalau carousel tumbuh lagi. Jangan dijadikan
                 // 19 tetap: pada 7 slide ia mengulang persis masalah yang dulu.
                 style={{
-                  minHeight: 44, paddingTop: 16, paddingBottom: 16,
-                  paddingLeft: padX, paddingRight: padX,
+                  minHeight: 44, width: 44, paddingTop: 16, paddingBottom: 16,
+                  paddingLeft: Math.min(8, padX), paddingRight: Math.min(8, padX),
                 }}
               >
                 {/* Rel indikator = token `control` (abu kontrol inaktif), BUKAN
@@ -929,7 +929,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                     Rel abu ini juga bikin bar progress autoplay akhirnya terbaca. */}
                 <span
                   className="block h-1 overflow-hidden rounded-full bg-control dark:bg-control-dark transition-colors group-hover:bg-ink-faint dark:group-hover:bg-gray-400"
-                  style={{ width: isActive ? 26 : 7, transition: reduced ? 'none' : `width ${DUR} ${EASE}` }}
+                  style={{ width: isActive ? 28 : 8, transition: reduced ? 'none' : `width ${DUR} ${EASE}` }}
                 >
                   {isActive && !reduced && !stopped && engaged && (
                     <span ref={progressBarRef} className="block h-full w-full origin-left rounded-full bg-brand dark:bg-brand-linkDark" style={{ transform: 'scaleX(0)' }} />
