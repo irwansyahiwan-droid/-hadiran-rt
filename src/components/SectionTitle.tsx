@@ -48,7 +48,7 @@ export default function SectionTitle({ children, count, action, tone = 'default'
        belakangnya (kartu promo yang tampak jauh di luar layar semuanya sudah
        ter-clip dan tak menambah apa pun). Karena SectionTitle dipakai di tiap
        layar, satu perbaikan di sini menutup polanya di semua tempat. */
-    <div className={`judul-seksi flex flex-wrap items-center justify-between gap-2 mb-3 ${className}`}>
+    <div className={`judul-seksi flex flex-wrap items-center justify-between gap-2 min-h-[44px] mb-2 ${className}`}>
       <h2 className={`flex min-w-0 items-center gap-2 text-balance text-subtitle font-bold ${
         tone === 'muted' ? 'text-ink-sub dark:text-gray-400'
         : tone === 'warn' ? 'text-warn dark:text-warn-dark'
@@ -92,10 +92,10 @@ export default function SectionTitle({ children, count, action, tone = 'default'
              1,31:1 di kanvas, 1,37:1 di kartu — bobot whisper yang sama dgn
              `line` di atas kartu, di mana pun judulnya jatuh. Pelajaran ke-25
              terbalik: warna PADAT yang pindah permukaan wajib diukur ulang. */
-          <span className={`font-display text-micro font-bold tabular-nums rounded-full ring-1 ring-inset min-w-[1.375rem] px-2 py-0.5 text-center ${
+          <span className={`font-display text-micro font-bold tabular-nums rounded-lg min-w-6 px-1 py-1 text-center ${
             tone === 'warn'
               ? 'text-warn dark:text-amber-300 ring-amber-600/30 dark:ring-amber-400/30'
-              : 'text-ink-faint dark:text-gray-400 ring-gray-500/25 dark:ring-gray-700'
+              : 'text-ink-faint dark:text-gray-400 bg-gray-100 dark:bg-gray-800'
           }`}>{count}</span>
         )}
       </h2>

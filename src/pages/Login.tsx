@@ -17,12 +17,12 @@ import { haptic } from '../lib/utils';
 import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
 
-const MASK_FOTO_LINGKAR ='radial-gradient(74% 64% at 66% 42%, #000 28%, rgba(0,0,0,0.5) 56%, transparent 90%)';
-const MASK_FOTO_TEGAK = 'linear-gradient(180deg, transparent 0%, #000 24%, #000 55%, transparent 88%)';
+const MASK_FOTO_LINGKAR ='radial-gradient(74% 64% at 66% 42%, rgb(var(--black)) 28%, rgb(var(--black) / .5) 56%, transparent 90%)';
+const MASK_FOTO_TEGAK = 'linear-gradient(180deg, transparent 0%, rgb(var(--black)) 24%, rgb(var(--black)) 55%, transparent 88%)';
 /* Tepi KANAN baru terlihat sesudah foto dibingkai di layar lebar (lihat
    `right` di bawah): di HP tepi itu = tepi layar. `--tepi-kanan` 0% di HP
    (pudaran ini tak melakukan apa pun), dinyalakan `.login-foto` ≥433px. */
-const MASK_FOTO_KANAN = 'linear-gradient(90deg, #000 calc(100% - var(--tepi-kanan, 0%)), transparent)';
+const MASK_FOTO_KANAN = 'linear-gradient(90deg, rgb(var(--black)) calc(100% - var(--tepi-kanan, 0%)), transparent)';
 
 interface LoginProps {
   onLogin: (email: string, password: string) => Promise<string | null>;
@@ -293,9 +293,9 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
           opacity: 0.26,
           backgroundPosition: '0 0',
           WebkitMaskImage:
-            'radial-gradient(88% 52% at 100% 0%, #000 0%, rgba(0,0,0,0.4) 38%, transparent 72%)',
+            'radial-gradient(88% 52% at 100% 0%, rgb(var(--black)) 0%, rgb(var(--black) / .4) 38%, transparent 72%)',
           maskImage:
-            'radial-gradient(88% 52% at 100% 0%, #000 0%, rgba(0,0,0,0.4) 38%, transparent 72%)',
+            'radial-gradient(88% 52% at 100% 0%, rgb(var(--black)) 0%, rgb(var(--black) / .4) 38%, transparent 72%)',
         }}
       />
 
@@ -306,7 +306,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(125% 72% at 50% 118%, rgba(0,0,0,0.42) 0%, transparent 62%)',
+            'radial-gradient(125% 72% at 50% 118%, rgb(var(--black) / .42) 0%, transparent 62%)',
         }}
       />
 
@@ -339,8 +339,8 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                panel bendahara yang terbuka menggeser lencana ke depan foto dan
                teksnya turun ke 6,77:1 (`audit:kontras`, di bawah AAA app). */
             className="inline-flex items-center px-4 py-2 rounded-full
-                       bg-black/35 border border-[color:rgb(232_182_81/0.4)]
-                       text-caption font-semibold text-[#F1E3C0]"
+                       bg-black/35 border border-white/40
+                       text-caption font-semibold text-[color:var(--gold-edge)]"
           >
             RT&nbsp;004/006 · Tanah Baru, Beji
           </span>
@@ -352,7 +352,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -inset-20 -z-10"
-              style={{ background: 'radial-gradient(closest-side, rgba(232,182,81,0.22) 15%, rgba(45,212,150,0.10) 52%, transparent)' }}
+              style={{ background: 'radial-gradient(closest-side, rgb(var(--honey) / .22) 15%, rgb(var(--aqua) / .1) 52%, transparent)' }}
             />
             <img
               src={logoRt}
@@ -363,7 +363,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                  fetch, jangan biarkan bersaing dgn request lain. */
               fetchPriority="high"
               className="w-[5.5rem] h-[5.5rem] rounded-3xl object-cover
-                         ring-1 ring-[color:rgb(232_182_81/0.5)]
+                         ring-1 ring-white/50
                          login-lift-logo"
             />
           </div>
@@ -372,7 +372,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             Hadiran RT
           </h1>
           <Lipat tutup={bendaharaOpen}>
-          <p className="pt-2 text-body font-medium text-balance text-[#A7F3D0]">
+          <p className="pt-2 text-body font-medium text-balance text-gray-200">
             Transparansi kas &amp; kehadiran warga
           </p>
 
@@ -411,7 +411,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                tiga dari empat kontrol Login tak berubah sama sekali saat
                ditunjuk). Latar SENGAJA tetap putih: hover wajib menaikkan
                kontras, dan mewarnai putih ini justru menurunkannya. */
-            className="press group w-full min-h-[56px] px-4 rounded-2xl bg-white text-[#063A21]
+            className="press group w-full min-h-[56px] px-4 rounded-2xl bg-white text-gray-950
                        font-bold text-subtitle flex items-center justify-center gap-3 max-[359px]:gap-2
                        login-lift-cta"
           >
@@ -596,8 +596,8 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                     id="masuk-bendahara"
                     disabled={loading}
                     className="press w-full min-h-[50px] rounded-xl font-semibold text-body
-                               bg-[var(--gold-songket)] hover:bg-[#F5C35F] text-[#00351C]
-                               disabled:bg-[#C2A052] disabled:text-[#04180E]
+                               bg-white hover:bg-gray-100 text-gray-950
+                               disabled:bg-gray-300 disabled:text-gray-800
                                transition-colors"
                   >
                     {loading ? 'Memproses…' : 'Masuk'}

@@ -132,7 +132,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
          2. Safari iPhone mengambil warna bar status dari header HANYA bila ia
             padat; selama tembus pandang bar status abu kanvas = pita di atas putih.
          Bar nav bawah sudah padat; atas & bawah kini satu bahan. */
-      className={`sticky top-0 ${menuMounted ? 'z-menu' : 'z-nav'} bg-white dark:bg-gray-900 border-b ${
+      className={`sticky top-0 ${menuMounted ? 'z-menu' : 'z-nav'} bg-sunken border-b ${
         scrolled
           ? 'border-line/70 dark:border-gray-800/70'
           : 'border-transparent'
@@ -170,7 +170,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
           (dikomposit GPU, nol reflow) & wordmark tetap satu ukuran. */}
       <div
         className={`kepala-app flex items-center justify-between max-w-lg mx-auto px-4 transition-[padding] duration-masuk ${
-          scrolled ? 'py-2' : 'py-3'
+          scrolled ? 'py-2' : 'py-2.5'
         }`}
         style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
       >
@@ -215,7 +215,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
               "hanya bisa melihat" hilang selamanya dan tak ada tempat lain yang
               menjelaskan kenapa tak ada tombol ubah. Pil peran selalu tampak,
               jadi di sinilah keterangan itu seharusnya tinggal. */}
-          <span className="kepala-peran inline-flex items-center gap-1">
+          <span className="kepala-peran inline-flex items-center gap-2">
             {/* WARGA: tone `info` (BIRU) → `neutral`. Biru di app ini punya satu
                 pekerjaan yang sudah ditetapkan kanon warna: token `setor`, sinyal
                 status "sudah disetor" yang sengaja dikurung di hero Kas Hadiran —
@@ -226,7 +226,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
                 bawaan semua orang, bukan peringatan atau capaian — ia tak perlu
                 warna, cukup nama. BENDAHARA tetap `success`: ia jarang, dan
                 hijaunya memang menandai "sesi ini bisa menulis". */}
-            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca className="tracking-wide">
+            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca className="role-label tracking-wide">
               {isBendahara ? 'BENDAHARA' : 'WARGA'}
             </Tag>
             {!isBendahara && (
@@ -263,7 +263,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
                   role="menu"
                   aria-label="Menu aplikasi"
                   onKeyDown={onMenuKeyDown}
-                  className={`${menuOpen ? 'pop-menu' : 'pop-menu-out'} absolute right-0 top-[calc(100%+8px)] z-overlay w-56 rounded-2xl bg-white dark:bg-gray-900 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden py-2 origin-top-right`}
+                  className={`${menuOpen ? 'pop-menu' : 'pop-menu-out'} absolute right-0 top-[calc(100%+8px)] z-overlay w-64 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-gray-900 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden py-2 origin-top-right`}
                   style={{ boxShadow: 'var(--shadow-float)' }}
                 >
                   {isBendahara && onOpenLaporan && (

@@ -253,10 +253,9 @@ export default function HeroSaldo({
 }: HeroSaldoProps) {
   return (
     <div
-      className={`relative flex flex-col overflow-hidden rounded-3xl hero-emerald ${className}`}
+      className={`relative flex flex-col overflow-hidden saldo-card ${className}`}
       style={{ boxShadow: 'var(--hero-shadow)', minHeight }}
     >
-      <div className="hero-sheen pointer-events-none absolute inset-0" />
 
       {/* Sisa tinggi lantai `minHeight` TIDAK menggenang di bawah baris
           terakhir: label tetap di puncak, badan (nominal → kaki) menempel ke
@@ -265,7 +264,7 @@ export default function HeroSaldo({
           atas 38 lawan bawah 63px. Tanpa sisa tinggi, tak ada yang bergeser. */}
       {/* Samping 20px = kartu putih di bawahnya (26 Des 2026): dulu 24, jadi garis
           kiri isi bergeser tiap pindah kartu. Berlaku di semua hero & kerangkanya. */}
-      <div className="relative flex flex-1 flex-col px-5 py-6">
+      <div className="relative flex flex-1 flex-col px-5 py-4">
         {/* Label & aksi satu baris: label `min-w-0` mengalah, tombol `shrink-0`
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
@@ -295,9 +294,9 @@ export default function HeroSaldo({
         <div className="mt-auto">
         <FitAmount
           measure={measure}
-          maxPx={48}
+          maxPx={44}
           minPx={30}
-          className="mt-1 font-display font-extrabold tracking-tighter tabular-nums text-white"
+          className="mt-1 font-display font-bold tracking-tight tabular-nums text-ink"
         >
           {amount}
         </FitAmount>
@@ -309,7 +308,7 @@ export default function HeroSaldo({
           </div>
         )}
         {children}
-        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-5" />}
+        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-2" />}
         </div>
       </div>
     </div>
@@ -340,7 +339,7 @@ export function HeroAction({
       aria-busy={spin || undefined}
       className="press flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
     >
-      <Icon className={`h-4 w-4 text-white/80 ${spin ? 'animate-spin' : ''}`} />
+      <Icon className={`h-5 w-5 text-white/80 ${spin ? 'animate-spin' : ''}`} />
     </button>
   );
 }

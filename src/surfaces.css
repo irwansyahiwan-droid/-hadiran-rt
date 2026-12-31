@@ -1,0 +1,81 @@
+/* Komponen bersama. Kelas ini juga dipakai pada kerangka saat memuat. */
+:root, .dark {
+  --hero-radius: var(--card-radius);
+  --shadow-card: 0 4px 12px rgb(var(--shadow-ink) / .045);
+  --hero-shadow: 0 0 0 1px rgb(var(--line)), var(--shadow-card);
+  --slide-shadow: var(--hero-shadow);
+}
+.kepala-app .role-label {
+  color: rgb(var(--secondary));
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.nav-dock, .dark .nav-dock {
+  box-shadow: 0 -1px rgb(var(--line)), 0 -8px 16px rgb(var(--shadow-ink) / .04);
+}
+.nav-dock button > :last-child { font-size: max(.75rem, 12px); }
+.lift.rounded-3xl, .lift.overflow-hidden { border-radius: var(--card-radius); }
+.field, .field-search {
+  min-height: 48px;
+  border-radius: var(--field-radius);
+  color: rgb(var(--ink));
+}
+.field::placeholder, .field-search::placeholder { color: rgb(var(--secondary)); }
+.saldo-card {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  border-radius: var(--card-radius);
+  box-shadow: var(--hero-shadow);
+}
+.saldo-card .hero-kepala, .saldo-card .hero-kepala :is(span,p,svg),
+.saldo-card .angka-prosa { color: rgb(var(--secondary)); }
+.saldo-card .hero-kepala button:hover { background: rgb(var(--raised)); }
+.saldo-card .skeleton-hero { background: rgb(var(--raised)); }
+.saldo-card .kaki-hero {
+  grid-template-columns: minmax(0, 1fr) !important;
+  row-gap: 0;
+  margin-inline: 0;
+  padding-top: 8px;
+  border-color: rgb(var(--line));
+}
+.saldo-card .kaki-hero::before {
+  content: '';
+  position: absolute;
+  inset: -2px auto auto 0;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--gold-edge);
+}
+.saldo-card .kaki-hero > [data-kaki-kolom] {
+  flex-flow: row wrap;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  text-align: left;
+}
+.saldo-card [data-kaki-kolom] svg { width: 20px; height: 20px; color: rgb(var(--accent)); }
+.saldo-card [data-kaki-kolom] > span:first-of-type {
+  margin: 0;
+  align-self: center;
+  text-align: left;
+  color: rgb(var(--secondary));
+  font-size: 1rem;
+  letter-spacing: -.015em;
+}
+.saldo-card .kaki-hero [data-susut] {
+  margin: 0 0 0 auto;
+  color: rgb(var(--ink));
+  font-size: 1.0625rem !important;
+  font-weight: 670;
+  letter-spacing: -.025em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.saldo-card [data-kaki-kolom]:is(a,button):active { background: rgb(var(--raised)); }
+@media (prefers-contrast: more) {
+  .saldo-card, .lift, .nav-dock { outline: 1px solid rgb(var(--control)); }
+}

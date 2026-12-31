@@ -116,7 +116,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                 menjatuhkannya ke ±4,1:1 (terukur saat kapsul 3 Agu). Tonal
                 container gelap justru menaikkannya ke 7,7:1 — sejalan pula dgn
                 aturan panel di permukaan gelap app ini yang memang `bg-black/xx`. */}
-            <span className="nav-pil absolute left-1/2 -translate-x-1/2 top-3 w-16 max-[359px]:w-14 h-8 rounded-full bg-[#D5EADE] dark:bg-brand/40" />
+            <span className="nav-pil absolute left-1/2 -translate-x-1/2 top-3 w-[60px] max-[359px]:w-14 h-8 rounded-full bg-brand-tint dark:bg-brand-tint-gelap" />
           </div>
         )}
         {visibleTabs.map(({ id, label, icon: Icon }) => {
@@ -153,7 +153,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                   garisnya tetap 2, label tetap semibold. Dulu tab aktif bergaris
                   2,2 & bold: label melebar 0,5px dan bergeser tiap ganti tab.
                   Yang membedakan: warna, isian ikon, dan pil di belakangnya. */}
-              <span className="nav-pil flex items-center justify-center w-16 max-[359px]:w-14 h-8 rounded-full group-hover:bg-ink/[0.06] group-active:bg-ink/[0.06] dark:group-hover:bg-white/10 dark:group-active:bg-white/10">
+              <span className="nav-pil flex items-center justify-center w-[60px] max-[359px]:w-14 h-8 rounded-full group-hover:bg-ink/[0.06] group-active:bg-ink/[0.06] dark:group-hover:bg-white/10 dark:group-active:bg-white/10">
                 <span className={`relative block w-6 h-6 ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}>
                   <Icon className="w-6 h-6" strokeWidth={2} />
                   {/* Isian ikon aktif = lapisan sendiri yang memudar lewat

@@ -5,8 +5,8 @@ import { haptic } from '../lib/utils';
 // Confetti default (aksi sukses umum). `honor` = palet kohesif on-brand untuk
 // momen komunal "tarikan selesai" (Sohibul Bait terima): emas songket + emerald
 // + mint + putih, tanpa rainbow generik → perayaan terasa milik app ini.
-const COLORS = ['#0F6039', '#10B981', '#F59E0B', '#3B82F6', '#EF4444', '#6EE7B7'];
-const COLORS_HONOR = ['#E8B651', '#10B981', '#0F6039', '#6EE7B7', '#FFFFFF', '#1B7249'];
+const COLORS = ['rgb(var(--action))', 'rgb(var(--aqua))', 'var(--gold-edge)', 'rgb(var(--sky))', 'rgb(var(--rose))', 'rgb(var(--mint))'];
+const COLORS_HONOR = ['var(--gold-songket)', 'rgb(var(--aqua))', 'rgb(var(--action))', 'rgb(var(--mint))', 'rgb(var(--white))', 'rgb(var(--pine))'];
 
 interface SuccessOverlayProps {
   show: boolean;
@@ -83,7 +83,7 @@ export default function SuccessOverlay({ show, message = 'Berhasil!', submessage
             <span className="absolute left-1/2 -top-[18px] z-10 -translate-x-1/2 -rotate-[10deg]">
               <Crown
                 className="success-pop block h-7 w-7"
-                style={{ color: 'var(--gold-songket)', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.4))' }}
+                style={{ color: 'var(--gold-songket)', filter: 'drop-shadow(0 2px 3px rgb(var(--black) / .4))' }}
                 fill="currentColor" strokeWidth={0}
               />
             </span>
@@ -92,9 +92,9 @@ export default function SuccessOverlay({ show, message = 'Berhasil!', submessage
           {/* Lingkaran + centang. Variant honor → cincin emas tipis di tepi. */}
           <div
             className="success-pop relative w-20 h-20 rounded-full bg-brand-600 flex items-center justify-center float-high"
-            style={honor ? { boxShadow: '0 0 0 2px var(--gold-songket), 0 10px 28px -8px rgba(15,96,57,.7)' } : undefined}
+            style={honor ? { boxShadow: '0 0 0 2px var(--gold-songket), 0 10px 28px -8px rgb(var(--action) / .7)' } : undefined}
           >
-            <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox="0 0 32 32" className="w-10 h-10" fill="none" stroke="rgb(var(--white))" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
               <path className="check-draw" d="M8 16.5l5 5 11-11" />
             </svg>
           </div>
