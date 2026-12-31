@@ -187,14 +187,14 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
    keterangan, jadi tak ada lagi tumpukan yang hanya terjadi di <=390px. Tinggi
    alami terukur 165 @320 · 172 @360 · 173 @390/430. Isi hero berubah = ukur
    ulang keempat lebar itu. */
-const HERO_H_CLS = 'min-h-[173px]';
+const HERO_H_CLS = 'min-h-[168px]';
 
 /* Lantai tinggi kartu "Alur Kas Hadiran" — SATU sumber utk kerangka & kartu asli,
    pola HERO_MIN_H di atas. Diukur (bukan ditaksir): 314px @390, dan tumbuh sendiri
    ke 337px @360 & 378px @320 saat baris melipat. Karena `min-height`, angka terkecil yang benar.
    WAJIB diukur ulang tiap baris kartu ini bertambah/berkurang — selisihnya langsung
    jadi CLS (`audit:lompat`). */
-const ALUR_MIN_H = 314;
+const ALUR_MIN_H = 316;
 
 interface KasHadiranCache {
   transaksi: TransaksiKas[];
@@ -633,7 +633,7 @@ export default function KasHadiranPage() {
             sama dgn yang dibuka saat diketuk ("Tarikan #30"). */}
         <div className="kepala-tarikan flex items-center justify-between gap-3 px-5 pt-4 pb-3">
           <MetaPisah
-            className="min-w-0 text-caption max-[389px]:text-micro angka-prosa text-ink-faint dark:text-gray-400"
+            className="min-w-0 text-sm angka-prosa text-ink-faint dark:text-gray-400"
             bagian={[
               <span className="font-semibold text-ink dark:text-gray-100">Tarikan #{t.nomor}</span>,
               formatTanggal(t.tanggal),
@@ -754,7 +754,7 @@ export default function KasHadiranPage() {
           kartu di halaman ini tepat di tepi kartu — satu-satunya tab yang kartunya
           terbaca datar bertepi tajam. Dipasang dulu untuk menahan luapan baris Alur
           Kas, yang sudah ditangani di kartunya sendiri. */}
-      <div className="space-y-8 pb-2">
+      <div className="space-y-5 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP:
             judul + toolbar (ikon 44px + Ekspor ±130px) muat di 358px; tumpukan
             dua baris dulu menambah ±56px chrome di atas hero. */}
@@ -829,7 +829,7 @@ export default function KasHadiranPage() {
         <CrossFade
           loading={loading}
           skeleton={
-            <div style={{ boxShadow: 'var(--hero-shadow)' }} className={`relative overflow-hidden rounded-3xl hero-emerald px-5 py-6 ${HERO_H_CLS}`}>
+            <div style={{ boxShadow: 'var(--hero-shadow)' }} className={`relative overflow-hidden saldo-card px-5 py-4 ${HERO_H_CLS}`}>
               <div className="flex items-center justify-between">
                 <div className="skeleton skeleton-hero h-3 w-28 rounded-full" />
                 <div className="flex gap-2">
@@ -877,7 +877,7 @@ export default function KasHadiranPage() {
               ikut jadi biru). Panel di atas hero pakai bg-black/25 — aturan
               kontras 13 Jul: panel di hero gelapkan, jangan terangkan. */}
           {sudahSetor && (
-            <span className="inline-flex items-center gap-1 mt-2 px-3 py-1 bg-black/25 border border-white/20 rounded-full text-white text-caption font-semibold">
+            <span className="inline-flex items-center gap-1 mt-2 px-3 py-1 bg-brand-tint dark:bg-brand-tint-gelap border border-line rounded-full text-brand-link dark:text-brand-linkDark text-caption font-semibold">
               <Check className="w-3.5 h-3.5" /> Sudah disetor ke Kas RT
             </span>
           )}
@@ -904,7 +904,7 @@ export default function KasHadiranPage() {
         <CrossFade
           loading={loading}
           skeleton={
-            <div style={{ minHeight: ALUR_MIN_H }} className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+            <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
               {/* Anatomi dicermin baris per baris: judul + pil hitungan, tiga
                   baris ikon+label|nominal, lalu panel Total Bersih. Bar sengaja
                   lebih tipis dari huruf, jadi tiap blok dipatok tingginya —
@@ -935,7 +935,7 @@ export default function KasHadiranPage() {
             </div>
           }
         >
-        <div style={{ minHeight: ALUR_MIN_H }} className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 overflow-hidden">
+        <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <p className="inline-flex items-center gap-1 text-body font-bold text-ink dark:text-gray-100">
               Alur Kas Hadiran
@@ -944,7 +944,7 @@ export default function KasHadiranPage() {
               </InfoTip>
             </p>
             <span
-              className="flex items-center gap-1 px-3 py-1 bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:ring-emerald-400/25 rounded-full text-micro font-bold"
+              className="flex items-center gap-1 px-3 py-1 bg-brand-tint text-emerald-800 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:ring-emerald-400/25 rounded-full text-micro font-bold"
               aria-label={`${tarikanSelesai.length} tarikan selesai`}
             >
               {tarikanSelesai.length}
@@ -988,14 +988,14 @@ export default function KasHadiranPage() {
                   netral (tinta baris Setoran), ikon tetap — ia menandai jenis
                   baris. Kembaran Tutup Buku (`LaporanTriwulan.tsx`) & kartu PNG
                   di `handleShareReceipt`. Total Bersih tak ikut: warnanya STATUS ≥0/<0. */}
-              <span className={`shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums ${totalKasTerkumpul === 0 ? 'text-ink dark:text-gray-100' : 'text-pos dark:text-pos-dark'}`}>{maskRp(formatRupiahArah(totalKasTerkumpul, '+'), hidden, 4)}</span>
+              <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalKasTerkumpul === 0 ? 'text-ink dark:text-gray-100' : 'text-pos dark:text-pos-dark'}`}>{maskRp(formatRupiahArah(totalKasTerkumpul, '+'), hidden, 4)}</span>
             </div>
             <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
               <div className="flex items-center gap-2 min-w-0">
                 <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark" />
                 <span className="text-body text-balance text-ink-sub dark:text-gray-400">Talangan Belum Lunas</span>
               </div>
-              <span className={`shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums ${totalTalanganBelum === 0 ? 'text-ink dark:text-gray-100' : 'text-warn dark:text-amber-400'}`}>{maskRp(formatRupiahArah(totalTalanganBelum, '-'), hidden, 4)}</span>
+              <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalTalanganBelum === 0 ? 'text-ink dark:text-gray-100' : 'text-warn dark:text-amber-400'}`}>{maskRp(formatRupiahArah(totalTalanganBelum, '-'), hidden, 4)}</span>
             </div>
             <div className="flex items-center justify-between gap-3 py-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -1013,7 +1013,7 @@ export default function KasHadiranPage() {
                   menyentuh nilai uang, kalau tidak panel ini punya 4 keluarga
                   warna (hijau/amber/biru/rose) dan biru diam-diam jadi aksen
                   kedua. Ikon biru dipertahankan sbg penanda kategori "transfer". */}
-              <span className="shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums text-ink dark:text-gray-100">{maskRp(formatRupiahArah(totalSetor, '-'), hidden, 4)}</span>
+              <span className="shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums text-ink dark:text-gray-100">{maskRp(formatRupiahArah(totalSetor, '-'), hidden, 4)}</span>
             </div>
             {/* `-mx-3` mengimbangi `p-3`: panel melebar 12px ke kiri & kanan
                 supaya ISInya kembali sejajar tepi isi kartu. Tanpa itu bantalan
@@ -1030,7 +1030,7 @@ export default function KasHadiranPage() {
               </span>
             </div>
             {penjelasanSaldo && (
-              <p className="text-pretty text-caption leading-snug text-ink-sub dark:text-gray-400">{penjelasanSaldo}</p>
+              <p className="text-pretty text-body leading-normal text-ink-sub dark:text-gray-400">{penjelasanSaldo}</p>
             )}
           </div>
         </div>
@@ -1335,7 +1335,7 @@ export default function KasHadiranPage() {
                               ("… × / Rp45.000") di 390px (26 Sep 2026). */}
                           <span className="min-w-0">
                             <span className="block text-ink-sub dark:text-gray-400">Pendapatan kotor</span>
-                            <span className="block text-caption text-ink-faint dark:text-gray-400">{payingCount} pembayar × <span className="font-display tabular-nums">{formatRupiahPlain(SOHIBUL_PER)}</span></span>
+                            <span className="block text-body text-ink-faint dark:text-gray-400">{payingCount} pembayar × <span className="font-display tabular-nums">{formatRupiahPlain(SOHIBUL_PER)}</span></span>
                           </span>
                           <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100 whitespace-nowrap">{maskRp(formatRupiahPlain(pendapatanKotor), hidden, 4)}</span>
                         </div>

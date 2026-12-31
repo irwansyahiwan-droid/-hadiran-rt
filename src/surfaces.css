@@ -114,3 +114,9 @@
 .jadwal-utama .press[aria-expanded] { color: rgb(var(--secondary)); }
 .jadwal-utama .kaki-hero > [data-kaki-kolom] { min-height: 36px; }
 .jadwal-utama .kaki-hero > [data-kaki-kolom]:is(button,a) { min-height: 44px; }
+
+/* Jika nama dan nominal panjang, pertahankan nominal di sisi kanan baris baru. */
+.alur-kas .flex:has(> .tabular-nums) { flex-wrap: wrap; row-gap: 4px; }
+.alur-kas .flex > .tabular-nums { margin-left: auto; }
+.alur-kas .flex:has(> .tabular-nums) > .flex { flex: 1 1 128px; }
+.alur-kas .flex > .flex svg { flex-shrink: 0; }

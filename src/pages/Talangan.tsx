@@ -437,7 +437,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                   <span>{g.countBelum} belum lunas</span>
                   {/* text-body, bukan text-amount: ini total kelompok (ringkasan),
                       nominal per talangan tampil di baris detail saat dibuka. */}
-                  <span className="font-display text-body leading-snug max-[379px]:text-caption max-[379px]:leading-snug max-[379px]:basis-full font-semibold tabular-nums text-warn dark:text-amber-400 whitespace-nowrap">
+                  <span className="font-display text-body leading-snug max-[379px]:basis-full font-semibold tabular-nums text-warn dark:text-amber-400 whitespace-nowrap">
                     {maskRp(formatRupiahPlain(g.totalBelum), hidden, 4)}
                   </span>
                 </p>
@@ -502,7 +502,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                     {t.tarikan?.tanggal ? formatTanggalShort(t.tarikan.tanggal) : '—'}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-caption font-display font-semibold tabular-nums text-ink-sub dark:text-gray-300 whitespace-nowrap">{maskRp(formatRupiahPlain(t.nominal), hidden, 4)}</span>
+                    <span className="text-body font-display font-semibold tabular-nums text-ink dark:text-gray-100 whitespace-nowrap">{maskRp(formatRupiahPlain(t.nominal), hidden, 4)}</span>
                     {t.status_lunas && (
                       <Tag tone="success">LUNAS</Tag>
                     )}
@@ -559,7 +559,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   }
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-5 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Dulu halaman ini cuma
           menampilkan baris "← Kembali" TANPA nama halaman — warga yang masuk
           lewat pintasan Beranda mendarat di layar tanpa identitas. Panah kembali
@@ -597,7 +597,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
              seragam pola KasHadiran — bukan blok abu polos. Permukaan & padding
              ikut hero yang sedang dimuat (`hero-emerald`, p-6 spt HeroSaldo),
              bukan kartu putih p-5. Tinggi tetap via HERO_MIN_H. */
-          <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden rounded-3xl hero-emerald px-5 py-6">
+          <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden saldo-card px-5 py-4">
             <div className="flex items-center justify-between">
               <div className="skeleton skeleton-hero h-3 w-44 rounded-full" />
               <div className="skeleton skeleton-hero h-9 w-9 rounded-full" />
@@ -636,7 +636,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
         />
       ) : (
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 text-center">
-          <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
+          <CheckCircle2 className="w-10 h-10 text-pos dark:text-pos-dark mx-auto mb-2" />
           <p className="text-body font-semibold text-ink-sub dark:text-gray-300">Semua Talangan Lunas</p>
           <p className="text-caption text-ink-faint dark:text-gray-400">{countLunas} talangan tercatat</p>
         </div>
