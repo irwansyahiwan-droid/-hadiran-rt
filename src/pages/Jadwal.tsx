@@ -54,7 +54,7 @@ import { bentrokSohibul, bentrokTanggal, tanggalBawaanBerikut } from '../lib/ben
    angka tertinggi membuat hero sama tinggi di semua lebar DAN kerangka persis
    setinggi isinya. Tinggi hero yang berbeda-beda antar-lebar memang bukan
    keuntungan yang hilang. WAJIB diukur ulang tiap anatomi hero berubah. */
-const HERO_MIN_H = 217;
+const HERO_MIN_H = 276;
 import { useDialog } from '../hooks/useDialog';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import { showToast, showUndo } from '../lib/toast';
@@ -298,7 +298,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
   // di layar ini terlihat sah ("semua tidak hadir") dan bisa disimpan.
   if (absensiError) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-5 pb-2">
         <div className="flex items-center gap-3">
           <button
             onClick={() => { haptic(); jaga.mintaTutup(); }}
@@ -584,7 +584,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             Tepi bawahnya melewati layar, jadi celah di bawah tombol ikut tertutup. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-6 -bottom-32 bg-sunken dark:bg-[#0A1711]"
+          className="pointer-events-none absolute inset-x-0 -top-6 -bottom-32 bg-sunken"
           style={{
             WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 3.5rem)',
             maskImage: 'linear-gradient(to bottom, transparent, #000 3.5rem)',
@@ -1255,7 +1255,7 @@ export default function JadwalPage() {
   }
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-5 pb-2">
       <SuccessOverlay
         show={showSuccess}
         variant="honor"
@@ -1356,16 +1356,15 @@ export default function JadwalPage() {
           yang gagal cuma menoast), jadi hero yang sudah berisi tak pernah hilang. */}
       {!error && (
       <div
-        className="relative flex flex-col overflow-hidden rounded-3xl hero-emerald"
+        className="relative flex flex-col overflow-hidden saldo-card jadwal-utama"
         style={{ boxShadow: 'var(--hero-shadow)', minHeight: HERO_MIN_H }}
       >
-        <div className="hero-sheen pointer-events-none absolute inset-0" />
         {/* Label di puncak, badan menempel ke dasar (`mt-auto`) — aturan hero
             yang sama dgn `HeroSaldo`: sisa lantai tak menggenang di bawah kaki
             statistik (terukur atas 24 lawan bawah 49px di semua lebar). */}
-        <div className="relative flex flex-1 flex-col px-5 py-6">
-          <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
-            <Calendar className="h-4 w-4 shrink-0 text-white/80" />
+        <div className="relative flex flex-1 flex-col p-5">
+          <p className="flex min-w-0 items-center gap-2 text-overline font-bold uppercase text-ink-sub">
+            <Calendar className="h-4 w-4 shrink-0 text-brand-link dark:text-brand-linkDark" />
             <span className="potong-lentur">{nextDijadwal ? 'Tarikan Berikutnya' : 'Jadwal Tarikan'}</span>
           </p>
           <div className="mt-auto">
@@ -1377,25 +1376,25 @@ export default function JadwalPage() {
               lebar yang WAJIB pula (§1.4.10). Digerbang `max-[359px]:` supaya
               390/360 tak membayar 24px ruang kosong untuk baris yang di sana tak
               pernah ada. */}
-          <p className="mt-2 text-subtitle font-bold leading-tight text-white angka-prosa max-[359px]:min-h-[3rem]">
+          <p className="mt-2 text-subtitle font-bold leading-tight text-ink angka-prosa max-[359px]:min-h-[3rem]">
             {loading || error
               ? '—'
               : nextDijadwal
                 ? <MetaPisah as="span" bagian={[`Tarikan ke-${nextDijadwal.nomor}`, formatTanggal(nextDijadwal.tanggal)]} />
                 : 'Belum ada tarikan terjadwal'}
           </p>
-          <p className="mt-1 text-caption angka-prosa text-white/90">
+          <p className="mt-2 text-body angka-prosa text-ink-sub">
             {loading || error
               ? 'Sohibul Bait —'
               : nextDijadwal
                 /* Tanpa titik dua, nama dibedakan lewat tebal — sama dgn hero
                    Jadwal warga (keputusan user 26 Sep 2026). WA & PDF tetap
                    memakai titik dua: di teks polos & kertas itulah pemisahnya. */
-                ? <>Sohibul Bait <span className="font-semibold text-white">{namaSohibul(nextDijadwal)}</span></>
+                ? <>Sohibul Bait <span className="font-semibold text-ink">{namaSohibul(nextDijadwal)}</span></>
                 : 'Tambahkan tarikan lewat tombol di atas.'}
           </p>
           <HeroStats
-            className="mt-4 pt-5"
+            className="mt-4 pt-2"
             items={[
               { label: 'Selesai', value: loading || error ? '—' : selesaiCount },
               { label: 'Terjadwal', value: loading || error ? '—' : dijadwalCount },
@@ -1497,7 +1496,7 @@ export default function JadwalPage() {
                   <MetaPisah className="text-caption font-medium text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
                     formatTanggal(t.tanggal),
                     lh && <LabelHari label={lh} />,
-                    t.sohibul_bait?.status_aktif === false && <span className="text-rose-500 dark:text-rose-400 font-semibold">Sohibul nonaktif</span>,
+                    t.sohibul_bait?.status_aktif === false && <span className="text-neg dark:text-neg-dark font-semibold">Sohibul nonaktif</span>,
                   ]} />
                 </div>
 

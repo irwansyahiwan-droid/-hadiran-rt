@@ -110,3 +110,7 @@
 }
 .jadwal-ringkas > :first-child .ubin-avatar { background: rgb(var(--accent-soft)); }
 .jadwal-ringkas > :first-child .ubin-avatar span { color: rgb(var(--accent)); }
+
+.jadwal-utama .press[aria-expanded] { color: rgb(var(--secondary)); }
+.jadwal-utama .kaki-hero > [data-kaki-kolom] { min-height: 36px; }
+.jadwal-utama .kaki-hero > [data-kaki-kolom]:is(button,a) { min-height: 44px; }

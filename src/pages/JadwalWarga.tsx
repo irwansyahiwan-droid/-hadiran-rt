@@ -75,7 +75,7 @@ const SUB_TABS = [
    angka tertinggi membuat hero sama tinggi di semua lebar DAN kerangka persis
    setinggi isinya. Tinggi hero yang berbeda-beda antar-lebar memang bukan
    keuntungan yang hilang. WAJIB diukur ulang tiap anatomi hero berubah. */
-const HERO_MIN_H = 190;
+const HERO_MIN_H = 168;
 
 export default function JadwalWargaPage() {
   /* Cetak jadwal = aksi berat (chunk PDF + render di main thread). Lihat
@@ -253,7 +253,7 @@ export default function JadwalWargaPage() {
 
   if (loading) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-5 pb-2">
         {kepalaHalaman}
         {/* Hero — bentuk kartu + ANATOMI asli (eyebrow, judul, sub Sohibul Bait,
             baris kehadiran, progress, chip), tinggi via HERO_MIN_H. Versi lama:
@@ -290,12 +290,11 @@ export default function JadwalWargaPage() {
             melaporkan lompatan yang tak pernah dilihat siapa pun. */}
         <div
           style={{ minHeight: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }}
-          className="relative flex flex-col overflow-hidden rounded-3xl hero-emerald"
+          className="relative flex flex-col overflow-hidden saldo-card jadwal-utama"
         >
-          <div className="hero-sheen pointer-events-none absolute inset-0" />
           {/* Pohon SAMA dgn hero asli (flex-col + pembungkus `mt-auto`) — lihat
               catatan geseran hantu di atas. */}
-          <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
+          <div className="relative flex flex-1 flex-col gap-3 p-5">
           {/* Tinggi tiap blok = tinggi KOTAK BARIS aslinya (diukur 360px: eyebrow
               20, judul 68, progres 28). Batang skeleton sengaja lebih tipis dari
               huruf, jadi kalau blok pembungkusnya tak dipatok, skeleton berakhir
@@ -398,7 +397,7 @@ export default function JadwalWargaPage() {
      seperti tab lain. */
   if (error) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-5 pb-2">
         {kepalaHalaman}
         <ErrorState onRetry={() => load()} retrying={loading} />
       </div>
@@ -460,7 +459,7 @@ export default function JadwalWargaPage() {
   const saya = sayaId ? wargaList.find((w) => w.id === sayaId) : undefined;
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-5 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Halaman ini dulu SATU-
           SATUNYA tab tanpa judul — langsung hero, tanpa nama & tanpa muat-ulang,
           padahal tab-nya bernama "Jadwal" dan isinya dua tampilan berbeda.
@@ -478,18 +477,17 @@ export default function JadwalWargaPage() {
           `tracking-[0.12em]`, clamp ukuran) supaya ini tak jadi dialek ketiga. */}
       {tarikanHero ? (
         <div
-          className="relative flex flex-col overflow-hidden rounded-3xl hero-emerald"
+          className="relative flex flex-col overflow-hidden saldo-card jadwal-utama"
           style={{ minHeight: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }}
         >
-          <div className="hero-sheen pointer-events-none absolute inset-0" />
           {/* Label di puncak, badan menempel ke dasar (`mt-auto`) — aturan hero
               yang sama dgn `HeroSaldo`. Lantai 190px = settle 320/360px, jadi
               di 390/430 ada sisa ±23px yang dulu menggenang di bawah pil
               (terukur atas 31 lawan bawah 52px). `gap-3`, bukan `space-y-3`:
               margin `space-y` mengalahkan `mt-auto`. */}
-          <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
-            <p className="inline-flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
-              <CalendarDays className="h-4 w-4 shrink-0 text-white/80" />
+          <div className="relative flex flex-1 flex-col gap-3 p-5">
+            <p className="inline-flex min-w-0 items-center gap-2 text-overline font-bold uppercase text-ink-sub">
+              <CalendarDays className="h-4 w-4 shrink-0 text-brand-link dark:text-brand-linkDark" />
               {tarikanBerikut ? 'Tarikan Berikutnya' : 'Tarikan Terakhir'}
               <InfoTip label="Tarikan" tone="onDark">
                 Satu putaran arisan. Tiap tarikan ada satu Sohibul Bait (penerima) yang menerima Rp45.000 dari tiap anggota lain, dipotong admin Rp60.000.
@@ -497,7 +495,7 @@ export default function JadwalWargaPage() {
             </p>
             <div className="mt-auto flex flex-col gap-3">
             <div>
-              <p className="text-white text-subtitle font-bold leading-tight angka-prosa">
+              <p className="text-ink text-subtitle font-bold leading-tight angka-prosa">
                 {/* Tanggal UTUH (nama hari ikut): kalau judul melipat, patahnya
                     jatuh di " · ", bukan di dalam tanggal — di 360px dulu
                     berbunyi "…Min, 13 Sep" lalu "2026" sendirian. */}
@@ -510,12 +508,12 @@ export default function JadwalWargaPage() {
                   berjarak dari kata yang ia tutup. Kini ikon info yang jadi
                   pemisah, dan NAMA (nilainya) dibedakan lewat tebal, bukan
                   tanda baca. */}
-              <p className="text-white/90 text-body mt-0.5">
+              <p className="text-ink-sub text-body mt-2">
                 Sohibul Bait
                 <InfoTip label="Sohibul Bait" tone="onDark" className="mx-1">
                   Anggota penerima arisan pada giliran ini: Rp45.000 dari tiap anggota lain (pendapatan kotor), dipotong admin Rp60.000 (diterima bersih).
                 </InfoTip>
-                <span className="font-semibold text-white">{namaSohibul(tarikanHero)}</span>
+                <span className="font-semibold text-ink">{namaSohibul(tarikanHero)}</span>
               </p>
             </div>
 
@@ -525,7 +523,7 @@ export default function JadwalWargaPage() {
                 kepala Daftar Anggota, tepat di atas daftar yang diterangkannya.
                 Semua tarikan sudah selesai → kartu kembali ke yang terakhir. */}
             <div className="flex gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/15 text-white text-micro font-bold angka-prosa">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-tint dark:bg-brand-tint-gelap text-brand-link dark:text-brand-linkDark text-caption font-bold angka-prosa">
                 {tarikanBerikut
                   ? <><Clock className="w-3 h-3" /> {hitungMundur}</>
                   : <><Coins className="w-3 h-3" /> <span className="font-display tabular-nums">{formatRupiahPlain(iuranTerkumpul)}</span></>}
@@ -598,7 +596,7 @@ export default function JadwalWargaPage() {
             }`}
           >
             {/* Di bawah 360px ikonnya mengalah: label menempel ke tepi pil. */}
-            <Icon className="w-4 h-4 shrink-0 max-[359px]:hidden" /> <span className="potong-lentur">{label}</span>
+            <Icon className="w-4 h-4 shrink-0 max-[389px]:hidden" /> <span className="potong-lentur">{label}</span>
           </button>
         ))}
       </div>
@@ -818,7 +816,7 @@ export default function JadwalWargaPage() {
                       <MetaPisah className="text-caption text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
                         formatTanggal(t.tanggal),
                         lh && <LabelHari label={lh} />,
-                        t.sohibul_bait?.status_aktif === false && <span className="text-rose-500 dark:text-rose-400 font-semibold">Sohibul nonaktif</span>,
+                        t.sohibul_bait?.status_aktif === false && <span className="text-neg dark:text-neg-dark font-semibold">Sohibul nonaktif</span>,
                       ]} />
                     </div>
                     {saya && <Tag tone="success" className="shrink-0">Anda</Tag>}
