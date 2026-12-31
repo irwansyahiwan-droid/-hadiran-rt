@@ -170,7 +170,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
                   Tab TAK AKTIF pun bertinta pekat (ink-sub / gray-300, ≥12:1),
                   bukan abu pudar. */}
               <span
-                className={`text-micro leading-none mt-1 font-semibold ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
+                className={`text-xs leading-none mt-1 font-semibold ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}
               >
                 {label}
               </span>

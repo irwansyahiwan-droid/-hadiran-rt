@@ -27,20 +27,14 @@ export interface HeroStat {
  * Dipakai langsung oleh slide hero Beranda (yang bingkainya milik carousel)
  * maupun oleh `HeroSaldo` di bawah ini → satu sumber, tak bisa drift.
  */
-/* Batas atasnya MENIRU `clamp(0.69rem, 3.1vw, 0.78rem)` yang lama, persis —
-   supaya angka yang muat hari ini tampil sama sekali tak berubah (di 360px:
-   11,16px). Perbaikan ini soal angka PANJANG; menaikkan ukuran semua nominal
-   diam-diam adalah perubahan tampilan yang tak diminta siapa pun.
-   Yang baru cuma LANTAInya: 9,6px, cukup untuk 9 digit ("Rp999.999.999") di
-   kolom 75px dan masih terbaca — di bawah itu angkanya selamat tapi warga
-   lansia yang kalah. */
+// Batas lama dipertahankan untuk kartu padat dengan tiga kolom.
 const MAKS_KAKI_PX = 12.48;          // 0.78rem — pagar atas clamp lama
 const MIN_CLAMP_PX = 11.04;          // 0.69rem — pagar bawah clamp lama
 const MIN_KAKI_PX = 9.6;             // lantai BARU, hanya dipakai saat tak muat
 const maksSekarang = () =>
   Math.min(MAKS_KAKI_PX, Math.max(MIN_CLAMP_PX, 0.031 * window.innerWidth));
 
-export function HeroStats({ items, className = '' }: { items: HeroStat[]; className?: string }) {
+export function HeroStats({ items, className = '', largeStats = false }: { items: HeroStat[]; className?: string; largeStats?: boolean }) {
   /* Nominal kaki MENYUSUT SEPERLUNYA, tidak lagi ber-`clamp()` tetap.
    *
    * Yang lama dikalibrasi ke satu panjang angka, dan komentarnya sendiri
@@ -59,7 +53,8 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
    * yang berbeda dari "Rp55.200.000", dan kaki ini menyebut uang. */
   const rowRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
-  const [px, setPx] = useState(MAKS_KAKI_PX);   // diganti ukuran nyata di layout-effect
+  const probePx = largeStats ? 14 : MAKS_KAKI_PX;
+  const [px, setPx] = useState(probePx);   // diganti ukuran nyata di layout-effect
   const terpanjang = items.reduce((a, s2) => (String(s2.value).length > a.length ? String(s2.value) : a), '');
 
   useLayoutEffect(() => {
@@ -78,11 +73,8 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
       if (!kolom) return;
       const cs = getComputedStyle(kolom);
       const isi = kolom.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-      /* Probe diukur pada MAKS_KAKI_PX; skalakan dulu ke ukuran clamp yang
-         berlaku di lebar layar ini, kalau tidak angka pendek akan ikut
-         "diperbaiki" jadi lebih besar dari sebelumnya. */
-      const maks = maksSekarang();
-      const lebarPadaMaks = probe.getBoundingClientRect().width * (maks / MAKS_KAKI_PX);
+      const maks = largeStats ? probePx : maksSekarang();
+      const lebarPadaMaks = probe.getBoundingClientRect().width * (maks / probePx);
       setPx(ukuranMuat(isi, lebarPadaMaks, maks, MIN_KAKI_PX));
     };
     ukur();
@@ -91,7 +83,7 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
     // Sora swap dari fallback → lebar berubah; ukur ulang (pola sama FitAmount).
     document.fonts?.ready.then(ukur).catch(() => {});
     return () => ro.disconnect();
-  }, [terpanjang]);
+  }, [terpanjang, largeStats, probePx]);
 
   /* TIGA kolom melebar ke bantalan kartu (`-mx-3`), garis atasnya TIDAK.
      Terukur 29 Sep 2026 di Beranda bendahara: nominal cuma berjarak 3–4px
@@ -123,7 +115,7 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
         ref={probeRef}
         aria-hidden="true"
         className="font-display font-extrabold tabular-nums"
-        style={{ position: 'absolute', left: 0, top: 0, visibility: 'hidden', whiteSpace: 'nowrap', fontSize: MAKS_KAKI_PX, pointerEvents: 'none' }}
+        style={{ position: 'absolute', left: 0, top: 0, visibility: 'hidden', whiteSpace: 'nowrap', fontSize: probePx, pointerEvents: 'none' }}
       >
         {terpanjang}
       </span>
@@ -140,7 +132,7 @@ export function HeroStats({ items, className = '' }: { items: HeroStat[]; classN
                 memakainya 0,5px tiap sisi. `ikatFrasa` mengikat "Kas RT" supaya
                 kalau suatu label memang harus melipat, yang terpisah bukan
                 singkatannya. */}
-            <span className="-mx-0.5 mt-0.5 self-stretch text-balance text-center text-micro font-medium text-white/95">{ikatFrasa(s.label)}</span>
+            <span className={`-mx-0.5 mt-0.5 self-stretch text-balance text-center ${largeStats ? 'text-xs' : 'text-micro'} font-medium text-white/95`}>{ikatFrasa(s.label)}</span>
             {/* `data-susut` = pengakuan bahwa nilai ini BOLEH turun di bawah anak
                 tangga terkecil (11px), dibaca `audit:huruf`. Bukan kelonggaran
                 bebas: sapuan itu tetap menegakkan LANTAI KERAS `MIN_KAKI_PX`,
@@ -218,6 +210,8 @@ interface HeroSaldoProps {
   children?: ReactNode;
   /** Kaki statistik (2–3 kolom). Kosongkan bila kartu di bawahnya sudah memuat angka yang sama. */
   stats?: HeroStat[];
+  /** Nominal hingga 14px pada kartu dengan dua kolom yang lega. */
+  largeStats?: boolean;
   /** Lantai tinggi — sinkron dgn skeleton halaman agar CrossFade tak melompat. */
   minHeight?: number;
   /** Kelas tambahan pada kartu hero — dipakai halaman yang lantainya BERBEDA
@@ -253,6 +247,7 @@ export default function HeroSaldo({
   caption,
   children,
   stats,
+  largeStats,
   minHeight,
   className = '',
 }: HeroSaldoProps) {
@@ -314,7 +309,7 @@ export default function HeroSaldo({
           </div>
         )}
         {children}
-        {stats && stats.length > 0 && <HeroStats items={stats} className="mt-4 pt-5" />}
+        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-5" />}
         </div>
       </div>
     </div>

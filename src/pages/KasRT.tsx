@@ -293,16 +293,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
 // Tinggi dasar hero (px) — SATU sumber utk skeleton (height) & hero asli
 // (min-height), pola HERO_MIN_H KasHadiran. Baris "Saldo Awal" kondisional
 // menambah tinggi natural — itu data-driven, bukan drift.
-/* Diukur ulang 3 Sep 2026 sesudah `audit:lompat` dapat vonis PIKSEL: lantai ini
-   218px sementara hero SETTLE di 269/256/263/268px (320/360/390/430) —
-   kerangka lebih PENDEK dari isi yang menggantikannya, jadi tiap muat mendorong
-   seluruh halaman turun. Skor CLS-nya cuma 0,027, jauh di bawah 0,1, jadi ia lolos
-   berbulan-bulan sampai sapuan berhenti menilai peristiwa lewat agregat.
-   Nilainya = settle TERTINGGI, bukan rata-rata: `min-height` itu LANTAI, jadi
-   angka tertinggi membuat hero sama tinggi di semua lebar DAN kerangka persis
-   setinggi isinya. Tinggi hero yang berbeda-beda antar-lebar memang bukan
-   keuntungan yang hilang. WAJIB diukur ulang tiap anatomi hero berubah. */
-const HERO_MIN_H = 269;
+const HERO_MIN_H = 276;
 
 /* Kerangka bertinggi KOTAK BARIS, bukan px: bar `inline-block` di dalam teks
    (preseden Kartu Warga), dan untuk label yang bisa MELIPAT, teks aslinya dicetak
@@ -625,7 +616,7 @@ export default function KasRTPage() {
 
   return (
     <>
-      <div className="space-y-8 pb-2">
+      <div className="halaman-kas-rt space-y-8 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP;
             tumpukan dua baris dulu menambah ±56px chrome sebelum hero. */}
         <PageHeader
@@ -729,6 +720,7 @@ export default function KasRTPage() {
             bg-black/10 diganti kaki kolom bergaris (HeroStats) — bentuk yang
             sama dgn hero Beranda; kotak-di-dalam-kotak adalah dialek kedua. */}
         <HeroSaldo
+          largeStats
           icon={Landmark}
           label="Saldo Bersih Kas RT"
           minHeight={HERO_MIN_H}
@@ -836,7 +828,7 @@ export default function KasRTPage() {
               {/* 84px = tinggi default AreaTrend */}
               <div className="skeleton rounded-xl" style={{ height: 84 }} />
               {/* Kaki dua-ujung: bulan di atas, nominal di bawah — bentuk isinya. */}
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-micro font-semibold angka-prosa">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-xs font-semibold angka-prosa">
                 <span className={TEKS_KERANGKA}><TeksKerangka teks={<><span className="block">Jan 2026</span>Rp8.134.000</>} /></span>
                 <span className={TEKS_KERANGKA}><TeksKerangka teks={<><span className="block">Okt 2026</span>Rp16.352.000</>} /></span>
               </div>
@@ -845,7 +837,7 @@ export default function KasRTPage() {
               <div className="mb-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className={`${TEKS_KERANGKA} text-body font-bold`}><TeksKerangka teks="Masuk vs Keluar" bar="h-4 w-28" /></p>
-                  <div className="text-micro"><span className={`${BAR_KERANGKA} h-3 w-24`} /></div>
+                  <div className="text-xs font-semibold"><span className={`${BAR_KERANGKA} h-3 w-24`} /></div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {[3, 6, 12].map((p) => (
@@ -857,7 +849,7 @@ export default function KasRTPage() {
               </div>
               {/* 96px = tinggi area bar MonthlyBars, lalu baris label bulannya */}
               <div className="skeleton rounded-xl" style={{ height: 96 }} />
-              <div className="mt-2 text-micro"><span className={`${BAR_KERANGKA} h-3 w-full`} /></div>
+              <div className="mt-2 text-xs font-semibold"><span className={`${BAR_KERANGKA} h-3 w-full`} /></div>
             </div>
           </div>
         )}
@@ -883,7 +875,7 @@ export default function KasRTPage() {
                   Rp8.134.000" kurang 1px di 360px, jadi ujung kanan jatuh ke kiri.
                   `flex-wrap` sbg katup: di 200% kedua ujungnya butuh 162px
                   masing-masing dan mendorong halaman geser samping. */}
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-micro font-semibold angka-prosa text-ink-faint dark:text-gray-400">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mt-2 font-display text-xs font-semibold angka-prosa text-ink-faint dark:text-gray-400">
                 <span><span className="block">{trenAwal.label}</span>{maskRp(trenAwal.nilai, hidden, 4)}</span>
                 <span className="ml-auto text-right"><span className="block">{trenAkhir.label}</span>{maskRp(trenAkhir.nilai, hidden, 4)}</span>
               </div>
@@ -897,7 +889,7 @@ export default function KasRTPage() {
                 <div className="mb-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100">Masuk vs Keluar</h2>
-                    <div className="flex items-center gap-3 text-micro font-semibold">
+                    <div className="flex items-center gap-3 text-xs font-semibold">
                       <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-masuk" className="w-2 h-2 rounded-full bg-pos-fill dark:bg-pos-dark-fill" />Masuk</span>
                       <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400"><span data-grafik="legenda-keluar" className="w-2 h-2 rounded-full bg-neg-fill dark:bg-neg-dark-fill" />Keluar</span>
                     </div>
@@ -1073,14 +1065,14 @@ export default function KasRTPage() {
             </div>
             <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className={`flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem]${i < 4 ? ' divide-inset' : ''}`}>
+                <div key={i} className={`mutasi-rt grid items-start gap-x-2 gap-y-1 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:0.75rem]${i < 4 ? ' divide-inset' : ''}`}>
                   <div className="w-9 h-9 rounded-xl skeleton shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-body leading-snug"><span className="inline-block align-middle h-4 w-full rounded-lg skeleton" /></p>
                     <p className="text-body leading-snug"><span className="inline-block align-middle h-4 w-2/3 rounded-lg skeleton" /></p>
-                    <p className="text-caption mt-1"><span className="inline-block align-middle h-3 w-1/2 rounded-lg skeleton" /></p>
                   </div>
-                  <p className="text-amount shrink-0"><span className="inline-block align-middle h-4 w-24 rounded-lg skeleton" /></p>
+                  <p className="text-caption"><span className="inline-block align-middle h-3 w-1/2 rounded-lg skeleton" /></p>
+                  <p className="text-amount text-right"><span className="inline-block align-middle h-4 w-24 rounded-lg skeleton" /></p>
                 </div>
               ))}
             </div>
@@ -1154,7 +1146,7 @@ export default function KasRTPage() {
               const isSaldoAwal = k.keterangan === 'Saldo Awal Kas RT';
               const editable = isBendahara && !isSaldoAwal;
               /* Sheet detail kini dibuka SIAPA SAJA, bukan cuma bendahara: judul
-                 baris dipotong 2 baris (lihat line-clamp di bawah), jadi warga
+                 baris dibatasi tiga baris, jadi warga
                  WAJIB tetap punya jalan membaca keterangan utuh — memotong teks
                  tanpa menyediakan jalan itu = menyembunyikan pertanggungjawaban.
                  Yang dibatasi ke bendahara adalah tombol Edit/Hapus DI DALAM sheet. */
@@ -1166,31 +1158,7 @@ export default function KasRTPage() {
                   type={bisaDetail ? 'button' : undefined}
                   onClick={bisaDetail ? () => { haptic(); setSelectedRow(k); } : undefined}
                   aria-label={bisaDetail ? `${editable ? 'Aksi' : 'Lihat detail'}: ${k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran')}` : undefined}
-                  /* `items-start`, BUKAN `items-center`: judul di sini
-                     `line-clamp-2` jadi barisnya bisa dua, dan dgn perataan
-                     tengah tile ikon & nominal mengambang di antara baris 1
-                     dan 2 — tak sejajar dgn apa pun. Baris Beranda boleh tetap
-                     `items-center` karena judulnya `truncate` (selalu satu
-                     baris). Nominal & ikon kini bertumpu pada baris PERTAMA
-                     judul, sama seperti kolom angka Rekap per Kategori.
-
-                     Bantalan samping 12px di <360px (25 Des 2026): baris bernominal
-                     jutaan menyisakan 91px di 320px, sedangkan kategori
-                     "Pemeliharaan" selebar ±94px — ia terbelah di tengah kata.
-                     8px yang dibebaskan cukup; kerangka di atas ikut.
-
-                     Tinggi cadangan `contain-intrinsic-block-size` = tinggi ISI,
-                     TANPA padding (17 Okt 2026). Nilai lama 76px adalah tinggi
-                     baris UTUH satu-baris, padahal peramban menambahkan py-4 di
-                     atasnya → baris yang belum pernah tercat dicadangkan 108px
-                     lawan 96px tercat, dan halaman Kas RT 604px terlalu panjang
-                     sampai digulir habis. 64 = isi dua baris judul (48 dari 49
-                     baris @390). Di layar sempit sebagian baris melipat meta-nya
-                     (isi 83px), jadi nilainya RATA-RATA isi per pita lebar, diukur
-                     365–320px: ≥370 hampir semua 64 · 345–369 ±69 (360: 37×64 +
-                     12×83) · <345 ±79 (320: 11×64 + 38×83). Kesalahan panjang
-                     halaman sisa ±20px lawan 357/604px dulu. */
-                  className={`rise baris-lentur [--ubin:2.8rem] w-full text-left flex items-start gap-2 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:3.5rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_64px] max-[369px]:[contain-intrinsic-block-size:auto_69px] max-[344px]:[contain-intrinsic-block-size:auto_79px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
+                  className={`rise mutasi-rt w-full text-left grid items-start gap-x-2 gap-y-1 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:0.75rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_68px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
                 >
                   {/* Saldo Awal NETRAL (27 Sep 2026): ia titik mulai, bukan
                       pemasukan — tak ikut Penerimaan di rekap, dan hero, rekap &
@@ -1204,56 +1172,23 @@ export default function KasRTPage() {
                         : <ArrowUpRight  className="w-4 h-4 text-neg dark:text-rose-400" />}
                   </div>
 
-                  <div className="flex-1 min-w-0">
-                    {/* Keterangan Kas RT = teks BEBAS yang panjangnya tak terbatas
-                        (terukur di 360px: 35 dari 36 baris membungkus >=3 baris,
-                        terburuk 10 baris / 288px — sepertiga layar untuk SATU
-                        transaksi, sementara Beranda & Jadwal duduk di 68-97px).
-                        Dipotong 2 baris supaya irama daftar Kas RT kembali ke
-                        irama app; teks utuh ada di sheet detail (ketuk baris). */}
-                    {/* `data-ringkas` = pernyataan bahwa teks ini RINGKASAN dan
-                        ada jalan ke teks utuhnya (sheet detail di bawah merender
-                        `keterangan` TANPA clamp). Dibaca `audit:jarak-teks`, yang
-                        tak percaya begitu saja: penanda hanya berlaku kalau
-                        elemennya duduk di dalam kontrol yang bisa diaktifkan —
-                        jadi baris "Saldo Awal" yang bukan tombol TIDAK ikut
-                        dimaafkan — dan sapuan itu ikut MENGUKUR sheet tujuannya. */}
-                    {/* `text-pretty` (17 Okt 2026): baris akhir tak lagi satu kata
-                        yatim — "…Inap Bpk / Mudi" jadi "…Inap / Bpk Mudi", nama
-                        tetap utuh. Terukur WebKit 390+360: yatim di judul baris
-                        Kas RT, Beranda, Jadwal & Talangan 16 → 0, jumlah baris 600
-                        teks TAK berubah (pretty cuma memindah kata, tak menambah
-                        baris). Riwayat SENGAJA tidak — lihat catatan di sana. */}
-                    <p data-ringkas className="text-pretty text-body font-semibold text-ink dark:text-gray-100 leading-snug line-clamp-2">
-                      {ikatFrasa(k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran'))}
-                    </p>
-                    {/* Meta = dialek baris KANONIK Beranda: satu <p>, bagian
-                        digabung " · ", `truncate` (satu baris, tak pernah
-                        membungkus). Sebelumnya di sini chip BERBINGKAI dalam
-                        wadah flex-wrap — bingkai di dalam baris daftar adalah
-                        dialek liar (bukan komponen Tag bersama), dan karena
-                        tanggal+chip tak muat di kolom 120px ia selalu jatuh ke
-                        baris kedua, membuat chip menggantung sendirian. */}
-                    <MetaPisah
-                      className="text-caption font-medium angka-prosa text-ink-faint dark:text-gray-400 mt-1"
-                      /* Tanggal: hanya "28 Agu" yang diikat, TAHUN boleh turun
-                         utuh ke baris kedua (21 Okt 2026). Tahun cuma dicetak
-                         untuk tahun LAMPAU, dan baris bernominal lebar
-                         menyisakan ±88px di 320px: "28 Agu 2026" yang diikat
-                         utuh patah di tengah ANGKA — "28 Agu 202" / "6",
-                         terbaca tahun 202. Tak terlihat sebelum 1 Jan 2027;
-                         ditemukan `audit:kata-patah` ber-JAM 15 Jan 2027. */
-                      bagian={[formatTanggalRingkas(k.tanggal).replace(/^(\d{1,2}) (\S+)/, '$1 $2'), k.kategori ? ikatFrasa(labelKategoriSingkat(k.tipe, k.kategori)) : null]}
-                    />
-                  </div>
-
-                  {/* Saldo berjalan TURUN ke sheet detail. Ia dulu duduk di sini
-                      sebagai tingkat kedua dan justru dialah yang MENENTUKAN lebar
-                      kolom kanan (terukur: "Saldo: Rp16.557.000" 129px lawan
-                      nominal 106px) — menyisakan cuma 97px untuk judul, sehingga
-                      konten utama baris kalah lebar dari angka pendampingnya.
-                      Kolom kanan kini satu tingkat, sama seperti baris Beranda. */}
-                  <div className="text-right shrink-0">
+                  {/* Keterangan mendapat lebar penuh di HP. Ketuk untuk membaca
+                      teks bebas yang lebih panjang di lembar detail. */}
+                  <p data-ringkas className="min-w-0 text-pretty text-body font-semibold text-ink dark:text-gray-100 leading-snug line-clamp-3 [overflow-wrap:anywhere]">
+                    {ikatFrasa(k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran'))}
+                  </p>
+                  <MetaPisah
+                    className="min-w-0 text-caption font-medium angka-prosa text-ink-faint dark:text-gray-400"
+                    /* Tanggal: hanya "28 Agu" yang diikat, TAHUN boleh turun
+                       utuh ke baris kedua (21 Okt 2026). Tahun cuma dicetak
+                       untuk tahun LAMPAU, dan baris bernominal lebar
+                       menyisakan ±88px di 320px: "28 Agu 2026" yang diikat
+                       utuh patah di tengah ANGKA — "28 Agu 202" / "6",
+                       terbaca tahun 202. Tak terlihat sebelum 1 Jan 2027;
+                       ditemukan `audit:kata-patah` ber-JAM 15 Jan 2027. */
+                    bagian={[formatTanggalRingkas(k.tanggal).replace(/^(\d{1,2}) (\S+)/, '$1 $2'), k.kategori ? ikatFrasa(labelKategoriSingkat(k.tipe, k.kategori)) : null]}
+                  />
+                  <div className="text-right min-w-0">
                     <p className={`font-display text-amount font-semibold tabular-nums ${isSaldoAwal ? 'text-ink dark:text-gray-100' : isMasuk ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}`}>
                       {maskRp(`${isSaldoAwal ? '' : isMasuk ? '+' : '-'}${formatRupiahPlain(k.nominal)}`, hidden, 4)}
                     </p>
@@ -1307,7 +1242,7 @@ export default function KasRTPage() {
                 : <ArrowUpRight className="w-5 h-5 text-neg dark:text-rose-400" />}
             </div>
             <div className="min-w-0 flex-1">
-            <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug text-balance">{selectedRow.keterangan ? ikatFrasa(selectedRow.keterangan) : (selectedRow.tipe === 'masuk' ? 'Pemasukan' : 'Pengeluaran')}</h2>
+            <h2 className="text-subtitle font-bold text-ink dark:text-gray-100 leading-snug text-balance [overflow-wrap:anywhere]">{selectedRow.keterangan ? ikatFrasa(selectedRow.keterangan) : (selectedRow.tipe === 'masuk' ? 'Pemasukan' : 'Pengeluaran')}</h2>
             <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(selectedRow.tanggal)}</p>
             </div>
             </div>
@@ -1325,7 +1260,7 @@ export default function KasRTPage() {
               {/* Kategori & saldo berjalan: keduanya TURUN dari baris daftar ke
                   sini (baris dulu memikul empat tingkat informasi sekaligus).
                   Label kategori di sini sengaja versi PENUH; baris daftar pakai
-                  versi ringkas karena metanya di-`truncate` dalam ~120px. */}
+                  versi ringkas agar tanggal dan nominal mudah dipindai. */}
               {selectedRow.kategori && (
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-body text-ink-faint dark:text-gray-400 shrink-0">Kategori</span>
@@ -1341,7 +1276,7 @@ export default function KasRTPage() {
                 </span>
               </div>
             </div>
-            {/* Warga membuka sheet ini untuk MEMBACA (judul baris dipotong 2
+            {/* Warga membuka sheet ini untuk MEMBACA (judul baris dibatasi tiga
                 baris), jadi ia tak boleh berakhir buntu tanpa satu tombol pun. */}
             {isBendahara ? (
               <div className="flex gap-3 mt-4">

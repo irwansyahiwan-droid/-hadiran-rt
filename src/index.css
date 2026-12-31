@@ -491,31 +491,33 @@ textarea:-webkit-autofill {
   cursor: not-allowed;
 }
 
-/* ── Label bulan grafik saat TEKS DASAR 200% ──────────────────────────────
-   Pada setelan font browser 200%, enam label bulan berbagi 316px: tiap slot
-   tinggal 22px sementara "Agu" butuh 46px. `truncate` memotongnya jadi SATU
-   huruf, dan sumbu berhenti membawa informasi — terukur persis:
-   `M · A. · M · J. · J. · A.`, di mana Mar & Mei sama-sama "M", Jun & Jul
-   sama-sama "J.".
+/* Sumbu rapat: dua baris berselang, tetap tepat di bawah pasang batang. */
+.sumbu-padat .label-bulan:nth-child(even) { margin-top: 1rem; }
+@media (max-width: 18em) {
+  .sumbu-padat .label-bulan:nth-last-child(even) { visibility: hidden; }
+  .sumbu-padat .label-bulan:nth-child(even) { margin-top: 0; }
+  .sumbu-bulan .label-bulan { font-size: 13px; }
+  .sumbu-bulan, .batang-bulan { gap: 4px; }
+}
 
-   Obatnya BUKAN mengecilkan hurufnya: pengguna baru saja MEMINTA teks besar.
-   Yang dilakukan MENJARANGKAN — satu dari dua label disembunyikan, dan yang
-   tersisa boleh meluber ke slot tetangganya yang kini kosong. Karena yang
-   disembunyikan `visibility` (bukan `display`), slotnya TETAP memakai ruang,
-   jadi label yang tersisa masih lurus di atas batangnya masing-masing.
+.halaman-kas-rt h1 { font-size: clamp(1.25rem, 4.9vw, 1.375rem); }
 
-   Dihitung DARI UJUNG (`nth-last-child`), bukan dari awal: dgn `nth-child`
-   label TERAKHIR ikut hilang saat jumlah bulannya genap — padahal bulan
-   terbaru justru yang paling dibaca. Dari ujung, ia selalu selamat berapa pun
-   jumlahnya.
-
-   Ambangnya `em`, bukan `px`: ia mengacu ke font BAWAAN BROWSER, jadi menyala
-   tepat saat pengguna menaikkan teks — bukan saat layar menyempit (lihat
-   catatan `pasangTeks200` di audit-potong.mjs). 22.4em ambang yang sudah
-   dipakai `.potong-lentur`, bukan angka baru. */
+/* Di HP keterangan memakai kedua kolom, nominal sejajar metadata di kanan.
+   Saat teks diperbesar, beri tiap bagian satu baris agar uang tetap utuh. */
+.mutasi-rt { grid-template-columns: auto minmax(0, 1fr) auto; }
+.mutasi-rt > :first-child { grid-row: 1 / 3; }
+.mutasi-rt > :nth-child(2) { grid-column: 2 / 4; }
+.mutasi-rt > :last-child { grid-column: 3; }
+@media (min-width: 30em) {
+  .mutasi-rt > :nth-child(2) { grid-column: 2; }
+  .mutasi-rt > :last-child { grid-row: 1 / 3; }
+}
 @media (max-width: 22.4em) {
-  .label-bulan:nth-last-child(even) { visibility: hidden; }
-  .label-bulan:nth-last-child(odd)  { overflow: visible; }
+  .mutasi-rt > :first-child { grid-row: 1; }
+  .mutasi-rt > :nth-child(3) { grid-column: 1 / 3; }
+}
+@media (max-width: 18em) {
+  .mutasi-rt > :nth-child(3), .mutasi-rt > :last-child { grid-column: 1 / 4; }
 }
 
 /* ── Login = MEDIA TERSENDIRI, bukan anak tangga elevasi app ──────────────

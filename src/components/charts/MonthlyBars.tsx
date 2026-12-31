@@ -27,7 +27,7 @@ export default function MonthlyBars({ data }: { data: MonthBar[] }) {
 
   return (
     <div role="img" aria-label={`Grafik pemasukan & pengeluaran bulanan. ${summary}`}>
-      <div className="flex items-end justify-between gap-2 border-b border-line dark:border-white/10" style={{ height: H }} aria-hidden="true">
+      <div className="batang-bulan flex items-end justify-between gap-2 border-b border-line dark:border-white/10" style={{ height: H }} aria-hidden="true">
         {data.map((d, i) => (
           <div key={i} className="flex-1 flex items-end justify-center gap-1 h-full">
             {/* Tinggi final selalu terpasang; grow via transform:scaleY (origin-bottom)
@@ -57,17 +57,11 @@ export default function MonthlyBars({ data }: { data: MonthBar[] }) {
           </div>
         ))}
       </div>
-      {/* `min-w-0` pada tiap label: `flex-1` saja TIDAK cukup — flex item punya
-          `min-width:auto`, jadi label menolak menyusut di bawah lebar teksnya
-          dan barisan label mendorong halaman geser samping saat teks dasar
-          browser 200%. `truncate` menjaga potongnya rapi.
-
-          Kelas `.label-bulan` (30 Agu 2026) ada untuk aturan TEKS 200% di
-          index.css — pada setelan itu `truncate` memotong label jadi SATU huruf
-          dan sumbu berhenti bisa dibaca; alasan lengkapnya di sana. */}
-      <div className="flex justify-between gap-2 mt-2">
+      {/* Kolom label dan batang memakai jarak yang sama. Dua tingkat
+          mencegah singkatan bulan terpotong pada periode panjang. */}
+      <div aria-hidden="true" className={`sumbu-bulan flex gap-2 mt-2 ${data.length > 6 ? 'sumbu-padat' : ''}`}>
         {data.map((d, i) => (
-          <span key={i} className="label-bulan flex-1 min-w-0 truncate text-center text-micro font-semibold text-ink-faint dark:text-gray-400">{d.label}</span>
+          <span key={i} className="label-bulan flex min-w-0 flex-1 justify-center text-xs font-semibold text-ink-faint dark:text-gray-400">{d.label}</span>
         ))}
       </div>
     </div>
