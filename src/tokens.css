@@ -50,7 +50,13 @@
 
   --card-radius: 20px;
   --field-radius: 12px;
-  --login-bottom: #16403f;
+  --login-bottom: #06271F;
+  --login-ink: #0B372C;
+  --login-ivory: #F8F5E9;
+  --login-ivory-hover: #FFFDF6;
+  --login-mint: #DDEFE5;
+  --login-panel: 4 36 28;
+  --login-field: 3 29 23;
   --gold-ink: #855100;
   --gold-edge: #efc471;
 }
@@ -67,7 +73,7 @@
   --notice: var(--honey);
   --notice-soft: 56 44 30;
   --shadow-ink: var(--black);
-  --login-bottom: #14253d;
+  --login-bottom: #041F19;
 
   --hero-green-top: 23 73 63;
   --hero-green-bottom: 14 52 46;

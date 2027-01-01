@@ -467,26 +467,24 @@ textarea:-webkit-autofill {
   .mutasi-rt > :nth-child(3), .mutasi-rt > :last-child { grid-column: 1 / 4; }
 }
 
-/* ── Login = MEDIA TERSENDIRI, bukan anak tangga elevasi app ──────────────
-   Kanvas Login bukan kanvas app: ia hijau GELAP ber-aurora, jadi bayangan di
-   atasnya butuh tinta hitam pekat (.60/.65) yang di kanvas terang app akan
-   terbaca kotor. Ini keputusan MEDIA — logika yang sama dgn `warnaCetak.line`
-   yang sengaja lebih tegas dari `line` layar karena kertas tak punya langkah
-   nada (pelajaran ke-26).
-
-   Yang diperbaiki 29 Agu 2026 bukan NILAInya melainkan tempatnya: keduanya
-   dulu ditulis mentah di dalam className (`shadow-[0_16px_38px_-12px_...]`),
-   satu-satunya bayangan di app yang nilainya hidup di call-site. Nilai di
-   className tak bisa dijaga alat mana pun & tak punya pasangan gelap. */
-.login-lift-logo { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 16px 38px -12px rgb(var(--black) / 0.60); }
-.login-lift-cta  { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 12px 32px -12px rgb(var(--black) / 0.65); }
-/* Foto pengurus Login di layar lebar: tepi kanannya tak lagi tepi layar,
-   jadi dipudarkan (Login.tsx `MASK_FOTO_KANAN`). Di HP tetap 0%. */
-@media (min-width: 433px) { .login-foto { --tepi-kanan: 38%; } }
-/* Kursor laptop: bayangan menguat, sepasang dgn panah yang bergeser (Login). */
-@media (hover: hover) and (pointer: fine) {
-  .login-lift-cta:hover { box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent), 0 18px 40px -12px rgb(var(--black) / 0.80); }
+/* Permukaan dan aksi Login. */
+.login-lift-logo {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent),
+              var(--tw-ring-shadow, 0 0 transparent),
+              0 16px 38px -12px rgb(var(--black) / .54);
 }
+.login-lift-cta {
+  background-color: var(--login-ivory);
+  color: var(--login-ink);
+  box-shadow: 0 8px 24px -12px rgb(var(--black) / .64);
+}
+.login-admin-panel { background-color: rgb(var(--login-panel) / .58); }
+.login-admin-field { background-color: rgb(var(--login-field) / .72); }
+.login-admin-submit:not(:disabled) { background-color: var(--login-mint); color: var(--login-ink); }
+.login-admin-submit:not(:disabled):hover,
+.login-lift-cta:hover { background-color: var(--login-ivory-hover); }
+/* Foto tetap menyatu dengan kanvas saat layar melebar. */
+@media (min-width: 433px) { .login-foto { --tepi-kanan: 38%; } }
 
 /* Dark: body terlihat saat overscroll/safe-area → samakan dgn `.dark .app-bg` */
 .dark body { background-color: rgb(var(--canvas)); }
@@ -702,24 +700,9 @@ html .bg-rose-700      { background-color: rgb(var(--loss)); }  /* putih 6,29 �
      pernah menyentuh uang/status/nav — `warn` (#B45309) tetap satu-satunya
      amber SEMANTIK. Dipisah persis seperti `setor` biru yang juga scoped. */
   --gold-songket: #E8B651;
-  /* Emerald segar TAPI lolos AA di seluruh bidang, bukan cuma di kiri-atas.
-     Pass kontras-hero (13 Jul): ramp lama berhenti di #1C9A5C — putih SOLID pun
-     cuma 3.60:1 di sana, jadi caption (white/80, emerald-200) mendarat 2.8–3.2:1;
-     opacity tak bisa menyelamatkan, stop-nya sendiri yang kelewat terang. Ramp
-     diturunkan ke #157A45 (putih 5.38:1, white/90 4.70:1). Glow sudut ikut diredam
-     .34 → .20 karena titik TERBURUK ternyata kanan-ATAS (glow menumpuk di atas stop
-     tengah = 3.43:1), bukan ujung gradient — meredupkan ramp saja tak menyembuhkan.
-     Pola sama sudah dipakai di ramp dark (glow .18). Verifikasi = sampel piksel asli
-     di bawah teks (Playwright 390px), bukan hitung token di atas kertas. */
-  /* Pass KONTRAS MAKSIMAL (4 Agu): ramp 13 Jul berhenti di #157A45 — putih
-     SOLID 5,38:1 di sana, dan titik terburuk (tumpukan glow sudut kanan-atas)
-     malah 3,4–3,9:1. Ramp turun lagi ke #0A5230 (putih 7,92:1 SETELAH sheen
-     ikut diredam, lihat .hero-sheen) DAN glow sudut diredam .20 → .05, karena peredupan ramp saja tak
-     pernah menyembuhkan titik glow — pelajaran yang sama persis dgn 13 Jul,
-     kali ini dituntaskan di dua lever sekaligus. Hijau yang lebih dalam juga
-     yang dimau: "money green" Amex/Wise, bukan hijau daun terang. */
+  /* Cahaya hijau lembut di sekitar identitas, di atas dasar zamrud Login. */
   --hero-gradient: linear-gradient(135deg, var(--login-top), var(--login-bottom));
-  --hero-glow: radial-gradient(ellipse at top right, rgb(var(--aqua) / .07), transparent 60%);
+  --hero-glow: radial-gradient(ellipse 370px 440px at 56% 30%, rgb(var(--hero-green-accent) / .10), transparent 74%);
   /* MATERIAL-FLAT (2 Jul): resep glass 4-lapis (inset highlight + ambient .55)
      dibuang — hero sub-page kini pakai bayangan yang SAMA dgn kartu saldo aktif
      di BannerCarousel (flat-BYOND, sudah "nyatu" duluan menurut user): dua drop
@@ -737,21 +720,7 @@ html .bg-rose-700      { background-color: rgb(var(--loss)); }  /* putih 6,29 �
   --hero-divider: rgb(var(--white) / 0.16);
 }
 
-/* Pasangan GELAP untuk token `--hero-gradient` / `--hero-glow`. Ramp diturunkan
-   sepadan .hero-emerald & glow sudut diredam (.34 → .18; halo terang di atas
-   near-black = biang silau). Putih di atas stop paling terang = AA aman.
-
-   PEMAKAINYA SIAPA (30 Agu 2026): dulu `.hero-card` (JadwalWarga & Laporan
-   Triwulan). Keduanya sudah pindah ke `.hero-emerald`, dan kelas `.hero-card`
-   ikut dibuang bersama pass itu. Yang MASIH memakai kedua token ini tinggal
-   LAYAR LOGIN — ia menulisnya inline: `background: var(--hero-glow),
-   var(--hero-gradient)`. Jadi blok ini BUKAN sisa mati; membuangnya karena
-   `.hero-card` sudah tiada akan memadamkan latar Login. */
 .dark {
-  /* Pass kontras maksimal: stop terang #147044 (6,12:1) → #094B2C (8,68:1),
-     glow .18 → .05 — paritas dgn sisi terang yang juga turun dua lever. */
-  --hero-gradient: linear-gradient(135deg, var(--login-top), var(--login-bottom));
-  --hero-glow: radial-gradient(ellipse at top right, rgb(var(--aqua) / .07), transparent 60%);
   --hero-shadow:
     0 6px 16px -12px rgb(var(--black) / 0.28),
     0 18px 40px -22px rgb(var(--shadow-ink) / 0.42);

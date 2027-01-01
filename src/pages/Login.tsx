@@ -216,8 +216,8 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
      sudah jatuh ke 6,97. Titik-titik "••••••••" di kolom password dibuang:
      itu persis rupa password yang TERSIMPAN. */
   const field =
-    'w-full pl-11 py-3 rounded-xl bg-black/25 backdrop-blur-sm ' +
-    'border border-white/45 text-body text-white placeholder-white/70 ' +
+    'login-admin-field w-full pl-11 py-3 rounded-xl ' +
+    'border border-white/50 text-body text-white placeholder-white/70 ' +
     'focus:outline-none focus:ring-2 focus:ring-[var(--gold-songket)] ' +
     'focus:border-[var(--gold-songket)] transition';
 
@@ -264,7 +264,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
              (tepi kanan foto = tengah + 216px); ≤432px tak berubah satu piksel. */
           width: 'min(calc(min(100%, 432px) * 0.7), calc((min(50%, 216px) - 48px) * 1.72))',
           right: 'max(0px, calc(50% - 216px))',
-          opacity: 0.25,
+          opacity: 0.20,
           mixBlendMode: 'luminosity',
           filter: 'contrast(1.08)',
           /* Dua pudaran DIIRIS (intersect): melingkar untuk tepi kiri, tegak
@@ -290,7 +290,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
         aria-hidden="true"
         className="songket-weave pointer-events-none absolute inset-0"
         style={{
-          opacity: 0.26,
+          opacity: 0.19,
           backgroundPosition: '0 0',
           WebkitMaskImage:
             'radial-gradient(88% 52% at 100% 0%, rgb(var(--black)) 0%, rgb(var(--black) / .4) 38%, transparent 72%)',
@@ -339,7 +339,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                panel bendahara yang terbuka menggeser lencana ke depan foto dan
                teksnya turun ke 6,77:1 (`audit:kontras`, di bawah AAA app). */
             className="inline-flex items-center px-4 py-2 rounded-full
-                       bg-black/35 border border-white/40
+                       bg-black/20 border border-white/30
                        text-caption font-semibold text-[color:var(--gold-edge)]"
           >
             RT&nbsp;004/006 · Tanah Baru, Beji
@@ -352,7 +352,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -inset-20 -z-10"
-              style={{ background: 'radial-gradient(closest-side, rgb(var(--honey) / .22) 15%, rgb(var(--aqua) / .1) 52%, transparent)' }}
+              style={{ background: 'radial-gradient(closest-side, rgb(var(--honey) / .10) 15%, rgb(var(--aqua) / .07) 52%, transparent)' }}
             />
             <img
               src={logoRt}
@@ -407,11 +407,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                `loginWarga()` di scripts/lib/audit-harness.mjs. */
             id="masuk-warga"
             onClick={() => { haptic(12); onWargaMode(); }}
-            /* `group` + panah bergeser: jawaban kursor di laptop (19 Okt 2026 —
-               tiga dari empat kontrol Login tak berubah sama sekali saat
-               ditunjuk). Latar SENGAJA tetap putih: hover wajib menaikkan
-               kontras, dan mewarnai putih ini justru menurunkannya. */
-            className="press group w-full min-h-[56px] px-4 rounded-2xl bg-white text-gray-950
+            className="press group w-full min-h-[56px] px-4 rounded-2xl transition-colors
                        font-bold text-subtitle flex items-center justify-center gap-3 max-[359px]:gap-2
                        login-lift-cta"
           >
@@ -448,7 +444,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             geseran 4px terpotong di tepi. */}
         <div
           ref={kartuRef}
-          className={`rounded-2xl bg-black/20 border border-white/45 scroll-mb-[calc(env(safe-area-inset-bottom)+1rem)] ${shakeAdmin ? 'shake' : ''}`}
+          className={`login-admin-panel rounded-2xl border border-white/45 scroll-mb-[calc(env(safe-area-inset-bottom)+1rem)] ${shakeAdmin ? 'shake' : ''}`}
           onAnimationEnd={() => setShakeAdmin(false)}
         >
           <button
@@ -554,31 +550,6 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                     </div>
                   )}
 
-                  {/* Emas sbg aksi ADMIN: memisahkannya dari putih milik warga tanpa
-                      melahirkan warna baru. Keadaan nonaktif dicat SOLID (bukan
-                      opacity) supaya labelnya tetap terbaca — ambang `audit:mati`.
-
-                      Label nonaktif #0A3520 → #04180E (26 Agu 2026). `audit:mati`
-                      mengukur 3,45:1 (ambang 4,5) sementara rumus WCAG di atas
-                      pasangan warna yang sama (#0A3520 pada #C2A052) memberi
-                      5,47:1. Selisih itu TERJELASKAN 30 Sep 2026, dan yang salah
-                      alatnya: teks tombol ini anak LANGSUNG <button>, jadi kotak
-                      glyph `audit:mati` = seluruh tombol 278×50px dan ekor 2%
-                      sampelnya jatuh di piksel antialias, bukan inti huruf. Waktu
-                      itu pun #04180E terbaca 2,52:1 padahal ~7,5:1. Kini kotak
-                      glyph diukur lewat `Range` → 7,39:1, cocok dgn rumus.
-                      #04180E tetap dipakai: marginnya lebar dan terbaca jelas.
-
-                      Label AKTIF #063A21 → #00351C (30 Sep 2026): 6,88 → 7,37:1,
-                      di bawah ambang AAA app selama berbulan-bulan tanpa satu
-                      laporan — `audit:kontras` memotret Login dgn panel TERTUTUP,
-                      jadi tombol ini tak pernah masuk populasinya. Rona & kroma
-                      dikunci di OKLab, cuma L turun 0,02 (tak terpotong gamut).
-
-                      Hover #F5C35F (19 Okt 2026): emas yang sama, L naik 0,04
-                      dgn rona & kroma dikunci — label 7,37 → 8,42:1. BUKAN
-                      resep `brightness(1.15)`: di emas itu kanal merah terpotong
-                      di 255 dan ronanya lari 82° → 87°, terbaca kuning lemon. */}
                   <button
                     type="submit"
                     /* KONTRAK, sepasang dgn `id="masuk-warga"` di atas — dan ini
@@ -595,8 +566,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                        scripts/audit-masuk.mjs. */
                     id="masuk-bendahara"
                     disabled={loading}
-                    className="press w-full min-h-[50px] rounded-xl font-semibold text-body
-                               bg-white hover:bg-gray-100 text-gray-950
+                    className="press login-admin-submit w-full min-h-[50px] rounded-xl font-semibold text-body
                                disabled:bg-gray-300 disabled:text-gray-800
                                transition-colors"
                   >
