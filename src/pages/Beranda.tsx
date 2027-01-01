@@ -849,41 +849,24 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
           menempati 96px tepat di antara saldo dan giliran berikutnya — dua
           hal yang benar-benar dicari warga saat membuka app. */}
 
-      {/* Alert Banner.
-          `lift` ditambahkan: terukur di DOM, kartu ini satu-satunya di Beranda
-          yang `box-shadow: none` sementara kartu di ATAS & di BAWAHnya sama-sama
-          membawa contact whisper `--shadow-card`. Ia jadi terbaca seperti
-          tempelan datar di tengah tumpukan yang menapak. Bayangannya pakai token
-          yang sama, bukan bayangan baru. */}
-      {/* Satu-satunya peringatan yang tersisa di Beranda — dan karena ia
-          sendirian, ia tak perlu berteriak. Blok 5-baris (ubin ikon + judul +
-          nominal + tombol "Lihat" terpisah) dipadatkan jadi SATU baris yang
-          seluruhnya bisa diketuk: judul, angka, panah. Tombol terpisah di
-          dalam kartu yang toh cuma punya satu tujuan itu perabot; barisnya
-          sendiri sudah 56px, jauh di atas ambang sentuh 44px. */}
       {talangan > 0 && (
         <a
           href={pathTab('talangan')}
           onClick={(e) => klikTautanSpa(e, () => onNavigate('talangan'))}
-          className="press peringatan-talangan w-full flex flex-col justify-center min-h-[56px] px-4 py-3 min-[380px]:px-3 min-[380px]:py-4 rounded-2xl"
+          className="press peringatan-talangan grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl px-3 py-3"
         >
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-            {/* Judul & angkanya SEBARIS, kalimatnya selebar kartu (27 Des 2026).
-                Dulu tiga tumpuk teks di kolom 266px: kalimat terakhirnya pecah
-                "saldo" / "jadi Rp1.395.000." dan kartunya setinggi 128px. */}
-            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2 gap-y-1 tracking-tight">
-              <span className="text-body font-semibold">Talangan belum lunas</span>
-              <span className="font-display text-body font-bold tabular-nums">
-                {maskRp(formatRupiahPlain(talangan), hidden, 4)}
-              </span>
+          <span aria-hidden="true" className="ikon-peringatan grid h-8 w-8 place-items-center rounded-xl">
+            <AlertTriangle className="h-4 w-4" />
+          </span>
+          <span className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span className="text-caption font-semibold">Talangan belum lunas</span>
+            <span className="text-body font-semibold tabular-nums">
+              {maskRp(formatRupiahPlain(talangan), hidden, 4)}
             </span>
-            <ChevronRight className="w-4 h-4 shrink-0 mt-1" />
-          </div>
-          {/* Sebab saldo minus di kartu atasnya diterangkan DI SINI, bukan lewat
-              pemberitahuan baru: ini kartu yang sama yang memegang sebabnya. */}
+          </span>
+          <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           {saldo < 0 && (
-            <p className="mt-2 text-pretty text-sm leading-normal text-amber-800 dark:text-amber-300">
+            <p className="col-span-full border-t pt-2 text-pretty text-caption leading-normal">
               {kalimatSaldoTalangan(saldo, talangan, (n) => maskRp(formatRupiahBertanda(n), hidden, 4))}
             </p>
           )}

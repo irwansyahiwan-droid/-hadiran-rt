@@ -148,7 +148,16 @@
 .beranda .peringatan-talangan {
   color: rgb(var(--notice));
   background: rgb(var(--notice-soft));
-  box-shadow: inset 0 0 0 1px rgb(var(--notice) / .16);
+  background: color-mix(in srgb, rgb(var(--notice-soft)) 64%, rgb(var(--surface)));
+  box-shadow: inset 0 0 0 1px rgb(var(--notice) / .2);
+}
+.peringatan-talangan .ikon-peringatan { background: rgb(var(--notice-soft)); }
+.peringatan-talangan > p { border-color: rgb(var(--notice) / .2); }
+/* Cincin fokus tetap utuh pada baris yang berada di dalam kartu. */
+.saldo-card [data-kaki-kolom]:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--field-radius);
+  box-shadow: none;
 }
 .beranda .judul-seksi { gap: 8px; margin-bottom: 4px; }
 .beranda .judul-seksi h2 { letter-spacing: -.02em; gap: 8px; }
