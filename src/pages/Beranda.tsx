@@ -11,7 +11,7 @@ import { HeroStats, NominalHero } from '../components/HeroSaldo';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import { useBackDismiss } from '../hooks/useBackDismiss';
 import { useDialog } from '../hooks/useDialog';
-import { useCountUp, useHideAmount, toggleHideAmount, useFirstPlay, heroRingkas, useUkuranLayar, useKembaliDariLatar } from '../lib/hooks';
+import { useHideAmount, toggleHideAmount, heroRingkas, useUkuranLayar, useKembaliDariLatar } from '../lib/hooks';
 import { supabase } from '../lib/supabase';
 import { getPageCache, setPageCache } from '../lib/pageCache';
 import { formatRupiah, formatRupiahBertanda, formatRupiahPlain, formatTanggal, haptic, ikatFrasa, kalimatSaldoTalangan, labelHariTarikan, labelTanggalRelatif, maskRp, SOHIBUL_KOSONG } from '../lib/utils';
@@ -332,11 +332,6 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
   // → dipindah ke SLATE sejuk yang sadar-kanvas: teks & dot dinaikkan agar tegas.
   // Entrance hero (count-up, sheen sweep, draw-on sparkline) hanya pada
   // kunjungan pertama sesi — balik ke Beranda via tab/back tak mengulanginya.
-  const firstHero = useFirstPlay('beranda-hero');
-  const animatedKasHadiran = useCountUp(kasHadiran, 1000, firstHero);
-  const animatedSaldo = useCountUp(saldo, 1000, firstHero);
-  const animatedTalangan = useCountUp(talangan, 1000, firstHero);
-  const animatedSetor = useCountUp(setorKasRT, 1000, firstHero);
   const hidden = useHideAmount();
 
   /* Cari + filter + urutkan DIBUANG dari Beranda (24 Agu 2026).
@@ -702,7 +697,6 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         onNavigate={onNavigate}
         onOpenKartu={onOpenKartu}
         namaKartu={namaKartu}
-        heroSweep={firstHero}
         heroSlide={
           <>
             {/* Baris atas: eyebrow + aksi (sembunyikan nominal, muat ulang).
@@ -777,8 +771,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 <span className="saldo-utama font-display font-bold leading-none tracking-tighter tabular-nums text-ink">
                   <NominalHero>
                     {hidden
-                      ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
-                      : <Odometer value={animatedSaldo} />}
+                      ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 7)
+                      : <Odometer value={saldo} />}
                   </NominalHero>
                 </span>
                 {saldo < 0 && (
@@ -831,9 +825,9 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                    perubahan di sini tidak merembet ke sana. */
                 className="pt-2"
                 items={[
-                  { icon: Wallet, label: 'Terkumpul', value: maskRp(`Rp${Math.abs(animatedKasHadiran).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('kas'), onClick: () => onNavigate('kas') },
-                  { icon: ArrowLeftRight, label: 'Talangan', value: maskRp(`Rp${Math.abs(animatedTalangan).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('talangan'), onClick: () => onNavigate('talangan') },
-                  { icon: ArrowUpRight, label: 'Setor Kas RT', value: maskRp(`Rp${Math.abs(animatedSetor).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('kas-rt'), onClick: () => onNavigate('kas-rt') },
+                  { icon: Wallet, label: 'Terkumpul', value: maskRp(`Rp${Math.abs(kasHadiran).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('kas'), onClick: () => onNavigate('kas') },
+                  { icon: ArrowLeftRight, label: 'Talangan', value: maskRp(`Rp${Math.abs(talangan).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('talangan'), onClick: () => onNavigate('talangan') },
+                  { icon: ArrowUpRight, label: 'Setor Kas RT', value: maskRp(`Rp${Math.abs(setorKasRT).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('kas-rt'), onClick: () => onNavigate('kas-rt') },
                 ]}
               />
             )}

@@ -367,57 +367,6 @@ export function useExitAnim(open: boolean, ms = 120): boolean {
 }
 
 /**
- * Menganimasikan angka menuju `target`.
- * - Mount pertama: menghitung naik dari 0.
- * - Perubahan berikutnya (mis. setelah refresh): menganimasikan dari nilai
- *   sebelumnya, bukan reset ke 0 — terasa halus, bukan menyentak.
- * - Menghormati `prefers-reduced-motion` (langsung ke nilai akhir).
- * - `animate=false` → langsung ke nilai akhir tanpa hitung-naik (mis. saat
- *   remount Beranda agar count-up tak mengulang tiap kunjungan).
- */
-export function useCountUp(target: number, duration = 1000, animate = true): number {
-  const [current, setCurrent] = useState(animate ? 0 : target);
-  const fromRef = useRef(animate ? 0 : target);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const prefersReduced =
-      !animate ||
-      (typeof window !== 'undefined' &&
-        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-
-    if (prefersReduced) {
-      fromRef.current = target;
-      setCurrent(target);
-      return;
-    }
-
-    const from = fromRef.current;
-    const delta = target - from;
-    if (delta === 0) return;
-
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
-      setCurrent(Math.round(from + delta * eased));
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        fromRef.current = target;
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [target, duration, animate]);
-
-  return current;
-}
-
-/**
  * Subjudul "Per <tanggal>" untuk halaman ber-SALDO — beserta penjaganya.
  *
  * Dua hal yang dulu salah, dan yang kedua jauh lebih serius.

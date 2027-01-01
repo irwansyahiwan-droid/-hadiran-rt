@@ -219,8 +219,8 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
   );
 }
 
-/** Satu easing untuk semua transisi kartu/sheen/indikator → tak drift antar-tempat. */
-const EASE = 'cubic-bezier(.32,.72,0,1)';
+/** Satu easing untuk transisi kartu serta indikator → tak drift antar-tempat. */
+const EASE = 'var(--ease-nav)';
 /** SATU durasi juga: dulu kartu 0,62 · pudar 0,45 · isi 0,42 — tak pernah tiba bersama. */
 const DUR = 'var(--dur-lapisan)';
 /** Drop-shadow gelap halus untuk teks putih di atas gradient/foto — jaga kontras AA tanpa glow berwarna. */
@@ -280,7 +280,7 @@ function AppPhone() {
   return (
     <div
       aria-hidden
-      className="banner-art-float absolute right-[-6px] top-[20px] h-[196px] w-[96px] rotate-[6deg] rounded-[26px] bg-gray-950 p-[3px]"
+      className="absolute right-[-6px] top-[20px] h-[196px] w-[96px] rotate-[6deg] rounded-[26px] bg-gray-950 p-[3px]"
       style={{ boxShadow: 'inset 0 0 0 1px rgb(var(--white) / .24), 0 26px 44px -16px rgb(var(--black) / .72)' }}
     >
       <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-black">
@@ -416,7 +416,6 @@ interface Props {
    *  bingkai kartu + dekorasi kaca. */
   heroSlide?: React.ReactNode;
   /** Sapuan sheen sekali-muat pada kartu saldo (kunjungan pertama sesi). */
-  heroSweep?: boolean;
   /** Membuka lapisan Kartu Warga (slide Kartu Warga). */
   onOpenKartu?: () => void;
   /** Nama warga yang diingat HP ini (`lib/kartuIngat`) → slide menyapanya. */
@@ -470,13 +469,18 @@ const PROMOS: PromoSlide[] = [
  *  deretannya ringkas, kembali ke 9px di atas 3 slide. */
 const padIndikator = (count: number) => (count <= 3 ? 19 : 9);
 
-export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpenKartu, namaKartu }: Props) {
+export default function BannerCarousel({ onNavigate, heroSlide, onOpenKartu, namaKartu }: Props) {
   const promos = PROMOS;
   const hasHero = heroSlide != null;
   const count = promos.length + (hasHero ? 1 : 0);
-  const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(motion.matches);
+    motion.addEventListener?.('change', update);
+    update();
+    return () => motion.removeEventListener?.('change', update);
+  }, []);
 
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
@@ -718,7 +722,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                 if (movedRef.current) { movedRef.current = false; return; }
                 if (!active) goTo(i);
               }}
-              className={`${isSaldo ? 'relative saldo-card flex flex-col' : 'absolute text-white'} left-1/2 overflow-hidden${isSaldo && heroSweep ? ' sheen-sweep' : ''}`}
+              className={`${isSaldo ? 'relative saldo-card flex flex-col' : 'absolute text-white'} left-1/2 overflow-hidden`}
               style={{
                 top: TOP, width: cardW, minHeight: cardH, height: isSaldo ? 'auto' : cardH, marginLeft: -cardW / 2,
                 /* --hero-radius (24px), BUKAN 30 tulis-tangan: hero saldo di
@@ -729,8 +733,8 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
                 borderRadius: 'var(--hero-radius)', padding: isSaldo ? '12px 20px 16px' : '20px', boxSizing: 'border-box', background: grad,
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
-                opacity, zIndex: z, willChange: 'transform, opacity',
-                transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,
+                opacity, zIndex: z,
+                transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}`,
                 boxShadow: active
                   ? 'var(--slide-shadow)'
                   : '0 10px 24px -18px rgb(var(--black) / .32)',

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { AlertTriangle, ArrowLeftRight, CheckCircle2, ChevronDown, RefreshCw, RotateCcw, Search, Trash2, MessageCircle, Eye, EyeOff } from 'lucide-react';
 import ClearButton from '../components/ClearButton';
-import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useKembaliDariLatar, usePerTanggal } from '../lib/hooks';
+import { useHideAmount, toggleHideAmount, useKembaliDariLatar, usePerTanggal } from '../lib/hooks';
 import { supabase } from '../lib/supabase';
 import { bacaSemuaRes } from '../lib/bacaSemua';
 import { getPageCache, setPageCache } from '../lib/pageCache';
@@ -327,7 +327,6 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   const totalBelumLunas = list.filter(t => !t.status_lunas).reduce((s, t) => s + t.nominal, 0);
   const countBelum = list.filter(t => !t.status_lunas).length;
   const countLunas = list.filter(t => t.status_lunas).length;
-  const animatedTotal = useCountUp(totalBelumLunas, 1000, useFirstPlay('Talangan-hero'));
   const hidden = useHideAmount();
 
   // Kirim pengingat talangan ke warga via WhatsApp (semua tunggakan belum lunas)
@@ -621,7 +620,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           label="Total Talangan Belum Lunas"
           minHeight={HERO_MIN_H}
           measure={`Rp${totalBelumLunas.toLocaleString('id-ID')}`}
-          amount={maskRp(`Rp${animatedTotal.toLocaleString('id-ID')}`, hidden, 7)}
+          amount={maskRp(`Rp${totalBelumLunas.toLocaleString('id-ID')}`, hidden, 7)}
           actions={
             <HeroAction
               icon={hidden ? EyeOff : Eye}

@@ -4,7 +4,7 @@ import { haptic } from '../lib/utils';
 const DISMISS = 100;     // jarak tarik (px) ambang tutup
 const VELOCITY = 0.5;    // px/ms — flick cepat langsung tutup walau jarak pendek
 const DAMP = 0.2;        // resistansi saat menarik ke ATAS (overscroll)
-const EXIT_MS = 300;     // ≈ transisi transform 0.32s — unmount SETELAH panel selesai meluncur
+const LUNCUR_MS = 220;   // Durasi transform dan waktu unmount harus sama.
 
 /**
  * Drag-to-dismiss bottom sheet — terasa native (ala iOS/Vaul).
@@ -51,6 +51,8 @@ export function useDragDismiss(onClose: () => void, opts?: {
     if (dismissingRef.current) return;
     // Reduced-motion: transisi global sudah 0.001ms → tutup langsung tanpa delay.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      offsetRef.current = 0;
+      setOffset(0);
       onCloseRef.current();
       return;
     }
@@ -65,7 +67,7 @@ export function useDragDismiss(onClose: () => void, opts?: {
       setDismissing(false);
       offsetRef.current = 0;
       setOffset(0);
-    }, EXIT_MS);
+    }, LUNCUR_MS);
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -120,7 +122,7 @@ export function useDragDismiss(onClose: () => void, opts?: {
 
   const style: React.CSSProperties = {
     transform: offset > 0 ? `translateY(${offset}px)` : undefined,
-    transition: dragging ? 'none' : 'transform 0.32s var(--ease-out-expo)',
+    transition: dragging ? 'none' : `transform ${LUNCUR_MS}ms var(--ease-nav)`,
     // Saat meluncur keluar: panel "mati rasa" — tap susulan tak nyangkut.
     pointerEvents: dismissing ? 'none' : undefined,
   };

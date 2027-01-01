@@ -11,7 +11,7 @@ import { useDialog } from '../hooks/useDialog';
 import { useJagaIsian } from '../hooks/useJagaIsian';
 import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from '../components/GalatKolom';
-import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
+import { useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
 import AvatarPeci from '../components/AvatarPeci';
 import BarisTarikanLunas from '../components/BarisTarikanLunas';
 import LabelKelompok from '../components/LabelKelompok';
@@ -321,7 +321,6 @@ export default function KasHadiranPage() {
   const totalSetor = transaksi.filter(t => t.tipe === 'setor_kas_rt').reduce((s, t) => s + t.nominal, 0);
   const totalKasTerkumpul = tarikanSelesai.reduce((s, t) => s + (t.total_terkumpul ?? 0), 0);
   const saldo = hitungSaldoHadiran(totalKasTerkumpul, totalTalanganBelum, totalSetor);
-  const animatedSaldo = useCountUp(saldo, 1000, useFirstPlay('KasHadiran-hero'));
   /* Aksi BERAT (chunk diunduh saat diketuk + berkas dirender di main thread).
      Satu instans per TOMBOL, bukan satu untuk halaman: latch-nya per instans,
      jadi menyatukannya membuat "Bagikan" ikut terkunci saat PDF disiapkan. */
@@ -856,8 +855,8 @@ export default function KasHadiranPage() {
           className={HERO_H_CLS}
           measure={`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`}
           amount={hidden
-            ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
-            : <Odometer value={animatedSaldo} />}
+            ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 7)
+            : <Odometer value={saldo} />}
           /* Saldo minus disengaja (talangan ditutup penuh dari kas). Nominal TETAP
              putih premium; negatif ditandai chip KATA "Defisit" — rona salmon
              (text-rose-200) dulu = sinyal lemah utk mata yg sulit bedakan warna. */
