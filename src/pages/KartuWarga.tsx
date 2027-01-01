@@ -260,7 +260,7 @@ export default function KartuWarga({ open, onClose }: Props) {
    kerangka kartu 224px lawan isi 557px. Varian kartu yang ditiru = TANPA
    talangan (bentuk paling umum); kartu bertalangan memang lebih tinggi. */
 const bar = 'inline-block align-middle rounded-lg skeleton';
-const KARTU = 'rounded-3xl bg-white dark:bg-gray-900 border border-line dark:border-gray-800/60 lift';
+const KARTU = 'rounded-3xl bg-surface border border-line lift';
 const LEBAR_NAMA = ['w-2/5', 'w-1/2', 'w-1/3', 'w-3/5', 'w-2/5', 'w-1/2', 'w-1/3', 'w-2/5'];
 
 /** Kepala kerangka = hero yang sama, nama & rumah jadi batang; teks statis
@@ -738,7 +738,7 @@ function PilihNama({
         {search && <ClearButton onClick={() => setSearch('')} />}
       </div>
 
-      <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+      <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
         {!warga ? (
           <ul aria-hidden="true" className="list-inset [--di-l:4.25rem] [--di-r:1rem]">
             {LEBAR_NAMA.map((w, i) => (

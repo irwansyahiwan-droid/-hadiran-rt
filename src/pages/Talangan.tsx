@@ -635,7 +635,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           ]}
         />
       ) : (
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 text-center">
+        <div className="bg-surface rounded-3xl border border-line lift p-5 text-center">
           <CheckCircle2 className="w-10 h-10 text-pos dark:text-pos-dark mx-auto mb-2" />
           <p className="text-body font-semibold text-ink-sub dark:text-gray-300">Semua Talangan Lunas</p>
           <p className="text-caption text-ink-faint dark:text-gray-400">{countLunas} talangan tercatat</p>
@@ -714,7 +714,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           <div className="mb-3 text-subtitle">
             <span className="inline-block h-4 w-44 align-middle rounded-lg skeleton" />
           </div>
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset [--di-l:4rem] [--di-r:1rem]">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden list-inset [--di-l:4rem] [--di-r:1rem]">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-4">
                 <div className="w-9 h-9 rounded-xl skeleton shrink-0" />
@@ -743,7 +743,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                 <AlertTriangle className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0" />
                 Tunggakan Berganda
               </SectionTitle>
-              <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
+              <div className="bg-surface rounded-3xl border border-line lift overflow-hidden list-inset">
                 {berganda.map((g) => renderGroup(g))}
               </div>
             </div>
@@ -753,7 +753,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           {showBelum && single.length > 0 && (
             <div>
               <SectionTitle className="mt-6" count={single.length}>Daftar Talangan</SectionTitle>
-              <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
+              <div className="bg-surface rounded-3xl border border-line lift overflow-hidden list-inset">
                 {single.map((g) => renderGroup(g))}
               </div>
             </div>
@@ -763,7 +763,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
           {showLunas && lunas.length > 0 && (
             <div>
               <SectionTitle className="mt-6" tone="muted" count={lunas.length}>Sudah Lunas</SectionTitle>
-              <div ref={lunasRef} className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden list-inset">
+              <div ref={lunasRef} className="bg-surface rounded-3xl border border-line lift overflow-hidden list-inset">
                 {lunasTampil.map((g) => renderGroup(g, true))}
                 {lunasDilipat && (
                   <button

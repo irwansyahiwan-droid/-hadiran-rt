@@ -122,7 +122,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
       <div
         ref={dlg.panelRef}
         {...dlg.panelProps}
-        className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet space-y-4 max-h-[90dvh] overflow-y-auto"
+        className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet space-y-4 max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         style={drag.style}
       >
@@ -786,7 +786,7 @@ export default function KasRTPage() {
             Skeletonnya meniru markup SmartInsight (px-5 py-4, tile 36px, dua
             baris caption) supaya tingginya ikut kalau anatominya berubah. */}
         {loading && (
-          <div aria-hidden="true" className="flex items-center gap-3 rounded-3xl border border-line dark:border-gray-800/60 bg-white dark:bg-gray-900 lift px-5 py-4">
+          <div aria-hidden="true" className="flex items-center gap-3 rounded-3xl border border-line bg-surface lift px-5 py-4">
             <div className="skeleton w-9 h-9 rounded-xl shrink-0" />
             {/* Dua baris berkotak-baris SAMA dgn SmartInsight (bukan bar 15px yang
                 kalah tinggi dari tile 36px): baris pertama teks contoh `invisible`
@@ -823,7 +823,7 @@ export default function KasRTPage() {
             jadi ikut lebar layar, font, dan setelan jarak teks. */}
         {loading && (
           <div className="space-y-4" aria-hidden="true">
-            <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+            <div className="bg-surface rounded-3xl border border-line lift p-5">
               <p className={`${TEKS_KERANGKA} text-body font-bold mb-2`}><TeksKerangka teks="Tren Saldo" bar="h-4 w-24" /></p>
               {/* 84px = tinggi default AreaTrend */}
               <div className="skeleton rounded-xl" style={{ height: 84 }} />
@@ -833,7 +833,7 @@ export default function KasRTPage() {
                 <span className={TEKS_KERANGKA}><TeksKerangka teks={<><span className="block">Okt 2026</span>Rp16.352.000</>} /></span>
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+            <div className="bg-surface rounded-3xl border border-line lift p-5">
               <div className="mb-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className={`${TEKS_KERANGKA} text-body font-bold`}><TeksKerangka teks="Masuk vs Keluar" bar="h-4 w-28" /></p>
@@ -857,7 +857,7 @@ export default function KasRTPage() {
         {/* Grafik tren saldo & masuk/keluar per bulan (periode 3/6/12) */}
         {!loading && list.length > 1 && (
           <div className="space-y-4">
-            <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+            <div className="bg-surface rounded-3xl border border-line lift p-5">
               <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-2">Tren Saldo</h2>
               <AreaTrend points={saldoSeries} />
               {/* Kaki grafik — sebelumnya kartu ini cuma garis: tanpa sumbu, tanpa
@@ -881,7 +881,7 @@ export default function KasRTPage() {
               </div>
             </div>
             {monthly.length > 0 && (
-              <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+              <div className="bg-surface rounded-3xl border border-line lift p-5">
                 {/* Legenda menerangkan judulnya, jadi ia duduk di baris judul; chip
                     periode di barisnya sendiri (27 Des 2026). Dulu chip melipat di
                     390px dan legenda terjepit di antara chip & batang.
@@ -935,7 +935,7 @@ export default function KasRTPage() {
             bisa BERTAMBAH. Terukur @390px 274px lawan 440px isinya sebelum ini
             (3 baris tetap per sisi, label 2 baris tak terwakili). */}
         {loading && (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5" aria-hidden="true">
+          <div className="bg-surface rounded-3xl border border-line lift p-5" aria-hidden="true">
             <p className={`${TEKS_KERANGKA} text-body font-bold mb-3`}><TeksKerangka teks="Rekap per Kategori" bar="h-4 w-36" /></p>
             <div className="space-y-3">
               {[REKAP_KERANGKA.masuk, REKAP_KERANGKA.keluar].map((opsi, k) => (
@@ -964,7 +964,7 @@ export default function KasRTPage() {
 
         {/* Rekap per kategori — untuk pertanggungjawaban */}
         {!loading && list.length > 0 && (
-          <div className="rekap-kas-rt bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+          <div className="rekap-kas-rt bg-surface rounded-3xl border border-line lift p-5">
             <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-3">Rekap per Kategori</h2>
             <div className="space-y-3">
               {/* Penerimaan */}
@@ -1063,7 +1063,7 @@ export default function KasRTPage() {
                 <span className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang" />
               </div>
             </div>
-            <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+            <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className={`mutasi-rt grid items-start gap-x-2 gap-y-1 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:0.75rem]${i < 4 ? ' divide-inset' : ''}`}>
                   <div className="w-9 h-9 rounded-xl skeleton shrink-0" />
@@ -1139,7 +1139,7 @@ export default function KasRTPage() {
               action={{ label: 'Reset filter', icon: RotateCcw, onClick: () => { setFilter('semua'); setSearch(''); } }}
             />
           ) : (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
             {displayList.map((k, idx) => {
               const isMasuk = k.tipe === 'masuk';
               const isLast  = idx === displayList.length - 1;
@@ -1223,7 +1223,7 @@ export default function KasRTPage() {
           <div
             ref={rowDlg.panelRef}
             {...rowDlg.panelProps}
-            className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet"
+            className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet"
             onClick={(e) => e.stopPropagation()}
             style={rowDrag.style}
           >

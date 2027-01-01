@@ -344,7 +344,7 @@ export default function JadwalWargaPage() {
           <p className="text-caption"><span className="skeleton inline-block h-2.5 w-56 align-middle rounded-full" /></p>
         </div>
         {/* StatRow 4 kolom — cermin markup StatRow (tight: px-3 py-4) */}
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift px-3 py-4">
+        <div className="bg-surface rounded-3xl border border-line lift px-3 py-4">
           {/* h-7 = 28px, setara tinggi baris judul; h-[15px] = text-caption leading-tight
               → tinggi total sama persis dgn StatRow asli (79px), tanpa drift. */}
           <div className="grid grid-cols-4 divide-x divide-line dark:divide-gray-800">
@@ -373,7 +373,7 @@ export default function JadwalWargaPage() {
           {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton min-h-[44px] w-[4.5rem] rounded-full" />)}
         </div>
         {/* List */}
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className={`flex items-center gap-3 p-3 [--di-l:3.75rem] [--di-r:0.75rem] ${i < 4 ? 'divide-inset' : ''}`}>
               <div className="skeleton w-9 h-9 rounded-xl shrink-0" />
@@ -533,7 +533,7 @@ export default function JadwalWargaPage() {
           </div>
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           <EmptyState
             icon={CalendarDays}
             title="Belum ada tarikan selesai"
@@ -672,7 +672,7 @@ export default function JadwalWargaPage() {
           )}
 
           {/* Warga list */}
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
             {filteredWarga.length === 0 ? (
               /* Kosong karena TAK ADA DATA ≠ kosong karena pencarian. Dulu layar
                  ini selalu bilang "tak ada hasil · coba kata kunci lain" +
@@ -784,7 +784,7 @@ export default function JadwalWargaPage() {
             {kelompokJadwal(allTarikan).map((kelompok) => (
             <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
             <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
-            <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+            <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
               {kelompokBulan(kelompok.isi).map((bulan, bi) => (
               <div key={bulan.kunci}>
               <KepalaBulan label={bulan.label} pertama={bi === 0} />

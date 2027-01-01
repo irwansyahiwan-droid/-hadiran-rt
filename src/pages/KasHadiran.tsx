@@ -94,7 +94,7 @@ function SetorModal({ saldoHadiran, tarikanList, onSave, onClose }: SetorModalPr
     <>
     <div className="fixed inset-0 z-overlay flex items-end" onClick={jaga.mintaTutup}>
       <div className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} />
-      <div ref={dlg.panelRef} {...dlg.panelProps} className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet space-y-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()} style={drag.style}>
+      <div ref={dlg.panelRef} {...dlg.panelProps} className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet space-y-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()} style={drag.style}>
         <div className="-mt-2 mb-1 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
@@ -623,7 +623,7 @@ export default function KasHadiranPage() {
     return (
       <div
         key={t.id}
-        className="rise lift bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 overflow-hidden"
+        className="rise lift bg-surface rounded-3xl border border-line overflow-hidden"
       >
 
         {/* ── Timeline mini-header ─────────────────────── */}
@@ -904,7 +904,7 @@ export default function KasHadiranPage() {
         <CrossFade
           loading={loading}
           skeleton={
-            <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+            <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-surface rounded-3xl border border-line lift p-5">
               {/* Anatomi dicermin baris per baris: judul + pil hitungan, tiga
                   baris ikon+label|nominal, lalu panel Total Bersih. Bar sengaja
                   lebih tipis dari huruf, jadi tiap blok dipatok tingginya —
@@ -935,7 +935,7 @@ export default function KasHadiranPage() {
             </div>
           }
         >
-        <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 overflow-hidden">
+        <div style={{ minHeight: ALUR_MIN_H }} className="alur-kas bg-surface rounded-3xl border border-line lift p-5 overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <p className="inline-flex items-center gap-1 text-body font-bold text-ink dark:text-gray-100">
               Alur Kas Hadiran
@@ -1164,7 +1164,7 @@ export default function KasHadiranPage() {
           <div
             ref={aksiDlg.panelRef}
             {...aksiDlg.panelProps}
-            className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet"
+            className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet"
             onClick={(e) => e.stopPropagation()}
             style={aksiDrag.style}
           >
@@ -1239,7 +1239,7 @@ export default function KasHadiranPage() {
           <div
             ref={detailDlg.panelRef}
             {...detailDlg.panelProps}
-            className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl flex flex-col max-h-[82dvh]"
+            className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl flex flex-col max-h-[82dvh]"
             onClick={(e) => e.stopPropagation()}
             style={detailDrag.style}
           >

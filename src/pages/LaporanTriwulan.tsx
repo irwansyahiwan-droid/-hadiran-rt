@@ -171,7 +171,7 @@ function LedgerKerangka({ atas, bawah }: { atas: number; bawah: number }) {
 
 function TriwulanKerangka() {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 space-y-3">
+    <div className="bg-surface rounded-3xl border border-line lift p-5 space-y-3">
       <div>
         <p className="text-body"><span className={`${bar} h-4 w-36`} /></p>
         <p className="text-caption mt-0.5"><span className={`${bar} h-3 w-24`} /></p>
@@ -394,11 +394,11 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
             {[0, 1].map((i) => <TriwulanKerangka key={i} />)}
           </div>
         ) : error ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <ErrorState onRetry={() => { setLoading(true); load(); }} retrying={loading} />
           </div>
         ) : rows.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <EmptyState
               icon={FileText}
               title={KOSONG[0]}
@@ -409,7 +409,7 @@ export default function LaporanTriwulan({ open, onClose }: Props) {
           rows.map((r, idx) => (
             <div
               key={r.key}
-              className="rise bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5 space-y-3"
+              className="rise bg-surface rounded-3xl border border-line lift p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

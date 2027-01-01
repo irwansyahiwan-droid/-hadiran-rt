@@ -86,7 +86,7 @@ export default function BackupRestore({ open, onClose }: Props) {
 
       <main className="max-w-lg mx-auto px-4 py-4 space-y-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 2rem)' }}>
         {/* Backup */}
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+        <div className="bg-surface rounded-3xl border border-line lift p-5">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
               <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -115,7 +115,7 @@ export default function BackupRestore({ open, onClose }: Props) {
         </div>
 
         {/* Restore */}
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-rose-200/70 dark:border-rose-900/40 lift p-5">
+        <div className="bg-surface rounded-3xl border border-rose-200/70 dark:border-rose-900/40 lift p-5">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-900/25 flex items-center justify-center shrink-0">
               <Upload className="w-4 h-4 text-neg dark:text-rose-400" />

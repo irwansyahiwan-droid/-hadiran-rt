@@ -142,7 +142,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
       <div
         ref={dlg.panelRef}
         {...dlg.panelProps}
-        className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto"
+        className="sheet-panel relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto"
         style={drag.style}
       >
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
@@ -447,7 +447,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
           // saat skeleton → konten. Sebelumnya: 6 kartu rounded-2xl terpisah
           // (space-y-2) yang menyatu jadi satu kartu saat data datang — melanggar
           // standar anti-jump app (lihat BannerSkeleton di Beranda).
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
             {[...Array(8)].map((_, i) => (
               <div key={i} className={`flex items-center gap-3 px-4 py-3 [--di-l:4.25rem] [--di-r:1rem] ${i < 7 ? 'divide-inset' : ''}`}>
                 <div className="w-10 h-10 rounded-xl skeleton shrink-0" />
@@ -459,11 +459,11 @@ export default function KelolaAnggota({ open, onClose }: Props) {
             ))}
           </div>
         ) : error ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <ErrorState onRetry={() => load()} retrying={loading} />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <EmptyState
               icon={Users}
               title={kosongJudul}
@@ -474,7 +474,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
             />
           </div>
         ) : (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
             {filtered.map((w, idx) => (
               <button
                 key={w.id}

@@ -342,7 +342,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
         </div>
         <div className="skeleton h-[3.125rem] rounded-xl" />
         {/* Warga list */}
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <div key={i} className={`flex items-center gap-3 p-3 [--di-l:3.5rem] [--di-r:0.75rem] ${i < 5 ? 'divide-inset' : ''}`}>
               <div className="skeleton w-8 h-8 rounded-xl shrink-0" />
@@ -480,7 +480,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
       />
 
       {/* Warga list */}
-      <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+      <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
         {/* Sohibul Bait — baris TERKUNCI di paling atas: penerima, tidak bayar,
             tidak bisa di-tap (hadir/titip/tidak hadir) & di luar hitungan talangan. */}
         {sohibulWarga && (
@@ -721,7 +721,7 @@ function ResultCard({ result, onDismiss }: { result: AbsensiResult; onDismiss: (
 
   return (
     <div className={`transition duration-masuk ${visible ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`}>
-      <div className="rounded-3xl bg-white dark:bg-gray-900 border border-line dark:border-gray-800/60 lift overflow-hidden">
+      <div className="rounded-3xl bg-surface border border-line lift overflow-hidden">
         {/* Header — badge sukses + judul + tutup */}
         <div className="flex items-center gap-3 px-4 pt-4 pb-3">
           {/* Resep jejak Kartu Saya — dulu `bg-emerald-500` + putih 2,54:1. */}
@@ -913,7 +913,7 @@ function EditTarikanModal({ tarikan, tarikanList, wargaList, onClose, onSaved }:
     <>
     <div className="fixed inset-0 z-overlay flex items-end justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
-      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
+      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
@@ -1045,7 +1045,7 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
     <>
     <div className="fixed inset-0 z-overlay flex items-end justify-center">
       <div aria-hidden="true" className={`sheet-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm ${drag.dismissing ? 'sheet-backdrop-out' : ''}`} onClick={jaga.mintaTutup} />
-      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
+      <div ref={dlg.panelRef} {...dlg.panelProps} style={drag.style} className="sheet-panel relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet float max-h-[90dvh] overflow-y-auto">
         <div className="-mt-2 mb-4 py-2 flex justify-center touch-none cursor-grab active:cursor-grabbing" {...drag.handlers}>
           <div className="w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
         </div>
@@ -1412,7 +1412,7 @@ export default function JadwalPage() {
         {/* Baris label kelompok ("Terjadwal") ikut dicadangkan — kotaknya lahir
             dari tangga huruf yang sama, jadi kartu tak turun saat data datang. */}
         <p className="text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-20 align-middle rounded-full skeleton" /></p>
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           {/* Kepala bulan */}
           <p className="px-4 pt-5 pb-1 text-micro" aria-hidden="true"><span className="inline-block h-2.5 w-24 align-middle rounded-full skeleton" /></p>
           {[...Array(5)].map((_, i) => (
@@ -1446,7 +1446,7 @@ export default function JadwalPage() {
         {kelompokJadwal(tarikanList).map((kelompok) => (
         <section key={kelompok.id} aria-labelledby={`jadwal-${kelompok.id}`} className="space-y-2">
         <LabelKelompok id={`jadwal-${kelompok.id}`}>{kelompok.label}</LabelKelompok>
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           {kelompokBulan(kelompok.isi).map((bulan, bi) => (
           <div key={bulan.kunci}>
           <KepalaBulan label={bulan.label} pertama={bi === 0} />
@@ -1638,7 +1638,7 @@ export default function JadwalPage() {
           <div
             ref={rowDlg.panelRef}
             {...rowDlg.panelProps}
-            className="sheet-panel float relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet"
+            className="sheet-panel float relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet"
             onClick={(e) => e.stopPropagation()}
             style={rowDrag.style}
           >

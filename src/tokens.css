@@ -7,21 +7,21 @@
   --slate-100: 246 248 252;
   --slate-200: 225 232 242;
   --slate-300: 202 214 231;
-  --slate-400: 199 211 226;
+  --slate-400: 203 215 225;
   --slate-500: 99 116 138;
-  --slate-600: 61 78 94;
-  --slate-700: 53 76 104;
-  --slate-800: 32 55 83;
-  --slate-900: 20 37 61;
+  --slate-600: 55 75 85;
+  --slate-700: 53 77 94;
+  --slate-800: 31 54 69;
+  --slate-900: 22 39 56;
   --slate-950: 11 23 42;
 
-  --canvas: 234 237 236;
-  --surface: var(--white);
-  --raised: 237 241 246;
+  --canvas: 230 235 230;
+  --surface: 255 254 250;
+  --raised: 239 243 239;
   --ink: 15 32 47;
   --secondary: var(--slate-600);
-  --line: 204 213 215;
-  --control: 99 116 133;
+  --line: 194 205 198;
+  --control: 88 108 103;
   --action: 0 96 83;
   --aqua: 130 227 206;
   --mint: 221 242 235;
@@ -42,7 +42,7 @@
   --hero-green-top: 13 86 72;
   --hero-green-bottom: 7 63 53;
   --hero-green-edge: 10 71 60;
-  --hero-green-separator: 74 124 111;
+  --hero-green-separator: 82 132 117;
   --hero-green-foreground: 249 253 251;
   --hero-green-muted: 209 231 222;
   --hero-green-accent: 157 237 211;
@@ -78,7 +78,7 @@
   --hero-green-top: 23 73 63;
   --hero-green-bottom: 14 52 46;
   --hero-green-edge: 66 114 102;
-  --hero-green-separator: 65 110 98;
+  --hero-green-separator: 74 120 106;
   --hero-green-raised: 32 91 77;
   --gold-ink: var(--gold-edge);
 }

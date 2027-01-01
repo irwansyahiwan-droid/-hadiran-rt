@@ -286,7 +286,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
             {[2, 3].map((n, g) => (
               <div key={g} className="space-y-2">
                 <p className="text-micro pt-1"><span className="inline-block h-2.5 w-24 align-middle rounded-full skeleton" /></p>
-                <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+                <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
                   {Array.from({ length: n }).map((_, i) => (
                     <div key={i} className={`flex items-start gap-3 px-4 py-4 [--di-l:4.25rem] [--di-r:1rem] ${i < n - 1 ? 'divide-inset' : ''}`}>
                       <div className="w-10 h-10 rounded-xl skeleton shrink-0 mt-0.5" />
@@ -305,11 +305,11 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
             ))}
           </div>
         ) : error ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <ErrorState onRetry={() => { setLoading(true); load(); }} retrying={loading} />
           </div>
         ) : grouped.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift">
+          <div className="bg-surface rounded-3xl border border-line lift">
             <EmptyState
               icon={History}
               title={kosongJudul}
@@ -323,7 +323,7 @@ export default function RiwayatAktivitas({ open, onClose }: Props) {
           grouped.map((grp) => (
             <div key={grp.hari} className="space-y-2">
               <p className="text-micro font-semibold uppercase tracking-wider text-ink-faint dark:text-gray-400 pt-1">{grp.hari}</p>
-              <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+              <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
                 {grp.items.map((row, idx) => {
                   const v = formatAktivitas(row, kamus ?? undefined);
                   const Icon = iconFor(row);

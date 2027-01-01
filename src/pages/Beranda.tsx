@@ -666,7 +666,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             <div className="h-5 w-40 skeleton rounded-lg" />
             <div className="h-4 w-24 skeleton rounded-lg" />
           </div>
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+          <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
             {[...Array(4)].map((_, i) => (
               <div key={i} className={`flex items-center gap-3 px-4 py-4 ${i < 3 ? 'divide-inset' : ''}`}>
                 <div className="w-10 h-10 rounded-xl skeleton shrink-0" />
@@ -992,7 +992,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               tepat di bawahnya dan oleh tombol "Lihat semua" di sampingnya. */}
           Transaksi
         </SectionTitle>
-        <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
+        <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">
           {trxItems.length === 0 ? (
             <EmptyState icon={Receipt} title="Belum ada transaksi" subtitle="Setoran & pelunasan talangan akan muncul di sini." />
           ) : (
@@ -1025,7 +1025,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         <div
           ref={trxDlg.panelRef}
           {...trxDlg.panelProps}
-          className="sheet-panel relative w-full max-w-lg mx-auto bg-white dark:bg-gray-900 rounded-t-3xl p-5 pb-sheet float"
+          className="sheet-panel relative w-full max-w-lg mx-auto bg-surface rounded-t-3xl p-5 pb-sheet float"
           onClick={e => e.stopPropagation()}
           style={trxDrag.style}
           {...trxDrag.handlers}

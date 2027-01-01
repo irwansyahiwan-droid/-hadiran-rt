@@ -1,8 +1,8 @@
 /* Komponen bersama. Kelas ini juga dipakai pada kerangka saat memuat. */
 /* Bayangan pendek menandai batas bawah kartu pada kanvas terang. */
 :root {
-  --shadow-card: 0 1px 2px rgb(var(--shadow-ink) / .05),
-                 0 6px 14px -8px rgb(var(--shadow-ink) / .13);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-ink) / .04),
+                 0 5px 12px -9px rgb(var(--shadow-ink) / .14);
 }
 .dark { --shadow-card: 0 4px 12px rgb(var(--shadow-ink) / .045); }
 :root, .dark {
@@ -17,7 +17,7 @@
   padding: 0;
 }
 .nav-dock, .dark .nav-dock {
-  box-shadow: 0 -1px rgb(var(--line)), 0 -8px 16px rgb(var(--shadow-ink) / .04);
+  box-shadow: 0 -1px rgb(var(--line)), 0 -4px 12px rgb(var(--shadow-ink) / .035);
 }
 /* Ikon tetap utuh pada slot lima tab saat ukuran teks naik. */
 .nav-dock button { min-width: 0; padding-block: 8px; }
@@ -60,8 +60,8 @@
 .saldo-card :is(.label-saldo, .text-overline) {
   font-size: .8125rem;
   line-height: 1.4;
-  letter-spacing: .065em;
-  font-weight: 650;
+  letter-spacing: .055em;
+  font-weight: 625;
 }
 .saldo-card .hero-kepala button:hover,
 .saldo-card .hero-kepala button:active { background-color: rgb(var(--raised)); }
@@ -131,7 +131,12 @@
 }
 
 /* Beranda: kartu pertama menentukan tinggi minimum tanpa memotong angka. */
-.beranda > h1:first-child { margin-block: -4px 0; font-size: 1.375rem; letter-spacing: -.023em; }
+.beranda > h1:first-child {
+  margin-block: -4px 0;
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -.023em;
+}
 .beranda .carousel-lebar {
   --slide-kartu: linear-gradient(145deg, rgb(var(--hero-green-top)), rgb(var(--hero-green-bottom)));
   margin-top: -4px;
@@ -147,8 +152,9 @@
 }
 .saldo-card [role="text"] > span { display: inline-flex; align-items: flex-end; }
 .saldo-card .awalan-nominal {
+  color: rgb(var(--secondary));
   font-size: .67em;
-  margin-right: 4px;
+  margin-right: 3px;
   margin-bottom: .08em;
 }
 .saldo-card .tanda-minus { font-size: .75em; align-self: center; }
@@ -158,7 +164,7 @@
   color: rgb(var(--notice));
   background: rgb(var(--notice-soft));
   background: color-mix(in srgb, rgb(var(--notice-soft)) 64%, rgb(var(--surface)));
-  box-shadow: inset 0 0 0 1px rgb(var(--notice) / .2);
+  box-shadow: inset 0 0 0 1px rgb(var(--notice) / .22);
 }
 .peringatan-talangan .ikon-peringatan { background: rgb(var(--notice-soft)); }
 .peringatan-talangan > p { border-color: rgb(var(--notice) / .2); }
@@ -168,9 +174,9 @@
   border-radius: var(--field-radius);
   box-shadow: none;
 }
-.beranda .judul-seksi { gap: 8px; margin-bottom: 4px; }
-.beranda .judul-seksi h2 { letter-spacing: -.02em; gap: 8px; }
-.beranda .judul-seksi h2 > span { background-color: rgb(var(--raised)); }
+.judul-seksi .hitungan-seksi { background-color: rgb(var(--raised)); }
+.beranda .judul-seksi { gap: 8px; margin-bottom: 8px; }
+.beranda .judul-seksi h2 { letter-spacing: -.015em; gap: 8px; }
 .jadwal-ringkas .ubin-avatar {
   border-radius: 50%;
   width: 44px;

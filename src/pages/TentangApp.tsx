@@ -54,7 +54,7 @@ const KEAMANAN = [
    "Logika luran" (terpotret). */
 function Section({ icon: Icon, title, children }: { icon: typeof BookOpen; title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+    <div className="bg-surface rounded-3xl border border-line lift p-5">
       <div className="flex items-center gap-2 mb-3">
         <span className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
           <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />

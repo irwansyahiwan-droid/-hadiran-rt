@@ -78,7 +78,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
           <main> App, Fab, tombol sticky Absensi Jadwal, prompt PWA/Install) —
           menaikkannya tanpa menyentuh keempatnya = konten ngumpet di balik bar. */}
       <div
-        className="nav-dock bg-white dark:bg-gray-900"
+        className="nav-dock bg-surface"
         // Tucked (scroll turun) = bar meluncur keluar layar: matikan interaksi
         // agar tak ada tap "hantu" yang tertangkap saat nav tak terlihat.
         style={{

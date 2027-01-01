@@ -49,53 +49,17 @@ export default function SectionTitle({ children, count, action, tone = 'default'
        ter-clip dan tak menambah apa pun). Karena SectionTitle dipakai di tiap
        layar, satu perbaikan di sini menutup polanya di semua tempat. */
     <div className={`judul-seksi flex flex-wrap items-center justify-between gap-2 min-h-[44px] mb-2 ${className}`}>
-      <h2 className={`flex min-w-0 items-center gap-2 text-balance text-subtitle font-bold ${
+      <h2 className={`flex min-w-0 items-center gap-2 text-balance text-subtitle font-[670] ${
         tone === 'muted' ? 'text-ink-sub dark:text-gray-400'
         : tone === 'warn' ? 'text-warn dark:text-warn-dark'
         : 'text-ink dark:text-gray-100'
       }`}>
         {children}
         {count != null && count > 0 && (
-          /* Penghitung "tercetak", bukan gumpalan abu.
-             Versi lama memakai FILL (`bg-gray-100`) — permukaan penuh untuk
-             memuat satu-dua digit. Karena judul seksi muncul di tiap layar,
-             gumpalan itu jadi bentuk paling sering diulang di app, dan ia
-             satu-satunya elemen yang memakai abu sebagai LATAR padahal kanon
-             warna app menaruh abu di satu tempat saja: kontrol inaktif. Angka
-             yang aktif duduk di atas fill "inaktif" = sinyal yang bertabrakan.
-
-             Ganti fill dengan hairline ring-inset — bahasa yang sama dengan
-             pil Tag & chip "Mode Warga" (pass Etched Premium): tepi tipis
-             mendefinisikan bentuk, isinya dibiarkan kanvas. Ring dekoratif
-             (angkanya sendiri yang membawa informasi), jadi tak menyentuh
-             §1.4.11 — persis alasan ring Tag tak dihitung.
-
-             `min-w` + `text-center` supaya "5" dan "103" sama-sama bulat rapi:
-             tanpa itu satu digit menghasilkan kapsul yang lebih sempit dari
-             tingginya dan terbaca gepeng.
-
-             TEBAL `font-semibold`, BUKAN bold: ini BADGE, dan badge adalah anak
-             tangga KONTROL di tangga tebal (29 Agu 2026). Sampai hari itu
-             komponen ini menulis `font-bold` sementara `Tag.tsx` — pil kecil
-             yang pekerjaannya sama persis — menulis `font-semibold`. Dua
-             komponen BERSAMA, dua keputusan berbeda: bukti paling telak bahwa
-             tebal dulu dipilih dari kebiasaan, bukan dari peran.
-
-             RING BERALFA, bukan `ring-line` padat (26 Sep 2026). `line`
-             #D3E0D8 ditimbang lawan KARTU putih (1,36:1), tapi judul seksi
-             duduk di KANVAS — dan sejak kanvas pindah ke #CFE6D8, hairline itu
-             praktis SEWARNA kanvas: 1,035:1. Terukur di seluruh tab terang:
-             Beranda, Kas Hadiran, Kas RT, Talangan — chipnya tak pernah
-             terlihat, "Transaksi 104" terbaca angka telanjang, sementara di
-             gelap ring yang sama jelas. `gray-500/25` = bahasa pil `Tag`
-             netral (tinta beralfa), dan karena alfa ia MENGIKUTI permukaannya:
-             1,31:1 di kanvas, 1,37:1 di kartu — bobot whisper yang sama dgn
-             `line` di atas kartu, di mana pun judulnya jatuh. Pelajaran ke-25
-             terbalik: warna PADAT yang pindah permukaan wajib diukur ulang. */
-          <span className={`font-display text-micro font-bold tabular-nums rounded-lg min-w-6 px-1 py-1 text-center ${
+          <span className={`hitungan-seksi text-micro font-bold tabular-nums rounded-full min-w-6 px-1 py-0.5 text-center ${
             tone === 'warn'
-              ? 'text-warn dark:text-amber-300 ring-amber-600/30 dark:ring-amber-400/30'
-              : 'text-ink-faint dark:text-gray-400 bg-gray-100 dark:bg-gray-800'
+              ? 'text-warn dark:text-warn-dark'
+              : 'text-ink-sub'
           }`}>{count}</span>
         )}
       </h2>

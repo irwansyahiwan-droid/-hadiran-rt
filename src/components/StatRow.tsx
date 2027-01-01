@@ -45,7 +45,7 @@ export default function StatRow({
 
   return (
     <div
-      className={`bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift ${tight ? 'px-3 py-4' : 'px-5 py-5'} ${className}`}
+      className={`bg-surface rounded-3xl border border-line lift ${tight ? 'px-3 py-4' : 'px-5 py-5'} ${className}`}
     >
       <div
         className="grid divide-x divide-line dark:divide-gray-800"

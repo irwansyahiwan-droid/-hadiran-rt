@@ -94,7 +94,7 @@ export default function ConfirmDestruktif({
       <div
         ref={dlg.panelRef}
         {...dlg.panelProps}
-        className={`${closing ? 'pop-out' : 'pop'} relative w-full max-w-sm bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5`}
+        className={`${closing ? 'pop-out' : 'pop'} relative w-full max-w-sm bg-surface rounded-3xl border border-line lift p-5`}
       >
         <div className="flex items-start gap-3">
           <span className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center shrink-0">

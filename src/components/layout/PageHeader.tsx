@@ -57,13 +57,13 @@ export default function PageHeader({
           </button>
         )}
         <div className="min-w-0">
-          <h1 className="flex min-w-0 items-center gap-1 text-[clamp(1.25rem,5.65vw,1.375rem)] leading-[1.2] tracking-[-0.028em] font-bold text-ink dark:text-gray-100">
+          <h1 className="flex min-w-0 items-center gap-1 text-[1.25rem] min-[390px]:text-title leading-[1.2] tracking-[-0.025em] font-[690] text-ink">
             {/* truncate DI SPAN, bukan di h1: h1 juga wadah InfoTip — kalau
                 truncate dipasang di sana, tombol info ikut terpotong. */}
             <span className="potong-lentur">{title}</span>
             {info}
           </h1>
-          {subtitle && <p className="mt-0.5 text-caption angka-prosa text-ink-faint dark:text-gray-400">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-caption angka-prosa text-ink-sub">{subtitle}</p>}
         </div>
       </div>
       {/* `flex-wrap` + `justify-end` di GRUP aksinya sendiri: `shrink-0` menjaga
