@@ -24,10 +24,12 @@ import PageHeader from '../components/layout/PageHeader';
 import TombolBuat from '../components/layout/TombolBuat';
 import { supabase } from '../lib/supabase';
 import { useAuthContext } from '../context/AuthContext';
-import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, selisihHari, SOHIBUL_KOSONG } from '../lib/utils';
+import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, selisihHari, tanggalHariIni, SOHIBUL_KOSONG } from '../lib/utils';
 import LabelHari from '../components/LabelHari';
 import { ringkasAbsensi } from '../lib/absensiHitung';
 import { simpanTarikanSelesai } from '../lib/simpanTarikan';
+import SiapkanTarikanPenutup from '../components/SiapkanTarikanPenutup';
+import { aktifPadaTarikan, jumlahPembayarTersimpan, perluPenutup, pesertaTercatat, pesertaTerkunci } from '../lib/pesertaTarikan';
 import { fetchAbsensiTersimpan } from '../lib/absensiTersimpan';
 import { hitungUlangNomorJadwal } from '../lib/jadwalNomor';
 import { openWa, pesanTarikan } from '../lib/waReminder';
@@ -140,6 +142,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
   const navMenyingkir = useScrollHide({ threshold: 80 });
   const [loadingAbsensi, setLoadingAbsensi] = useState(true);
   const [absensiError, setAbsensiError] = useState(false);
+  const [arsipTidakLengkap, setArsipTidakLengkap] = useState(false);
   const [muatUlang, setMuatUlang] = useState(0);
   /* Potret tandaan SAAT DIMUAT — pembanding penjaga isian. Taruhan tertinggi
      di app: Back HP di tengah menandai puluhan anggota dulu membuang semuanya
@@ -153,10 +156,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
     async function loadExisting() {
       const sohibulId = tarikan.sohibul_bait_id ?? '';
       if (tarikan.status === 'selesai') {
-        // Gagal baca TIDAK boleh lolos jadi peta kosong: layar mengawali semua
-        // anggota 'tidak_hadir', jadi tanpa baris penimpa satu tap Simpan
-        // menuliskan talangan Rp50.000 ke seluruh warga. Lihat komentar di
-        // lib/absensiTersimpan.ts.
+        // Riwayat memakai daftar tersimpan agar anggota baru atau nonaktif tidak mengubah hitungannya.
         let tersimpan: Record<string, AbsensiStatus>;
         try {
           tersimpan = await fetchAbsensiTersimpan(tarikan.id);
@@ -166,11 +166,15 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
           setLoadingAbsensi(false);
           return;
         }
-        const init: AbsensiMap = {};
-        wargaList.forEach(w => { init[w.id] = 'tidak_hadir'; });
-        Object.entries(tersimpan).forEach(([wargaId, status]) => {
-          init[wargaId] = status;
-        });
+        const init: AbsensiMap = { ...tersimpan };
+        const jumlahTercatat = Object.keys(tersimpan).filter((id) => id !== sohibulId).length;
+        const jumlahDikenal = pesertaTercatat(wargaList, tarikan.sohibul_bait_id, tersimpan)
+          .filter((w) => w.id !== sohibulId).length;
+        if (!jumlahTercatat || jumlahDikenal !== jumlahTercatat || jumlahTercatat !== jumlahPembayarTersimpan(tarikan)) {
+          setArsipTidakLengkap(true);
+          setLoadingAbsensi(false);
+          return;
+        }
         // Sohibul Bait penerima → selalu 'hadir' (di luar akuntansi talangan).
         if (sohibulId) init[sohibulId] = 'hadir';
         setAbsensiError(false);
@@ -196,11 +200,15 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
 
   // Pembayar = semua anggota KECUALI Sohibul Bait (Sohibul tidak bayar).
   const sohibulId = tarikan.sohibul_bait_id ?? '';
-  const sohibulWarga = useMemo(() => wargaList.find(w => w.id === sohibulId), [wargaList, sohibulId]);
+  const peserta = useMemo(
+    () => tarikan.status === 'selesai' ? pesertaTercatat(wargaList, tarikan.sohibul_bait_id, mapAwal ?? {}) : wargaList,
+    [tarikan, wargaList, mapAwal],
+  );
+  const sohibulWarga = peserta.find((w) => w.id === sohibulId);
   // Daftar yang bisa di-absen = pembayar saja; Sohibul Bait dipajang terpisah.
-  const pembayarList = useMemo(() => wargaList.filter(w => w.id !== sohibulId), [wargaList, sohibulId]);
+  const pembayarList = useMemo(() => peserta.filter(w => w.id !== sohibulId), [peserta, sohibulId]);
   // Ringkasan kehadiran & talangan dari satu sumber teruji (absensiHitung.test.ts).
-  const { hadirCount, titipCount, tidakCount, talanganTotal } = ringkasAbsensi(wargaList, map, sohibulId);
+  const { hadirCount, titipCount, tidakCount, talanganTotal } = ringkasAbsensi(peserta, map, sohibulId);
 
   // Bulk action hanya menyentuh pembayar; status Sohibul Bait dikunci 'hadir'.
   // Menimpa tandaan ~79 baris sekali tap → selalu tawarkan "Urungkan" (salah
@@ -250,15 +258,27 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
     if (sedangSimpan()) return;               // latch sinkron — lihat useSaving()
     setSaving(true);
     try {
-      // Rantai tulis 4 tabel + aturan "status lunas tak boleh ter-reset" kini
-      // tinggal di src/lib/simpanTarikan.ts supaya bisa diuji tanpa merender
-      // React — lihat simpanTarikan.test.ts. Perilakunya sama persis.
-      onSaved(await simpanTarikanSelesai(tarikan, wargaList, map, sohibulId));
-    } catch {
+      // Pastikan roster yang ditandai masih berlaku sebelum menulis tarikan reguler baru.
+      if (tarikan.status !== 'selesai' && !tarikan.penutup) {
+        const [jadwal, anggota] = await Promise.all([
+          supabase.from('tarikan').select('*, sohibul_bait:warga!sohibul_bait_id(*)').eq('id', tarikan.id).single(),
+          supabase.from('warga').select('*'),
+        ]);
+        if (jadwal.error || anggota.error) throw jadwal.error ?? anggota.error;
+        const terbaru = jadwal.data as unknown as Tarikan;
+        const idsTerbaru = new Set(pesertaTerkunci(terbaru, (anggota.data as Warga[]) ?? []).map((w) => w.id));
+        if (terbaru.penutup || perluPenutup(terbaru) || terbaru.status !== tarikan.status
+          || terbaru.sohibul_bait_id !== tarikan.sohibul_bait_id || terbaru.tanggal !== tarikan.tanggal
+          || peserta.length !== idsTerbaru.size || peserta.some((w) => !idsTerbaru.has(w.id))) {
+          throw new Error('Jadwal atau peserta berubah. Kembali dan buka lagi sebelum menyimpan.');
+        }
+      }
+      onSaved(await simpanTarikanSelesai(tarikan, peserta, map, sohibulId));
+    } catch (error) {
       // Penyimpanan gagal (mis. koneksi putus) → JANGAN diam: beri tahu & tahan
       // di layar absensi supaya bendahara bisa tekan "Simpan & Hitung" lagi.
       // Kartu rincian hanya muncul kalau onSaved() benar-benar tercapai.
-      showToast('Gagal menyimpan & menghitung. Cek koneksi lalu tekan lagi.', 'error');
+      showToast(error instanceof Error ? error.message : 'Gagal menyimpan & menghitung. Cek koneksi lalu tekan lagi.', 'error');
     } finally {
       setSaving(false);
     }
@@ -296,7 +316,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
 
   // Absensi tarikan selesai gagal dibaca → JANGAN tampilkan editor. Peta kosong
   // di layar ini terlihat sah ("semua tidak hadir") dan bisa disimpan.
-  if (absensiError) {
+  if (absensiError || arsipTidakLengkap) {
     return (
       <div className="space-y-6 pb-2">
         <div className="flex items-center gap-3">
@@ -311,7 +331,9 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
             Absensi Tarikan #{tarikan.nomor}
           </h2>
         </div>
-        <ErrorState onRetry={cobaMuatAbsensi} retrying={loadingAbsensi} />
+        {arsipTidakLengkap
+          ? <p role="status" className="text-body text-ink-sub">Daftar pembayar arsip belum lengkap. Lihat catatan yang tersedia di Kas Hadiran. Hitung ulang dikunci agar catatan lama terjaga.</p>
+          : <ErrorState onRetry={cobaMuatAbsensi} retrying={loadingAbsensi} />}
       </div>
     );
   }
@@ -1002,13 +1024,16 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
      jadwal yang sudah terisi. */
   const [tanggal, setTanggal] = useState(() => tanggalBawaanBerikut(tarikanList));
   const [sohibulId, setSohibulId] = useState('');
+  const [penutup, setPenutup] = useState(false);
+  const calonSohibul = wargaList.filter((w) => aktifPadaTarikan(w, tanggal) !== penutup);
+  const sohibulTerpilih = calonSohibul.some((w) => w.id === sohibulId);
   const tglBentrok = teksBentrokTanggal(bentrokTanggal(tarikanList, tanggal));
   const sbBentrok = teksBentrokSohibul(bentrokSohibul(tarikanList, sohibulId));
   const [saving, setSaving, sedangSimpan] = useSaving();
   const galat = useGalatKolom();
   // Exit meluncur + penjaga isian — pola sama dgn EditTarikanModal di atas.
   const [awal] = useState(() => ({ tanggal, sohibulId }));
-  const berubah = tanggal !== awal.tanggal || sohibulId !== awal.sohibulId;
+  const berubah = tanggal !== awal.tanggal || sohibulId !== awal.sohibulId || penutup;
   const jaga = useJagaIsian(berubah, () => drag.dismiss());
   const drag = useDragDismiss(onClose, { cegahTutup: jaga.cegahTutup });
   const dlg = useDialog(true, { onClose: jaga.mintaTutup, label: `Tambah jadwal tarikan #${nextNomor}` });
@@ -1016,6 +1041,12 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
 
   async function simpan() {
     if (!tanggal) return galat.tampilkan('jadwal-add-tanggal', 'Isi tanggal tarikannya dulu — jadwal belum tersimpan.');
+    if ((penutup || sohibulId) && !sohibulTerpilih) {
+      return galat.tampilkan('jadwal-add-sohibul', 'Pilih Sohibul Bait yang sesuai dengan tanggal tarikan.');
+    }
+    if (penutup && bentrokSohibul(tarikanList.filter((t) => t.status !== 'selesai'), sohibulId)) {
+      return galat.tampilkan('jadwal-add-sohibul', 'Gunakan Revisi jadwal untuk anggota yang sudah punya giliran.');
+    }
     if (sedangSimpan()) return;               // latch sinkron — lihat useSaving()
     setSaving(true);
     try {
@@ -1026,7 +1057,7 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
         sohibul_bait_id: sohibulId || null,
         status: 'dijadwalkan',
         jumlah_per_orang: 50000,
-        total_warga: wargaList.length,
+        total_warga: penutup ? 0 : calonSohibul.length - (sohibulTerpilih ? 1 : 0),
         total_hadir: 0,
         total_terkumpul: 0,
       });
@@ -1071,21 +1102,30 @@ function TambahTarikanModal({ nextNomor, tarikanList, wargaList, onClose, onSave
           <PetunjukBentrok id="jadwal-add-tanggal-bentrok" teks={tglBentrok} />
         </div>
 
+        <label className="mb-3 flex min-h-11 items-center gap-3 text-body text-ink">
+          <input type="checkbox" checked={penutup}
+            onChange={(e) => { setPenutup(e.target.checked); setSohibulId(''); galat.hapus('jadwal-add-sohibul'); }}
+            className="h-5 w-5" />
+          Tarikan penutup untuk anggota nonaktif
+        </label>
         <label htmlFor="jadwal-add-sohibul" className="label-field">Sohibul Bait</label>
         <select
           id="jadwal-add-sohibul"
           name="sohibul-bait"
           value={sohibulId}
-          onChange={e => setSohibulId(e.target.value)}
-          aria-describedby={sbBentrok ? 'jadwal-add-sohibul-bentrok' : undefined}
+          onChange={e => { setSohibulId(e.target.value); galat.hapus('jadwal-add-sohibul'); }}
+          {...denganPetunjuk(galat.aria('jadwal-add-sohibul'), sbBentrok ? 'jadwal-add-sohibul-bentrok' : null)}
           className="field"
         >
           <option value="">— Belum ditentukan —</option>
-          {wargaList.map(w => (
+          {calonSohibul.map(w => (
             <option key={w.id} value={w.id}>{w.nama}</option>
           ))}
         </select>
-        <div className="mb-5"><PetunjukBentrok id="jadwal-add-sohibul-bentrok" teks={sbBentrok} /></div>
+        <div className="mb-5">
+          <GalatKolom id="jadwal-add-sohibul-galat" pesan={galat.pesan('jadwal-add-sohibul')} />
+          <PetunjukBentrok id="jadwal-add-sohibul-bentrok" teks={sbBentrok} />
+        </div>
 
         <div className="flex gap-3">
           <button
@@ -1142,6 +1182,7 @@ export default function JadwalPage() {
   const posisiDaftar = useRef(0);
   const pernahBuka = useRef(false);
   function bukaAbsensi(t: Tarikan) {
+    if (t.penutup && t.status === 'selesai') return;
     haptic();
     posisiDaftar.current = window.scrollY;
     setSelectedTarikan(t);
@@ -1167,6 +1208,26 @@ export default function JadwalPage() {
   // Sheet aksi sekunder per baris (WA + Revisi) — pola sama dgn baris mutasi
   // Kas RT, agar baris cukup memuat SATU aksi utama (Proses/Hitung Ulang).
   const [rowTarikan, setRowTarikan] = useState<Tarikan | null>(null);
+  const [membukaDaftar, setMembukaDaftar, sedangBukaDaftar] = useSaving();
+
+  async function bukaKunci(t: Tarikan) {
+    if (!t.penutup || sedangBukaDaftar()) return;
+    setMembukaDaftar(true);
+    try {
+      const { error } = await supabase.rpc('buka_kunci_tarikan_penutup', {
+        p_tarikan_id: t.id,
+        p_dikunci_pada: t.penutup.dikunci_pada,
+      });
+      if (error) { showToast(error.message, 'error'); return; }
+      setRowTarikan(null);
+      showToast('Daftar dibuka. Tinjau ulang sebelum melanjutkan.');
+      await load();
+    } catch {
+      showToast('Gagal membuka daftar. Muat ulang jadwal lalu coba lagi.', 'error');
+    } finally {
+      setMembukaDaftar(false);
+    }
+  }
   const rowDrag = useDragDismiss(() => setRowTarikan(null));
   useBackDismiss(rowTarikan !== null, rowDrag.dismiss);
   const rowDlg = useDialog(rowTarikan !== null, { onClose: rowDrag.dismiss, label: 'Aksi tarikan' });
@@ -1185,7 +1246,6 @@ export default function JadwalPage() {
         supabase
           .from('warga')
           .select('*')
-          .eq('status_aktif', true)
           .order('nama', { ascending: true }),
       ]);
       // Supabase tak melempar — tanpa cek ini fetch gagal jadi "Belum ada
@@ -1242,12 +1302,34 @@ export default function JadwalPage() {
   const nextDijadwal    = tarikanList.find(t => t.status === 'dijadwalkan');
   const nextNomor       = tarikanList.reduce((max, t) => Math.max(max, t.nomor), 0) + 1;
 
+  const anggotaAktif = wargaList.filter((w) => aktifPadaTarikan(w, tanggalHariIni()));
+  const pesertaPilihan = useMemo(() => {
+    if (!selectedTarikan || selectedTarikan.status === 'selesai') return wargaList;
+    return pesertaTerkunci(selectedTarikan, wargaList);
+  }, [selectedTarikan, wargaList]);
+
+  if (selectedTarikan && perluPenutup(selectedTarikan)) {
+    const awalPutaran = tarikanList.reduce((awal, t) =>
+      t.status === 'selesai' && t.tanggal < awal ? t.tanggal : awal, selectedTarikan.tanggal);
+    return (
+      <SiapkanTarikanPenutup
+        tarikan={selectedTarikan}
+        awalPutaran={awalPutaran === selectedTarikan.tanggal ? '' : awalPutaran}
+        onBack={() => { setSelectedTarikan(null); load(); }}
+        onLocked={(penutup) => setSelectedTarikan({ ...selectedTarikan, penutup })}
+      />
+    );
+  }
+
   if (selectedTarikan) {
     return (
       <AbsensiView
         tarikan={selectedTarikan}
-        wargaList={wargaList}
-        onBack={() => setSelectedTarikan(null)}
+        wargaList={pesertaPilihan}
+        onBack={() => {
+          setSelectedTarikan(null);
+          load();
+        }}
         onSaved={(result) => { posisiDaftar.current = 0; setLastResult(result); setShowSuccess(true); setSelectedTarikan(null); load(); }}
         onCancelled={() => { setSelectedTarikan(null); load(); }}
       />
@@ -1496,7 +1578,7 @@ export default function JadwalPage() {
                   <MetaPisah className="text-caption font-medium text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
                     formatTanggal(t.tanggal),
                     lh && <LabelHari label={lh} />,
-                    t.sohibul_bait?.status_aktif === false && <span className="text-neg dark:text-neg-dark font-semibold">Sohibul nonaktif</span>,
+                    (t.penutup || perluPenutup(t)) && <span className="text-ink-sub font-semibold">Tarikan penutup</span>,
                   ]} />
                 </div>
 
@@ -1507,7 +1589,7 @@ export default function JadwalPage() {
                          berjarak). 16px itu persis yang kurang: tanggal "Jum, 15 Jan
                          2027" terbelah jadi "Jum," / "15 Jan 2027" di 320px. */
                       <div className="aksi-lentur flex items-center gap-2 max-[389px]:gap-0 max-[389px]:-mr-2 shrink-0">
-                        {isSelesai ? (
+                        {isSelesai && !t.penutup ? (
                           <button
                             onClick={() => bukaAbsensi(t)}
                             /* Nama IKUT NOMOR TARIKAN (30 Agu 2026). Sebelumnya
@@ -1542,7 +1624,7 @@ export default function JadwalPage() {
                           >
                             <RefreshCw className="w-5 h-5" />
                           </button>
-                        ) : isNext ? (
+                        ) : isNext && t.status !== 'selesai' ? (
                           // Giliran berikutnya = satu-satunya baris yang tombolnya BERLABEL.
                           <button
                             onClick={() => bukaAbsensi(t)}
@@ -1567,7 +1649,7 @@ export default function JadwalPage() {
                                 kecuali sesudah Kembali, saat penandanya tertinggal dan
                                 tombolnya mati sampai pindah tab. */}
                             <Play className="w-3 h-3 min-[360px]:max-[389px]:hidden max-[359px]:w-4 max-[359px]:h-4" />
-                            <span className="max-[359px]:sr-only">Proses</span>
+                            <span className="max-[359px]:sr-only">{perluPenutup(t) ? 'Siapkan' : 'Proses'}</span>
                           </button>
                         ) : null /* Terjadwal lain: "Proses tarikan" ada di balik ⋮
                              (27 Des 2026). 40 segitiga ▷ identik berderet untuk
@@ -1615,7 +1697,7 @@ export default function JadwalPage() {
         <EditTarikanModal
           tarikan={editingTarikan}
           tarikanList={tarikanList}
-          wargaList={wargaList}
+          wargaList={anggotaAktif}
           onClose={() => setEditingTarikan(null)}
           onSaved={() => { setEditingTarikan(null); load(); }}
         />
@@ -1655,10 +1737,10 @@ export default function JadwalPage() {
                   onClick={() => { setRowTarikan(null); bukaAbsensi(rowTarikan); }}
                   className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold"
                 >
-                  <Play className="w-4 h-4" /> Proses tarikan
+                  <Play className="w-4 h-4" /> {perluPenutup(rowTarikan) ? 'Siapkan tarikan penutup' : 'Proses tarikan'}
                 </button>
               )}
-              {rowTarikan.status !== 'selesai' && (
+              {rowTarikan.status !== 'selesai' && !rowTarikan.penutup && !perluPenutup(rowTarikan) && (
                 <button
                   onClick={() => {
                     haptic();
@@ -1670,12 +1752,25 @@ export default function JadwalPage() {
                   <MessageCircle className="w-4 h-4" /> Bagikan pengingat WhatsApp
                 </button>
               )}
-              <button
+              {!rowTarikan.penutup && <button
                 onClick={() => { setRowTarikan(null); setEditingTarikan(rowTarikan); }}
                 className="press w-full flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark text-gray-700 dark:text-gray-300 text-body font-semibold"
               >
                 <Pencil className="w-4 h-4" /> Revisi jadwal
-              </button>
+              </button>}
+              {rowTarikan.penutup && rowTarikan.status === 'dijadwalkan' && (
+                <button
+                  type="button"
+                  onClick={() => void bukaKunci(rowTarikan)}
+                  disabled={membukaDaftar}
+                  className="btn-secondary w-full min-h-11 p-3 text-body"
+                >
+                  {membukaDaftar ? 'Membuka daftar…' : 'Buka Kunci & Tinjau Ulang'}
+                </button>
+              )}
+              {rowTarikan.penutup && rowTarikan.status === 'selesai' && (
+                <p className="text-body text-ink-sub">Daftar penutup sudah dikunci. Rincian tersedia di Kas Hadiran.</p>
+              )}
             </div>
           </div>
         </div>

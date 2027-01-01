@@ -3,6 +3,7 @@ import type { AbsensiStatus, Warga } from './types';
 // Konstanta uang per pembayar (semua anggota KECUALI Sohibul Bait).
 export const KAS_PER_PEMBAYAR = 5000;        // Rp5.000 → Kas Hadiran
 export const SOHIBUL_PER_PEMBAYAR = 45000;   // Rp45.000 → Sohibul Bait
+export const POTONGAN_ADMIN = 60000;
 export const TALANGAN_PER_ORANG = 50000;     // talangan per pembayar absen
 
 export interface RingkasanAbsensi {

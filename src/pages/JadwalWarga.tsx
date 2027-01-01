@@ -1,6 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { FileText, Search, X, Check, Coins, Users, CalendarDays, Clock, RotateCcw, RefreshCw, Loader2 } from 'lucide-react';
+import { aktifPadaTarikan, perluPenutup, pesertaTercatat } from '../lib/pesertaTarikan';
+import { tanggalHariIni } from '../lib/utils';
 import { supabase } from '../lib/supabase';
 import { getPageCache, setPageCache } from '../lib/pageCache';
 import { formatTanggal, formatRupiahPlain, haptic, labelHariTarikan, namaSohibul, selisihHari, SOHIBUL_KOSONG } from '../lib/utils';
@@ -111,7 +113,6 @@ export default function JadwalWargaPage() {
         supabase
           .from('warga')
           .select('*')
-          .eq('status_aktif', true)
           .order('nama', { ascending: true }),
       ]);
 
@@ -127,7 +128,6 @@ export default function JadwalWargaPage() {
       const warga = (wargaRes.data as Warga[]) ?? [];
 
       setAllTarikan(tarikanAll);
-      setWargaList(warga);
 
       // Cari tarikan selesai terakhir
       const selesaiList = tarikanAll.filter(t => t.status === 'selesai');
@@ -151,8 +151,6 @@ export default function JadwalWargaPage() {
 
         if (absensiRes.error || talanganRes.error) throw absensiRes.error ?? talanganRes.error;
 
-        // Default semua tidak hadir
-        warga.forEach(w => { aMap[w.id] = 'tidak_hadir'; });
         (absensiRes.data ?? []).forEach((a: { warga_id: string; status: string }) => {
           aMap[a.warga_id] = a.status as AbsensiStatus;
         });
@@ -162,9 +160,14 @@ export default function JadwalWargaPage() {
         setTalanganLunasSet(new Set(lunasIds));
       }
 
+      const peserta = last
+        ? pesertaTercatat(warga, last.sohibul_bait_id, aMap)
+        : warga.filter((w) => aktifPadaTarikan(w, tanggalHariIni()));
+      setWargaList(peserta);
+
       setPageCache<JadwalWargaCache>('jadwal-warga', {
         lastTarikan: last,
-        wargaList: warga,
+        wargaList: peserta,
         allTarikan: tarikanAll,
         absensiMap: aMap,
         talanganLunas: lunasIds,
@@ -816,7 +819,7 @@ export default function JadwalWargaPage() {
                       <MetaPisah className="text-caption text-ink-faint dark:text-gray-400 mt-0.5" bagian={[
                         formatTanggal(t.tanggal),
                         lh && <LabelHari label={lh} />,
-                        t.sohibul_bait?.status_aktif === false && <span className="text-neg dark:text-neg-dark font-semibold">Sohibul nonaktif</span>,
+                        (t.penutup || perluPenutup(t)) && <span className="text-ink-sub font-semibold">Tarikan penutup</span>,
                       ]} />
                     </div>
                     {saya && <Tag tone="success" className="shrink-0">Anda</Tag>}

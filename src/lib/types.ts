@@ -13,7 +13,27 @@ export interface Warga {
   no_hp: string;
   role: 'bendahara' | 'warga';
   status_aktif: boolean;
+  nonaktif_mulai?: string | null;
   created_at: string;
+}
+
+export interface PembayarPenutup {
+  warga_id: string;
+  nama: string;
+  tarikan_id: string;
+  nomor: number;
+  tanggal: string;
+}
+
+export interface PratinjauPenutup {
+  mulai: string;
+  tanggal: string;
+  sohibul_id: string;
+  pembayar: PembayarPenutup[];
+}
+
+export interface PenutupTerkunci extends PratinjauPenutup {
+  dikunci_pada: string;
 }
 
 export interface Tarikan {
@@ -28,6 +48,7 @@ export interface Tarikan {
   total_terkumpul: number;
   created_at: string;
   sohibul_bait?: Warga;
+  penutup?: PenutupTerkunci | null;
 }
 
 export interface Talangan {

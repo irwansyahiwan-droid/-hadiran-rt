@@ -24,6 +24,7 @@ const h = vi.hoisted(() => {
 
   function makeBuilder(table: string) {
     const filters: [string, unknown][] = [];
+    let aktifPadaTanggal: string | null = null;
     let action: 'select' | 'insert' | 'update' | 'delete' = 'select';
     let payload: Row[] | Row | null = null;
     let countOpt = false;
@@ -33,7 +34,8 @@ const h = vi.hoisted(() => {
     let rangeDari: number | null = null;
     let rangeSampai: number | null = null;
 
-    const matched = () => store[table].filter(r => filters.every(([c, v]) => r[c] === v));
+    const matched = () => store[table].filter(r => filters.every(([c, v]) => r[c] === v)
+      && (aktifPadaTanggal === null || r.status_aktif === true || String(r.nonaktif_mulai ?? '') > aktifPadaTanggal));
 
     const builder: Record<string, unknown> = {
       select(_cols?: string, opts?: { count?: string }) { action = 'select'; if (opts?.count) countOpt = true; return builder; },
@@ -41,6 +43,12 @@ const h = vi.hoisted(() => {
       update(patch: Row) { action = 'update'; payload = patch; return builder; },
       delete() { action = 'delete'; return builder; },
       eq(col: string, val: unknown) { filters.push([col, val]); return builder; },
+      or(expr: string) {
+        const match = /^status_aktif\.eq\.true,nonaktif_mulai\.gt\.(\d{4}-\d{2}-\d{2})$/.exec(expr);
+        if (!match) throw new Error('Penyaring uji tidak dikenal');
+        aktifPadaTanggal = match[1];
+        return builder;
+      },
       not() { return builder; },
       order(col: string, opt?: { ascending?: boolean }) { orderCol = col; orderAsc = opt?.ascending ?? true; return builder; },
       range(dari: number, sampai: number) { rangeDari = dari; rangeSampai = sampai; return builder; },

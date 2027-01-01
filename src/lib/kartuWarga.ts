@@ -1,3 +1,4 @@
+import { penyaringAktifHariIni } from './pesertaTarikan';
 import { supabase } from './supabase';
 import type { AbsensiStatus, Tarikan, Warga } from './types';
 import { KAS_PER_PEMBAYAR, SOHIBUL_PER_PEMBAYAR } from './absensiHitung';
@@ -169,7 +170,7 @@ export function susunKartu(
 /** Daftar nama + seluruh tarikan. Melempar saat gagal — jangan jadikan [] diam-diam. */
 export async function ambilDaftarKartu(): Promise<{ warga: Warga[]; tarikan: TarikanRingkas[] }> {
   const [w, t] = await Promise.all([
-    supabase.from('warga').select('*').eq('status_aktif', true).order('nama', { ascending: true }),
+    supabase.from('warga').select('*').or(penyaringAktifHariIni()).order('nama', { ascending: true }),
     supabase.from('tarikan').select('id, nomor, tanggal, status, sohibul_bait_id, total_terkumpul, sohibul_bait:warga!sohibul_bait_id(nama)').order('nomor', { ascending: true }),
   ]);
   if (w.error) throw w.error;

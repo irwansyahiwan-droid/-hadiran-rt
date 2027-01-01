@@ -38,21 +38,51 @@ export interface HasilSimpanTarikan {
  * mereka ditagih dua kali.
  */
 export async function simpanTarikanSelesai(
-  tarikan: Pick<Tarikan, 'id' | 'nomor' | 'tanggal'>,
+  tarikan: Pick<Tarikan, 'id' | 'nomor' | 'tanggal' | 'penutup'>,
   wargaList: Warga[],
   map: Record<string, AbsensiStatus>,
   sohibulId: string,
 ): Promise<HasilSimpanTarikan> {
   const tarikanId = tarikan.id;
   const pembayarList = wargaList.filter((w) => w.id !== sohibulId);
-  // total_hadir = pembayar hadir (Sohibul Bait di luar akuntansi).
-  const hadirIds = pembayarList.filter((w) => map[w.id] === 'hadir').map((w) => w.id);
 
   // Semua hitungan uang & talangan dari satu sumber teruji (absensiHitung) →
   // layar, PDF, dan data tersimpan tak pernah beda rumus.
   const r = ringkasAbsensi(wargaList, map, sohibulId);
-  const { pembayarCount, kasTotal: kasTerkumpul, talanganIds } = r;
 
+  let tarikanNomor = tarikan.nomor;
+  if (tarikan.penutup) {
+    const absensi = Object.fromEntries(pembayarList.map((w) => [w.id, map[w.id]]));
+    const { data, error } = await supabase.rpc('simpan_tarikan_penutup', {
+      p_tarikan_id: tarikanId,
+      p_absensi: absensi,
+      p_dikunci_pada: tarikan.penutup.dikunci_pada,
+    });
+    if (error) throw new Error(error.message);
+    if (typeof data === 'number') tarikanNomor = data;
+  } else {
+    await simpanTarikanReguler(tarikan, wargaList, map, r);
+  }
+
+  return {
+    tarikanNomor,
+    hadirCount: r.hadirCount,
+    titipCount: r.titipCount,
+    tidakCount: r.talanganCount,
+    kasTotal: r.kasTotal,
+    talanganTotal: r.talanganTotal,
+    sohibulBaitTerima: r.sohibulBaitTerima,
+    tidakHadirNama: r.tidakHadirNama,
+  };
+}
+
+async function simpanTarikanReguler(
+  tarikan: Pick<Tarikan, 'id' | 'nomor' | 'tanggal'>,
+  wargaList: Warga[],
+  map: Record<string, AbsensiStatus>,
+  { hadirCount, pembayarCount, kasTotal: kasTerkumpul, talanganIds }: ReturnType<typeof ringkasAbsensi>,
+) {
+  const tarikanId = tarikan.id;
   // 1) Status lunas yang SUDAH ada — dibaca sebelum penghapusan (lihat catatan
   //    di atas: ini yang menjaga warga tak ditagih dua kali).
   const { data: existingLunas, error: eLunas } = await supabase
@@ -128,18 +158,8 @@ export async function simpanTarikanSelesai(
      204 kosong yang identik dgn sukses. Lihat lib/tulisAman.ts. */
   wajibBerubah(await supabase.from('tarikan').update({
     status: 'selesai',
-    total_hadir: hadirIds.length,
+    total_hadir: hadirCount,
+    total_warga: pembayarCount,
     total_terkumpul: kasTerkumpul,
   }).eq('id', tarikanId).select('id'), 'menutup tarikan');
-
-  return {
-    tarikanNomor: tarikan.nomor,
-    hadirCount: r.hadirCount,
-    titipCount: r.titipCount,
-    tidakCount: r.talanganCount,
-    kasTotal: r.kasTotal,
-    talanganTotal: r.talanganTotal,
-    sohibulBaitTerima: r.sohibulBaitTerima,
-    tidakHadirNama: r.tidakHadirNama,
-  };
 }

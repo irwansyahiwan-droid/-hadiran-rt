@@ -33,7 +33,7 @@ let meja: Record<string, Res>;
 function builder(nama: string): Record<string, unknown> {
   const b: Record<string, unknown> = {};
   b.select = () => b;
-  b.eq = () => b;
+  b.or = () => b;
   b.order = () => b;
   b.range = () => b; // baca berhalaman (bacaSemua)
   b.then = (resolve: (v: Res) => unknown) =>

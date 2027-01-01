@@ -1,4 +1,6 @@
 import jsPDF from 'jspdf';
+import { POTONGAN_ADMIN } from './absensiHitung';
+import { jumlahPembayarTersimpan } from './pesertaTarikan';
 import { amankanPdf } from './pdfTeks';
 import autoTable from 'jspdf-autotable';
 import { outputPdf } from './pdfOut';
@@ -40,10 +42,9 @@ export function buildPendapatanPDF(
   // Per pembayar: Rp45.000 → Sohibul, Rp5.000 → Kas (total Rp50.000)
   const SOHIBUL_PER = 45000, KAS_PER = 5000, TOTAL_PER = 50000;
   // Pembayar = SEMUA anggota kecuali Sohibul Bait (termasuk yang talangan belum lunas)
-  const payingCount      = wargaList.filter(w => w.id !== sohibulId).length; // mis. 68
+  const payingCount      = jumlahPembayarTersimpan(tarikan);
   const pendapatanKotor  = payingCount * SOHIBUL_PER;   // 3.060.000
-  const potonganAdmin    = 60000;                       // ke kantong penulis, bukan kas
-  const pendapatanBersih = pendapatanKotor - potonganAdmin; // 3.000.000
+  const pendapatanBersih = pendapatanKotor - POTONGAN_ADMIN; // 3.000.000
   const kasHadiran       = tarikan.total_terkumpul ?? 0;    // 340.000 (sinkron alur kas)
 
   const tglTarikan = new Date(tarikan.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -55,7 +56,7 @@ export function buildPendapatanPDF(
   let Y = drawMasthead(doc, { W, M, docCode, tanggalCetak, ...IDENT });
 
   Y = drawStatStrip(doc, Y, [
-    { label: 'Total Anggota',       value: String(wargaList.length) },
+    { label: 'Total Anggota',       value: String(payingCount + (sohibulId ? 1 : 0)) },
     { label: 'Pendapatan Kotor SB', value: rp(pendapatanKotor), tone: 'pos' },
     // Netral, bukan `warn`: amber milik talangan & peringatan, ini uang MASUK
     // kas. Sama dgn baris "Kas Hadiran tarikan ini" di sheet detail tarikan.
@@ -157,7 +158,7 @@ export function buildPendapatanPDF(
 
   const sumY = drawSummary(doc, afterY + 2, [
     { label: 'Pendapatan Kotor', value: rp(pendapatanKotor), tone: 'pos' },
-    { label: 'Potongan Admin',   value: `-${rp(potonganAdmin)}`, tone: 'neg' },
+    { label: 'Potongan Admin',   value: `-${rp(POTONGAN_ADMIN)}`, tone: 'neg' },
   ], { label: 'Diterima Bersih', value: rp(pendapatanBersih) }, W, M); // label = sheet detail (29 Sep 2026)
 
   drawSignatures(doc, ensureSpace(doc, sumY + 14, SIGN_H), W, M, { dateline: `Depok, ${tanggalCetak}` });

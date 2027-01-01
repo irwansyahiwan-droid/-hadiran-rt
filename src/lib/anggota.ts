@@ -52,7 +52,7 @@ export async function tambahAnggota(input: AnggotaInput): Promise<Warga> {
 /** Ubah data anggota (nama / no rumah / no hp / role / status aktif). */
 export async function updateAnggota(
   id: string,
-  patch: Partial<AnggotaInput> & { status_aktif?: boolean }
+  patch: Partial<AnggotaInput & Pick<Warga, 'status_aktif' | 'nonaktif_mulai'>>
 ): Promise<void> {
   const clean: Record<string, unknown> = {};
   if (patch.nama !== undefined) clean.nama = patch.nama.trim();
@@ -60,6 +60,7 @@ export async function updateAnggota(
   if (patch.no_hp !== undefined) clean.no_hp = patch.no_hp.trim();
   if (patch.role !== undefined) clean.role = patch.role;
   if (patch.status_aktif !== undefined) clean.status_aktif = patch.status_aktif;
+  if (patch.nonaktif_mulai !== undefined) clean.nonaktif_mulai = patch.nonaktif_mulai;
   /* `.select('id')` bukan hiasan: tanpa itu UPDATE yang mengubah NOL baris
      dibalas 204 kosong — identik dgn yang berhasil — dan app menoast "Data
      anggota diperbarui" untuk sesuatu yang tak pernah tersimpan. */
@@ -88,47 +89,34 @@ export async function recomputeTarikan(tarikanId: string): Promise<RecomputeResu
   // 1) Data tarikan (untuk Sohibul Bait, nomor, tanggal)
   const { data: tarikan, error: tErr } = await supabase
     .from('tarikan')
-    .select('id, nomor, tanggal, sohibul_bait_id')
+    .select('*')
     .eq('id', tarikanId)
     .single();
   if (tErr || !tarikan) throw tErr ?? new Error('Tarikan tidak ditemukan');
+  if (tarikan.penutup) throw new Error('Daftar pembayar Tarikan Penutup sudah dikunci.');
   const sohibulId = tarikan.sohibul_bait_id ?? '';
 
-  // 2) Anggota aktif
-  const wargaRes = wajibSukses(await supabase
-    .from('warga')
-    .select('id')
-    .eq('status_aktif', true), 'membaca daftar anggota');
-  const wargaRows = wargaRes.data;
-  const activeIds = (wargaRows ?? []).map((w) => w.id as string);
-
-  // 3) Kehadiran (sumber kebenaran = absensi tersimpan di DB)
   const absRes = wajibSukses(await supabase
     .from('absensi')
     .select('warga_id, status')
     .eq('tarikan_id', tarikanId), 'membaca absensi');
-  const absRows = absRes.data;
-  const statusMap: Record<string, AbsensiStatus> = {};
-  (absRows ?? []).forEach((a) => {
-    statusMap[a.warga_id as string] = a.status as AbsensiStatus;
-  });
-
-  // Hitung lewat SATU SUMBER (ringkasAbsensi) — sama persis dgn alur "Proses"
-  // di Jadwal: HANYA 'tidak_hadir' kena talangan (titip BEBAS talangan), Sohibul
-  // Bait di luar akuntansi (uang & kehadiran). ringkasAbsensi hanya butuh id.
-  const wargaLite = activeIds.map((id) => ({ id }) as Warga);
-  const r = ringkasAbsensi(wargaLite, statusMap, sohibulId);
-  const pembayarCount = r.pembayarCount;
-  const kasTerkumpul = r.kasTotal;
-  const hadirCount = r.hadirCount;
-  const talanganIds = r.talanganIds;
-  const talanganSet = new Set(talanganIds);
-
-  // 4) Talangan — MINIMAL DIFF (jaga history & status lunas yang asli)
   const talRes = wajibSukses(await supabase
     .from('talangan')
     .select('id, warga_id')
     .eq('tarikan_id', tarikanId), 'membaca talangan');
+
+  const statusMap: Record<string, AbsensiStatus> = {};
+  for (const a of absRes.data ?? []) statusMap[a.warga_id as string] = a.status as AbsensiStatus;
+  // Beberapa arsip lama hanya punya catatan talangan bagi anggota yang absen.
+  for (const t of talRes.data ?? []) statusMap[t.warga_id as string] ??= 'tidak_hadir';
+
+  const wargaLite = Object.keys(statusMap).map((id) => ({ id }) as Warga);
+  const r = ringkasAbsensi(wargaLite, statusMap, sohibulId);
+  const { pembayarCount, kasTotal: kasTerkumpul, hadirCount, talanganIds } = r;
+  if (kasTerkumpul < (tarikan.total_terkumpul ?? 0)) {
+    throw new Error('Data peserta tarikan lama belum lengkap. Riwayat kas tetap tersimpan.');
+  }
+  const talanganSet = new Set(talanganIds);
   const existingTal = talRes.data;
   const existingWarga = new Set((existingTal ?? []).map((t) => t.warga_id as string));
 
@@ -189,7 +177,7 @@ export async function recomputeTarikan(tarikanId: string): Promise<RecomputeResu
   // 6) Update ringkasan tarikan
   wajibBerubah(await supabase
     .from('tarikan')
-    .update({ status: 'selesai', total_hadir: hadirCount, total_terkumpul: kasTerkumpul })
+    .update({ status: 'selesai', total_hadir: hadirCount, total_warga: pembayarCount, total_terkumpul: kasTerkumpul })
     .eq('id', tarikanId)
     .select('id'), 'memperbarui ringkasan tarikan');
 

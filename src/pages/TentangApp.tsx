@@ -1,3 +1,4 @@
+import { penyaringAktifHariIni } from '../lib/pesertaTarikan';
 import { useEffect, useState } from 'react';
 import { BookOpen, Coins, Users, Link2, Heart, ShieldCheck } from 'lucide-react';
 import OverlayHeader from '../components/layout/OverlayHeader';
@@ -75,7 +76,7 @@ export default function TentangApp({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
     let batal = false;
-    supabase.from('warga').select('id', { count: 'exact', head: true }).eq('status_aktif', true)
+    supabase.from('warga').select('id', { count: 'exact', head: true }).or(penyaringAktifHariIni())
       .then(({ count, error }) => { if (!batal && !error && typeof count === 'number') setJumlahAktif(count); });
     return () => { batal = true; };
   }, [open]);

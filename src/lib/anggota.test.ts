@@ -41,7 +41,6 @@ vi.mock('./supabase', () => ({
 const { recomputeTarikan, jadwalSohibulMendatang } = await import('./anggota');
 
 const TARIKAN = { data: { id: 't1', nomor: 3, tanggal: '2026-07-01', sohibul_bait_id: 'w1' }, error: null };
-const WARGA = { data: [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }], error: null };
 const ABSENSI = { data: [{ warga_id: 'w2', status: 'hadir' }, { warga_id: 'w3', status: 'tidak_hadir' }], error: null };
 const TALANGAN_ADA = { data: [], error: null };
 const KAS_ROW = { data: null, error: null };
@@ -60,14 +59,14 @@ describe('recomputeTarikan — kegagalan tulis tidak boleh diam', () => {
      tarikan sudah di-upsert & dihitung ulang, sisanya tidak.
      Penyaring `warga_id IS NULL` yang membuatnya kembali tunggal. */
   it('membaca kas masuk HANYA baris agregat (warga_id null) — data kas per-warga lama tak bikin 406', async () => {
-    antrean = [TARIKAN, WARGA, ABSENSI, TALANGAN_ADA, KAS_ROW, OK, OK];
+    antrean = [TARIKAN, ABSENSI, TALANGAN_ADA, KAS_ROW, OK, OK];
     await recomputeTarikan('t1').catch(() => {});
     expect(penyaringIs).toContainEqual(['warga_id', null]);
   });
 
   it('melempar saat INSERT talangan gagal', async () => {
     antrean = [
-      TARIKAN, WARGA, ABSENSI, TALANGAN_ADA,
+      TARIKAN, ABSENSI, TALANGAN_ADA,
       { data: null, error: { message: 'insert talangan gagal' } }, // insert talangan
     ];
     await expect(recomputeTarikan('t1')).rejects.toBeTruthy();
@@ -75,7 +74,7 @@ describe('recomputeTarikan — kegagalan tulis tidak boleh diam', () => {
 
   it('melempar saat UPDATE ringkasan tarikan gagal (langkah terakhir)', async () => {
     antrean = [
-      TARIKAN, WARGA, ABSENSI, TALANGAN_ADA,
+      TARIKAN, ABSENSI, TALANGAN_ADA,
       OK,        // insert talangan
       KAS_ROW,   // maybeSingle kas_masuk → belum ada
       OK,        // insert kas_masuk
@@ -86,14 +85,28 @@ describe('recomputeTarikan — kegagalan tulis tidak boleh diam', () => {
 
   it('melempar saat BACA absensi gagal (hitungan tak boleh jalan di atas data kosong palsu)', async () => {
     antrean = [
-      TARIKAN, WARGA,
+      TARIKAN,
       { data: null, error: { message: 'baca absensi gagal' } },
     ];
     await expect(recomputeTarikan('t1')).rejects.toBeTruthy();
   });
 
+  it('menjaga jumlah pembayar ketika arsip hanya punya sebagian absensi', async () => {
+    antrean = [
+      { ...TARIKAN, data: { ...TARIKAN.data, total_terkumpul: 20000 } },
+      ABSENSI,
+      TALANGAN_ADA,
+    ];
+    await expect(recomputeTarikan('t1')).rejects.toThrow('Data peserta tarikan lama belum lengkap');
+  });
+
+  it('tetap menghitung talangan lama walau absensinya belum tercatat', async () => {
+    antrean = [TARIKAN, ABSENSI, { data: [{ id: 'debt', warga_id: 'w4' }], error: null }, OK, KAS_ROW, OK, OK];
+    await expect(recomputeTarikan('t1')).resolves.toMatchObject({ pembayarCount: 3, talanganCount: 2 });
+  });
+
   it('pulang normal ketika semua langkah sukses', async () => {
-    antrean = [TARIKAN, WARGA, ABSENSI, TALANGAN_ADA, OK, KAS_ROW, OK, OK];
+    antrean = [TARIKAN, ABSENSI, TALANGAN_ADA, OK, KAS_ROW, OK, OK];
     const r = await recomputeTarikan('t1');
     expect(r.nomor).toBe(3);
     // w1 = Sohibul (di luar akuntansi) → pembayar = w2 & w3

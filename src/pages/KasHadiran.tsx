@@ -30,6 +30,8 @@ import ConfirmDestruktif from '../components/ConfirmDestruktif';
 import ExportMenu from '../components/ExportMenu';
 import { showToast, showUndo } from '../lib/toast';
 import { recomputeKasRTSaldo } from '../lib/kasRt';
+import { POTONGAN_ADMIN } from '../lib/absensiHitung';
+import { jumlahPembayarTersimpan, pesertaTercatat } from '../lib/pesertaTarikan';
 import { supabase } from '../lib/supabase';
 import { bacaSemuaRes } from '../lib/bacaSemua';
 import { getPageCache, setPageCache } from '../lib/pageCache';
@@ -260,7 +262,7 @@ export default function KasHadiranPage() {
         .eq('status', 'selesai')
         .order('nomor', { ascending: true }),
       bacaSemuaRes('talangan', 'tarikan_id, nominal', { saring: (q) => q.eq('status_lunas', false) }),
-      supabase.from('warga').select('*').eq('status_aktif', true).order('nama', { ascending: true }),
+      supabase.from('warga').select('*').order('nama', { ascending: true }),
     ]);
     // Supabase tak melempar — cek error per hasil; tanpa ini fetch gagal jadi
     // rekap kosong palsu + cache tertimpa.
@@ -403,6 +405,7 @@ export default function KasHadiranPage() {
         supabase.from('absensi').select('warga_id, status').eq('tarikan_id', tarikan.id),
         supabase.from('talangan').select('warga_id').eq('tarikan_id', tarikan.id).eq('status_lunas', true),
       ]);
+      if (absensiRes.error || talanganRes.error) throw absensiRes.error ?? talanganRes.error;
       const absensiMap: Record<string, AbsensiStatus> = {};
       (absensiRes.data as { warga_id: string; status: AbsensiStatus }[] ?? [])
         .forEach(a => { absensiMap[a.warga_id] = a.status; });
@@ -410,7 +413,9 @@ export default function KasHadiranPage() {
         (talanganRes.data as { warga_id: string }[] ?? []).map(t => t.warga_id),
       );
       const { generatePendapatanPDF } = await import('../lib/generatePendapatanPDF');
-      generatePendapatanPDF(tarikan, wargaList, absensiMap, lunasSet);
+      generatePendapatanPDF(
+        tarikan, pesertaTercatat(wargaList, tarikan.sohibul_bait_id, absensiMap), absensiMap, lunasSet,
+      );
     }, { mulai: 'Menyiapkan PDF…', gagal: 'Gagal membuat PDF. Coba muat ulang aplikasi.' });
     setPdfLoading(null);
   }
@@ -584,9 +589,8 @@ export default function KasHadiranPage() {
   const titipTampil = detailTitip.filter((p) => p.id !== sbId);
   const tidakTampil = detailTidak.filter((p) => p.id !== sbId);
   const SOHIBUL_PER = 45000;
-  const POTONGAN_ADMIN = 60000;
   const payingCount = detailTarikan
-    ? wargaList.filter((w) => w.id !== (detailTarikan.sohibul_bait_id ?? '')).length
+    ? jumlahPembayarTersimpan(detailTarikan)
     : 0;
   const pendapatanKotor = payingCount * SOHIBUL_PER;
   const pendapatanBersih = pendapatanKotor - POTONGAN_ADMIN;
@@ -618,7 +622,8 @@ export default function KasHadiranPage() {
     const kasHadiran = t.total_terkumpul ?? 0;
     const sohibulTerima = kasHadiran * KALI_SOHIBUL;
     const talanganInfo = talanganMap[t.id] ?? { count: 0, total: 0 };
-    const pctHadir = Math.round((t.total_hadir / t.total_warga) * 100);
+    const jumlahPembayar = jumlahPembayarTersimpan(t);
+    const pctHadir = jumlahPembayar > 0 ? Math.round((t.total_hadir / jumlahPembayar) * 100) : 0;
 
     return (
       <div
@@ -725,7 +730,7 @@ export default function KasHadiranPage() {
               Kas Hadiran{' '}
               <span className="font-display font-semibold tabular-nums text-ink dark:text-gray-100">{formatRupiahPlain(kasHadiran)}</span>
             </span>
-            <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{t.total_warga} hadir</span>
+            <span className="shrink-0 whitespace-nowrap font-semibold angka-prosa">{t.total_hadir}/{jumlahPembayar} hadir</span>
           </div>
           <div
             className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"
@@ -1175,6 +1180,9 @@ export default function KasHadiranPage() {
               Tarikan #{aksiTarikan.nomor} · {namaSohibul(aksiTarikan)}
             </h2>
             <p className="text-caption text-ink-faint dark:text-gray-400 mt-0.5">{formatTanggal(aksiTarikan.tanggal)}</p>
+            {aksiTarikan.penutup ? (
+              <p className="text-body text-ink-sub mt-4">Tarikan penutup sudah tercatat dengan daftar pembayar terkunci.</p>
+            ) : (
             <div className="space-y-2 mt-4">
               <button
                 onClick={() => { haptic(); setAksiTarikan(null); handleBatalkanClick(aksiTarikan); }}
@@ -1189,6 +1197,7 @@ export default function KasHadiranPage() {
                 <Trash2 className="w-4 h-4" /> Hapus tarikan
               </button>
             </div>
+            )}
           </div>
         </div>
       )}

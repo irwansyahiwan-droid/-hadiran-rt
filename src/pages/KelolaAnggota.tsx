@@ -6,6 +6,9 @@ import {
 } from 'lucide-react';
 import TombolBuat from '../components/layout/TombolBuat';
 import OverlayHeader, { OverlayAction } from '../components/layout/OverlayHeader';
+import FilterChips from '../components/FilterChips';
+import RiwayatAnggota from '../components/RiwayatAnggota';
+import { aktifPadaTarikan } from '../lib/pesertaTarikan';
 import ClearButton from '../components/ClearButton';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
@@ -18,7 +21,7 @@ import {
   fetchAnggota, tambahAnggota, updateAnggota, backfillAnggotaSusulan,
   jadwalSohibulMendatang,
 } from '../lib/anggota';
-import { formatTanggal, formatRupiahPlain, haptic, namaSohibul } from '../lib/utils';
+import { formatTanggal, formatRupiahPlain, haptic, namaSohibul, tanggalHariIni } from '../lib/utils';
 import { showToast } from '../lib/toast';
 import { useBackDismiss } from '../hooks/useBackDismiss';
 import { useDialog } from '../hooks/useDialog';
@@ -43,14 +46,17 @@ interface FormProps {
   selesaiTarikan: Tarikan[]; // untuk opsi "anggota susulan" (mode add)
   onClose: () => void;
   onSaved: () => void;
+  onHistory: (warga: Warga) => void;
 }
 
-function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: FormProps) {
+function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved, onHistory }: FormProps) {
   const [nama, setNama] = useState(initial?.nama ?? '');
   const [noRumah, setNoRumah] = useState(initial?.no_rumah ?? '');
   const [noHp, setNoHp] = useState(initial?.no_hp ?? '');
   const [role, setRole] = useState<'bendahara' | 'warga'>(initial?.role ?? 'warga');
   const [aktif, setAktif] = useState(initial?.status_aktif ?? true);
+  const [nonaktifMulai, setNonaktifMulai] = useState(() =>
+    initial?.nonaktif_mulai ?? (initial?.status_aktif === false ? '' : tanggalHariIni()));
   // Anggota susulan (hanya mode add)
   const [susulan, setSusulan] = useState(false);
   const [pilih, setPilih] = useState<Set<string>>(() => new Set(selesaiTarikan.map((t) => t.id)));
@@ -61,9 +67,9 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
   /* Isian yang sudah diubah tak terbuang tanpa tanya — lihat useJagaIsian.
      Pilihan tarikan susulan (`pilih`) cuma disimpan kalau `susulan` menyala,
      jadi menyalakan `susulan` sendiri sudah dihitung berubah. */
-  const [awal] = useState(() => ({ nama, noRumah, noHp, role, aktif }));
+  const [awal] = useState(() => ({ nama, noRumah, noHp, role, aktif, nonaktifMulai }));
   const berubah = nama !== awal.nama || noRumah !== awal.noRumah || noHp !== awal.noHp
-    || role !== awal.role || aktif !== awal.aktif || susulan;
+    || role !== awal.role || aktif !== awal.aktif || nonaktifMulai !== awal.nonaktifMulai || susulan;
   // Exit meluncur: semua jalur tutup (backdrop, Batal, Escape, Back HP)
   // lewat jaga.mintaTutup → tanya dulu kalau berubah, lalu drag.dismiss.
   const jaga = useJagaIsian(berubah, () => drag.dismiss());
@@ -84,6 +90,10 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
 
   async function simpan(forceNonaktif = false) {
     if (!nama.trim()) return galat.tampilkan('anggota-nama', 'Isi nama anggotanya dulu — anggota belum tersimpan.');
+    if (!aktif && initial?.status_aktif && !nonaktifMulai) {
+      showToast('Isi tanggal mulai nonaktif.', 'error');
+      return;
+    }
     if (sedangSimpan()) return;               // latch sinkron — lihat useSaving()
     // Pengaman: menonaktifkan anggota yang masih jadi Sohibul di tarikan ke depan
     if (mode === 'edit' && initial && initial.status_aktif && !aktif && !forceNonaktif) {
@@ -108,6 +118,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
       if (mode === 'edit' && initial) {
         await updateAnggota(initial.id, {
           nama, no_rumah: noRumah, no_hp: noHp, role, status_aktif: aktif,
+          nonaktif_mulai: aktif ? null : nonaktifMulai || null,
         });
         showToast(`${nama} diperbarui`);
       } else {
@@ -211,6 +222,21 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
           </button>
         )}
 
+        {mode === 'edit' && !aktif && (
+          <div className="mb-4">
+            <label htmlFor="anggota-nonaktif-mulai" className={label}>Mulai nonaktif</label>
+            <input id="anggota-nonaktif-mulai" type="date" value={nonaktifMulai}
+              onChange={(e) => { setNonaktifMulai(e.target.value); setJadwalNonaktif(null); }} className={input} />
+            <p className="text-body text-ink-sub mt-2">Keikutsertaan reguler berhenti mulai tanggal ini. Pembayaran lama dan sisa talangan tetap tersimpan.</p>
+          </div>
+        )}
+        {initial && (
+          <button type="button" onClick={() => onHistory(initial)} disabled={saving || berubah}
+            className="btn-secondary flex min-h-11 w-full items-center justify-center gap-2 mb-4">
+            <History className="w-4 h-4" aria-hidden="true" /> Lihat riwayat anggota
+          </button>
+        )}
+
         {/* Anggota susulan — tambah saja & hanya bila ada tarikan selesai.
             Wajahnya = sakelar "Anggota aktif" (26 Des 2026): dulu kotak amber,
             padahal ini pilihan biasa, dan amber di app ini berarti peringatan. */}
@@ -276,7 +302,7 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
             </p>
             <p className="text-pretty text-body text-neg dark:text-rose-400/90 mt-1 leading-relaxed">
               {initial?.nama} masih jadi Sohibul Bait di {jadwalNonaktif.length} tarikan:{' '}
-              <b>#{jadwalNonaktif.join(', #')}</b>. Setelah dinonaktifkan, jangan lupa ganti Sohibul Bait tarikan tersebut lewat <b>Revisi jadwal</b>.
+              <b>#{jadwalNonaktif.join(', #')}</b>. Untuk mempertahankan haknya, buka jadwal tersebut dan siapkan <b>Tarikan Penutup</b>. Tanggalnya bisa dipindahkan lewat <b>Revisi jadwal</b>.
             </p>
           </div>
         )}
@@ -326,12 +352,20 @@ function AnggotaFormModal({ mode, initial, selesaiTarikan, onClose, onSaved }: F
 
 // ── Halaman Kelola Anggota ──────────────────────────────────
 
+const FILTER_ANGGOTA = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'aktif', label: 'Aktif' },
+  { id: 'nonaktif', label: 'Arsip Nonaktif' },
+] as const;
+
 export default function KelolaAnggota({ open, onClose }: Props) {
   const [list, setList] = useState<Warga[]>([]);
   const [selesaiTarikan, setSelesaiTarikan] = useState<Tarikan[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<(typeof FILTER_ANGGOTA)[number]['id']>('semua');
+  const [riwayat, setRiwayat] = useState<Warga | null>(null);
   const [form, setForm] = useState<{ mode: 'add' | 'edit'; warga: Warga | null } | null>(null);
 
   async function load() {
@@ -346,8 +380,9 @@ export default function KelolaAnggota({ open, onClose }: Props) {
           .eq('status', 'selesai')
           .order('nomor', { ascending: true }),
       ]);
+      if (tarRes.error) throw tarRes.error;
       setList(anggota);
-      setSelesaiTarikan((tarRes.data as Tarikan[]) ?? []);
+      setSelesaiTarikan(((tarRes.data as Tarikan[]) ?? []).filter((t) => !t.penutup));
     } catch {
       setError(true);
     } finally {
@@ -356,26 +391,33 @@ export default function KelolaAnggota({ open, onClose }: Props) {
   }
 
   useEffect(() => {
-    if (open) { setSearch(''); load(); }
+    if (open) { setSearch(''); setFilter('semua'); setRiwayat(null); load(); }
   }, [open]);
 
   // Exit mundur ke kanan (page-out-right) baru unmount — satu jalur requestClose.
   const exit = useClosePhase(onClose, 160);
-  useBackDismiss(open && !form, exit.requestClose);
-  const dlg = useDialog(open && !form, { onClose: exit.requestClose, label: 'Kelola anggota' });
+  useBackDismiss(open && !form && !riwayat, exit.requestClose);
+  const dlg = useDialog(open && !form && !riwayat, { onClose: exit.requestClose, label: 'Kelola anggota' });
 
-  const aktifCount = list.filter((w) => w.status_aktif).length;
+  const hariIni = tanggalHariIni();
+  const aktifCount = list.filter((w) => aktifPadaTarikan(w, hariIni)).length;
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter((w) => w.nama.toLowerCase().includes(q) || w.no_rumah.toLowerCase().includes(q));
-  }, [list, search]);
+    return list.filter((w) => {
+      const aktifHariIni = aktifPadaTarikan(w, hariIni);
+      const sesuaiFilter = filter === 'semua' || aktifHariIni === (filter === 'aktif');
+      return sesuaiFilter && (!q || w.nama.toLowerCase().includes(q) || w.no_rumah.toLowerCase().includes(q));
+    });
+  }, [list, search, filter, hariIni]);
   /* Kalimat layar kosong SATU sumber: `EmptyState` + pengumuman pembaca layar. */
-  const kosongJudul = list.length === 0 ? 'Belum ada anggota' : 'Tidak ada hasil';
-  const kosongSub = list.length === 0 ? 'Tambahkan anggota RT lewat tombol di atas.' : 'Coba kata kunci lain.';
-  useUmumkanHasil(filtered.length, 'anggota', [search], `${kosongJudul}. ${kosongSub}`);
+  const kosongJudul = search ? 'Tidak ada hasil' : filter === 'nonaktif' ? 'Arsip masih kosong' : 'Belum ada anggota';
+  const kosongSub = search ? 'Coba kata kunci lain.' : filter === 'nonaktif'
+    ? 'Anggota yang sudah nonaktif akan muncul di sini.'
+    : 'Lihat daftar Semua atau tambahkan anggota.';
+  useUmumkanHasil(filtered.length, 'anggota', [search, filter], `${kosongJudul}. ${kosongSub}`);
 
   if (!open) return null;
+  if (riwayat) return <RiwayatAnggota warga={riwayat} onBack={() => setRiwayat(null)} />;
 
   return (
     <div ref={dlg.panelRef} {...dlg.panelProps} className={`fixed inset-0 z-overlay bg-sunken kanvas-cahaya ${exit.closing ? 'page-out-right' : 'page-in-right'} overflow-y-auto [overscroll-behavior:contain]`}>
@@ -440,6 +482,8 @@ export default function KelolaAnggota({ open, onClose }: Props) {
         </div>
         )}
 
+        {!loading && !error && <FilterChips options={FILTER_ANGGOTA} value={filter} onChange={setFilter} />}
+
         {/* List */}
         {loading ? (
           // Skeleton MENCERMINKAN geometri list asli (satu kartu rounded-3xl +
@@ -468,7 +512,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
               icon={Users}
               title={kosongJudul}
               subtitle={kosongSub}
-              action={list.length > 0
+              action={search
                 ? { label: 'Hapus pencarian', icon: RotateCcw, onClick: () => setSearch('') }
                 : undefined}
             />
@@ -524,7 +568,9 @@ export default function KelolaAnggota({ open, onClose }: Props) {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {w.role === 'bendahara' && <Tag tone="success">Bendahara</Tag>}
-                  {!w.status_aktif && <Tag tone="neutral">Nonaktif</Tag>}
+                  {!w.status_aktif && (
+                    <Tag tone="neutral">{aktifPadaTarikan(w, hariIni) ? 'Akan nonaktif' : 'Nonaktif'}</Tag>
+                  )}
                   {/* Aturan yang sama dgn tombol baris Jadwal (4 Agu): abu di app
                       ini SINYAL KONTROL INAKTIF, jadi ikon aksi yang aktif tak
                       boleh memakainya. Sisi gelapnya yang paling terasa —
@@ -546,6 +592,7 @@ export default function KelolaAnggota({ open, onClose }: Props) {
           initial={form.warga}
           selesaiTarikan={selesaiTarikan}
           onClose={() => setForm(null)}
+          onHistory={(warga) => { setForm(null); setRiwayat(warga); }}
           onSaved={() => { setForm(null); load(); }}
         />
       )}

@@ -1,3 +1,4 @@
+import { penyaringAktifHariIni } from './pesertaTarikan';
 import { supabase } from './supabase';
 import { bacaSemuaRes } from './bacaSemua';
 import { hitungSaldoHadiran } from './utils';
@@ -14,7 +15,7 @@ import type { DashboardSummary } from './types';
  */
 export async function fetchDashboardSummary(): Promise<DashboardSummary> {
   const [wargaRes, tarikanRes, talanganRes, transaksiRes] = await Promise.all([
-    supabase.from('warga').select('id', { count: 'exact' }).eq('status_aktif', true),
+    supabase.from('warga').select('id', { count: 'exact' }).or(penyaringAktifHariIni()),
     supabase.from('tarikan').select('*').order('nomor', { ascending: false }),
     /* Berhalaman (19 Okt 2026): Supabase memotong di 1000 baris tanpa galat,
        dan kedua tabel ini tumbuh ±14 baris per tarikan — saldo hero Beranda

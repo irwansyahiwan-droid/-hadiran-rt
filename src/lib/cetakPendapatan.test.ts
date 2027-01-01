@@ -22,8 +22,8 @@ const w = (i: number): Warga => ({
 
 const TARIKAN = {
   id: 't1', nomor: 18, tanggal: '2026-08-28', jumlah_per_orang: 50_000,
-  total_hadir: 3, total_warga: 6, sohibul_bait_id: 'w0', status: 'selesai',
-  total_terkumpul: 250_000, created_at: '2026-08-28T00:00:00Z',
+  total_hadir: 2, total_warga: 6, sohibul_bait_id: 'w0', status: 'selesai',
+  total_terkumpul: 25_000, created_at: '2026-08-28T00:00:00Z',
   sohibul_bait: { id: 'w0', nama: 'Karta Saleh' },
 } as unknown as Tarikan;
 
