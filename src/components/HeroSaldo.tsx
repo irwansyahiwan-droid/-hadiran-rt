@@ -279,7 +279,7 @@ export default function HeroSaldo({
           atas 38 lawan bawah 63px. Tanpa sisa tinggi, tak ada yang bergeser. */}
       {/* Samping 20px = kartu putih di bawahnya (26 Des 2026): dulu 24, jadi garis
           kiri isi bergeser tiap pindah kartu. Berlaku di semua hero & kerangkanya. */}
-      <div className="relative flex flex-1 flex-col px-5 py-4">
+      <div className="hero-isi relative flex flex-1 flex-col px-5 py-4">
         {/* Label & aksi satu baris: label `min-w-0` mengalah, tombol `shrink-0`
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
@@ -313,7 +313,7 @@ export default function HeroSaldo({
         </FitAmount>
 
         {(status || caption) && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
+          <div className="hero-keterangan mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
             {status}
             {caption && <p className="min-w-0 text-caption angka-prosa text-white/90">{caption}</p>}
           </div>

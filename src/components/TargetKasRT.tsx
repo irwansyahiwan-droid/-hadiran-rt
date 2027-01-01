@@ -44,7 +44,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
   // Sisakan ruang dengan urutan yang sama seperti kartu yang sudah dimuat.
   if (!loaded || saldo === null) {
     return (
-      <div aria-hidden="true" className="bg-surface rounded-3xl border border-line lift p-5">
+      <div aria-hidden="true" className="target-kas-rt bg-surface rounded-3xl border border-line lift p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <div className="skeleton h-8 w-8 shrink-0 rounded-xl" />
@@ -120,7 +120,7 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
 
   return (
     <>
-      <div className="bg-surface rounded-3xl border border-line lift p-5">
+      <div className="target-kas-rt bg-surface rounded-3xl border border-line lift p-5">
         <div className="flex items-center justify-between mb-3">
           <div className="judul-lentur judul-target flex items-center gap-2 min-w-0">
             <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${tercapai ? 'bg-emerald-500/15 dark:bg-emerald-400/15' : 'bg-emerald-100 dark:bg-emerald-900/30'}`}>

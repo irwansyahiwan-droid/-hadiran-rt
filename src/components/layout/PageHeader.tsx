@@ -45,7 +45,7 @@ export default function PageHeader({
        melebar melampaui viewport (terukur 335px di layar 360px) dan tak ada
        yang bisa mengalah lagi. Di lebar normal keduanya muat sebaris, jadi
        tampilan tak bergerak. */
-    <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="kepala-halaman flex flex-wrap items-center justify-between gap-2">
       <div className="judul-lentur flex min-w-0 flex-1 items-center gap-1">
         {onBack && (
           <button
@@ -72,7 +72,7 @@ export default function PageHeader({
           dua aksi melebar ke 335px sedangkan ruang isi halaman cuma 296px.
           Melipat ISI grup mengecilkan lebar naturalnya tanpa mengorbankan
           prioritas judul; `justify-end` menjaga aksi tetap rata kanan. */}
-      {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div>}
+      {actions && <div className="aksi-kepala-halaman flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div>}
     </div>
   );
 }

@@ -1492,29 +1492,13 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, rgb(v
      Riwayat turun satu huruf per baris dan kepalanya memenuhi layar. */
   .kepala-overlay { padding-inline: 16px; }
   .kepala-overlay > button { margin-left: -12px; }
-  .kepala-overlay > div:last-child:not(:nth-child(2)), .kepala-app button.w-11 { margin-right: -12px; }
+  .kepala-overlay > div:last-child:not(:nth-child(2)) { margin-right: -12px; }
   .kepala-overlay > div > svg { display: none; }
   .kepala-overlay h1 { font-size: min(1.125rem, 28px); line-height: 1.2; }
 
   [role="menu"] { width: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 120px); overflow-y: auto; }
   [role="menu"] button { padding: 10px 16px; gap: 12px; font-size: min(1rem, 20px); white-space: nowrap; }
   [role="menu"] button svg { width: 20px; height: 20px; }
-
-  /* Header: peran turun ke bawah nama — dulu nama app 0px & logo gepeng. */
-  .kepala-app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; padding-inline: 16px; }
-  .kepala-merek, .kepala-aksi { display: contents; }
-  .kepala-merek > img { grid-row: 1 / 3; width: 44px; height: 44px; align-self: center; }
-  .kepala-merek > p { grid-column: 2; font-size: min(1.125rem, 26px); line-height: 1.2; }
-  .kepala-peran { grid-column: 2; grid-row: 2; justify-self: start; }
-  .kepala-peran > :first-child { font-size: min(0.6875rem, 15px); }
-  .kepala-aksi > :last-child { grid-column: 3; grid-row: 1 / 3; }
-
-  /* Menu bawah: slot tetap selebar layar ÷ jumlah tab. Dulu pilnya (4rem)
-     memaksa slot melebar dan tab Kas RT keluar layar. */
-  .nav-dock button { min-width: 0; padding-block: 8px; }
-  .nav-dock .nav-pil { width: 56px; height: 32px; }
-  .nav-dock svg { width: 24px; height: 24px; }
-  .nav-dock button > :last-child { font-size: min(0.6875rem, 13px); margin-top: 4px; }
 
   /* Kaki hero: tiga kolom → satu baris per angka, ukuran huruf penuh. */
   .kaki-hero { grid-template-columns: minmax(0, 1fr) !important; row-gap: 8px; margin-inline: 0; }

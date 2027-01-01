@@ -58,6 +58,7 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
   const mounted = useExitAnim(open);
   const ref = useRef<HTMLDivElement>(null);
   const alasanId = useId();
+  const lebarMenu = 192;
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Menu yang kebetulan sedang terbuka saat muat gagal WAJIB ikut tertutup —
@@ -125,7 +126,7 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
         onClick={() => {
           haptic();
           const r = ref.current?.getBoundingClientRect();
-          if (r && !open) setSisi(sisiPopover(r, 192 /* w-48 */, window.innerWidth));
+          if (r && !open) setSisi(sisiPopover(r, lebarMenu, document.documentElement.clientWidth));
           setOpen((o) => !o);
         }}
         disabled={disabled || busy}
@@ -169,8 +170,8 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
             role="menu"
             aria-label="Ekspor"
             onKeyDown={onMenuKeyDown}
-            className={`${open ? 'pop-menu' : 'pop-menu-out'} absolute top-[calc(100%+8px)] z-overlay w-48 rounded-2xl bg-white dark:bg-gray-900 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden py-2 ${sisi === 'kanan' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'}`}
-            style={{ boxShadow: 'var(--shadow-float)' }}
+            className={`${open ? 'pop-menu' : 'pop-menu-out'} absolute top-[calc(100%+8px)] z-overlay rounded-2xl bg-white dark:bg-gray-900 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden py-2 ${sisi === 'kanan' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'}`}
+            style={{ width: lebarMenu, maxWidth: 'calc(100vw - 32px)', boxShadow: 'var(--shadow-float)' }}
           >
             {items.map(({ label, icon: Icon, onClick, tone }) => (
               <button

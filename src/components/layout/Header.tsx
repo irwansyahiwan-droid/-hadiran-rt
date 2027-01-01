@@ -132,7 +132,7 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
          2. Safari iPhone mengambil warna bar status dari header HANYA bila ia
             padat; selama tembus pandang bar status abu kanvas = pita di atas putih.
          Bar nav bawah sudah padat; atas & bawah kini satu bahan. */
-      className={`sticky top-0 ${menuMounted ? 'z-menu' : 'z-nav'} bg-sunken border-b ${
+      className={`kepala-app-shell sticky top-0 ${menuMounted ? 'z-menu' : 'z-nav'} bg-sunken border-b ${
         scrolled
           ? 'border-line/70 dark:border-gray-800/70'
           : 'border-transparent'

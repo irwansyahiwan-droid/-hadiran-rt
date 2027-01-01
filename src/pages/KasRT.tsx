@@ -294,10 +294,6 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
 
 // ── Main Page ──────────────────────────────────────────────────────────────────
 
-// Tinggi dasar hero (px) — SATU sumber utk skeleton (height) & hero asli
-// (min-height), pola HERO_MIN_H KasHadiran. Baris "Saldo Awal" kondisional
-// menambah tinggi natural — itu data-driven, bukan drift.
-const HERO_MIN_H = 296;
 
 /* Kerangka bertinggi KOTAK BARIS, bukan px: bar `inline-block` di dalam teks
    (preseden Kartu Warga), dan untuk label yang bisa MELIPAT, teks aslinya dicetak
@@ -701,7 +697,7 @@ export default function KasRTPage() {
                permukaan hero (`hero-emerald`), bukan kartu putih: anatominya
                sudah cermin, warnanya yang dulu tidak, jadi CrossFade memudarkan
                putih → hijau tua di elemen terbesar layar. */
-            <div style={{ height: HERO_MIN_H, boxShadow: 'var(--hero-shadow)' }} className="relative overflow-hidden saldo-card px-5 py-4">
+            <div className="hero-kas-rt hero-kas-rt-kerangka relative overflow-hidden saldo-card px-5 py-4">
               <div className="flex items-center justify-between">
                 <div className="skeleton skeleton-hero h-3 w-36 rounded-full" />
                 <div className="flex gap-2">
@@ -727,7 +723,7 @@ export default function KasRTPage() {
           largeStats
           icon={Landmark}
           label="Saldo Bersih Kas RT"
-          minHeight={HERO_MIN_H}
+          className="hero-kas-rt"
           measure={`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`}
           amount={hidden
             ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
@@ -802,7 +798,7 @@ export default function KasRTPage() {
           </div>
         )}
         {!loading && (masukBulanIni > 0 || masukBulanLalu > 0) && (
-          <SmartInsight label="Kas masuk bulan ini" current={masukBulanIni} previous={masukBulanLalu} />
+          <SmartInsight className="insight-kas-rt" label="Kas masuk bulan ini" current={masukBulanIni} previous={masukBulanLalu} />
         )}
 
         {/* Selama muat, dua blok di bawah (grafik & rekap) dulu bertinggi NOL lalu
@@ -968,7 +964,7 @@ export default function KasRTPage() {
 
         {/* Rekap per kategori — untuk pertanggungjawaban */}
         {!loading && list.length > 0 && (
-          <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
+          <div className="rekap-kas-rt bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift p-5">
             <h2 className="[font-family:inherit] [letter-spacing:normal] text-body font-bold text-ink dark:text-gray-100 mb-3">Rekap per Kategori</h2>
             <div className="space-y-3">
               {/* Penerimaan */}
