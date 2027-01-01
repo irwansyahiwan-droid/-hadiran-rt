@@ -142,6 +142,7 @@
   margin-top: -4px;
 }
 .beranda .saldo-card .kaki-hero { padding-top: 8px; }
+.beranda .saldo-card.sheen-sweep::before { display: none; }
 .saldo-utama { font-size: clamp(30px, 12vw, 44px); }
 .saldo-utama:has(+ .pil-defisit) { font-size: clamp(34px, 10.4vw, 42px); }
 /* Satu garis dasar visual untuk awalan rupiah dan pita angka yang berputar. */

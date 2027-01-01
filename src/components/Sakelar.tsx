@@ -29,11 +29,11 @@ export default function Sakelar({ nyala }: { nyala: boolean }) {
     <span
       data-sakelar-trek=""
       aria-hidden="true"
-      className={`relative w-9 h-5 shrink-0 rounded-full ${nyala ? 'bg-brand-500 dark:bg-emerald-400' : 'bg-gray-500 dark:bg-gray-400'}`}
+      className={`relative w-9 h-5 shrink-0 rounded-full transition-colors ${nyala ? 'bg-brand-500 dark:bg-emerald-400' : 'bg-gray-500 dark:bg-gray-400'}`}
     >
       <span
         data-sakelar-kenop=""
-        className={`absolute left-0 top-0.5 w-4 h-4 rounded-full bg-white dark:bg-gray-900 ${nyala ? 'translate-x-[18px]' : 'translate-x-0.5'}`}
+        className={`absolute left-0 top-0.5 w-4 h-4 rounded-full bg-white dark:bg-gray-900 transition-transform ${nyala ? 'translate-x-[18px]' : 'translate-x-0.5'}`}
       />
     </span>
   );

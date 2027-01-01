@@ -1,10 +1,12 @@
 import { memo, useRef } from 'react';
 
 interface OdometerProps {
-  /** Nilai akhir untuk ditampilkan. */
+  /** Nilai yang ditampilkan. Biasanya sudah di-animate via useCountUp agar digit berputar. */
   value: number;
   prefix?: string;
   className?: string;
+  /** Durasi roll antar-digit (ms). Pendek agar mengikuti count-up dengan mulus. */
+  duration?: number;
 }
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
@@ -14,10 +16,14 @@ const cell: React.CSSProperties = { lineHeight: 1, verticalAlign: 'top', display
 
 /**
  * Angka bergaya odometer — tiap digit adalah kolom 0-9 yang bergeser vertikal.
- * Saat nilai berubah, CSS menggeser hanya kolom yang berubah. Nilai pertama
- * langsung terlihat dan pembaca layar selalu mendapat nilai akhir.
+ * Saat `value` berubah (count-up saat mount, atau update realtime), digit
+ * "berputar" ke posisi barunya. Menghormati prefers-reduced-motion.
  */
-function Odometer({ value, prefix = 'Rp', className = '' }: OdometerProps) {
+function Odometer({ value, prefix = 'Rp', className = '', duration = 220 }: OdometerProps) {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
   const negative = value < 0;
   const grouped = Math.abs(Math.round(value)).toLocaleString('id-ID');
   const len = grouped.length;
@@ -25,15 +31,17 @@ function Odometer({ value, prefix = 'Rp', className = '' }: OdometerProps) {
   // Kolom di-key dari KANAN (satuan stabil) → saat angka bertambah panjang
   // (mis. 999→1.000), kolom lama tak remount (roll mulus) & hanya kolom baru
   // di depan yg "masuk dari kiri". `animatedKeys` permanen → kelas tak dicabut
-  // di tengah animasi bila nilai diperbarui lagi; CSS main sekali saat
+  // di tengah animasi oleh re-render count-up tiap frame; CSS main sekali saat
   // mount. Mount awal TIDAK dianimasikan (seenMax disetel = panjang awal).
   const seenMax = useRef<number | null>(null);
   const animatedKeys = useRef<Set<number>>(new Set());
-  if (seenMax.current === null) {
-    seenMax.current = len;
-  } else if (len > seenMax.current) {
-    for (let r = seenMax.current; r < len; r++) animatedKeys.current.add(r);
-    seenMax.current = len;
+  if (!prefersReduced) {
+    if (seenMax.current === null) {
+      seenMax.current = len;
+    } else if (len > seenMax.current) {
+      for (let r = seenMax.current; r < len; r++) animatedKeys.current.add(r);
+      seenMax.current = len;
+    }
   }
 
   // Teks lengkap untuk pembaca layar — kolom digit 0-9 yg bertumpuk dibaca sbg
@@ -96,13 +104,16 @@ function Odometer({ value, prefix = 'Rp', className = '' }: OdometerProps) {
               0
             </span>
             <span
-              className="odo-reel"
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 right: 0,
                 transform: `translateY(-${d * 10}%)`,
+                transition: prefersReduced
+                  ? 'none'
+                  : `transform ${duration}ms var(--ease-out-expo)`,
+                willChange: 'transform',
               }}
             >
               {DIGITS.map((n) => (

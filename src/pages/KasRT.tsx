@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { tandaiBasi, tandaiSegar } from '../lib/basi';
 import { RefreshCw, Landmark, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownLeft, Flag, FileText, Search, Download, Pencil, Plus, Trash2, Eye, EyeOff, Share2, RotateCcw, Loader2, Image as ImageIcon } from 'lucide-react';
-import { useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
+import { useCountUp, useFirstPlay, useHideAmount, toggleHideAmount, useSaving, useAksiBerat, useKembaliDariLatar, usePerTanggal} from '../lib/hooks';
 import ClearButton from '../components/ClearButton';
 import FilterChips from '../components/FilterChips';
 import InfoTip from '../components/InfoTip';
@@ -426,6 +426,7 @@ export default function KasRTPage() {
   /* Kartu target menilai target yang tenggatnya LEWAT dgn saldo per tenggat,
      bukan saldo hari ini (lihat `saldoKasRTPer`). */
   const saldoPada = useCallback((tgl: string) => saldoKasRTPer(list, tgl), [list]);
+  const animatedSaldo = useCountUp(saldo, 1000, useFirstPlay('KasRT-hero'));
   const hidden = useHideAmount();
   /* Ekspor & bagikan = aksi BERAT (chunk diunduh saat diketuk + berkas dirender
      di main thread). Lihat `useAksiBerat` di lib/hooks.ts: ia yang memasang
@@ -725,8 +726,8 @@ export default function KasRTPage() {
           className="hero-kas-rt"
           measure={`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`}
           amount={hidden
-            ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 7)
-            : <Odometer value={saldo} />}
+            ? maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
+            : <Odometer value={animatedSaldo} />}
           /* The Saldo-Defisit Rule (selaras Beranda & KasHadiran): nominal TETAP
              putih premium; negatif ditandai chip KATA "Defisit". */
           status={saldo < 0 ? (
