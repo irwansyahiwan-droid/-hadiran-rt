@@ -293,7 +293,7 @@ function TambahModal({ saldoSekarang, initial, onSave, onClose }: ModalProps) {
 // Tinggi dasar hero (px) — SATU sumber utk skeleton (height) & hero asli
 // (min-height), pola HERO_MIN_H KasHadiran. Baris "Saldo Awal" kondisional
 // menambah tinggi natural — itu data-driven, bukan drift.
-const HERO_MIN_H = 276;
+const HERO_MIN_H = 244;
 
 /* Kerangka bertinggi KOTAK BARIS, bukan px: bar `inline-block` di dalam teks
    (preseden Kartu Warga), dan untuk label yang bisa MELIPAT, teks aslinya dicetak
@@ -616,7 +616,7 @@ export default function KasRTPage() {
 
   return (
     <>
-      <div className="halaman-kas-rt space-y-8 pb-2">
+      <div className="halaman-kas-rt space-y-6 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP;
             tumpukan dua baris dulu menambah ±56px chrome sebelum hero. */}
         <PageHeader
@@ -842,7 +842,7 @@ export default function KasRTPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   {[3, 6, 12].map((p) => (
                     <span key={p} className="shrink-0 min-h-[44px] px-3 inline-flex items-center justify-center rounded-full text-caption font-semibold whitespace-nowrap bg-white dark:bg-gray-800 border border-pilihan dark:border-pilihan-dark rest-terang">
-                      <span className="invisible">{p} bln</span>
+                      <span className="invisible">{p} bulan</span>
                     </span>
                   ))}
                 </div>
@@ -916,9 +916,7 @@ export default function KasRTPage() {
                             : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-pilihan dark:border-pilihan-dark rest-terang pilihan-hover'
                         }`}
                       >
-                        {/* "3 bln", bukan "3B" — singkatan sandi utk pembaca lansia;
-                            aria-label sudah benar, label visualnya yang tertinggal. */}
-                        {p} bln
+                        {p} bulan
                       </button>
                     ))}
                   </div>
@@ -1151,13 +1149,17 @@ export default function KasRTPage() {
                  tanpa menyediakan jalan itu = menyembunyikan pertanggungjawaban.
                  Yang dibatasi ke bendahara adalah tombol Edit/Hapus DI DALAM sheet. */
               const bisaDetail = !isSaldoAwal;
+              const judul = ikatFrasa(k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran'));
+              const tanggalBaris = formatTanggalRingkas(k.tanggal).replace(/^(\d{1,2}) (\S+)/, '$1 $2');
+              const kategoriBaris = k.kategori ? ikatFrasa(labelKategoriSingkat(k.tipe, k.kategori)) : null;
+              const nominalBaris = maskRp(`${isSaldoAwal ? '' : isMasuk ? '+' : '-'}${formatRupiahPlain(k.nominal)}`, hidden, 4);
               const Row: React.ElementType = bisaDetail ? 'button' : 'div';
               return (
                 <Row
                   key={k.id}
                   type={bisaDetail ? 'button' : undefined}
                   onClick={bisaDetail ? () => { haptic(); setSelectedRow(k); } : undefined}
-                  aria-label={bisaDetail ? `${editable ? 'Aksi' : 'Lihat detail'}: ${k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran')}` : undefined}
+                  aria-label={bisaDetail ? `${editable ? 'Aksi' : 'Lihat detail'}: ${[judul, tanggalBaris, kategoriBaris, nominalBaris].filter(Boolean).join(' ')}` : undefined}
                   className={`rise mutasi-rt w-full text-left grid items-start gap-x-2 gap-y-1 px-4 max-[359px]:px-3 py-4 [--di-l:3.75rem] max-[359px]:[--di-l:0.75rem] [content-visibility:auto] [contain-intrinsic-block-size:auto_68px]${bisaDetail ? ' cursor-pointer hover:bg-gray-50/60 dark:hover:bg-gray-800/40 active:bg-gray-50/80 dark:active:bg-gray-800/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40' : ''} transition-colors duration-ketuk ${!isLast ? 'divide-inset' : ''}`}
                 >
                   {/* Saldo Awal NETRAL (27 Sep 2026): ia titik mulai, bukan
@@ -1175,8 +1177,10 @@ export default function KasRTPage() {
                   {/* Keterangan mendapat lebar penuh di HP. Ketuk untuk membaca
                       teks bebas yang lebih panjang di lembar detail. */}
                   <p data-ringkas className="min-w-0 text-pretty text-body font-semibold text-ink dark:text-gray-100 leading-snug line-clamp-3 [overflow-wrap:anywhere]">
-                    {ikatFrasa(k.keterangan || (isMasuk ? 'Pemasukan' : 'Pengeluaran'))}
+                    {judul}
                   </p>
+                  {/* Pisahkan teks antarkolom juga saat dibaca sebagai satu nama tombol. */}
+                  {' '}
                   <MetaPisah
                     className="min-w-0 text-caption font-medium angka-prosa text-ink-faint dark:text-gray-400"
                     /* Tanggal: hanya "28 Agu" yang diikat, TAHUN boleh turun
@@ -1186,11 +1190,12 @@ export default function KasRTPage() {
                        utuh patah di tengah ANGKA — "28 Agu 202" / "6",
                        terbaca tahun 202. Tak terlihat sebelum 1 Jan 2027;
                        ditemukan `audit:kata-patah` ber-JAM 15 Jan 2027. */
-                    bagian={[formatTanggalRingkas(k.tanggal).replace(/^(\d{1,2}) (\S+)/, '$1 $2'), k.kategori ? ikatFrasa(labelKategoriSingkat(k.tipe, k.kategori)) : null]}
+                    bagian={[tanggalBaris, kategoriBaris]}
                   />
+                  {' '}
                   <div className="text-right min-w-0">
                     <p className={`font-display text-amount font-semibold tabular-nums ${isSaldoAwal ? 'text-ink dark:text-gray-100' : isMasuk ? 'text-pos dark:text-emerald-400' : 'text-neg dark:text-rose-400'}`}>
-                      {maskRp(`${isSaldoAwal ? '' : isMasuk ? '+' : '-'}${formatRupiahPlain(k.nominal)}`, hidden, 4)}
+                      {nominalBaris}
                     </p>
                   </div>
                 </Row>

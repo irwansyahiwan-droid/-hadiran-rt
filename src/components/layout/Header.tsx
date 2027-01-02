@@ -226,8 +226,8 @@ export default function Header({ role, onLogout, isDark, onToggleTheme, onOpenRi
                 bawaan semua orang, bukan peringatan atau capaian — ia tak perlu
                 warna, cukup nama. BENDAHARA tetap `success`: ia jarang, dan
                 hijaunya memang menandai "sesi ini bisa menulis". */}
-            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca className="tracking-wide">
-              {isBendahara ? 'BENDAHARA' : 'WARGA'}
+            <Tag tone={isBendahara ? 'success' : 'neutral'} diAtasKaca>
+              {isBendahara ? 'Bendahara' : 'Warga'}
             </Tag>
             {!isBendahara && (
               <InfoTip label="Mode Warga" align="right">

@@ -5,6 +5,7 @@ import NominalDetail from '../components/NominalDetail';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import { showToast } from '../lib/toast';
+import FitAmount from '../components/FitAmount';
 import Odometer from '../components/Odometer';
 import CrossFade from '../components/CrossFade';
 import { HeroStats } from '../components/HeroSaldo';
@@ -653,7 +654,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      wakil ini hilang sekali saat data datang — ongkos yang sama dgn yang dibayar
      setiap hari sebelum ini. */
   const skeleton = (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-6 pb-2">
         {sapaan}
         {/* Geometri + anatomi kartu asli, satu sumber di BannerCarousel → tanpa
             layout jump saat skeleton → konten. (Versi lama: slab polos setinggi
@@ -696,12 +697,12 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     <>
     <CrossFade loading={loading} skeleton={skeleton}>
     {error ? (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-6 pb-2">
       {sapaan}
       <ErrorState onRetry={() => load()} retrying={loading} />
     </div>
     ) : (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-6 pb-2">
       {sapaan}
 
       {/* Hero saldo + promo digabung jadi SATU carousel mewah: saldo = slide
@@ -723,21 +724,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 tombol `shrink-0` — lebar layar apa pun, tak bisa saling timpa. */}
             <div className="hero-kepala flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_8px_2px_rgba(110,231,183,0.55)]" />
-                {/* Label ikut lebar layar: di 360px ruang sisa cuma 121px sedang
-                    label butuh 148px pada 11px/0.16em → kata "SALDO" akan hilang
-                    ditelan ellipsis. clamp menyusutkan huruf ~2px di HP tersempit
-                    (dan tracking sedikit dirapatkan) supaya TIGA katanya utuh, lalu
-                    kembali ke 11px begitu ada ruang. truncate = jaring pengaman.
-                    `ikatFrasa`: kalau melipat (360px), yang turun "KAS HADIRAN"
-                    utuh — dulu "SALDO KAS / HADIRAN" memisah nama kasnya.
-                    5 Okt 2026: ikatan itu kini `whitespace-nowrap` (bukan NBSP)
-                    supaya bisa DILEPAS di bawah 360px. Di 320px kolomnya 80px
-                    sedang "KAS HADIRAN" terikat 125px dan "HADIRAN" sendiri 82px,
-                    jadi `overflow-wrap: anywhere` mematahkannya di tengah kata
-                    ("KAS HADIR" / "AN"). Di sana ikatan dilepas + tracking 0.06em
-                    → "SALDO KAS" / "HADIRAN", 2 baris, semua kata utuh. */}
-                <span className="potong-lentur text-balance text-micro font-bold uppercase tracking-[0.12em] max-[359px]:tracking-[0.06em] text-white">Saldo <span className="whitespace-nowrap max-[359px]:whitespace-normal">Kas Hadiran</span></span>
+                <Wallet className="h-4 w-4 shrink-0 text-white/90" />
+                <span className="label-hero text-balance text-caption font-semibold text-white/90">Saldo Kas Hadiran</span>
               </div>
               <div className="-mr-3 flex shrink-0 items-center gap-3" /* gambar IKON-nya (bukan kotak 38px) yang berhenti di tepi isi */>
                 {/* Ikon POLOS, tanpa chip lingkaran. Dua kapsul `bg-white/15
@@ -785,12 +773,17 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   terbaca utk lansia/mata yg sulit bedakan warna) + tanda minus + badge
                   "Perlu Perhatian" di header. Chip di baris nominal (bukan eyebrow) supaya
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
-              <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
-                <span className="font-display text-[clamp(min(1.9rem,9.5vw),9vw,2.6rem)] font-extrabold leading-none tracking-tighter tabular-nums text-white">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <FitAmount
+                  className="w-full font-display font-bold tracking-[-0.035em] tabular-nums text-white"
+                  measure={`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`}
+                  minPx={24}
+                  maxPx={42}
+                >
                   {hidden
                     ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
                     : <Odometer value={animatedSaldo} />}
-                </span>
+                </FitAmount>
                 {saldo < 0 && (
                   <span className="pil-defisit mb-1 rounded-full bg-rose-700 px-2 py-0.5 text-micro font-bold uppercase tracking-[0.08em] text-white ring-1 ring-inset ring-white/20">
                     Defisit
@@ -834,12 +827,6 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 datang. */}
             {!ringkas && (
               <HeroStats
-                /* 18 → 22px. Baris delta yang dulu duduk di atas garis ini ikut
-                   memberi jarak visual; begitu ia lepas, kaki stat naik terlalu
-                   dekat ke nominal. `className` ini milik Beranda saja — hero Kas
-                   RT & Talangan mengirim spasinya sendiri lewat HeroSaldo, jadi
-                   perubahan di sini tidak merembet ke sana. */
-                className="pt-5"
                 items={[
                   { icon: Wallet, label: 'Terkumpul', value: maskRp(`Rp${Math.abs(animatedKasHadiran).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('kas'), onClick: () => onNavigate('kas') },
                   { icon: ArrowLeftRight, label: 'Talangan', value: maskRp(`Rp${Math.abs(animatedTalangan).toLocaleString('id-ID')}`, hidden, 4), href: pathTab('talangan'), onClick: () => onNavigate('talangan') },
@@ -915,12 +902,13 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                 melihat); yang ditambah cuma nama untuk yang tidak melihat.
                 Nama barunya MEMUAT teks terlihat, jadi §2.5.3 "Label in Name"
                 tetap terpenuhi & perintah suara "lihat semua" tetap cocok. */
-            <a href={pathTab('jadwal')} onClick={(e) => klikTautanSpa(e, () => onNavigate('jadwal'))} aria-label="Lihat semua jadwal" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 max-[359px]:-ml-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
-              Lihat semua
+            <a href={pathTab('jadwal')} onClick={(e) => klikTautanSpa(e, () => onNavigate('jadwal'))} aria-label="Lihat semua jadwal" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 ml-auto min-w-[44px] justify-end text-caption text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
+              <span className="max-[359px]:sr-only"><span className="max-[379px]:hidden">Lihat </span><span className="max-[379px]:capitalize">semua</span></span>
               <ChevronRight className="w-4 h-4 transition-transform duration-ketuk group-hover:translate-x-0.5 group-active:translate-x-0.5" />
             </a>
           }
         >
+          <CalendarDays className="ikon-seksi h-5 w-5" aria-hidden="true" />
           Jadwal Berikutnya
         </SectionTitle>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">
@@ -1009,8 +997,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
         <SectionTitle
           count={trxItems.length}
           action={
-            <a href={pathTab('kas')} onClick={(e) => klikTautanSpa(e, () => onNavigate('kas'))} aria-label="Lihat semua transaksi" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 pl-2 max-[359px]:-ml-2 pr-1 text-body text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
-              Lihat semua
+            <a href={pathTab('kas')} onClick={(e) => klikTautanSpa(e, () => onNavigate('kas'))} aria-label="Lihat semua transaksi" className="press group inline-flex items-center gap-0.5 min-h-[44px] -my-1 ml-auto min-w-[44px] justify-end text-caption text-brand-link dark:text-brand-linkDark font-semibold hover:underline underline-offset-4">
+              <span className="max-[359px]:sr-only"><span className="max-[379px]:hidden">Lihat </span><span className="max-[379px]:capitalize">semua</span></span>
               <ChevronRight className="w-4 h-4 transition-transform duration-ketuk group-hover:translate-x-0.5 group-active:translate-x-0.5" />
             </a>
           }
@@ -1020,6 +1008,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               baris, padahal seksi kembarnya ("Jadwal Berikutnya" + chip 5) tetap
               1 baris. Kata "Terakhir" pun sudah dikatakan chip sort "Terbaru"
               tepat di bawahnya dan oleh tombol "Lihat semua" di sampingnya. */}
+          <Receipt className="ikon-seksi h-5 w-5" aria-hidden="true" />
           Transaksi
         </SectionTitle>
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-line dark:border-gray-800/60 lift overflow-hidden">

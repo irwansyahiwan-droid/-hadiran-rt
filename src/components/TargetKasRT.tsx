@@ -1,4 +1,4 @@
-import { useSaving } from '../lib/hooks';
+import { useHideAmount, useSaving } from '../lib/hooks';
 import { useEffect, useState } from 'react';
 import { Target, Pencil, Trophy, CalendarClock, Plus, Trash2, PartyPopper } from 'lucide-react';
 import { useDragDismiss } from '../hooks/useDragDismiss';
@@ -9,7 +9,7 @@ import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from './GalatKolom';
 import ConfirmDestruktif from './ConfirmDestruktif';
 import { useAuthContext } from '../context/AuthContext';
-import { formatRupiahPlain, haptic, ikatFrasa, tanggalUtuh, selisihHari, tanggalSetahunLagi } from '../lib/utils';
+import { formatRupiahPlain, maskRp, haptic, ikatFrasa, tanggalUtuh, selisihHari, tanggalSetahunLagi } from '../lib/utils';
 import { showToast } from '../lib/toast';
 import { getTargetKasRT, setTargetKasRT, clearTargetKasRT, type TargetKasRT as Target_ } from '../lib/pengaturan';
 import { useKolomNominal } from '../lib/kolomNominal';
@@ -23,6 +23,8 @@ import MetaPisah from './MetaPisah';
  *  merender kartu ini sama sekali, sama dgn hero. */
 export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null; saldoPada?: (tanggal: string) => number }) {
   const { isBendahara } = useAuthContext();
+  const hidden = useHideAmount();
+  const rupiah = (n: number) => maskRp(formatRupiahPlain(n), hidden, 4);
   const [target, setTarget] = useState<Target_ | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [gagal, setGagal] = useState(false);
@@ -63,25 +65,17 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <div className="skeleton w-8 h-8 rounded-xl shrink-0" />
             <div className="min-w-0 flex-1">
-              <div className="skeleton h-[22px] w-3/5 rounded-full" />
+              <div className="skeleton h-6 w-3/5 rounded-full" />
             </div>
           </div>
           {isBendahara && <div className="skeleton w-9 h-9 -mr-2 rounded-xl shrink-0" />}
         </div>
+        <div className="skeleton h-5 w-3/4 rounded-full mb-3" />
         <div className="skeleton h-3 rounded-full" />
-        {/* Kaki: struktur & kelas susun-sempit yang SAMA dgn kartu asli
-            (`contents` + `order` di <420px), supaya kerangka melipat di titik
-            yang sama. Batang yang pindah baris dibungkus span `basis-full`
-            agar lebarnya sendiri tetap lebar teks, bukan selebar kartu. */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="basis-full flex items-center justify-between gap-2 max-[419px]:contents">
-            <div className="skeleton h-[19px] w-28 rounded-full max-[419px]:order-1" />
-            <span className="max-[419px]:order-3 max-[419px]:basis-full"><span className="skeleton block h-[19px] w-32 rounded-full" /></span>
-          </div>
-          <div className="basis-full flex items-center justify-between max-[419px]:contents">
-            <div className="skeleton h-[19px] w-24 rounded-full max-[419px]:order-2" />
-            <span className="max-[419px]:order-4 max-[419px]:basis-full"><span className="skeleton block h-[19px] w-28 rounded-full" /></span>
-          </div>
+        <div className="mt-3 space-y-2">
+          <div className="skeleton h-5 w-full rounded-full" />
+          <div className="skeleton h-5 w-full rounded-full" />
+          <div className="skeleton h-5 w-3/4 rounded-full" />
         </div>
       </div>
     );
@@ -136,8 +130,8 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
     /* Hari tenggat = "hari ini", bukan "0 hari lagi" (20 Okt 2026, persetujuan
        user; terlihat lewat sapuan ber-JAM 31 Des). Sesudahnya SATU bagian
        "Berakhir <tgl>": angka kartu kini milik tanggal itu, bukan hari ini. */
-    deadline = berakhir ? [`Berakhir\u00A0${tgl}`]
-      : [tgl, hari > 0 ? `${hari}\u00A0hari\u00A0lagi` : 'hari\u00A0ini'];
+    deadline = berakhir ? [tgl]
+      : [`hingga ${tgl}`, hari > 0 ? `${hari}\u00A0hari\u00A0lagi` : 'hari\u00A0ini'];
   }
 
   return (
@@ -200,14 +194,20 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           )}
         </div>
 
-        {/* Progress bar */}
+        <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption font-semibold text-ink-sub dark:text-gray-300">
+          <CalendarClock aria-hidden="true" className="w-4 h-4 shrink-0" />
+          <span className={deadlineLewat ? 'text-warn dark:text-amber-400' : ''}>
+            {berakhir ? 'Target berakhir' : 'Target aktif'}
+          </span>
+          {deadline && <MetaPisah as="span" bagian={deadline} />}
+        </div>
         <div
           className="h-3 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden"
           role="progressbar"
           aria-valuenow={Math.round(pct)}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label={`Progress target ${target.keterangan || 'Kas RT'}`}
+          aria-label={`Capaian target ${target.keterangan || 'Kas RT'}`}
         >
           {/* Mulai dari emerald-600: fill informatif (role=progressbar) wajib ≥3:1
               vs track gray-100 (WCAG 1.4.11) — ujung from-emerald-400 lama 1,8:1 */}
@@ -217,30 +217,24 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           />
         </div>
 
-        {/* Di HP, bandingkan persentase dan sisa dana di baris pertama.
-            Pecahan dan tenggat punya baris sendiri. Angka boleh melipat
-            sebagai satuan nominal saat ukuran teks diperbesar. */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="basis-full flex flex-wrap items-center justify-between gap-2 max-[419px]:contents">
-            <span className="inline-flex items-center gap-1 text-caption font-bold angka-prosa text-emerald-700 dark:text-emerald-400 max-[419px]:order-1">
-              {tercapai ? <><PartyPopper className="w-3.5 h-3.5" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}
-            </span>
-            <span className="font-display text-caption font-semibold text-gray-500 dark:text-gray-400 tabular-nums max-[419px]:order-3 max-[419px]:basis-full">
-              {formatRupiahPlain(Math.max(0, nilai))} / {formatRupiahPlain(target.nominal)}
-            </span>
+        <dl className="mt-3 space-y-2 text-caption text-ink-sub dark:text-gray-300">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <dt>{berakhir ? 'Capaian akhir' : 'Terkumpul'}</dt>
+            <dd className="ml-auto font-display text-amount font-semibold tabular-nums text-ink dark:text-gray-100">{rupiah(Math.max(0, nilai))}</dd>
           </div>
-
-          <div className="basis-full flex flex-wrap items-center justify-between gap-2 text-caption font-semibold text-gray-500 dark:text-gray-400 max-[419px]:contents">
-            <span className="max-[419px]:order-2">
-              {tercapai ? 'Lebih ' : 'Kurang '}
-              <span className="font-display tabular-nums">
-                {formatRupiahPlain(tercapai ? nilai - target.nominal : sisa)}
-              </span>
-            </span>
-            {deadline && (
-              <span className={`inline-flex min-w-0 items-center gap-1 max-[419px]:order-4 max-[419px]:basis-full ${deadlineLewat ? 'text-warn dark:text-amber-400 font-semibold' : ''}`}><CalendarClock className="w-3 h-3 shrink-0" /><MetaPisah as="span" bagian={deadline} /></span>
-            )}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <dt>Target</dt>
+            <dd className="ml-auto font-display text-amount font-semibold tabular-nums">{rupiah(target.nominal)}</dd>
           </div>
+        </dl>
+        <div className="mt-3 flex flex-wrap justify-between gap-2 text-caption font-semibold">
+          <span className="inline-flex items-center gap-1 text-pos dark:text-pos-dark">
+            {tercapai ? <><PartyPopper className="w-4 h-4" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}
+          </span>
+          <span className="ml-auto text-right text-ink-sub dark:text-gray-300">
+            {tercapai ? 'Lebih ' : 'Kurang '}
+            <span className="font-display tabular-nums">{rupiah(tercapai ? nilai - target.nominal : sisa)}</span>
+          </span>
         </div>
 
         {/* Ajakan target BARU sesudah tenggat (21 Okt 2026, kata & isian

@@ -373,11 +373,11 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
             />
           </div>
 
-          <h1 className={`font-display text-display font-extrabold text-white transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'mt-4' : 'mt-5'}`}>
+          <h1 className={`font-display text-display font-bold text-white transition-[margin] duration-masuk ease-out ${bendaharaOpen ? 'mt-4' : 'mt-5'}`}>
             Hadiran RT
           </h1>
           <Lipat tutup={bendaharaOpen}>
-          <p className="pt-2 text-body font-medium text-balance text-[#A7F3D0]">
+          <p className="pt-2 text-body font-medium text-balance text-white/90">
             Transparansi kas &amp; kehadiran warga
           </p>
 
@@ -436,7 +436,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
           {/* /55 → /75: `audit:kontras` mengukur 4,13:1 di atas hijau hero —
               di bawah AA 4,5 untuk teks 11px/600. Nilai /55 warisan pass
               pertama layar ini, tak pernah diukur di permukaan HIJAU. */}
-          <span className="text-overline font-semibold uppercase text-white/85">
+          <span className="text-caption font-medium text-white/85">
             atau
           </span>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/25" />
@@ -473,7 +473,7 @@ export default function Login({ onLogin, onWargaMode }: LoginProps) {
                baris; 12px menyisakan 7px. */
             className={`w-full min-h-[52px] px-4 max-[359px]:px-3 rounded-2xl ${bendaharaOpen ? 'rounded-b-none' : ''}
                        hover:bg-white/5 active:bg-white/10 transition-colors
-                       flex items-center justify-between gap-2 text-body font-semibold text-white`}
+                       flex items-center justify-between gap-2 text-body max-[359px]:text-caption font-semibold text-white`}
           >
             <span className="flex items-center gap-2 min-w-0 text-left">
               <Lock className="w-4 h-4 shrink-0 text-[var(--gold-songket)]" />

@@ -253,7 +253,7 @@ export default function JadwalWargaPage() {
 
   if (loading) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-6 pb-2">
         {kepalaHalaman}
         {/* Hero — bentuk kartu + ANATOMI asli (eyebrow, judul, sub Sohibul Bait,
             baris kehadiran, progress, chip), tinggi via HERO_MIN_H. Versi lama:
@@ -398,7 +398,7 @@ export default function JadwalWargaPage() {
      seperti tab lain. */
   if (error) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-6 pb-2">
         {kepalaHalaman}
         <ErrorState onRetry={() => load()} retrying={loading} />
       </div>
@@ -460,7 +460,7 @@ export default function JadwalWargaPage() {
   const saya = sayaId ? wargaList.find((w) => w.id === sayaId) : undefined;
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-6 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Halaman ini dulu SATU-
           SATUNYA tab tanpa judul — langsung hero, tanpa nama & tanpa muat-ulang,
           padahal tab-nya bernama "Jadwal" dan isinya dua tampilan berbeda.
@@ -488,7 +488,7 @@ export default function JadwalWargaPage() {
               (terukur atas 31 lawan bawah 52px). `gap-3`, bukan `space-y-3`:
               margin `space-y` mengalahkan `mt-auto`. */}
           <div className="relative flex flex-1 flex-col gap-3 px-5 py-6">
-            <p className="inline-flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
+            <p className="inline-flex min-w-0 items-center gap-2 label-hero text-caption font-semibold text-white/90">
               <CalendarDays className="h-4 w-4 shrink-0 text-white/80" />
               {tarikanBerikut ? 'Tarikan Berikutnya' : 'Tarikan Terakhir'}
               <InfoTip label="Tarikan" tone="onDark">

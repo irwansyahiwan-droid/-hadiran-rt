@@ -581,7 +581,7 @@ textarea:-webkit-autofill {
   background-image: var(--kanvas-cahaya);
   background-repeat: no-repeat;
 }
-:root { --kanvas-cahaya: linear-gradient(180deg, #F7F9F8 0px, #EEF3F0 560px); }
+:root { --kanvas-cahaya: linear-gradient(180deg, #E9F1ED, #EEF3F0 560px); }
 /* GELAP DIRINGANKAN (26 Des 2026, permintaan user "biar enteng"): #001709 nyaris
    hitam membuat tiap kartu terbaca lempeng berat. Kanvas & kartu (gray-900) naik
    bersama, jadi langkah nadanya tetap (1,22 → 1,25:1). Titik sinkron: body,
@@ -771,14 +771,14 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      pernah menyembuhkan titik glow — pelajaran yang sama persis dgn 13 Jul,
      kali ini dituntaskan di dua lever sekaligus. Hijau yang lebih dalam juga
      yang dimau: "money green" Amex/Wise, bukan hijau daun terang. */
-  --hero-gradient: linear-gradient(135deg, #063A21 0%, #094B2C 50%, #0A5230 100%);
+  --hero-gradient: linear-gradient(180deg, #063A21 0%, #09513A 58%, #063D2D);
   --hero-glow: radial-gradient(120% 90% at 100% 0%, rgba(45, 212, 150, 0.10) 0%, rgba(45, 212, 150, 0) 55%);
   /* MATERIAL-FLAT (2 Jul): resep glass 4-lapis (inset highlight + ambient .55)
      dibuang — hero sub-page kini pakai bayangan yang SAMA dgn kartu saldo aktif
      di BannerCarousel (flat-BYOND, sudah "nyatu" duluan menurut user): dua drop
      terkontain nada netral+green-ink. Hero se-app = satu keluarga bayangan. */
   /* RINGAN (25 Des 2026): satu lapis bertinta hijau hero. Resep lama hidup di `.dark`. */
-  --hero-shadow: 0 18px 32px -20px rgba(16, 102, 72, 0.38);
+  --hero-shadow: 0 12px 24px -16px rgba(8, 72, 50, 0.40);
   /* Permukaan slide carousel per tema (BannerCarousel membacanya inline).
      Terang: rona sama, lebih muda, tanpa overlay hitam. `.dark` = nilai lama. */
   --slide-shadow: var(--hero-shadow);
@@ -1053,9 +1053,8 @@ html .bg-rose-700      { background-color: #941136; }  /* putih 6,29 → 8,78:1 
      ambient tetap dalam (28px) — kedalaman jangan dibuang, itu yang bikin
      kartu terbaca "redup" (2 Sep). */
   --shadow-card:
-    0 0 0 1px rgba(16, 72, 50, 0.03),
-    0 2px 4px -2px rgba(16, 72, 50, 0.16),
-    0 14px 28px -12px rgba(16, 72, 50, 0.26);
+    0 2px 4px -2px rgba(16, 72, 50, 0.12),
+    0 8px 20px -12px rgba(16, 72, 50, 0.18);
   /* ALPHA DINAIKKAN (30 Agu 2026) — konsekuensi dari "Bayangan Dipertegas"
      di atas. Diukur pakai canvas shadow rig (sample piksel di bawah tepi
      kartu, delta dari kanvas #CFE6D8): `.lift` yg baru punya PUNCAK 106,8
@@ -2173,7 +2172,7 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
    Playwright headless tak punya chrome browser dinamis, jadi di sana
    `vh === dvh === tinggi viewport` dan kedua varian terbaca identik. Jangan
    membaca "sapuan hijau" sebagai bukti `vh` aman; buktinya ada di HP asli. */
-.sheet-panel    { animation: sheetUp var(--dur-lapisan) var(--ease-out-expo) backwards; overscroll-behavior: contain; }
+.sheet-panel    { animation: sheetUp var(--dur-masuk) var(--ease-out-expo) backwards; overscroll-behavior: contain; }
 
 /* Dasar SHEET BAWAH (17 Okt 2026): 40px di atas tepi layar, DITAMBAH home
    indicator iPhone (`env(safe-area-inset-bottom)`, 34px di app terpasang —
@@ -2480,3 +2479,61 @@ html.tema-berganti *::after { transition: none !important; }
    kanvas, tepi diringankan sepadan sisi terang. */
 .dark .bg-gray-900 { background-color: #22342A; }
 .dark .border-gray-800\/60 { border-color: rgba(48, 66, 55, 0.6); }
+
+/* Hierarki bersama untuk ringkasan kas dan jadwal. */
+.ikon-seksi {
+  flex: none;
+  stroke-width: 2;
+  color: theme('colors.brand.link');
+}
+.dark .ikon-seksi { color: theme('colors.brand.linkDark'); }
+.hero-emerald > .hero-sheen { background: rgba(0, 37, 26, 0.12); }
+.hero-emerald .songket-weave { opacity: .18; }
+.hero-kepala > :last-child:not(:first-child) { margin-right: -12px; }
+.kaki-baris { padding-top: 8px; }
+.kaki-baris > [data-kaki-kolom] {
+  flex-direction: row;
+  min-height: 44px;
+  padding-inline: 0;
+  gap: 8px;
+}
+.kaki-baris [data-kaki-kolom] > span:first-of-type {
+  align-self: center;
+  margin: 0;
+  text-align: left;
+  font-size: .875rem;
+}
+.kaki-baris [data-susut] { margin: 0 0 0 auto; text-align: right; }
+
+/* Alternatif B. A memakai ramp emerald yang juga dipakai kartu berbagi.
+   Atribut ini hanya dipasang oleh pratinjau terisolasi. */
+html[data-hero="white"] {
+  --saldo-surface: #fff;
+  --saldo-ink: theme('colors.ink.DEFAULT');
+  --saldo-accent: theme('colors.brand.link');
+  --saldo-muted: theme('colors.ink.sub');
+  --saldo-line: theme('colors.line');
+  --saldo-tint: theme('colors.brand.tint');
+  --hero-shadow: inset 0 0 0 1px var(--saldo-line), var(--shadow-card);
+  --slide-shadow: var(--hero-shadow);
+}
+html.dark[data-hero="white"] {
+  --saldo-surface: #1D3028;
+  --saldo-ink: #F5FBF7;
+  --saldo-accent: theme('colors.brand.linkDark');
+  --saldo-muted: #C7DBD0;
+  --saldo-line: #415C4F;
+  --saldo-tint: #29493A;
+}
+html[data-hero="white"] .hero-emerald {
+  background: var(--saldo-surface);
+  color: var(--saldo-ink);
+}
+html[data-hero="white"] .hero-emerald :is(.hero-sheen, .songket-weave),
+html[data-hero="white"] .hero-emerald.sheen-sweep::after { display: none; }
+html[data-hero="white"] .hero-emerald .text-white:not(.pil-defisit) { color: var(--saldo-ink); }
+html[data-hero="white"] .hero-emerald :is(.text-white\/95, .text-white\/90) { color: var(--saldo-muted); }
+html[data-hero="white"] .hero-emerald :is(.label-hero, .text-white\/80, .text-white\/70, .text-emerald-200, .hero-kepala svg, .kaki-hero svg) { color: var(--saldo-accent); }
+html[data-hero="white"] .hero-emerald :is(.border-white\/15, .border-white\/20) { border-color: var(--saldo-line); }
+html[data-hero="white"] .hero-emerald :is(.bg-black\/15, .bg-black\/25, .skeleton-hero, .press:hover) { background-color: var(--saldo-tint); }
+html[data-hero="white"] .hero-emerald .pil-defisit { background: #FBE6E8; color: #9F1D2B; }

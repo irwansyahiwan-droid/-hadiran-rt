@@ -19,10 +19,10 @@ import dashboardPhone from '../assets/dashboard-phone.jpg';
    intipan tetangga hanya ada di kanan — itu yang terbaca "miring". Kini
    tetangga menunggu tepat di luar layar; tandanya baris titik di bawah kartu.
    Lebar/spacing dihitung dari lebar viewport carousel (responsif).
-   Tinggi: maksimum tetap (300) agar tumpukan kartu konsisten di HP normal, TAPI
+   Tinggi: maksimum tetap (304) agar tumpukan kartu konsisten di HP normal, TAPI
    menyusut di layar pendek (mis. iPhone SE 667px) supaya hero tak menelan >½ layar
    pertama & seksi di bawahnya tetap mengintip (lihat cardHeight()). */
-const CARD_H = 300;     // tinggi kartu maksimum (px)
+const CARD_H = 304;     // tinggi kartu maksimum (px)
 const TEPI_KARTU = 16;  // = padding halaman (px-4), supaya sejajar kartu di bawahnya
 const SKALA_SAMPING = 0.92;
 const TOP = 8;          // offset atas kartu di dalam viewport
@@ -38,57 +38,16 @@ const CARD_GAP = 18;    // sisa tinggi viewport di luar kartu (TOP + napas bawah
    (kerangka & `audit:lompat` tetap sah), baris indikator tetap di tempatnya
    dan tetap di ATAS viewport untuk ketukan (z-10). */
 const NAPAS_BAYANG = 28;
-
-/** Tinggi kartu efektif menurut tinggi viewport. ≥740px → 300 persis (HP modern).
- *  700–739 → skala ~41% tinggi layar. <700 → mode ringkas: kaki stat sudah lepas
- *  (~82px), jadi lantainya boleh jauh lebih rendah tanpa bikin isi bertumpuk.
- *
- *  Loncatan di ambang 700 memang besar, dan itu memang MAKSUDNYA: yang hilang
- *  persis setinggi kaki stat yang ikut dilepas di titik yang sama. Satu HP punya
- *  satu tinggi layar, jadi loncatan ini tak pernah terlihat sebagai animasi.
- *
- *  ── Kenapa diturunkan (5 Agu 2026) ────────────────────────────────────────
- *  Angka lama (344 / 46,5% / 35%) membuat blok carousel memakan ~51–53% layar
- *  pertama di SEMUA ukuran. Diukur lawan build sungguhan:
- *
- *      360×640  blok 290px (51%)  → konten berikutnya mengintip cuma  50px
- *      390×844  blok 408px (53%)  → mengintip 136px
- *
- *  50px itu KURANG DARI SATU BARIS DAFTAR (±72px): warga membuka app dan tak
- *  dapat sinyal apa pun bahwa masih ada isi di bawah — persis masalah yang dulu
- *  `heroRingkas` dibuat untuk mencegah, dan ternyata belum tuntas.
- *
- *  Sekarang (dipilih user dari tiga varian yang dirender sungguhan):
- *      360×640  blok 269px (47%)  → mengintip  71px
- *      390×844  blok 364px (47%)  → mengintip 180px
- *
- *  Kalau angka ini disetel lagi: UKUR, jangan kira-kira — dan RESTART server
- *  `vite preview` tiap build, karena ia menahan `dist` sejak dinyalakan
- *  sehingga tiga varian berbeda bisa terbaca identik (kejadian 5 Agu). */
-/** Mode ringkas: tinggi yang ISINYA butuh, bukan persentase layar.
- *  Begitu kaki stat dilepas, isi kartu tinggal eyebrow + nominal + delta —
- *  dan itu TETAP, tak tumbuh mengikuti layar. Diukur di build sungguhan:
- *  isi butuh 176px @640 dan 180px @667, sementara rumus 32% memberi 205 dan
- *  213 → 29–33px ruang kosong menganga di bawah nominal, justru di HP yang
- *  paling sempit. 184 = 180 + satu napas kecil; `Math.min` menjaga layar yang
- *  lebih pendek lagi tetap proporsional.
- *  LANTAI 176 (26 Des 2026): HP dimiringkan (844×390) dulu memberi 125px dan
- *  pil "Defisit" terpotong dasar kartu. */
 const CARD_H_RINGKAS = 184;
 const CARD_H_LANTAI = 176;
 const CARD_H_HURUF_BESAR = 240;
 
-/* `vw` ikut ditimbang sejak 24 Agu 2026 — ringkas bisa dipicu sumbu LEBAR
-   juga (lihat `heroRingkas`). Urutan cabangnya sengaja tak berubah kecuali
-   satu hal: cek `vh >= 740` TIDAK boleh lagi memintas lebih dulu, karena
-   layar 320x800 memenuhi syarat itu sementara kaki statnya justru dilepas —
-   memberi kartu 300px penuh untuk isi yang tinggal ~180px akan menganga. */
+/** Ruang untuk tiga tautan setinggi 44px pada kartu saldo penuh. */
 function cardHeight(vh: number, vw: number): number {
   /* Huruf diperbesar: label dua baris + nominal + pil butuh ruang lebih. */
   if (vw <= LEBAR_HURUF_BESAR) return CARD_H_HURUF_BESAR;
   if (heroRingkas(vh, vw)) return Math.min(CARD_H_RINGKAS, Math.max(CARD_H_LANTAI, Math.round(vh * 0.32)));
-  if (vh >= 740) return CARD_H;
-  return Math.max(264, Math.round(vh * 0.41));
+  return CARD_H;
 }
 
 /** Tinggi viewport carousel (kartu + napas bawah), TANPA baris indikator. */
@@ -161,7 +120,7 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
           height: cardHeight(vh, vw),
           marginTop: TOP,
           borderRadius: 'var(--hero-radius)',
-          padding: '24px 20px',
+          padding: '20px',
           boxSizing: 'border-box',
           boxShadow: 'var(--hero-shadow)',
         }}
@@ -178,21 +137,12 @@ export function BannerSkeleton({ vh, vw }: { vh: number; vw: number }) {
         <div className="flex flex-1 flex-col justify-center">
           <span className="h-8 w-3/4 rounded-xl skeleton skeleton-hero" />
         </div>
-        {/* footer 3 kolom (Terkumpul / Talangan / Setor Kas RT) — ikut lepas di
-            layar pendek, PERSIS seperti kartu aslinya. Kalau syarat ini beda dgn
-            kartu, skeleton jadi lebih tinggi dari isinya → layar meloncat saat
-            data datang, cacat yang justru mau dicegah komponen ini. */}
-        {/* Pemisah kaki ikut garis HERO (`border-white/15`, sama dgn HeroSaldo)
-            — bukan `control` (#64748B, token BATAS KONTROL yang terbaca jauh
-            lebih tegas dari isi yang diwakilinya) dan bukan lagi nada skeleton
-            abu, yang lahir untuk permukaan putih. */}
         {!heroRingkas(vh, vw) && (
-          <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="flex flex-col items-center gap-2">
-                <span className="h-3.5 w-3.5 rounded-lg skeleton skeleton-hero" />
-                <span className={`h-2 w-11 ${bar}`} />
-                <span className={`h-2.5 w-14 ${bar}`} />
+          <div className="border-t border-white/15 pt-2">
+            {[0, 1, 2].map(i => (
+              <div key={i} className="flex h-11 items-center justify-between">
+                <span className={`h-3 w-24 ${bar}`} />
+                <span className={`h-4 w-28 ${bar}`} />
               </div>
             ))}
           </div>
@@ -729,9 +679,9 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
                    §7 melarang radius kartu di atas 24px. Enam lapis kartu ini
                    (kartu, dua scrim, ring dalam, songket, skeleton) HARUS memakai
                    nilai yang sama; kalau salah satu tertinggal, sudutnya bertingkat. */
-                borderRadius: 'var(--hero-radius)', padding: '24px 20px', boxSizing: 'border-box', background: grad, color: '#fff',
+                borderRadius: 'var(--hero-radius)', padding: '20px', boxSizing: 'border-box', background: grad, color: isSaldo ? undefined : '#fff',
                 transform: `translateX(${x}px) scale(${scale.toFixed(3)})`,
-                opacity, zIndex: z, willChange: 'transform, opacity',
+                opacity, zIndex: z, willChange: dragging ? 'transform, opacity' : undefined,
                 transition: dragging ? 'none' : `transform ${DUR} ${EASE}, opacity ${DUR} ${EASE}, box-shadow ${DUR} ${EASE}`,
                 boxShadow: active
                   ? 'var(--slide-shadow)'
@@ -752,7 +702,7 @@ export default function BannerCarousel({ onNavigate, heroSlide, heroSweep, onOpe
 
               {/* Permukaan bersih & tegas: hanya hairline tepi tipis + scrim bawah ringan
                   agar teks legibel. Tanpa gloss/noise/vignette berat. */}
-              <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(0,0,0,.18)' }} />
+              {!isSaldo && <div className="pointer-events-none absolute inset-0" style={{ borderRadius: 'var(--hero-radius)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(0,0,0,.18)' }} />}
               {/* Tanpa scrim hitam di kedua tema (terang 25 Des, gelap 26 Des 2026):
                   permukaannya sendiri yang menanggung kontras (.hero-emerald & --slide-*). */}
 

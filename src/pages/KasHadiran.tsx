@@ -754,7 +754,7 @@ export default function KasHadiranPage() {
           kartu di halaman ini tepat di tepi kartu — satu-satunya tab yang kartunya
           terbaca datar bertepi tajam. Dipasang dulu untuk menahan luapan baris Alur
           Kas, yang sudah ditangani di kartunya sendiri. */}
-      <div className="space-y-8 pb-2">
+      <div className="space-y-6 pb-2">
         {/* Kepala halaman = PageHeader bersama (30 Jul). Tetap SATU baris di HP:
             judul + toolbar (ikon 44px + Ekspor ±130px) muat di 358px; tumpukan
             dua baris dulu menambah ±56px chrome di atas hero. */}
@@ -961,7 +961,7 @@ export default function KasHadiranPage() {
                 ber-ikon 44px, jadi hairline-nya mulai 20px SETELAH huruf
                 pertama label — tepi kanan sudah sejajar nominal sejak dulu,
                 tepi kirinya yang tak pernah ikut diukur. */}
-            {/* Nominal keempat baris `shrink-0 whitespace-nowrap` (26 Sep 2026).
+            {/* Nominal keempat baris `ml-auto shrink-0 whitespace-nowrap` (26 Sep 2026).
                 Tanpa itu nominal ikut MENYUSUT bersama label, dan tanda minus
                 ASCII adalah titik patah: di 320px (lebar WAJIB §1.4.10) panel
                 ini mencetak "-" sendirian di satu baris dan "Rp6.195.000" di
@@ -970,8 +970,8 @@ export default function KasHadiranPage() {
                 mengalah LABELNYA ("Setoran ke / Kas RT"), bukan angkanya —
                 aturan yang sama dgn `truncate` nominal: angka yang membungkus
                 lebih buruk daripada kata yang membungkus. */}
-            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+              <div className="flex items-center gap-2 min-w-min">
                 {/* Ikon baris = token yang SAMA dgn nominalnya (4 Agu 2026).
                     Dulu ketiganya `-500` mentah: emerald-500/amber-500/blue-500
                     jauh lebih terang & jenuh daripada angka di sebelah kanannya,
@@ -981,31 +981,31 @@ export default function KasHadiranPage() {
                     (§1.4.11 memang tak menuntutnya), persis blind-spot yang
                     juga menyembunyikan warna grafik. Ikon + label + nominal
                     kini satu pernyataan, bukan tiga suara. */}
-                <TrendingUp className="w-3.5 h-3.5 text-pos dark:text-pos-dark" />
+                <TrendingUp className="w-3.5 h-3.5 shrink-0 text-pos dark:text-pos-dark" />
                 <span className="text-body text-balance text-ink-sub dark:text-gray-400">Terkumpul</span>
               </div>
               {/* NOL tak punya arah (21 Okt 2026, disetujui user): Rp0 bertinta
                   netral (tinta baris Setoran), ikon tetap — ia menandai jenis
                   baris. Kembaran Tutup Buku (`LaporanTriwulan.tsx`) & kartu PNG
                   di `handleShareReceipt`. Total Bersih tak ikut: warnanya STATUS ≥0/<0. */}
-              <span className={`shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums ${totalKasTerkumpul === 0 ? 'text-ink dark:text-gray-100' : 'text-pos dark:text-pos-dark'}`}>{maskRp(formatRupiahArah(totalKasTerkumpul, '+'), hidden, 4)}</span>
+              <span className={`ml-auto shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalKasTerkumpul === 0 ? 'text-ink dark:text-gray-100' : 'text-pos dark:text-pos-dark'}`}>{maskRp(formatRupiahArah(totalKasTerkumpul, '+'), hidden, 4)}</span>
             </div>
-            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex items-center justify-between gap-3 py-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <AlertTriangle className="w-3.5 h-3.5 text-warn dark:text-warn-dark" />
+            <div className="divide-inset [--di-l:1.25rem] [--di-r:0px] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+              <div className="flex items-center gap-2 min-w-min">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-warn dark:text-warn-dark" />
                 <span className="text-body text-balance text-ink-sub dark:text-gray-400">Talangan Belum Lunas</span>
               </div>
-              <span className={`shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums ${totalTalanganBelum === 0 ? 'text-ink dark:text-gray-100' : 'text-warn dark:text-amber-400'}`}>{maskRp(formatRupiahArah(totalTalanganBelum, '-'), hidden, 4)}</span>
+              <span className={`ml-auto shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${totalTalanganBelum === 0 ? 'text-ink dark:text-gray-100' : 'text-warn dark:text-amber-400'}`}>{maskRp(formatRupiahArah(totalTalanganBelum, '-'), hidden, 4)}</span>
             </div>
-            <div className="flex items-center justify-between gap-3 py-2">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+              <div className="flex items-center gap-2 min-w-min">
                 {/* Biru DIPERTAHANKAN sbg penanda kategori "transfer" (lihat
                     catatan nominal di bawah — Setor Blue tak boleh menyentuh
                     NILAI uang, tapi ikon kategori sah). Yang berubah cuma
                     terangnya: blue-500 → blue-700 di terang (nilai yang sudah
                     dipakai pil "WARGA") + pasangan blue-400 di gelap, supaya ia
                     tak lagi jadi titik paling menyala di panel. */}
-                <ArrowUpRight className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-blue-700 dark:text-blue-400" />
                 <span className="text-body text-balance text-ink-sub dark:text-gray-400">Setoran ke Kas RT</span>
               </div>
               {/* Nominal NETRAL, bukan biru: DESIGN.stitch §2 mengunci Setor Blue
@@ -1013,7 +1013,7 @@ export default function KasHadiranPage() {
                   menyentuh nilai uang, kalau tidak panel ini punya 4 keluarga
                   warna (hijau/amber/biru/rose) dan biru diam-diam jadi aksen
                   kedua. Ikon biru dipertahankan sbg penanda kategori "transfer". */}
-              <span className="shrink-0 whitespace-nowrap text-body font-display font-semibold tabular-nums text-ink dark:text-gray-100">{maskRp(formatRupiahArah(totalSetor, '-'), hidden, 4)}</span>
+              <span className="ml-auto shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums text-ink dark:text-gray-100">{maskRp(formatRupiahArah(totalSetor, '-'), hidden, 4)}</span>
             </div>
             {/* `-mx-3` mengimbangi `p-3`: panel melebar 12px ke kiri & kanan
                 supaya ISInya kembali sejajar tepi isi kartu. Tanpa itu bantalan
@@ -1023,9 +1023,9 @@ export default function KasHadiranPage() {
                 341). Digeser PANELNYA, bukan tiga baris di atasnya: judul kartu,
                 pil hitungan, dan ketiga baris semuanya duduk di tepi isi kartu —
                 panel inilah yang menyimpang. */}
-            <div className={`-mx-3 flex items-center justify-between gap-3 rounded-2xl p-3 mt-1 ${saldo < 0 ? 'bg-rose-50 dark:bg-rose-900/20' : 'bg-emerald-50 dark:bg-emerald-900/20'}`}>
+            <div className={`-mx-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl p-3 mt-1 ${saldo < 0 ? 'bg-rose-50 dark:bg-rose-900/20' : 'bg-emerald-50 dark:bg-emerald-900/20'}`}>
               <p className="text-body font-bold text-ink dark:text-gray-100">Total Bersih</p>
-              <span className={`shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-pos dark:text-pos-dark'}`}>
+              <span className={`ml-auto shrink-0 whitespace-nowrap text-amount font-display font-semibold tabular-nums ${saldo < 0 ? 'text-neg dark:text-rose-400' : 'text-pos dark:text-pos-dark'}`}>
                 {maskRp(`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`, hidden, 4)}
               </span>
             </div>

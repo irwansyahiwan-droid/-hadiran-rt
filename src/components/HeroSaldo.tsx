@@ -15,45 +15,12 @@ export interface HeroStat {
   href?: string;
 }
 
-/**
- * Kaki statistik hero — kolom bergaris, BUKAN panel bertumpuk.
- *
- * Dulu ada dua bentuk untuk pekerjaan yang sama: Beranda memakai kolom
- * ber-`border-r` di bawah satu garis, sementara Kas RT & Talangan memakai dua
- * kotak `bg-black/10` (kotak di dalam kotak). Bentuk kanonik = kolom: lebih
- * ringan, menskala ke 2 atau 3 kolom, dan tak menambah permukaan di atas
- * permukaan — selaras arah Material-flat.
- *
- * Dipakai langsung oleh slide hero Beranda (yang bingkainya milik carousel)
- * maupun oleh `HeroSaldo` di bawah ini → satu sumber, tak bisa drift.
- */
-// Batas lama dipertahankan untuk kartu padat dengan tiga kolom.
-const MAKS_KAKI_PX = 12.48;          // 0.78rem — pagar atas clamp lama
-const MIN_CLAMP_PX = 11.04;          // 0.69rem — pagar bawah clamp lama
-const MIN_KAKI_PX = 9.6;             // lantai BARU, hanya dipakai saat tak muat
-const maksSekarang = () =>
-  Math.min(MAKS_KAKI_PX, Math.max(MIN_CLAMP_PX, 0.031 * window.innerWidth));
-
+/** Baris tautan di Beranda. Statistik noninteraktif berbagi lebar kolom. */
 export function HeroStats({ items, className = '', largeStats = false }: { items: HeroStat[]; className?: string; largeStats?: boolean }) {
-  /* Nominal kaki MENYUSUT SEPERLUNYA, tidak lagi ber-`clamp()` tetap.
-   *
-   * Yang lama dikalibrasi ke satu panjang angka, dan komentarnya sendiri
-   * mencatat sisa ruangnya nol: "angka sedigit lebih panjang langsung
-   * menabrak". Sapuan populasi ekstrem (20 Agu 2026,
-   * `EKSTREM=1 npm run audit:lebar`) membuktikan digit itu sudah dalam
-   * jangkauan — pada kas 8 digit ketiga nominal SALING MENIMPA di 360px, dan
-   * itu terlihat di screenshot, bukan disimpulkan dari angka. "Terkumpul"
-   * adalah total kumulatif: ia cuma naik, tak pernah turun.
-   *
-   * SATU ukuran untuk ketiga kolom (dihitung dari nilai TERPANJANG), bukan
-   * per-kolom: tiga angka bertetangga dengan tiga ukuran huruf berbeda terbaca
-   * sebagai kesalahan, bukan sebagai penyesuaian.
-   *
-   * Yang menyusut hurufnya, BUKAN angkanya — "Rp55,2 jt" adalah pernyataan
-   * yang berbeda dari "Rp55.200.000", dan kaki ini menyebut uang. */
+  const baris = items.every(s => s.href);
   const rowRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
-  const probePx = largeStats ? 14 : MAKS_KAKI_PX;
+  const probePx = largeStats || items.length === 2 || baris ? 17 : 16;
   const [px, setPx] = useState(probePx);   // diganti ukuran nyata di layout-effect
   const terpanjang = items.reduce((a, s2) => (String(s2.value).length > a.length ? String(s2.value) : a), '');
 
@@ -73,9 +40,7 @@ export function HeroStats({ items, className = '', largeStats = false }: { items
       if (!kolom) return;
       const cs = getComputedStyle(kolom);
       const isi = kolom.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-      const maks = largeStats ? probePx : maksSekarang();
-      const lebarPadaMaks = probe.getBoundingClientRect().width * (maks / probePx);
-      setPx(ukuranMuat(isi, lebarPadaMaks, maks, MIN_KAKI_PX));
+      setPx(ukuranMuat(isi, probe.getBoundingClientRect().width, probePx, 11));
     };
     ukur();
     const ro = new ResizeObserver(ukur);
@@ -83,74 +48,35 @@ export function HeroStats({ items, className = '', largeStats = false }: { items
     // Sora swap dari fallback → lebar berubah; ukur ulang (pola sama FitAmount).
     document.fonts?.ready.then(ukur).catch(() => {});
     return () => ro.disconnect();
-  }, [terpanjang, largeStats, probePx]);
-
-  /* TIGA kolom melebar ke bantalan kartu (`-mx-3`), garis atasnya TIDAK.
-     Terukur 29 Sep 2026 di Beranda bendahara: nominal cuma berjarak 3–4px
-     dari garis pemisah di SEMUA lebar 320–430px (kolom 88,7px, teks 81,4px @390)
-     — tiga angka terbaca menempel jadi satu baris padat, dan di 360px hurufnya
-     sudah menyusut ke 10,6px. Masalahnya ruang, bukan huruf: bantalan kartu
-     24px di sisi luar kolom tepi tak dipakai siapa pun. Meminjam 12px tiap
-     sisi memberi +8px per kolom — celah ke pemisah jadi ~7,5px @390 dan huruf
-     360px kembali ke ukuran penuhnya. Garis atas tetap sejajar isi kartu
-     (garis selebar kaki akan keluar dari tepi kiri eyebrow & nominal).
-     `border-transparent` menjaga tinggi 1px-nya: lantai HERO_MIN_H diukur
-     dengan border itu. Dua kolom (Kas RT, Talangan) punya ruang lega → tak
-     disentuh; kalau kaki itu suatu saat jadi tiga kolom, ia ikut sendiri. */
-  const pinjamBantalan = items.length >= 3;
+  }, [terpanjang, probePx]);
 
   return (
     <div
       ref={rowRef}
-      className={`kaki-hero relative grid border-t ${pinjamBantalan ? '-mx-3 border-transparent' : 'border-white/15'} ${className}`}
-      style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+      className={`kaki-hero relative grid border-t border-white/15 ${baris ? 'kaki-baris' : ''} ${className}`}
+      style={{ gridTemplateColumns: `repeat(${baris ? 1 : items.length}, minmax(0, 1fr))` }}
     >
-      {pinjamBantalan && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 -top-px h-px bg-white/15" />
-      )}
       {/* Probe pengukur: nilai TERPANJANG pada ukuran maksimum, di luar alur &
           tak terlihat. `aria-hidden` + `visibility:hidden` supaya sapuan
           geometri tak salah menghitungnya sebagai teks yang meluber. */}
       <span
         ref={probeRef}
         aria-hidden="true"
-        className="font-display font-extrabold tabular-nums"
+        className="font-display font-bold tabular-nums"
         style={{ position: 'absolute', left: 0, top: 0, visibility: 'hidden', whiteSpace: 'nowrap', fontSize: probePx, pointerEvents: 'none' }}
       >
         {terpanjang}
       </span>
       {items.map((s, i) => {
         const Icon = s.icon;
-        const sep = i < items.length - 1 ? 'border-r border-white/15' : '';
+        const sep = !baris && i < items.length - 1 ? 'border-r border-white/15' : '';
         const inner = (
           <>
-            {Icon && <Icon className="h-[17px] w-[17px] text-white/80" />}
-            {/* Label boleh memakai bantalan `px-0.5` kolomnya (`-mx-0.5`): di
-                360px "Setor Kas RT" 76px lawan isi kolom 75px — kurang SATU
-                piksel, lalu patah jadi "Setor Kas / RT". Bantalan itu ada untuk
-                menjauhkan NOMINAL dari garis pemisah; label yang terpusat cuma
-                memakainya 0,5px tiap sisi. `ikatFrasa` mengikat "Kas RT" supaya
-                kalau suatu label memang harus melipat, yang terpisah bukan
-                singkatannya. */}
+            {Icon && <Icon className="h-4 w-4 shrink-0 text-white/80" />}
             <span className={`-mx-0.5 mt-0.5 self-stretch text-balance text-center ${largeStats ? 'text-xs' : 'text-micro'} font-medium text-white/95`}>{ikatFrasa(s.label)}</span>
-            {/* `data-susut` = pengakuan bahwa nilai ini BOLEH turun di bawah anak
-                tangga terkecil (11px), dibaca `audit:huruf`. Bukan kelonggaran
-                bebas: sapuan itu tetap menegakkan LANTAI KERAS `MIN_KAKI_PX`,
-                jadi yang dimaafkan cuma rentang 9,6–11px dan tak pernah lebih
-                rendah. Alasannya terukur, bukan selera — dinaikkan ke 11px,
-                nominal ini MELUBER 6px dari kolomnya di 360px pada skala ×100
-                (janji 300 KK, `EKSTREM=1`), dan itu mengembalikan kelas
-                tumpang-tindih kaki hero yang sudah pernah ditutup. Tiga kolom
-                di kartu 284px memang tak punya ruang itu.
-                Kalau kaki ini nanti tinggal DUA kolom atau kartunya melebar,
-                ukur ulang: lantai 11px mungkin sudah muat, dan penanda ini
-                harus dicabut, bukan diwariskan. */}
-            {/* `mt-auto`: nominal duduk di DASAR kolom, jadi ketiganya selalu
-                sebaris walau satu label melipat — terukur 26 Sep 2026 @360px,
-                "Rp6.195.000" 14,8px lebih rendah dari dua tetangganya. */}
             <span
               data-susut=""
-              className="mt-auto whitespace-nowrap font-display font-extrabold tabular-nums text-white"
+              className="mt-auto whitespace-nowrap font-display font-bold tabular-nums text-white"
               style={{ fontSize: px }}
             >
               {s.value}
@@ -210,7 +136,7 @@ interface HeroSaldoProps {
   children?: ReactNode;
   /** Kaki statistik (2–3 kolom). Kosongkan bila kartu di bawahnya sudah memuat angka yang sama. */
   stats?: HeroStat[];
-  /** Nominal hingga 14px pada kartu dengan dua kolom yang lega. */
+  /** Nominal hingga 17px pada kartu dengan dua kolom yang lega. */
   largeStats?: boolean;
   /** Lantai tinggi — sinkron dgn skeleton halaman agar CrossFade tak melompat. */
   minHeight?: number;
@@ -270,34 +196,23 @@ export default function HeroSaldo({
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
         <div className="hero-kepala flex items-center justify-between gap-3">
-          {/* Ukuran label ikut lebar layar — spek yang SAMA dgn eyebrow hero
-              Beranda. Label terpanjang ("Total Talangan Belum Lunas", 26 huruf)
-              butuh 206px pada 11px sementara ruang sisa cuma 196px di 360px →
-              tanpa clamp, kata terakhir hilang ditelan ellipsis. */}
-          <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
+          <p className="label-hero flex min-w-0 items-center gap-2 text-caption font-semibold text-white/90">
             {Icon && <Icon className="h-4 w-4 shrink-0 text-white/80" />}
             {/* `text-balance`: saat label melipat (320px), dua baris sama rata —
                 bukan "TOTAL TALANGAN BELUM" + "LUNAS" sendirian (26 Sep 2026). */}
-            <span className="potong-lentur text-balance">{ikatFrasa(label)}</span>
+            <span className="text-balance">{ikatFrasa(label)}</span>
             {info}
           </p>
           {actions && <div className="-mr-4 flex shrink-0 items-center" /* gambar IKON-nya (bukan kotak 44px) yang berhenti di tepi isi */>{actions}</div>}
         </div>
 
-        {/* Nominal SELALU dapat lebar kartu penuh; pil status turun ke baris
-            keterangan (26 Des 2026). Dulu pil berbagi baris dgn nominal di
-            >390px dan duduk sendirian di bawahnya di <=390px. Riwayatnya mahal:
-            di 320px pil pekat pernah MENGECAT digit terakhir saldo
-            ("-Rp105.00"), lalu di 360px nominal mentok di lantai 30px dan jadi
-            lebih kecil daripada di 320px. Tanpa tetangga sebaris, kedua cacat
-            itu mustahil terulang dan ukurannya naik mulus mengikuti layar.
-            `minPx` 30px = lantai keterbacaan lansia, jangan diturunkan. */}
+        {/* Semua digit mendapat lebar penuh. Defisit terbaca di baris tersendiri. */}
         <div className="mt-auto">
         <FitAmount
           measure={measure}
-          maxPx={48}
-          minPx={30}
-          className="mt-1 font-display font-extrabold tracking-tighter tabular-nums text-white"
+          maxPx={42}
+          minPx={24}
+          className="mt-1 font-display font-bold tracking-[-0.035em] tabular-nums text-white"
         >
           {amount}
         </FitAmount>
@@ -309,7 +224,7 @@ export default function HeroSaldo({
           </div>
         )}
         {children}
-        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-5" />}
+        {stats && stats.length > 0 && <HeroStats items={stats} largeStats={largeStats} className="mt-4 pt-4" />}
         </div>
       </div>
     </div>
@@ -340,7 +255,7 @@ export function HeroAction({
       aria-busy={spin || undefined}
       className="press flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
     >
-      <Icon className={`h-4 w-4 text-white/80 ${spin ? 'animate-spin' : ''}`} />
+      <Icon className={`h-5 w-5 text-white/80 ${spin ? 'animate-spin' : ''}`} />
     </button>
   );
 }

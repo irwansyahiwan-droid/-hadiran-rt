@@ -298,7 +298,7 @@ function AbsensiView({ tarikan, wargaList, onBack, onSaved, onCancelled }: Absen
   // di layar ini terlihat sah ("semua tidak hadir") dan bisa disimpan.
   if (absensiError) {
     return (
-      <div className="space-y-8 pb-2">
+      <div className="space-y-6 pb-2">
         <div className="flex items-center gap-3">
           <button
             onClick={() => { haptic(); jaga.mintaTutup(); }}
@@ -1255,7 +1255,7 @@ export default function JadwalPage() {
   }
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-6 pb-2">
       <SuccessOverlay
         show={showSuccess}
         variant="honor"
@@ -1364,7 +1364,7 @@ export default function JadwalPage() {
             yang sama dgn `HeroSaldo`: sisa lantai tak menggenang di bawah kaki
             statistik (terukur atas 24 lawan bawah 49px di semua lebar). */}
         <div className="relative flex flex-1 flex-col px-5 py-6">
-          <p className="flex min-w-0 items-center gap-2 text-micro font-semibold uppercase tracking-[0.12em] text-white/90">
+          <p className="flex min-w-0 items-center gap-2 label-hero text-caption font-semibold text-white/90">
             <Calendar className="h-4 w-4 shrink-0 text-white/80" />
             <span className="potong-lentur">{nextDijadwal ? 'Tarikan Berikutnya' : 'Jadwal Tarikan'}</span>
           </p>

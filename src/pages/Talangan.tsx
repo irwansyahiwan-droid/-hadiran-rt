@@ -435,9 +435,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
                    sebelahnya (dan membocorkannya saat mode sembunyi-angka). */
                 <p className="flex flex-wrap items-baseline justify-between gap-x-2 text-caption text-ink-faint dark:text-gray-400 mt-0.5 leading-snug">
                   <span>{g.countBelum} belum lunas</span>
-                  {/* text-body, bukan text-amount: ini total kelompok (ringkasan),
-                      nominal per talangan tampil di baris detail saat dibuka. */}
-                  <span className="font-display text-body leading-snug max-[379px]:text-caption max-[379px]:leading-snug max-[379px]:basis-full font-semibold tabular-nums text-warn dark:text-amber-400 whitespace-nowrap">
+                  <span className="ml-auto font-display text-amount leading-snug text-right font-semibold tabular-nums text-warn dark:text-amber-400 whitespace-nowrap">
                     {maskRp(formatRupiahPlain(g.totalBelum), hidden, 4)}
                   </span>
                 </p>
@@ -559,7 +557,7 @@ export default function TalanganPage({ onBack }: { onBack?: () => void }) {
   }
 
   return (
-    <div className="space-y-8 pb-2">
+    <div className="space-y-6 pb-2">
       {/* Kepala halaman = PageHeader bersama (30 Jul). Dulu halaman ini cuma
           menampilkan baris "← Kembali" TANPA nama halaman — warga yang masuk
           lewat pintasan Beranda mendarat di layar tanpa identitas. Panah kembali
