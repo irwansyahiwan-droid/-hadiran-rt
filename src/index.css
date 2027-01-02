@@ -2505,36 +2505,3 @@ html.tema-berganti *::after { transition: none !important; }
   font-size: .875rem;
 }
 .kaki-baris [data-susut] { margin: 0 0 0 auto; text-align: right; }
-
-/* Alternatif B. A memakai ramp emerald yang juga dipakai kartu berbagi.
-   Atribut ini hanya dipasang oleh pratinjau terisolasi. */
-html[data-hero="white"] {
-  --saldo-surface: #fff;
-  --saldo-ink: theme('colors.ink.DEFAULT');
-  --saldo-accent: theme('colors.brand.link');
-  --saldo-muted: theme('colors.ink.sub');
-  --saldo-line: theme('colors.line');
-  --saldo-tint: theme('colors.brand.tint');
-  --hero-shadow: inset 0 0 0 1px var(--saldo-line), var(--shadow-card);
-  --slide-shadow: var(--hero-shadow);
-}
-html.dark[data-hero="white"] {
-  --saldo-surface: #1D3028;
-  --saldo-ink: #F5FBF7;
-  --saldo-accent: theme('colors.brand.linkDark');
-  --saldo-muted: #C7DBD0;
-  --saldo-line: #415C4F;
-  --saldo-tint: #29493A;
-}
-html[data-hero="white"] .hero-emerald {
-  background: var(--saldo-surface);
-  color: var(--saldo-ink);
-}
-html[data-hero="white"] .hero-emerald :is(.hero-sheen, .songket-weave),
-html[data-hero="white"] .hero-emerald.sheen-sweep::after { display: none; }
-html[data-hero="white"] .hero-emerald .text-white:not(.pil-defisit) { color: var(--saldo-ink); }
-html[data-hero="white"] .hero-emerald :is(.text-white\/95, .text-white\/90) { color: var(--saldo-muted); }
-html[data-hero="white"] .hero-emerald :is(.label-hero, .text-white\/80, .text-white\/70, .text-emerald-200, .hero-kepala svg, .kaki-hero svg) { color: var(--saldo-accent); }
-html[data-hero="white"] .hero-emerald :is(.border-white\/15, .border-white\/20) { border-color: var(--saldo-line); }
-html[data-hero="white"] .hero-emerald :is(.bg-black\/15, .bg-black\/25, .skeleton-hero, .press:hover) { background-color: var(--saldo-tint); }
-html[data-hero="white"] .hero-emerald .pil-defisit { background: #FBE6E8; color: #9F1D2B; }

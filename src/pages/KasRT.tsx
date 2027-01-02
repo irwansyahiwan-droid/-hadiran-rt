@@ -390,7 +390,6 @@ export default function KasRTPage() {
 
   useEffect(() => {
     load();
-    import('../lib/generateKasRTPDF').catch(() => {}); // preload: jaga gesture share di HP
   }, []);
 
   /* Ditinggal lama lalu dibuka lagi → ambil ulang diam-diam. Lihat
@@ -637,6 +636,8 @@ export default function KasRTPage() {
                 tombolnya (lihat `sisiPopover`). */}
             <ExportMenu
               ringkas={isBendahara}
+              /* Siapkan PDF saat menu dibuka agar tidak berebut jaringan dengan saldo. */
+              onOpen={() => { import('../lib/generateKasRTPDF').catch(() => {}); }}
               /* Muat gagal → ekspor dimatikan. Halaman memang sudah
                  menampilkan ErrorState tanpa angka, tapi tombol ini duduk
                  di PageHeader (di LUAR cabang error) sehingga tetap hidup —

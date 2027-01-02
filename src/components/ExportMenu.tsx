@@ -14,6 +14,7 @@ export interface ExportItem {
 
 interface ExportMenuProps {
   items: ExportItem[];
+  onOpen?: () => void;
   /** Matikan ekspor saat data TIDAK bisa dipercaya (mis. muat gagal).
    *
    *  Aturan "app kas dilarang menyatakan nominal saat gagal muat" selama ini
@@ -45,7 +46,7 @@ interface ExportMenuProps {
  *  (PDF / Excel) ke satu menu, agar aksi utama (`TombolBuat`) tak tersaingi di toolbar.
  *  Satu aksi primer per layar. Popover ringan (bukan sheet) selaras menu Header:
  *  tutup via Escape / klik luar. */
-export default function ExportMenu({ items, disabled = false, disabledReason, busy = false, ringkas = false }: ExportMenuProps) {
+export default function ExportMenu({ items, onOpen, disabled = false, disabledReason, busy = false, ringkas = false }: ExportMenuProps) {
   const [open, setOpen] = useState(false);
   /* Sisi buka DIHITUNG dari letak tombol saat dibuka (`sisiPopover`), bukan
      prop `align` dari call-site — prop itu tertinggal di "left" sesudah tombol
@@ -126,6 +127,7 @@ export default function ExportMenu({ items, disabled = false, disabledReason, bu
           haptic();
           const r = ref.current?.getBoundingClientRect();
           if (r && !open) setSisi(sisiPopover(r, 192 /* w-48 */, window.innerWidth));
+          if (!open) onOpen?.();
           setOpen((o) => !o);
         }}
         disabled={disabled || busy}
