@@ -236,9 +236,8 @@ export default function App() {
      diunduh saat itu juga. Padahal antara layar Login tercat dan tombol ditekan
      ada beberapa detik mengetik: bandwidth yang menganggur.
 
-     Dijalankan saat idle supaya tak berebut dgn render Login, dan dilewati bila
-     pengguna menyalakan mode hemat data (`saveData`) — di sana unduhan spekulatif
-     justru merugikan. Kegagalan diabaikan: ini murni percepatan, bukan syarat. */
+     Tunggu splash selesai atau interaksi pertama agar unduhan spekulatif tak berebut jaringan
+     dengan CSS dan font Login. Hormati mode hemat data. */
   useEffect(() => {
     if (auth.loading || auth.user || wargaMode) return; // hanya saat MENUNGGU di layar Login
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
@@ -247,10 +246,19 @@ export default function App() {
       import('./pages/Beranda').catch(() => {});
       import('./lib/supabase').catch(() => {});
     };
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) { const id = ric(jalan, { timeout: 2500 }); return () => (window as unknown as { cancelIdleCallback?: (i: number) => void }).cancelIdleCallback?.(id); }
-    const t = setTimeout(jalan, 1200);
-    return () => clearTimeout(t);
+    const splash = document.getElementById('app-splash');
+    const lepas = () => {
+      clearTimeout(timer);
+      splash?.removeEventListener('transitionend', mulai);
+      window.removeEventListener('pointerdown', mulai);
+      window.removeEventListener('focusin', mulai);
+    };
+    const mulai = () => { lepas(); jalan(); };
+    const timer = setTimeout(mulai, 1200);
+    splash?.addEventListener('transitionend', mulai);
+    window.addEventListener('pointerdown', mulai, { passive: true });
+    window.addEventListener('focusin', mulai);
+    return lepas;
   }, [auth.loading, auth.user, wargaMode]);
 
   // Fade + hapus splash pra-React (#app-splash di index.html) begitu sesi auth

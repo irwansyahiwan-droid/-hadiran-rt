@@ -29,6 +29,7 @@ function cssNonBlocking(): Plugin {
       return html.replace(
         /<link rel="stylesheet"([^>]*?)href="([^"]+)"([^>]*)>/g,
         (_m, pre: string, href: string, post: string) =>
+          `<link rel="preload" as="style" crossorigin href="${href}">` +
           `<link rel="stylesheet"${pre}href="${href}"${post} media="print" ` +
           `onload="this.media='all';window.__cssReady=true;document.dispatchEvent(new Event('css-siap'))">` +
           `<noscript><link rel="stylesheet" href="${href}"></noscript>`,
@@ -202,6 +203,60 @@ function preloadFontBody(): Plugin {
   };
 }
 
+/** Ambil kode layar pertama bersamaan dengan React pada kunjungan ulang.
+ * modulepreload hanya mengunduh modul. Router tetap mengatur kapan halaman
+ * dijalankan. Tanpa penyimpanan atau saat hemat data, ikuti jalur biasa.
+ */
+function preloadHalaman(): Plugin {
+  return {
+    name: 'preload-halaman',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle;
+        if (!bundle) return html;
+        // Ikuti impor statis saja. Lewati entry dan semua yang sudah dimuat
+        // oleh index.html, termasuk React. Ekspor tetap sesuai permintaan.
+        const graph = (name: string, skip = new Set<string>()) => {
+          const files = new Set<string>();
+          const visit = (file: string) => {
+            const item = bundle[file];
+            if (item?.type !== 'chunk' || files.has(file) || skip.has(file)) return;
+            files.add(file);
+            item.imports.forEach(visit);
+          };
+          for (const item of Object.values(bundle)) {
+            if (item.type === 'chunk' && (name ? item.name === name : item.isEntry)) visit(item.fileName);
+          }
+          return files;
+        };
+        const shell = graph('');
+        const routes = JSON.stringify({
+          '/': [...graph('Beranda', shell)],
+          '/kas-rt': [...graph('KasRT', shell)],
+        });
+        return html.replace('</head>', `<script>
+          try {
+            const page = ${routes}[location.pathname];
+            if (page && !navigator.connection?.saveData &&
+              (sessionStorage.getItem('hadiran-warga-sesi') === '1' ||
+               Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)))) {
+              for (const src of page) {
+                const link = document.createElement('link');
+                link.rel = 'modulepreload';
+                link.crossOrigin = '';
+                link.href = '/' + src;
+                document.head.append(link);
+              }
+            }
+          } catch {}
+        </script></head>`);
+      },
+    },
+  };
+}
+
 /**
  * Ikon lucide DEKORATIF secara bawaan: `aria-hidden="true"` dipasang kalau
  * pemanggil tak memberinya nama (`aria-label`/`aria-labelledby`/`title`/`role`
@@ -276,7 +331,7 @@ function tanpaKomentarHtml(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), cssNonBlocking(), preloadFontBody(), swManifest(), ikonDekoratif(), tanpaKomentarHtml()],
+  plugins: [react(), cssNonBlocking(), preloadFontBody(), preloadHalaman(), swManifest(), ikonDekoratif(), tanpaKomentarHtml()],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
@@ -322,6 +377,13 @@ export default defineConfig({
           if (id.includes('preload-helper')) return 'vendor-react';
           if (id.includes('/node_modules/@supabase/')) return 'vendor-supabase';
           if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react';
+          // Format uang dan tanggal dipakai layar serta kartu. Pisahkan agar
+          // kartu berbagi dan logo tidak ikut masuk ke jalur tampilan Kas RT.
+          if (id.endsWith('/lib/utils.ts')) return 'format';
+          if (id.endsWith('/lib/logoBase64.ts')) return 'logo-cetak';
+          if (id.endsWith('/lib/shareReceipt.ts')) return 'kartu-cetak';
+          if (id.endsWith('/lib/shareKartuSaya.ts')) return 'kartu-saya';
+          if (id.endsWith('/lib/shareLaporanKas.ts')) return 'kartu-kas';
           return undefined;
         },
       },
