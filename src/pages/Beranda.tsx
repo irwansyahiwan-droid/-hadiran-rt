@@ -7,7 +7,8 @@ import ErrorState from '../components/ErrorState';
 import { showToast } from '../lib/toast';
 import Odometer from '../components/Odometer';
 import CrossFade from '../components/CrossFade';
-import { HeroStats, NominalHero } from '../components/HeroSaldo';
+import FitAmount from '../components/FitAmount';
+import { HeroStats } from '../components/HeroSaldo';
 import { useDragDismiss } from '../hooks/useDragDismiss';
 import { useBackDismiss } from '../hooks/useBackDismiss';
 import { useDialog } from '../hooks/useDialog';
@@ -612,8 +613,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      @390px), satu-satunya tab tanpa kepala. Sapaan tak bergantung data
      apa pun, jadi tak ada alasan ikut hilang. */
   const sapaan = (
-    <h1 className="text-title font-medium leading-8 text-ink break-words">
-      {greeting}, <strong className="font-bold">{namaKartu ?? roleLabel}</strong>
+    <h1 className="text-body font-medium leading-snug text-ink-sub break-words">
+      {greeting}, <strong className="block text-title font-bold leading-tight text-ink">{namaKartu ?? roleLabel}</strong>
     </h1>
   );
 
@@ -642,7 +643,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
      wakil ini hilang sekali saat data datang — ongkos yang sama dgn yang dibayar
      setiap hari sebelum ini. */
   const skeleton = (
-      <div className="beranda space-y-4 pb-2">
+      <div className="beranda space-y-6 pb-2">
         {sapaan}
         {/* Geometri + anatomi kartu asli, satu sumber di BannerCarousel → tanpa
             layout jump saat skeleton → konten. (Versi lama: slab polos setinggi
@@ -685,12 +686,12 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
     <>
     <CrossFade loading={loading} skeleton={skeleton}>
     {error ? (
-    <div className="beranda space-y-4 pb-2">
+    <div className="beranda space-y-6 pb-2">
       {sapaan}
       <ErrorState onRetry={() => load()} retrying={loading} />
     </div>
     ) : (
-    <div className="beranda space-y-4 pb-2">
+    <div className="beranda space-y-6 pb-2">
       {sapaan}
 
       {/* Hero saldo + promo digabung jadi SATU carousel mewah: saldo = slide
@@ -725,7 +726,8 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                     jadi `overflow-wrap: anywhere` mematahkannya di tengah kata
                     ("KAS HADIR" / "AN"). Di sana ikatan dilepas + tracking 0.06em
                     → "SALDO KAS" / "HADIRAN", 2 baris, semua kata utuh. */}
-                <span className="potong-lentur text-balance text-overline font-bold uppercase text-ink-sub">Saldo <span className="whitespace-nowrap max-[359px]:whitespace-normal">Kas Hadiran</span></span>
+                <Wallet className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="potong-lentur text-balance text-caption font-semibold text-ink-sub">Saldo <span className="whitespace-nowrap max-[359px]:whitespace-normal">Kas Hadiran</span></span>
               </div>
               <div className="-mr-2 flex shrink-0 items-center" /* gambar IKON-nya (bukan kotak 38px) yang berhenti di tepi isi */>
                 {/* Ikon POLOS, tanpa chip lingkaran. Dua kapsul `bg-white/15
@@ -773,14 +775,17 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
                   terbaca utk lansia/mata yg sulit bedakan warna) + tanda minus + badge
                   "Perlu Perhatian" di header. Chip di baris nominal (bukan eyebrow) supaya
                   tak menabrak tombol mata/refresh yg absolute di kanan-atas. */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="saldo-utama font-display font-bold leading-none tracking-tighter tabular-nums text-ink">
-                  <NominalHero>
-                    {hidden
-                      ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
-                      : <Odometer value={animatedSaldo} />}
-                  </NominalHero>
-                </span>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <FitAmount
+                  className="w-full font-display font-bold tracking-[-0.035em] tabular-nums text-ink"
+                  measure={`${saldo < 0 ? '-' : ''}Rp${Math.abs(saldo).toLocaleString('id-ID')}`}
+                  minPx={24}
+                  maxPx={42}
+                >
+                  {hidden
+                    ? maskRp(`${animatedSaldo < 0 ? '-' : ''}Rp${Math.abs(animatedSaldo).toLocaleString('id-ID')}`, hidden, 7)
+                    : <Odometer value={animatedSaldo} />}
+                </FitAmount>
                 {saldo < 0 && (
                   <span className="pil-defisit rounded-full px-2 py-1 text-micro font-bold uppercase tracking-[0.08em]">
                     Defisit
@@ -891,6 +896,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
             </a>
           }
         >
+          <CalendarDays className="h-5 w-5 shrink-0 text-brand-link dark:text-brand-linkDark" aria-hidden="true" />
           Jadwal Berikutnya
         </SectionTitle>
         <div className="jadwal-ringkas lift rounded-3xl bg-surface border border-line px-3">
@@ -990,6 +996,7 @@ export default function Beranda({ onNavigate, onOpenKartu }: BerandaProps) {
               baris, padahal seksi kembarnya ("Jadwal Berikutnya" + chip 5) tetap
               1 baris. Kata "Terakhir" pun sudah dikatakan chip sort "Terbaru"
               tepat di bawahnya dan oleh tombol "Lihat semua" di sampingnya. */}
+          <Receipt className="h-5 w-5 shrink-0 text-brand-link dark:text-brand-linkDark" aria-hidden="true" />
           Transaksi
         </SectionTitle>
         <div className="bg-surface rounded-3xl border border-line lift overflow-hidden">

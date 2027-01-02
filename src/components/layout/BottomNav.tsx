@@ -87,7 +87,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
         }}
       >
       <div className="relative max-w-lg mx-auto flex items-stretch h-[70px]">
-        {/* Garis mengikuti lebar slot tab, termasuk saat tab Talangan disembunyikan. */}
+        {/* Penanda aktif mengikuti lebar slot tab, termasuk saat tab Talangan disembunyikan. */}
         {activeIndex >= 0 && (
           <div
             aria-hidden
@@ -97,7 +97,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
               transform: `translateX(${activeIndex * 100}%)`,
             }}
           >
-            <span className="block mx-auto h-[3px] w-9 rounded-b bg-brand dark:bg-brand-linkDark" />
+            <span className="block mx-auto mt-2 h-8 rounded-full bg-brand dark:bg-brand-linkDark" />
           </div>
         )}
         {visibleTabs.map(({ id, label, icon: Icon }) => {
@@ -131,7 +131,7 @@ export default function BottomNav({ active, onChange, isWargaMode }: BottomNavPr
               aria-current={isActive ? 'page' : undefined}
             >
               <span className="nav-pil flex items-center justify-center w-[60px] max-[359px]:w-14 h-8 rounded-full group-hover:bg-ink/[0.06] group-active:bg-ink/[0.06] dark:group-hover:bg-white/10 dark:group-active:bg-white/10">
-                <span className={`relative block w-6 h-6 ${isActive ? 'text-brand dark:text-brand-linkDark' : 'text-ink-sub dark:text-gray-300'}`}>
+                <span className={`relative block w-6 h-6 ${isActive ? 'text-white dark:text-gray-950' : 'text-ink-sub dark:text-gray-300'}`}>
                   <Icon className="w-6 h-6" strokeWidth={isActive ? 2.2 : 1.8} />
                   {/* Isian ikon aktif = lapisan sendiri yang memudar lewat
                       `opacity`, bukan `fill-opacity` di ikonnya. */}

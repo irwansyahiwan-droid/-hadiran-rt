@@ -279,12 +279,13 @@ export default function HeroSaldo({
           atas 38 lawan bawah 63px. Tanpa sisa tinggi, tak ada yang bergeser. */}
       {/* Samping 20px = kartu putih di bawahnya (26 Des 2026): dulu 24, jadi garis
           kiri isi bergeser tiap pindah kartu. Berlaku di semua hero & kerangkanya. */}
+      <div aria-hidden className="songket-weave pointer-events-none absolute inset-0" />
       <div className="hero-isi relative flex flex-1 flex-col px-5 py-4">
         {/* Label & aksi satu baris: label `min-w-0` mengalah, tombol `shrink-0`
             → di 360px tak bisa saling timpa (cacat yang pernah nyata di hero
             Beranda). */}
         <div className="hero-kepala flex items-center justify-between gap-3">
-          <p className="flex min-w-0 items-center gap-2 label-saldo uppercase text-ink-sub">
+          <p className="flex min-w-0 items-center gap-2 label-saldo text-ink-sub">
             {Icon && <Icon className="h-4 w-4 shrink-0 text-ink-sub" />}
             {/* `text-balance`: saat label melipat (320px), dua baris sama rata —
                 bukan "TOTAL TALANGAN BELUM" + "LUNAS" sendirian (26 Sep 2026). */}
@@ -305,7 +306,7 @@ export default function HeroSaldo({
         <div className="mt-auto">
         <FitAmount
           measure={measure}
-          maxPx={44}
+          maxPx={42}
           minPx={30}
           className="nominal-hero mt-1 font-display tabular-nums text-ink"
         >

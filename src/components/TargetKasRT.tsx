@@ -1,4 +1,4 @@
-import { useSaving } from '../lib/hooks';
+import { useHideAmount, useSaving } from '../lib/hooks';
 import { useEffect, useState } from 'react';
 import { Target, Pencil, Trophy, CalendarClock, Plus, Trash2, PartyPopper } from 'lucide-react';
 import { useDragDismiss } from '../hooks/useDragDismiss';
@@ -9,7 +9,7 @@ import { useGalatKolom } from '../hooks/useGalatKolom';
 import GalatKolom from './GalatKolom';
 import ConfirmDestruktif from './ConfirmDestruktif';
 import { useAuthContext } from '../context/AuthContext';
-import { formatRupiahPlain, haptic, ikatFrasa, tanggalUtuh, selisihHari, tanggalSetahunLagi } from '../lib/utils';
+import { formatRupiahPlain, maskRp, haptic, ikatFrasa, tanggalUtuh, selisihHari, tanggalSetahunLagi } from '../lib/utils';
 import { showToast } from '../lib/toast';
 import { getTargetKasRT, setTargetKasRT, clearTargetKasRT, type TargetKasRT as Target_ } from '../lib/pengaturan';
 import { useKolomNominal } from '../lib/kolomNominal';
@@ -23,6 +23,8 @@ import MetaPisah from './MetaPisah';
  *  merender kartu ini sama sekali, sama dgn hero. */
 export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null; saldoPada?: (tanggal: string) => number }) {
   const { isBendahara } = useAuthContext();
+  const hidden = useHideAmount();
+  const rupiah = (n: number) => maskRp(formatRupiahPlain(n), hidden, 4);
   const [target, setTarget] = useState<Target_ | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [gagal, setGagal] = useState(false);
@@ -58,8 +60,9 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           <div className="skeleton h-5 w-24 rounded-full" />
           <div className="skeleton h-5 w-32 rounded-full" />
         </div>
-        <div className="mt-3 border-t border-line pt-3">
-          <div className="skeleton h-5 w-36 rounded-full" />
+        <div className="mt-3 space-y-2">
+          <div className="skeleton h-5 w-full rounded-full" />
+          <div className="skeleton h-5 w-3/4 rounded-full" />
         </div>
       </div>
     );
@@ -114,8 +117,8 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
     /* Hari tenggat = "hari ini", bukan "0 hari lagi" (20 Okt 2026, persetujuan
        user; terlihat lewat sapuan ber-JAM 31 Des). Sesudahnya SATU bagian
        "Berakhir <tgl>": angka kartu kini milik tanggal itu, bukan hari ini. */
-    deadline = berakhir ? [`Berakhir\u00A0${tgl}`]
-      : [tgl, hari > 0 ? `${hari}\u00A0hari\u00A0lagi` : 'hari\u00A0ini'];
+    deadline = berakhir ? [tgl]
+      : [`hingga ${tgl}`, hari > 0 ? `${hari}\u00A0hari\u00A0lagi` : 'hari\u00A0ini'];
   }
 
   return (
@@ -178,39 +181,46 @@ export default function TargetKasRT({ saldo, saldoPada }: { saldo: number | null
           )}
         </div>
 
-        <p className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
-          <span className="text-subtitle font-bold text-ink">{formatRupiahPlain(Math.max(0, nilai))}</span>
-          <span className="text-caption text-ink-sub">/ {formatRupiahPlain(target.nominal)}</span>
-        </p>
+        <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption font-semibold text-ink-sub dark:text-gray-300">
+          <CalendarClock aria-hidden="true" className="w-4 h-4 shrink-0" />
+          <span className={deadlineLewat ? 'text-warn dark:text-amber-400' : ''}>
+            {berakhir ? 'Target berakhir' : 'Target aktif'}
+          </span>
+          {deadline && <MetaPisah as="span" bagian={deadline} />}
+        </div>
         <div
           className="h-2.5 overflow-hidden rounded-full bg-[rgb(var(--raised))]"
           role="progressbar"
           aria-valuenow={Math.round(pct)}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label={`Progress target ${target.keterangan || 'Kas RT'}`}
+          aria-label={`Capaian target ${target.keterangan || 'Kas RT'}`}
         >
           <div
             className="batang-progres h-full w-full origin-left rounded-full transition-transform duration-rayakan ease-out"
             style={{ transform: `scaleX(${Math.min(pct, 100) / 100})` }}
           />
         </div>
-        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-caption tabular-nums">
-          <span className="inline-flex items-center gap-1 font-semibold text-pos dark:text-pos-dark">
-            {tercapai ? <><PartyPopper className="h-3.5 w-3.5" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}
+
+        <dl className="mt-3 space-y-2 text-caption text-ink-sub dark:text-gray-300">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <dt>{berakhir ? 'Capaian akhir' : 'Terkumpul'}</dt>
+            <dd className="ml-auto font-display text-amount font-semibold tabular-nums text-ink dark:text-gray-100">{rupiah(Math.max(0, nilai))}</dd>
+          </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+            <dt>Target</dt>
+            <dd className="ml-auto font-display text-amount font-semibold tabular-nums">{rupiah(target.nominal)}</dd>
+          </div>
+        </dl>
+        <div className="mt-3 flex flex-wrap justify-between gap-2 text-caption font-semibold">
+          <span className="inline-flex items-center gap-1 text-pos dark:text-pos-dark">
+            {tercapai ? <><PartyPopper className="w-4 h-4" /> Target tercapai!</> : `${Math.round(pct)}% terkumpul`}
           </span>
-          <span className="text-ink-sub">
+          <span className="ml-auto text-right text-ink-sub dark:text-gray-300">
             {tercapai ? 'Lebih ' : 'Kurang '}
-            <span className="font-semibold">{formatRupiahPlain(tercapai ? nilai - target.nominal : sisa)}</span>
+            <span className="font-display tabular-nums">{rupiah(tercapai ? nilai - target.nominal : sisa)}</span>
           </span>
         </div>
-        {deadline && (
-          <p className={`mt-3 flex min-w-0 items-center gap-2 border-t border-line pt-3 text-caption ${deadlineLewat ? 'font-semibold text-warn dark:text-warn-dark' : 'text-ink-sub'}`}>
-            <CalendarClock aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <MetaPisah as="span" bagian={deadline} />
-          </p>
-        )}
-
         {/* Ajakan target BARU sesudah tenggat (21 Okt 2026, kata & isian
             bawaan disetujui user). Tanpa ini tiap 1 Januari kartu cuma
             berkata "Berakhir …" dan bendahara harus INGAT sendiri bahwa

@@ -16,7 +16,7 @@
   --slate-950: 11 23 42;
 
   --canvas: 230 235 230;
-  --surface: 255 254 250;
+  --surface: 255 255 255;
   --raised: 239 243 239;
   --ink: 15 32 47;
   --secondary: var(--slate-600);
@@ -39,8 +39,8 @@
   --notice-soft: 255 241 212;
   --shadow-ink: var(--slate-950);
 
-  --hero-green-top: 13 86 72;
-  --hero-green-bottom: 7 63 53;
+  --hero-green-top: 15 96 69;
+  --hero-green-bottom: 10 77 57;
   --hero-green-edge: 10 71 60;
   --hero-green-separator: 82 132 117;
   --hero-green-foreground: 249 253 251;
