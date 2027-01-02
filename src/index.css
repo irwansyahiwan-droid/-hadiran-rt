@@ -1600,7 +1600,8 @@ html:not(.dark) .batang-progres { background-image: linear-gradient(90deg, #1C84
   .nav-dock button { min-width: 0; padding-block: 8px; }
   .nav-dock .nav-pil { width: 56px; height: 32px; }
   .nav-dock .nav-pil.absolute { top: 12px; }
-  .nav-dock svg { width: 24px; height: 24px; }
+  .nav-dock .nav-pil > span, .nav-dock svg { width: 24px; height: 24px; }
+  .hero-kepala button svg { width: 20px; height: 20px; }
   .nav-dock button > :last-child { font-size: min(0.6875rem, 13px); margin-top: 4px; }
 
   /* Kaki hero: tiga kolom → satu baris per angka, ukuran huruf penuh. */
